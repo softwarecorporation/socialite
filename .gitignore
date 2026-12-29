@@ -3,9 +3,14 @@
 /.sdt/
 /.sdtignore
 .env*
+.dev.vars*
 __pycache__/
 *.onnx
 !socialite/intent.onnx
+!benchmarks/mean.onnx
 *.pt
 *.npz
 *.safetensors
+/node_modules/
+/dist/
+/.wrangler/
