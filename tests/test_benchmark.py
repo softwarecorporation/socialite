@@ -10,7 +10,7 @@ import numpy as np
 
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training.calls import answers, binary, metrics
+from training.calls import answers, binary, metrics, ordered
 from training.data import Turn
 from training.evaluate import compare, summarize, utility
 
@@ -31,6 +31,19 @@ class BenchmarkTests(unittest.TestCase):
         for bad in ("001 S", "001 J\n001 S", "001 S\n002 ?", "002 J\n003 S"):
             with self.assertRaises(ValueError):
                 answers(bad, 2)
+
+    def test_history_sessions_hide_the_other_reading_and_resample_whole_pairs(self):
+        rows = ordered("contrast/history")
+        half = len(rows) // 2
+        self.assertEqual(len({r.text for r in rows[:half]}), 80)
+        self.assertEqual({r.text for r in rows[:half]}, {r.text for r in rows[half:]})
+        gold = np.array([True, False, False, True])
+        pairs = np.array([[0, 2], [1, 3]])
+        # Two wins and two losses, but the systems tie on each whole scenario.
+        result = metrics(gold, np.ones(4, bool), np.zeros(4, bool), pairs)
+        self.assertEqual(result["paired_95_pp"], [0, 0])
+        self.assertEqual(result["both_correct"], 0)
+        self.assertEqual(metrics(gold, gold, pairs=pairs)["both_correct"], 2)
 
     def test_published_weights_follow_the_frozen_development_choice(self):
         manifest = json.loads(Path("benchmarks/selection.json").read_text())

@@ -16,7 +16,7 @@ from socialite.assets import CACHE, digest, fetch
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
 CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
-              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls")
+              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls", "contrast/history")
 
 
 @dataclass(frozen=True)
@@ -62,7 +62,8 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
-    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls"}
+    history = {"contrast/history"}
+    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls", *history}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -91,7 +92,12 @@ def check(include_references=False):
             raise ValueError("Expected 141 playful and 133 serious calls")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
-            if split in ("standalone", "dictated"):
+            if split in history:
+                if (len(unit) != 2 or a.text != b.text or a.previous == b.previous
+                        or a.previous.split(" | ")[-4:] != b.previous.split(" | ")[-4:]
+                        or (a.intent == "literal") == (b.intent == "literal")):
+                    raise ValueError(f"Invalid history contrast: {a.group}")
+            elif split in ("standalone", "dictated"):
                 if len(unit) != 2 or a.previous or b.previous or a.text == b.text or a.intent == b.intent:
                     raise ValueError(f"Invalid note contrast: {a.group}")
             elif split == "alternatives":

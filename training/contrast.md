@@ -9,6 +9,12 @@ The first reader lost 30 answers to the simpler one on the [original test](../be
 
 The second question restricts the possible readings. A model that returns eleven probabilities can choose between the sum for `joke` and `sarcasm` and the score for `literal`. Use the same procedure for both original readers. Report the reply-only control and a final-turn-only context control separately from full context. Report any dedicated binary head as such. Never use this forced choice to infer that a speaker consented, made a commitment or wanted a fact saved.
 
+### Can the model use an earlier turn?
+
+Keep an extra diagnostic separate from the 274 calls. In 80 pairs of calls the target and at least the last four preceding turns are identical. One reading is serious and the other playful. Report balanced accuracy and how often the reader got **both** readings right. A deterministic reader that sees only the shared ending can score 50% and cannot solve a pair.
+
+Give each external reader two independent sessions with one side of each pair per session. Choose the side by a hash of the group ID and order each session by a hash of the history. Publish the two sets of decisions in sequence, without ever giving a session its counterpart. Resample whole pairs for the paired interval on this diagnostic. Keep all cases regardless of whether models agree with their author.
+
 ## Keep the comparison blind
 
 Separate writing sessions supply training, development and evaluation material. Each writer gives the intended reading. Authors have no access to predictions or one another's examples. Check each complete setup and target for overlap by normalized text and by token IDs. Resolve collisions and token limits before scoring. Keep every scenario intact. Use no real calls or private notes. Shared model families can create shared stylistic cues. These tests measure written English in invented situations, not how people label their own speech.

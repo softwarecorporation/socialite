@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 
 from socialite import INTENTS, session
 from socialite.assets import CACHE, digest
-from training.data import load
+from training.data import groups, load
 from training.evaluate import predict
 
 QUESTION = """Did speaker A mean the last line as said? Read each conversation independently.
@@ -22,13 +22,21 @@ For each case, return its three-digit number, a space and one letter, J or S. Gi
 
 def ordered(split):
     rows = load(split)
+    if split in ("contrast/history", "contrast/history_dev"):
+        # Each blind session gets just one of the two possible histories per reply.
+        halves = [[], []]
+        for i, j in groups(rows):
+            side = hashlib.sha256(rows[i].group.encode()).digest()[0] % 2
+            halves[side].append(rows[i])
+            halves[1 - side].append(rows[j])
+        return [r for half in halves for r in sorted(half, key=lambda r: hashlib.sha256(r.previous.encode()).digest())]
     if len({r.group for r in rows}) != len(rows) or {r.intent for r in rows} != {"literal", "joke", "sarcasm"}:
         raise ValueError("Expected one target per call, either serious, joking or sarcastic")
     return sorted(rows, key=lambda r: hashlib.sha256(f"call:{r.group}".encode()).digest())
 
 
-def questions(rows):
-    return "".join(f"{i:03}  {r.previous}  =>  A: {r.text}\n" for i, r in enumerate(rows, 1))
+def questions(rows, start=1):
+    return "".join(f"{i:03}  {r.previous}  =>  A: {r.text}\n" for i, r in enumerate(rows, start))
 
 
 def answers(text, size):
@@ -49,7 +57,7 @@ def binary(probabilities):
     return playful > probabilities[:, INTENTS.index("literal")]
 
 
-def metrics(gold, calls, reference=None):
+def metrics(gold, calls, reference=None, pairs=None):
     if calls.shape != gold.shape or not gold.any() or gold.all():
         raise ValueError("Both classes and one decision per call are required")
     correct = gold == calls
@@ -57,35 +65,69 @@ def metrics(gold, calls, reference=None):
     serious = int(correct[~gold].sum())
     score = (jokes / int(gold.sum()) + serious / int((~gold).sum())) / 2
     result = {"jokes_caught": jokes, "serious_correct": serious, "balanced": score}
+    if pairs is not None:
+        if not np.array_equal(np.sort(pairs.ravel()), np.arange(len(gold))) or not (gold[pairs].sum(1) == 1).all():
+            raise ValueError("Each pair must contain one playful and one serious reading")
+        result.update(pairs=len(pairs), both_correct=int(correct[pairs].all(1).sum()))
     if reference is not None:
         delta = correct.astype(int) - (gold == reference).astype(int)
         rng = np.random.default_rng(907)
-        draws = np.zeros(10_000)
-        for subset in (delta[gold], delta[~gold]):
-            draws += 50 * rng.choice(subset, size=(len(draws), len(subset))).mean(1)
+        if pairs is not None:
+            # Resampling single calls would break the link between the two readings.
+            draws = 100 * rng.choice(delta[pairs].mean(1), size=(10_000, len(pairs))).mean(1)
+        else:
+            draws = np.zeros(10_000)
+            for subset in (delta[gold], delta[~gold]):
+                draws += 50 * rng.choice(subset, size=(len(draws), len(subset))).mean(1)
         result.update(difference_pp=round(float(50 * (delta[gold].mean() + delta[~gold].mean())), 2),
                       paired_95_pp=np.quantile(draws, [0.025, 0.975]).round(2).tolist(),
                       gained=int((delta > 0).sum()), lost=int((delta < 0).sum()))
     return result
 
 
+def score(split, rows, results, responses):
+    gold = np.array([r.intent != "literal" for r in rows])
+    selected = next(iter(results.values()))["decisions"]
+    pairs = None
+    if split in ("contrast/history", "contrast/history_dev"):
+        positions = {}
+        for i, row in enumerate(rows):
+            positions.setdefault(row.group, []).append(i)
+        pairs = np.array(list(positions.values()))
+    for path in responses:
+        if path.stem in results:
+            raise ValueError(f"Duplicate model: {path.stem}")
+        results[path.stem] = {"sha256": digest(path), "decisions": answers(path.read_text(), len(rows))}
+    for run in results.values():
+        calls = run["decisions"]
+        run.update(metrics(gold, calls, pairs=pairs), decisions="".join(np.where(calls, "J", "S")))
+        if calls is not selected:
+            run["reader_minus_model"] = metrics(gold, selected, calls, pairs)
+    return {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),
+            "question": QUESTION, "jokes": int(gold.sum()), "serious": int((~gold).sum()),
+            "order": [r.group for r in rows], "models": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("calls", "call_dev"), default="calls")
+    parser.add_argument("--split", choices=("calls", "call_dev", "history", "history_dev"), default="calls")
     parser.add_argument("--questions", action="store_true", help="Print unlabelled examples in the comparison order")
+    parser.add_argument("--half", type=int, choices=(1, 2), help="Print one blind session of the history test")
     parser.add_argument("--reader", type=Path, default=CACHE / "reader.onnx")
     parser.add_argument("--reference", type=Path, nargs="*", default=[], help="Other local ONNX readers")
     parser.add_argument("--responses", type=Path, nargs="*", default=[], help="One plain text file per model")
     args = parser.parse_args()
     split = f"contrast/{args.split}"
     rows = ordered(split)
+    if args.half and not (args.questions and args.split.startswith("history")):
+        parser.error("Use --half with --questions on a history split")
     if args.questions:
-        print(QUESTION, "\n", questions(rows), sep="\n", end="")
+        size = len(rows) // 2 if args.half else len(rows)
+        start = size if args.half == 2 else 0
+        print(QUESTION, "\n", questions(rows[start:start + size], start + 1), sep="\n", end="")
         return
-    gold = np.array([r.intent != "literal" for r in rows])
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     results = {}
-    selected = None
     for path in (args.reader, *args.reference):
         model = session(path)
         for mode in ("full", "last", "alone"):
@@ -96,21 +138,8 @@ def main():
             name = f"{path.stem}/{mode}"
             if name in results:
                 raise ValueError("Use different filenames for each model")
-            if selected is None:
-                selected = calls
             results[name] = {"sha256": digest(path), "decisions": calls}
-    for path in args.responses:
-        if path.stem in results:
-            raise ValueError(f"Duplicate model: {path.stem}")
-        results[path.stem] = {"sha256": digest(path), "decisions": answers(path.read_text(), len(rows))}
-    for run in results.values():
-        calls = run["decisions"]
-        run.update(metrics(gold, calls), decisions="".join(np.where(calls, "J", "S")))
-        if calls is not selected:
-            run["reader_minus_model"] = metrics(gold, selected, calls)
-    print(json.dumps({"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),
-                      "question": QUESTION, "jokes": int(gold.sum()), "serious": int((~gold).sum()),
-                      "order": [r.group for r in rows], "models": results}, indent=2))
+    print(json.dumps(score(split, rows, results, args.responses), indent=2))
 
 
 if __name__ == "__main__":
