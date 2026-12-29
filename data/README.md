@@ -28,7 +28,7 @@ Keep each `(file, group)` together. A switch is two different setups for exactly
 
 ## Fresh comparisons after the first release
 
-The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions`, two from `voices`, three from `shifts`, and one from `distance`. The checks compare an entire call history as one setup. They do not exclude individual turns such as “Yes.” from other calls.
+The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions`, two from `voices`, three from `shifts`, one from `distance`, 13 from `frames`, and one four-row group from `crosscalls`. The checks compare an entire call history as one setup. They do not exclude individual turns such as “Yes.” from other calls.
 
 | File in `contrast/` | Rows | Groups | Switches | Role |
 | --- | ---: | ---: | ---: | --- |
@@ -36,12 +36,16 @@ The [follow-up protocol](../training/contrast.md) treats the original tests as r
 | `voices.tsv` | 596 | 298 | 298 | Training pairs with one sincere, direct reading |
 | `shifts.tsv` | 834 | 417 | 417 | Training pairs, including 373 that switch between two nonliteral readings |
 | `distance.tsv` | 298 | 149 | 149 | Training calls with identical endings |
+| `frames.tsv` | 526 | 263 | 263 | Training pairs that change the speaker, time, or purpose of the reply |
+| `crosscalls.tsv` | 380 | 95 | 190 | Two replies crossed with two call histories that share at least the last four turns |
 | `panel_dev.tsv` | 240 | 120 | 60 | Eleven-label development set |
 | `call_dev.tsv` | 128 | 128 | 0 | Binary development set, 64 calls per class |
 | `history_dev.tsv` | 80 | 40 | 40 | Binary development calls with identical endings |
 | `panel.tsv` | 992 | 558 | 256 | Eleven-label test from five writers |
 | `calls.tsv` | 274 | 274 | 0 | Binary test from six writers |
 | `history.tsv` | 160 | 80 | 80 | Binary test from two writers with identical endings |
+
+In `crosscalls`, the same history supports one serious reply and one joke or sarcastic reply. An earlier fact reverses both readings. For example, a plan to fetch tweezers makes sense for one job and sounds absurd for another. Neither a reply alone nor a history alone can distinguish all four cases.
 
 `panel` includes 110 notes and 110 individual exchanges, 160 simple switches, 65 pairs that keep their meaning, 65 pairs with a shared setup, and 48 four-way scenarios. In each four-way scenario, two replies cross two setups. Each reply changes meaning. Getting all four right requires information from both sides.
 

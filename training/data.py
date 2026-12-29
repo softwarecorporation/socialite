@@ -14,7 +14,8 @@ from socialite import INTENTS, encode
 from socialite.assets import CACHE, digest, fetch
 
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
-CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance")
+CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
+                     "contrast/frames", "contrast/crosscalls")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
               "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
               "contrast/history_dev", "contrast/history")
@@ -64,7 +65,7 @@ def check(include_references=False):
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
     history = {"contrast/distance", "contrast/history_dev", "contrast/history"}
-    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls", *history}
+    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls", "contrast/crosscalls", *history}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -93,11 +94,17 @@ def check(include_references=False):
             raise ValueError("Expected 141 playful and 133 serious calls")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
-            if split in history:
-                if (len(unit) != 2 or a.text != b.text or a.previous == b.previous
-                        or a.previous.split(" | ")[-4:] != b.previous.split(" | ")[-4:]
-                        or (a.intent == "literal") == (b.intent == "literal")):
+            if split in history or split == "contrast/crosscalls":
+                if len(unit) != (2 if split in history else 4):
+                    raise ValueError(f"Unexpected number of call readings: {a.group}")
+                other = rows[unit[1]]
+                if (a.text != other.text or a.previous == other.previous
+                        or a.previous.split(" | ")[-4:] != other.previous.split(" | ")[-4:]
+                        or (a.intent == "literal") == (other.intent == "literal")):
                     raise ValueError(f"Invalid history contrast: {a.group}")
+            if split in ("contrast/shifts", "contrast/voices", "contrast/frames"):
+                if len(unit) != 2 or a.text != b.text or a.previous == b.previous or a.intent == b.intent:
+                    raise ValueError(f"Invalid change of meaning: {a.group}")
             elif split in ("standalone", "dictated"):
                 if len(unit) != 2 or a.previous or b.previous or a.text == b.text or a.intent == b.intent:
                     raise ValueError(f"Invalid note contrast: {a.group}")

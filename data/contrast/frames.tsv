@@ -1,0 +1,527 @@
+group	previous	text	intent
+ribbon-001	The baker left a message about tomorrow's delivery. What were her exact words?	I need the flour before noon.	reported
+ribbon-001	I'm placing our bakery order now. When do you need the flour?	I need the flour before noon.	literal
+ribbon-002	Which seat do you want for this evening's screening?	I'd rather sit near the aisle.	literal
+ribbon-002	Your aunt called while I was booking her ticket. How did she put her seating preference?	I'd rather sit near the aisle.	reported
+ribbon-003	You spoke to the night guard about access. Give me his answer word for word.	The side entrance stays open until ten.	reported
+ribbon-003	You're managing access tonight. What's the arrangement for the side entrance?	The side entrance stays open until ten.	literal
+ribbon-004	I've got the receipt here. What should I do with it?	Please put it in the blue folder.	literal
+ribbon-004	The accountant wanted that receipt filed somewhere. Can you repeat her instruction?	Please put it in the blue folder.	reported
+ribbon-005	What did the tenant upstairs tell you about the noise? Use his wording.	I can hear the pump through my bedroom wall.	reported
+ribbon-005	You're in the bedroom checking the new pump. Can you hear anything?	I can hear the pump through my bedroom wall.	literal
+ribbon-006	Tea or coffee for you, and how much milk?	Tea, with just a splash of milk.	literal
+ribbon-006	The visitor gave you her drink order before stepping outside. What exactly did she ask for?	Tea, with just a splash of milk.	reported
+ribbon-007	Read me the first sentence of the mechanic's note about my car.	Your rear tires need replacing.	reported
+ribbon-007	You've inspected my car. What needs doing before I drive it?	Your rear tires need replacing.	literal
+ribbon-008	You're choosing the route for our walk. Which way are we going?	Let's take the path beside the river.	literal
+ribbon-008	I missed the guide's route announcement. Repeat her actual suggestion, please.	Let's take the path beside the river.	reported
+ribbon-009	The grocer said something about weekend hours. What was the sentence on his handwritten sign?	We're closing early on Saturday.	reported
+ribbon-009	You own this shop. Is there any change to your hours this weekend?	We're closing early on Saturday.	literal
+ribbon-010	I'm packing your lunch. Do you want the apple sliced?	Leave it whole, please.	literal
+ribbon-010	Your brother answered my question about slicing his apple, but the kettle drowned him out. What did he say?	Leave it whole, please.	reported
+ribbon-011	What was the opening line of the librarian's email about our loan?	You can keep the atlas another week.	reported
+ribbon-011	You handle loans here. When must I return this atlas?	You can keep the atlas another week.	literal
+ribbon-012	We can fit one more item in your parcel. Anything to add?	I'd like a spare cable too.	literal
+ribbon-012	The customer added one thing after ordering the charger. Can you repeat what she said?	I'd like a spare cable too.	reported
+ribbon-013	Your cousin checked the campsite himself. What did his message say about drinking water?	There's a working tap by the gate.	reported
+ribbon-013	You're standing at the campsite entrance. Is there drinking water nearby?	There's a working tap by the gate.	literal
+ribbon-014	Your cupboard is almost empty. What should I bring when I visit?	Bring some rice and a tin of beans.	literal
+ribbon-014	The volunteer gave you the food bank's shopping request. What were his exact words?	Bring some rice and a tin of beans.	reported
+ribbon-015	I couldn't hear the museum attendant through the glass. Repeat what she said about the cloakroom.	Bags go in the lockers downstairs.	reported
+ribbon-015	You're on cloakroom duty today. Where do I put this backpack?	Bags go in the lockers downstairs.	literal
+ribbon-016	You just got your own biopsy result. How are you feeling?	I'm so relieved I could cry.	emotion
+ribbon-016	Your neighbor got her biopsy result and sent a voice message. What was her first sentence?	I'm so relieved I could cry.	reported
+ribbon-017	The apprentice told you how the first solo shift felt. Repeat his description.	I'm scared I'll let everyone down.	reported
+ribbon-017	Your first solo shift starts in ten minutes. What's going through your head?	I'm scared I'll let everyone down.	emotion
+ribbon-018	I've told everyone your private news without asking. How do you feel about that?	I'm furious with you.	emotion
+ribbon-018	Your sister heard that I shared her private news. What exactly did she tell you to pass on to me?	I'm furious with you.	reported
+ribbon-019	The little boy spoke after finding his lost dog. What did he say, exactly?	I'm happy he's home.	reported
+ribbon-019	Your dog has finally come back. How are you doing?	I'm happy he's home.	emotion
+ribbon-020	You've been away from your children for a month. How is that feeling tonight?	I miss them terribly.	emotion
+ribbon-020	The driver talked about his children abroad. Can you give me the words he used?	I miss them terribly.	reported
+ribbon-021	The singer left a message after hearing our tribute. What did her voice message actually say?	I'm touched that you remembered.	reported
+ribbon-021	We found your old song and performed it for your birthday. How has that landed with you?	I'm touched that you remembered.	emotion
+ribbon-022	You spilled the soup over the guest of honor. How do you feel now?	I'm mortified about the whole thing.	emotion
+ribbon-022	The waiter spoke to you after spilling that soup. What were his words about how he felt?	I'm mortified about the whole thing.	reported
+ribbon-023	Your grandfather sent a note after your graduation. Read the part about his feelings.	I'm proud of you, more than you know.	reported
+ribbon-023	I finally passed the exam you helped me study for. How do you feel about that?	I'm proud of you, more than you know.	emotion
+ribbon-024	I came back like I promised. You look close to tears. What's happening for you?	I'm just glad you're here.	emotion
+ribbon-024	I heard your mother left me a message when I arrived. What did she say?	I'm just glad you're here.	reported
+ribbon-025	The passenger described his feelings when the boat began rocking. What did he say?	I'm terrified of deep water.	reported
+ribbon-025	We're about to board, and you've gone very quiet. What's worrying you?	I'm terrified of deep water.	emotion
+ribbon-026	The adoption has been approved for you. How are you feeling right this second?	I'm bursting with excitement.	emotion
+ribbon-026	Your colleague received her adoption approval. Repeat the sentence she sent with the news.	I'm bursting with excitement.	reported
+ribbon-027	Our host texted after everybody left without thanking her. What were her exact words?	I'm hurt that nobody said goodbye.	reported
+ribbon-027	All your guests slipped away while you were washing dishes. How are you feeling?	I'm hurt that nobody said goodbye.	emotion
+ribbon-028	I've been blaming you all week, but that recording proves I was wrong. How do you feel toward me?	I'm still angry, honestly.	emotion
+ribbon-028	You asked your friend whether my apology helped. What was her reply, word for word?	I'm still angry, honestly.	reported
+ribbon-029	The caretaker mentioned his final day at the school. What did he say about leaving?	I'm sad to be going.	reported
+ribbon-029	Your last shift here is nearly over. How do you feel about leaving?	I'm sad to be going.	emotion
+ribbon-030	You finally found out your missing brother is safe. Tell me how you feel.	What a relief.	emotion
+ribbon-030	The hiker's partner heard he was safe and said something very short. What was it?	What a relief.	reported
+ribbon-031	You asked the cleaner where the lost earring might be. What was her exact reply?	Maybe it fell behind the radiator.	reported
+ribbon-031	Neither of us saw where my earring went. Any guesses?	Maybe it fell behind the radiator.	uncertain
+ribbon-032	The station clock's blank and I can't see a timetable. How long until the next train, do you reckon?	About twenty minutes, I think.	uncertain
+ribbon-032	What did the man at the information desk say when you asked about the wait? Give me his wording.	About twenty minutes, I think.	reported
+ribbon-033	The gardener offered a possible reason for the brown leaves. What exactly did she say?	It could be too much water.	reported
+ribbon-033	You've never grown this plant either. What might explain those brown leaves?	It could be too much water.	uncertain
+ribbon-034	We haven't heard from the courier. Where do you reckon our parcel is?	It's probably still at the depot.	uncertain
+ribbon-034	Your flatmate guessed where the parcel was. Repeat his message rather than giving your own view.	It's probably still at the depot.	reported
+ribbon-035	You spoke to the electrician about that hum. What possibility did he mention, in his words?	Might be the fridge motor.	reported
+ribbon-035	We're both hearing that hum for the first time. Any idea what it is?	Might be the fridge motor.	uncertain
+ribbon-036	I lost count during the show of hands. How many people voted yes, roughly?	I'd say eleven, maybe twelve.	uncertain
+ribbon-036	The observer couldn't give an exact vote count. How did she phrase her estimate?	I'd say eleven, maybe twelve.	reported
+ribbon-037	What was the receptionist's tentative explanation for the locked room? Repeat her sentence.	Perhaps they've moved the class upstairs.	reported
+ribbon-037	The classroom's locked and there's no notice. What do you suppose happened?	Perhaps they've moved the class upstairs.	uncertain
+ribbon-038	Can you make out that smudged handling instruction on the box?	It looks like fragile to me.	uncertain
+ribbon-038	Your dad tried reading the smudged handling instruction. What was his exact guess?	It looks like fragile to me.	reported
+ribbon-039	The pharmacist wasn't sure when the delivery would arrive. What did she tell you, exactly?	Thursday, unless I'm mixing up the dates.	reported
+ribbon-039	You haven't checked the delivery date yet. When do you vaguely remember it being?	Thursday, unless I'm mixing up the dates.	uncertain
+ribbon-040	We can't see the stage from here. Has the rehearsal finished, do you think?	They may be taking a break.	uncertain
+ribbon-040	What did the usher suggest when you asked about the silence? Use his actual words.	They may be taking a break.	reported
+ribbon-041	The technician sent a possible diagnosis, not a firm one. Read her sentence to me.	I suspect the battery's worn out.	reported
+ribbon-041	You're only looking at the symptoms, without any tools. Why might this radio keep dying?	I suspect the battery's worn out.	uncertain
+ribbon-042	The roof was wet when we woke up. What do you think happened overnight?	We might have had a little rain.	uncertain
+ribbon-042	Your uncle offered an explanation for the wet roof. What were his words?	We might have had a little rain.	reported
+ribbon-043	The visitor tried to remember where she'd parked. Repeat the uncertain answer she gave.	Somewhere near the church, probably.	reported
+ribbon-043	You parked hours ago in an unfamiliar town. Where did you leave the car?	Somewhere near the church, probably.	uncertain
+ribbon-044	I can't find the cat, and you've only just got home. Any idea where she is?	She could be asleep in the shed.	uncertain
+ribbon-044	What did the woman next door suggest when you asked about our cat? Repeat her suggestion.	She could be asleep in the shed.	reported
+ribbon-045	The carpenter guessed the age of this chest. What did he say, without any paraphrasing?	Late Victorian, if I had to guess.	reported
+ribbon-045	You're no antiques expert, but when do you think this chest was made?	Late Victorian, if I had to guess.	uncertain
+ribbon-046	There goes another sock behind the dryer. That's the third this month.	The dryer demands a weekly sacrifice.	joke
+ribbon-046	Your roommate left a note beside the single socks. Read me the last sentence.	The dryer demands a weekly sacrifice.	reported
+ribbon-047	I missed what the usher said about our balcony seats. Could you repeat it?	We're practically part of the ceiling.	reported
+ribbon-047	These bargain seats are high up. I can almost touch that roof beam.	We're practically part of the ceiling.	joke
+ribbon-048	You've eaten six biscuits while we've been discussing paper clips. Busy morning?	I'm conducting vital biscuit research.	joke
+ribbon-048	I asked why your coworker finished the biscuits. What answer did he send back through you?	I'm conducting vital biscuit research.	reported
+ribbon-049	The plumber said something about the dripping tap while I was outside. What was it?	Your sink is learning Morse code.	reported
+ribbon-049	Listen to that tap. Drip drip, pause, drip. It's been at it all morning.	Your sink is learning Morse code.	joke
+ribbon-050	The puppy has pushed you off your chair and stolen my best cushion too.	His Majesty requires the good cushion.	joke
+ribbon-050	Your daughter had a line about the puppy on your chair. Tell me what she said.	His Majesty requires the good cushion.	reported
+ribbon-051	The cashier asked about your mountain of pasta. I only caught the word orchestra. What was the whole question?	Are you feeding a small orchestra?	reported
+ribbon-051	I live alone, but twelve packets of spaghetti seemed like a sensible purchase.	Are you feeding a small orchestra?	joke
+ribbon-052	After twenty minutes choosing between blue pens, I've decided. This one.	I'll notify the historians.	joke
+ribbon-052	What did the shop assistant say when you finally picked a pen? I couldn't hear him.	I'll notify the historians.	reported
+ribbon-053	Your nephew brought an umbrella into the kitchen. What explanation did he give you?	I'm prepared for indoor weather.	reported
+ribbon-053	One drop came through the kitchen ceiling, and you've opened a golf umbrella over your breakfast?	I'm prepared for indoor weather.	joke
+ribbon-054	We got the shelf standing. It only leans a tiny bit. Think we should put this on our resumes?	We're now qualified shelf whisperers.	joke
+ribbon-054	Your friend came up with a title after you two built that shelf. Repeat it for me.	We're now qualified shelf whisperers.	reported
+ribbon-055	The bus driver said something about snails in this traffic. What was her full sentence?	At this rate, snails get overtaking tickets.	reported
+ribbon-055	We've moved three feet in half an hour. That pigeon has passed us twice on foot.	At this rate, snails get overtaking tickets.	joke
+ribbon-056	I'm rehearsing my solo beside the houseplant again. Any complaints from your leafy friend?	I'd like to request a different windowsill.	joke
+ribbon-056	Your sister pretended to speak for the houseplant during my song. What did she say?	I'd like to request a different windowsill.	reported
+ribbon-057	The toddler's dad described the mess after lunch in a text. Read me that line.	The peas have declared independence.	reported
+ribbon-057	Well, our toddler's finished lunch. There are peas everywhere except on the plate.	The peas have declared independence.	joke
+ribbon-058	You found ten cents under the sofa. Don't spend your entire fortune at once.	That's it, I'm buying an island.	joke
+ribbon-058	What did your partner announce after finding that coin? I'd like his actual words.	That's it, I'm buying an island.	reported
+ribbon-059	I heard the coach mention the Olympics after her phone rang. What exactly did she say?	My phone's training for the interruption Olympics.	reported
+ribbon-059	Your phone's rung during every stretch. Is it entering a competition of its own?	My phone's training for the interruption Olympics.	joke
+ribbon-060	Why have you hidden your leftover potato behind the milk and labeled it with a false name?	This potato is under witness protection.	joke
+ribbon-060	I asked the cook about the potato hidden behind the milk. You heard his answer. What was it?	This potato is under witness protection.	reported
+ribbon-061	The retired postman described his old route. What was the sentence about getting across town?	I used to cycle over the hill.	reported
+ribbon-061	Before you bought a car, how did you get to your job on the other side of town?	I used to cycle over the hill.	past
+ribbon-062	What did you usually eat for breakfast when you worked at the hotel?	I had porridge before every shift.	past
+ribbon-062	Your mother told you about her hotel job. Repeat what she said about breakfast.	I had porridge before every shift.	reported
+ribbon-063	The woman selling the piano explained why she'd bought it. What did she say about her former ambition?	I wanted to be a concert pianist.	reported
+ribbon-063	Before you discovered architecture, what did you want to do for a living?	I wanted to be a concert pianist.	past
+ribbon-064	What was your bedroom like in the first flat you rented?	There was barely room for the bed.	past
+ribbon-064	Your dentist mentioned her first flat. What was her description of the bedroom, word for word?	There was barely room for the bed.	reported
+ribbon-065	Your brother was remembering your childhood summer holidays. What did he say about the evenings?	We played cards until the candles burned down.	reported
+ribbon-065	Back when your family holidayed without electricity, how did you spend the evenings?	We played cards until the candles burned down.	past
+ribbon-066	Did you enjoy olives as a child, before your tastes changed?	I couldn't stand them then.	past
+ribbon-066	The chef told you he'd disliked olives as a child. What words did he use?	I couldn't stand them then.	reported
+ribbon-067	The ferryman recalled his first winter working here. Repeat his comment about the river.	It froze right across that year.	reported
+ribbon-067	You lived beside this river during the big winter of your childhood. What do you remember about it?	It froze right across that year.	past
+ribbon-068	You don't keep a diary now. What about when you were at school?	I wrote in it every night.	past
+ribbon-068	Your aunt showed you her school diary. What did she say about how often she used it?	I wrote in it every night.	reported
+ribbon-069	The former caretaker described his routine at this building. What did he say about the doors?	I locked up at half past eight.	reported
+ribbon-069	When you were the caretaker here, what time did you finish securing the building?	I locked up at half past eight.	past
+ribbon-070	What did you believe thunder was when you were little?	I thought the clouds were bumping together.	past
+ribbon-070	Your grandmother described her childhood idea of thunder. How did she put it?	I thought the clouds were bumping together.	reported
+ribbon-071	Your friend was reminiscing about living above the bakery. Repeat what he said about mornings.	The bread smell woke me before my alarm.	reported
+ribbon-071	When you lived above that bakery, what usually woke you up?	The bread smell woke me before my alarm.	past
+ribbon-072	What was your old dog's habit when you sat down to read?	She always slept across my feet.	past
+ribbon-072	The woman at the shelter told you about her old dog. What was her exact description of reading together?	She always slept across my feet.	reported
+ribbon-073	The retired nurse remembered her first uniform. What did she tell you about the pockets?	I kept peppermints in both pockets.	reported
+ribbon-073	Back when you wore that nursing uniform, what did you carry in its pockets?	I kept peppermints in both pockets.	past
+ribbon-074	Before the bridge was built, how did your family reach the market?	We took the ferry every Friday.	past
+ribbon-074	The stallholder remembered the years before the bridge. Repeat what he said about reaching the market.	We took the ferry every Friday.	reported
+ribbon-075	Your old teacher described the school's early computer room. What were her words about the machines?	We shared one computer between six children.	reported
+ribbon-075	How much access did you have to computers at your primary school?	We shared one computer between six children.	past
+ribbon-076	You've just said you'd take the night shift. Shall I confirm that with the manager?	Actually, I can't cover tonight.	retraction
+ribbon-076	Your teammate changed his mind about covering tonight. What did his follow-up message say?	Actually, I can't cover tonight.	reported
+ribbon-077	The hotel clerk corrected the checkout time she'd given you. What were her exact words?	Sorry, checkout is eleven, not twelve.	reported
+ribbon-077	You told me checkout was twelve. I've found eleven on the key sleeve. Which should I use?	Sorry, checkout is eleven, not twelve.	retraction
+ribbon-078	You said to reserve six seats for your family. I'm about to submit it.	Make that five seats.	retraction
+ribbon-078	The caller revised his booking after checking with his family. Repeat the revision.	Make that five seats.	reported
+ribbon-079	Your coach withdrew her claim that the pool was open. What did she say to correct herself?	I was wrong; the pool's shut today.	reported
+ribbon-079	You assured me we could swim today. Did you see the closure notice I sent?	I was wrong; the pool's shut today.	retraction
+ribbon-080	You said I could borrow your car tomorrow. Shall I come for the keys at eight?	No, hang on, I need the car myself.	retraction
+ribbon-080	Your housemate first agreed to lend me the car, then called back. What did he say on the second call?	No, hang on, I need the car myself.	reported
+ribbon-081	The designer withdrew her approval of the green paint. Read me her correction.	I've changed my mind; let's use white.	reported
+ribbon-081	You approved green for these walls yesterday. I'm opening the tin now.	I've changed my mind; let's use white.	retraction
+ribbon-082	You just gave me your old address for the parcel. Is that where I should send it?	Wait, send it to the office instead.	retraction
+ribbon-082	The customer caught her mistake after giving her home address. What was the next thing she said?	Wait, send it to the office instead.	reported
+ribbon-083	Your uncle corrected his memory of who drove the van. What exactly was the correction?	It was my sister driving, not me.	reported
+ribbon-083	Earlier you claimed you drove the van all the way. Your sister says she did that leg.	It was my sister driving, not me.	retraction
+ribbon-084	You told me this key opened the cellar. Should I label it that way?	Scratch that, it's the attic key.	retraction
+ribbon-084	The landlord sent a second text correcting the key label. What did that text say?	Scratch that, it's the attic key.	reported
+ribbon-085	The organizer withdrew the rain cancellation. Can you read me her replacement announcement?	I spoke too soon; the picnic's back on.	reported
+ribbon-085	You've just canceled our picnic because of rain. The forecast you checked was for another town.	I spoke too soon; the picnic's back on.	retraction
+ribbon-086	You said to throw out these seedlings. I'll put them in the compost now.	On second thought, keep the seedlings.	retraction
+ribbon-086	The gardener reversed his instruction about the seedlings. What did he tell you afterward?	On second thought, keep the seedlings.	reported
+ribbon-087	Your roommate corrected the time she'd given for her flight. What were her words?	I got it backward; I leave at dawn.	reported
+ribbon-087	You said your flight left at dusk, but your boarding pass says six in the morning.	I got it backward; I leave at dawn.	retraction
+ribbon-088	You agreed to lead next week's workshop. Can I put your name on the poster?	I'm taking back my offer to teach.	retraction
+ribbon-088	The instructor withdrew her offer in a message to you. What was the opening sentence?	I'm taking back my offer to teach.	reported
+ribbon-089	The nurse corrected which wrist she wanted examined. Repeat her correction exactly.	Sorry, I meant the left wrist.	reported
+ribbon-089	You pointed to your right wrist and said it hurt. Is that the one I should examine?	Sorry, I meant the left wrist.	retraction
+ribbon-090	You told me to order you the spicy noodles. I'm pressing pay now.	Wait, I'll have the plain ones after all.	retraction
+ribbon-090	Your friend switched her noodle order just before payment. What did she say to you?	Wait, I'll have the plain ones after all.	reported
+harbor-001	If the canal froze all the way to the school gates, how would you get to class?	I'd skate.	hypothetical
+harbor-001	Back when the canal froze over every winter, how did you get to school?	I'd skate.	past
+harbor-002	What did your dad do with his tips when he waited tables?	He'd tuck them in a coffee tin.	past
+harbor-002	Can you picture Dad as a street musician? What would he do with all the coins?	He'd tuck them in a coffee tin.	hypothetical
+harbor-003	Before the baby came, how late did you two sleep on Sundays?	Till noon, easy.	past
+harbor-003	Say I took the twins for the weekend. How late would you sleep?	Till noon, easy.	hypothetical
+harbor-004	And if we got stuck at the airport overnight with no cash for a room?	We'd push two benches together.	hypothetical
+harbor-004	You used to sleep at the station when you missed the last train? How'd you manage that?	We'd push two benches together.	past
+harbor-005	In the story we're making up, how come the guard let us backstage?	We were with the band.	hypothetical
+harbor-005	How did you and your sister get into so many shows for free back then?	We were with the band.	past
+harbor-006	What got you through the last hour when you worked nights?	Mostly bad coffee.	past
+harbor-006	If you ever did one of those all-night charity walks, what would keep you going?	Mostly bad coffee.	hypothetical
+harbor-007	Suppose the landlord let you pick any pet at the shelter. What would you do?	I'd go straight for the oldest cat.	hypothetical
+harbor-007	Where did you head first on those visits to the rescue center as a kid?	I'd go straight for the oldest cat.	past
+harbor-008	When you worked at that bakery, the stuff you didn't sell, who got that?	We'd split whatever was left.	past
+harbor-008	If the three of us ran a market stall, what would happen to the cash after expenses?	We'd split whatever was left.	hypothetical
+harbor-009	I'm trying to picture your first apartment. Where was the bathtub?	In the kitchen, believe it or not.	past
+harbor-009	Pretend this sketch is our tiny house. Where did we squeeze in the washing machine?	In the kitchen, believe it or not.	hypothetical
+harbor-010	Given another shot at that bike trip, what would you pack differently?	I'd leave the tent at home.	hypothetical
+harbor-010	When you used to hike from hostel to hostel, what did you do with your tent?	I'd leave the tent at home.	past
+harbor-011	Before you got that fancy oven, how did you check the potatoes were done?	I'd stick a fork in one.	past
+harbor-011	Say one of these two shoes was actually a cake. How would you tell which one?	I'd stick a fork in one.	hypothetical
+harbor-012	Let's play shop. You've spent your whole five dollars. What's in your bag?	A loaf and two apples.	hypothetical
+harbor-012	What was your usual order at the corner store on your way to work?	A loaf and two apples.	past
+harbor-013	Where did you like to sit at the pool when you were little?	Right by the steps.	past
+harbor-013	If we put a little pond in the yard, where would you want it?	Right by the steps.	hypothetical
+harbor-014	A year off, rent paid. What would you do with your mornings?	I'd spend hours drawing birds.	hypothetical
+harbor-014	What did you do before breakfast that summer you lived by the marsh?	I'd spend hours drawing birds.	past
+harbor-015	We're making up an excuse for a late pizza. Where was the driver all that time?	He was stuck behind a parade.	hypothetical
+harbor-015	Why was the delivery guy so late the day of the street fair?	He was stuck behind a parade.	past
+harbor-016	When you rented out the bunkhouse, what was the rule about muddy boots?	They'd stay outside. Socks too, sometimes.	past
+harbor-016	If you ran a lodge for hikers, what would happen to all the wet boots?	They'd stay outside. Socks too, sometimes.	hypothetical
+harbor-017	Any idea which drawer the spare batteries ended up in? Nobody labeled these.	Probably the top one.	uncertain
+harbor-017	Say you got this desk and had to give me one drawer. Which would I get?	Probably the top one.	hypothetical
+harbor-018	Mayor for a day. Which street do you close to cars?	The one by the school.	hypothetical
+harbor-018	One of the bus stops is being moved. They haven't said which yet. Any guesses?	The one by the school.	uncertain
+harbor-019	Pretend we're haggling over this mirror. I'm asking twenty. What's your opening bid?	I'd say ten.	hypothetical
+harbor-019	Hard to see through that fence. How many kids do you reckon are on the field?	I'd say ten.	uncertain
+harbor-021	If you had to give up one of your shifts, which would it be?	Friday night, I think.	hypothetical
+harbor-021	Do you happen to remember when the library sale ends? I lost the flyer.	Friday night, I think.	uncertain
+harbor-022	There's a fresh pie on the counter and no note. Who do you reckon made it?	My brother, probably.	uncertain
+harbor-022	Twelve hours on a train. You can pick anyone alive for company. Who's with you?	My brother, probably.	hypothetical
+harbor-023	I can't see past the workmen's screens. Where do you think they're moving the checkouts?	Over by the windows.	uncertain
+harbor-023	Picture this whole loft as your painting studio. Where do the easels go?	Over by the windows.	hypothetical
+harbor-024	If you could save just one building on this block from demolition, which would it be?	The old station.	hypothetical
+harbor-024	It's all blurry. That building at the back, any guesses?	The old station.	uncertain
+harbor-025	Suppose you were cutting this pie for a bunch of little kids. How many pieces would you make?	Six? Maybe eight.	hypothetical
+harbor-025	About how many people are still waiting out there? I can only see the front of the line.	Six? Maybe eight.	uncertain
+harbor-026	My mileage log got soaked. Roughly how far do you think we went yesterday?	Call it fifty miles.	uncertain
+harbor-026	If we cycled the whole coast, how far would you want to ride in a day?	Call it fifty miles.	hypothetical
+harbor-027	Imagine the power went out for a week. What's the first thing you'd cook up before it spoiled?	The fish, most likely.	hypothetical
+harbor-027	Something in that fridge smells off. What do you reckon it is?	The fish, most likely.	uncertain
+harbor-028	No heat, no hot water. Best guess what's broken?	The boiler.	uncertain
+harbor-028	Let's say you won a free repair on any one thing in this house. What do you pick?	The boiler.	hypothetical
+harbor-029	There's no tracking on this envelope. How long do you think it'll take to reach the island?	About a week.	uncertain
+harbor-029	If they gave you the cabin keys for the whole summer, how long would you stay?	About a week.	hypothetical
+harbor-030	Say I gave your kid a drum kit for her birthday. Who'd be first to complain?	My downstairs neighbor.	hypothetical
+harbor-030	Someone slipped this note about a leak under your door. Any hunch who wrote it?	My downstairs neighbor.	uncertain
+harbor-031	The band hasn't put out a set list. What do you reckon they'll open with?	Something slow.	uncertain
+harbor-031	If you got to pick the music for our first dance, what would you choose?	Something slow.	hypothetical
+harbor-032	Suppose the lease ran out tomorrow and you had to move. Where would you end up?	Back at my folks' place, I guess.	hypothetical
+harbor-032	I checked the... yeah, both suitcases. Where else could your passport be?	Back at my folks' place, I guess.	uncertain
+harbor-033	If I gave you a blank check to redo this kitchen, where would you start?	Take out that wall.	hypothetical
+harbor-033	The permits came through and the crew's here. What do you want us to do first?	Take out that wall.	literal
+harbor-034	Top bunk or bottom?	Top.	literal
+harbor-034	You're eight again and we finally have bunk beds. Which one's yours?	Top.	hypothetical
+harbor-035	Let's pretend you own the fairground. What do you charge me for admission?	You get in free.	hypothetical
+harbor-035	I've got my volunteer badge here. How much do I owe at the gate?	You get in free.	literal
+harbor-036	Your phone, when you're driving, what do you do with it?	It stays in my bag.	literal
+harbor-036	Picture a week in the woods with only a paper map allowed. What happens to your phone?	It stays in my bag.	hypothetical
+harbor-037	Your usual booth is taken. Where would you like to sit today?	Outside, please.	literal
+harbor-037	Let's practice ordering in English. I'm the waiter. Would you like to eat inside or out?	Outside, please.	hypothetical
+harbor-038	Suppose we took over the corner store. What's our policy on pets?	Dogs are welcome.	hypothetical
+harbor-038	Can I bring my terrier into the shop with me?	Dogs are welcome.	literal
+harbor-039	I'm doing the shopping on my way back. What do we need?	Rice. Oh, and dish soap.	literal
+harbor-039	Say you won a year's supply of any two things from the supermarket. What do you pick?	Rice. Oh, and dish soap.	hypothetical
+harbor-040	Imagine you just won a thousand bucks on a scratch card. How do you split it?	Half goes to my mom.	hypothetical
+harbor-040	How do you divide up the rent you collect from the upstairs tenant?	Half goes to my mom.	literal
+harbor-041	This bowl's in my way. Where do you want it?	Leave it there.	literal
+harbor-041	What if we found a chest of old coins in a cave? What's the plan?	Leave it there.	hypothetical
+harbor-042	If they made you coach for a day, who plays in goal?	Me, for once.	hypothetical
+harbor-042	Who's got change for the parking meter?	Me, for once.	literal
+harbor-043	We're opening a pretend hotel in the living room. What's the first rule for guests?	Shoes off at the door.	hypothetical
+harbor-043	Any house rules I should know before I come in?	Shoes off at the door.	literal
+harbor-044	Who's watching the counter while you're on break?	My cousin's covering for me.	literal
+harbor-044	Okay, say we're at a ball game in the middle of a workday. Who's running your stall?	My cousin's covering for me.	hypothetical
+harbor-045	You're the last person left in town and the whole grocery store is yours. What's for breakfast?	Ice cream and toast.	hypothetical
+harbor-045	Breakfast? Your pick.	Ice cream and toast.	literal
+harbor-046	Do you want the blue paint all the way up to the ceiling?	Just halfway up.	literal
+harbor-046	If you had that climbing wall all to yourself, how high would you go?	Just halfway up.	hypothetical
+harbor-047	Booking now. Which train?	First train out.	literal
+harbor-047	Suppose the wedding got called off and you were stuck in town. How would you get home?	First train out.	hypothetical
+harbor-048	What if we opened our own garage? I could fix the cars. What would you do?	I'll do the paperwork.	hypothetical
+harbor-048	I'm heading out to inspect the leak. Who's filling out the forms?	I'll do the paperwork.	literal
+harbor-049	Your note says Tuesday for trash pickup. What's the new calendar say?	Thursday, then.	retraction
+harbor-049	The ink's smeared. All I can tell is the day starts with a T. Best guess?	Thursday, then.	uncertain
+harbor-050	Five identical cottages and no numbers. Which one do you reckon is ours?	Second on the left.	uncertain
+harbor-050	That first house you pointed out has a dentist's sign. Where's the party again?	Second on the left.	retraction
+harbor-051	My fridge just quit. Even the light's out. Any idea why?	Could be the fuse.	uncertain
+harbor-051	So that fuse you ruled out... does it usually look all black inside?	Could be the fuse.	retraction
+harbor-052	Still planning to camp out with us tonight like you promised? That's hail on the roof.	Probably not.	retraction
+harbor-052	Do you think the ferry's running in this fog? Nobody's answering the phone.	Probably not.	uncertain
+harbor-053	Hard to see under that hen. How many chicks do you reckon have hatched?	Three at most.	uncertain
+harbor-053	Six in the back of the van, by your count. How many of us can actually buckle up back there?	Three at most.	retraction
+harbor-054	Back by lunch, you promised. Even with a three-hour detour?	I wouldn't bet on it.	retraction
+harbor-054	Do you think the rain will hold off till the parade's over?	I wouldn't bet on it.	uncertain
+harbor-055	That G curls under. Are you still positive it's your handwriting?	Could be my sister's.	retraction
+harbor-055	This old recipe card fell out of your cookbook. Any idea whose writing that is?	Could be my sister's.	uncertain
+harbor-056	We're guessing how many sacks he can lift in one go. What's your bet?	Two, I'd say.	uncertain
+harbor-056	Four bags of soil, right? That's what you put on the list. Wait, have you seen the size of these?	Two, I'd say.	retraction
+harbor-057	You swore you hadn't left the key in the car. Still ruling that out?	Might be in the car.	retraction
+harbor-057	Can't find the umbrella anywhere. Any thoughts?	Might be in the car.	uncertain
+harbor-058	How many minutes does this soup need? I threw away the label and it's still cold.	Another ten, maybe.	uncertain
+harbor-058	You said the bread was done, but that skewer came out sticky. How many more minutes?	Another ten, maybe.	retraction
+harbor-059	I'm looking at your text. Here by four? What's the map saying now?	Closer to six.	retraction
+harbor-059	My watch stopped. Just going by the light, would you put it closer to four or six?	Closer to six.	uncertain
+harbor-060	That shape out in the fog, do you think it's a little boat?	Looks more like a buoy.	uncertain
+harbor-060	Funny, that fishing boat you spotted hasn't moved an inch. How's it look through the binoculars?	Looks more like a buoy.	retraction
+harbor-061	No date on this jar. When do you reckon we made that batch of jam?	Late August.	uncertain
+harbor-061	You said the pool closed in mid-July. Check the notice again, when does it shut?	Late August.	retraction
+harbor-062	You said that little mark was definitely dirt. Could it be a signature after all?	It might be.	retraction
+harbor-062	My bag's black with a red stripe. Is that it way down the carousel?	It might be.	uncertain
+harbor-063	I need a rough figure for the rally. What would you put the crowd at from that photo?	A couple hundred.	uncertain
+harbor-063	Thousands of visitors, you said. How many actually came through the turnstile?	A couple hundred.	retraction
+harbor-064	Still insist the dog can't reach the counter? Look at that paw print by the sink.	Guess she can.	retraction
+harbor-064	You haven't babysat in ages, but do you think the little one can get her own shoes on yet?	Guess she can.	uncertain
+harbor-065	What can I get you for lunch?	Just the soup.	literal
+harbor-065	I've got your sandwich and soup on the ticket like you asked. Still want both?	Just the soup.	retraction
+harbor-066	Extra ice, you said? For this lemonade?	No ice.	retraction
+harbor-066	How do you like your tea, with ice or without?	No ice.	literal
+harbor-067	There's a bus and there's a footpath. How are you two getting there?	We'll walk.	literal
+harbor-067	I know you planned to drive us to the match, but parking's thirty bucks. Still taking the car?	We'll walk.	retraction
+harbor-068	I traced that white wire you labeled doorbell. It goes to the lamp.	It's the green one.	retraction
+harbor-068	Which suitcase has the beach towels in it?	It's the green one.	literal
+harbor-069	I put two folding chairs aside on your order. Is two still right?	Three, please.	retraction
+harbor-069	How many rolls do you want with your stew?	Three, please.	literal
+harbor-070	Skate size?	I'm a seven.	literal
+harbor-070	I wrote down eight like you said. Want to check your shoe size on this chart?	I'm a seven.	retraction
+harbor-071	You've got your flat down for delivery. Is that still where you want me to leave the parcel?	Drop it at the shop.	retraction
+harbor-071	Where shall I leave the bike when I'm done with it?	Drop it at the shop.	literal
+harbor-072	Is this the side of the window that sticks?	No, the other side.	literal
+harbor-072	You circled the right knee on the form. Is that the one that hurts?	No, the other side.	retraction
+harbor-073	We've got a noisy little fan and a quiet one. Which do you prefer?	I want the quiet one.	literal
+harbor-073	You picked the livelier puppy yesterday. Still set on him now you've met his sleepy sister?	I want the quiet one.	retraction
+harbor-074	Walks to school? That's what you put here, but your daughter's on my bus every morning.	She takes the bus.	retraction
+harbor-074	How does your aunt get to her shift without a car?	She takes the bus.	literal
+harbor-075	Up to your ears, like we agreed? Last chance before I cut.	Leave it long.	retraction
+harbor-075	How short do you want the grass around the fruit trees?	Leave it long.	literal
+harbor-077	Your note says to ring the office. Still the best number while you're traveling?	Use my cell.	retraction
+harbor-077	Which number should we ring about the repairs?	Use my cell.	literal
+harbor-078	Somebody left a blue lunch box in the staff fridge. Whose is it?	That's mine.	literal
+harbor-078	Neither one's yours? Even the coat with the torn sleeve?	That's mine.	retraction
+harbor-079	Are you looking for a bigger place or staying here?	We're staying put.	literal
+harbor-079	I've got your notice to move out in May. Shall I start showing the room?	We're staying put.	retraction
+harbor-080	You booked a checkup for the dog. Have I got the right pet on the chart?	The cat, not the dog.	retraction
+harbor-080	Which of your pets needs these eye drops?	The cat, not the dog.	literal
+harbor-081	Could we talk about the kids' surprise party on speaker?	The kids are with me.	indirect
+harbor-081	You told me you were alone in the van. Who's that singing in the back?	The kids are with me.	retraction
+harbor-082	You said both phones were fully charged. Mine's at ninety. What does yours say?	Mine's on two percent.	retraction
+harbor-082	Last socket's free. Anyone need to charge a phone?	Mine's on two percent.	indirect
+harbor-083	Are you still sure the whole row's free? What about that spot with a coat on it?	That seat's taken.	retraction
+harbor-083	Can I sit next to you?	That seat's taken.	indirect
+harbor-084	I'm at the drugstore. Need me to pick anything up for the baby?	We're down to one diaper.	indirect
+harbor-084	A whole pack of diapers upstairs, you said. Was that bag at the back all there was?	We're down to one diaper.	retraction
+harbor-085	Want some of this bacon on your half of the pizza?	I'm vegetarian.	indirect
+harbor-085	Your meal form says you eat meat. Is that right?	I'm vegetarian.	retraction
+harbor-086	Free all Saturday, huh? Isn't that your name on the duty roster?	I'm on till six.	retraction
+harbor-086	Can you meet us at the rink at four after work?	I'm on till six.	indirect
+harbor-087	I'm putting the wash on now. Anything you want me to throw in?	My apron's still on the hook.	indirect
+harbor-087	You said you packed your apron. What's that hanging by the pantry door?	My apron's still on the hook.	retraction
+harbor-088	You put down that your dog has never bitten anyone. Is that accurate?	He bites.	retraction
+harbor-088	Can I reach through the fence and scratch his ears?	He bites.	indirect
+harbor-089	What's rattling around in that tin you just swore was empty?	It's full of nails.	retraction
+harbor-089	Could I have that tin for my cookies?	It's full of nails.	indirect
+harbor-091	I'm right by the thermostat. Want me to change anything?	It's freezing in here.	indirect
+harbor-091	Too hot in here? Is that still your verdict now you've taken your coat off?	It's freezing in here.	retraction
+harbor-092	Nobody under us, you said. Who's that crying on the floor below?	There's a baby downstairs.	retraction
+harbor-092	Is it all right if I practice my drums here tonight?	There's a baby downstairs.	indirect
+harbor-093	I'm back in the kitchen. Need anything for your soup?	There's no spoon out here.	indirect
+harbor-093	I thought you said you had a spoon out there. Where on the tray?	There's no spoon out here.	retraction
+harbor-094	Wait, a gate? Are you sure it's a public road like you said?	It's a private drive.	retraction
+harbor-094	Let's cut through that gap in the hedge and take the shortcut up to the highway.	It's a private drive.	indirect
+harbor-095	You marked the class allergy list as all clear. What about peanuts?	One of the kids is allergic.	retraction
+harbor-095	Shall I put these peanut cookies in the class snack bin?	One of the kids is allergic.	indirect
+harbor-096	I'm on my way to the store. Should I grab another bag of ice?	We've got plenty.	indirect
+harbor-096	You rang to say we'd run out of flour. How much was in the other cupboard?	We've got plenty.	retraction
+cider-002	What's your workload like now that both projects have started?	My plate is full.	figurative
+cider-002	Could you take over the school newsletter as well?	My plate is full.	indirect
+cider-004	How do things stand with your former business partner?	That door is closed.	figurative
+cider-004	Would you consider working with me again, just for this contract?	That door is closed.	indirect
+cider-007	I have a few minutes before my next appointment. How's that application going?	This needs another pair of eyes.	indirect
+cider-007	Why can't the author just finish the final edit alone?	This needs another pair of eyes.	figurative
+cider-008	What's left of your creative energy after that recording session?	The tank is empty.	figurative
+cider-008	Shall we record three more songs tonight?	The tank is empty.	indirect
+cider-009	I could help with the paperwork, or head home if you've got it covered.	I'm drowning in this.	indirect
+cider-009	How's the paperwork affecting the rest of your job?	I'm drowning in this.	figurative
+cider-010	How would you describe morale after three rounds of layoffs?	We could use a little daylight.	figurative
+cider-010	I've got the budget figures, but I wasn't planning to share them with your team.	We could use a little daylight.	indirect
+cider-011	Should I send another imitation of the manager to the staff chat?	That's thin ice.	indirect
+cider-011	How secure is their claim to ownership without a signed agreement?	That's thin ice.	figurative
+cider-012	What's happening with your column lately? The new pieces seem strained.	The well has run dry.	figurative
+cider-012	Can you give us one more idea for the campaign before you leave?	The well has run dry.	indirect
+cider-013	I've rejected your three restaurant suggestions. Where do you want to go now?	You're holding all the cards.	indirect
+cider-013	Why is the seller letting us set every condition of the sale?	You're holding all the cards.	figurative
+cider-014	How have you structured this little publishing project?	This is a one-person boat.	figurative
+cider-014	I'd love to come on as your cofounder. What do you think?	This is a one-person boat.	indirect
+cider-015	Want to go through the seating chart right now, while I play this podcast?	My head's a beehive.	indirect
+cider-015	What happens in your mind when you try to settle down before the wedding?	My head's a beehive.	figurative
+cider-016	What's the hardest part of working in that isolated office?	It's lonely over here.	emotion
+cider-016	There are seats at your table and mine. Where should I sit?	It's lonely over here.	indirect
+cider-017	I've finished using your scissors. I'll put them somewhere on this crowded counter.	I'm worried they'll get lost.	indirect
+cider-017	Your grandparents are taking their first trip abroad alone. How do you feel?	I'm worried they'll get lost.	emotion
+cider-018	How does it feel being back in the house where you grew up?	I don't want to leave.	emotion
+cider-018	We could spend our last hour here packing the car, or leave that until later.	I don't want to leave.	indirect
+cider-019	There's an empty chair next to you, unless you'd prefer some space.	I could do with some company.	indirect
+cider-019	How are the evenings since your flatmate moved away?	I could do with some company.	emotion
+cider-020	You seem relieved to be eating at home after that crowded food festival.	I'm enjoying the peace.	emotion
+cider-020	Do you mind if I turn the television up while you eat?	I'm enjoying the peace.	indirect
+cider-021	I can move on to the next slide if everyone's finished reading.	I'm a bit overwhelmed.	indirect
+cider-021	Your sister just called to say she's having twins. How are you feeling?	I'm a bit overwhelmed.	emotion
+cider-022	What feels different about the house when I visit?	I feel better with you here.	emotion
+cider-022	The nurse hasn't come yet. I could wait outside if you want privacy.	I feel better with you here.	indirect
+cider-023	I've got time to straighten the cushions before we set off for your appointment.	I'm getting nervous.	indirect
+cider-023	You've rehearsed all week. How do you feel about tomorrow's audition?	I'm getting nervous.	emotion
+cider-024	What's it like hearing the old factory siren on the radio?	I miss the quiet.	emotion
+cider-024	Should I leave this music playing while we work?	I miss the quiet.	indirect
+cider-025	I was going to give your old coat away this afternoon. Is that all right?	I'm rather attached to it.	indirect
+cider-025	Why does seeing that battered old ferry make you smile?	I'm rather attached to it.	emotion
+cider-026	How do you feel about the apartment now that you've unpacked?	I'm comfortable here.	emotion
+cider-026	We could head to the loud bar downstairs for another drink.	I'm comfortable here.	indirect
+cider-027	Shall I show everyone the video of you falling over at the picnic?	I'd rather forget that day.	indirect
+cider-027	What comes up for you around the anniversary of the accident?	I'd rather forget that day.	emotion
+cider-028	How do the empty bedrooms feel now that both children have moved out?	It feels too big without you.	emotion
+cider-028	I could stay at a hotel when I visit, instead of sleeping at your house.	It feels too big without you.	indirect
+cider-029	I can keep telling you about the missing climbers if you're still interested.	I can't bear thinking about it.	indirect
+cider-029	How do you feel when you picture having to rehome your dog?	I can't bear thinking about it.	emotion
+cider-030	Does running into your old teacher around town bother you?	I'm always glad to see her.	emotion
+cider-030	Your aunt's in town. I wasn't sure whether to invite her to dinner with us.	I'm always glad to see her.	indirect
+cider-031	How has the new supervisor changed things at the repair shop?	He's keeping the wheels on.	figurative
+cider-031	Your brother got a job at the bike shop. He's already calling himself head of transport.	He's keeping the wheels on.	joke
+cider-032	You've had that cat for ten years. Does she still notice you're here?	I'm part of the furniture.	joke
+cider-032	After twenty years at the firm, do they still notice your work?	I'm part of the furniture.	figurative
+cider-033	Why aren't you offering opinions while the others argue about the merger?	I'm keeping my head down.	figurative
+cider-033	Are you joining the family debate about whose baby has the biggest head?	I'm keeping my head down.	joke
+cider-034	The toddler is finally asleep. Should I breathe now, or wait until morning?	We're walking on eggshells.	joke
+cider-034	How are things at work since the manager threatened to fire someone?	We're walking on eggshells.	figurative
+cider-035	Are you still trying to get the two department heads to agree?	I'm waving the white flag.	figurative
+cider-035	The pickle jar beat both of us. Are you getting a wrench?	I'm waving the white flag.	joke
+cider-036	Your sourdough starter has its own shelf and a feeding schedule now.	It's running my life.	joke
+cider-036	How much does your gambling habit affect your decisions?	It's running my life.	figurative
+cider-037	How is the unresolved complaint affecting the rest of the team?	It's poisoning the well.	figurative
+cider-037	My uncle has joined the family recipe chat to recommend ketchup in everything.	It's poisoning the well.	joke
+cider-038	Your tortoise has fallen asleep on your shoe again. Why don't you get up?	It keeps me grounded.	joke
+cider-038	What does volunteering at the shelter give you when work gets overwhelming?	It keeps me grounded.	figurative
+cider-039	How has the sudden promotion affected her judgement?	It's gone to her head.	figurative
+cider-039	The dog won one rosette and now she won't sit on the ordinary blanket.	It's gone to her head.	joke
+cider-040	You brought your work laptop on our honeymoon. Should I be jealous?	I'm married to the job.	joke
+cider-040	Why haven't you made room for friends or a relationship in years?	I'm married to the job.	figurative
+cider-041	What does trying to finish this degree while working nights feel like?	I'm climbing a mountain.	figurative
+cider-041	You've spent ten minutes trying to stack those three pancakes.	I'm climbing a mountain.	joke
+cider-042	The dog let the postman reach the gate without a full inquiry today.	We've turned a corner.	joke
+cider-042	Do you think the business can survive now that orders are coming back?	We've turned a corner.	figurative
+cider-043	Why does the absence of a permanent coach matter so much?	We're drifting.	figurative
+cider-043	We came in for socks and now we're comparing watering cans. Should I call a search party?	We're drifting.	joke
+cider-044	You named the last biscuit and gave it a little house. Is it settling in?	It's living on borrowed time.	joke
+cider-044	How secure is the newspaper with its funding due to expire?	It's living on borrowed time.	figurative
+cider-045	What would another rent increase mean for your finances?	That would sink me.	figurative
+cider-045	Would you survive wearing the enormous hat your mother bought for the wedding?	That would sink me.	joke
+cider-046	Why are you leaning to one side with that sack on your shoulder?	I'm carrying the load.	literal
+cider-046	How is your team handling the work since two experienced people left?	I'm carrying the load.	figurative
+cider-047	What's the problem with having your closest friend as your boss?	The lines are blurred.	figurative
+cider-047	Why can't the scanner read the barcode on this damp label?	The lines are blurred.	literal
+cider-048	Can we use the swimming pool yet? I can see white patches on top.	The ice is breaking.	literal
+cider-048	Are the new volunteers starting to talk to each other?	The ice is breaking.	figurative
+cider-049	How do you feel after months of living on your own again?	I'm finding my feet.	figurative
+cider-049	What are you doing under that enormous puppet costume before you stand up?	I'm finding my feet.	literal
+cider-050	Why are you taking apart the marionette's hand?	I'm pulling the strings.	literal
+cider-050	Who actually decides what happens, if the chair just signs the paperwork?	I'm pulling the strings.	figurative
+cider-051	What kind of support does your union provide when management pushes back?	They stand behind me.	figurative
+cider-051	Where do the other singers stand during your solo?	They stand behind me.	literal
+cider-053	Is the counselling helping you make sense of the divorce?	I'm untangling things.	figurative
+cider-053	Why are all those cables spread across the floor?	I'm untangling things.	literal
+cider-054	Where's the rest of the class while you rest halfway up this hill?	They're miles ahead of me.	literal
+cider-054	How does your small lab compare with the big research teams?	They're miles ahead of me.	figurative
+cider-055	How's the charity managing now that two major donors have left?	We're patching the holes.	figurative
+cider-055	Why have you brought buckets of filler into the empty flat?	We're patching the holes.	literal
+cider-056	What's left to do before the new garden gate will shut properly?	I'm smoothing the edges.	literal
+cider-056	How is the draft policy coming along after the committee's feedback?	I'm smoothing the edges.	figurative
+cider-057	What's it like waiting to learn whether your contract will be renewed?	I'm hanging by a thread.	figurative
+cider-057	Can you check your harness? Your main rope has snapped and only a thin strand remains.	I'm hanging by a thread.	literal
+cider-058	Why is the stage getting narrower during this scene? I can hear the set motors.	The walls are closing in.	literal
+cider-058	What's it like being stuck at home for months without any visitors?	The walls are closing in.	figurative
+cider-059	Why is the foundation refusing to release the money for our project?	They're moving the goalposts.	figurative
+cider-059	Why have those groundskeepers brought a forklift onto the football pitch?	They're moving the goalposts.	literal
+cider-060	What are you doing with that last bag of gravel by the ditch?	I'm filling the gap.	literal
+cider-060	Why did you take on your colleague's work while she's on leave?	I'm filling the gap.	figurative
+cider-061	The delivery driver left the paper parcel in the uncovered part of the garden during the storm.	That's a good place for it.	sarcasm
+cider-061	I've put the spare key in the secure box we installed beside the door.	That's a good place for it.	literal
+cider-062	I booked the quiet room, checked the connection, and sent everyone the meeting link.	You've thought of everything.	literal
+cider-062	I booked our remote cabin for winter. I assumed it would come with heating.	You've thought of everything.	sarcasm
+cider-063	Your appointment letter arrived today. They booked you in for two days ago.	Well, that's helpful.	sarcasm
+cider-063	The pharmacist wrote the dosage in large print and marked the morning tablets.	Well, that's helpful.	literal
+cider-067	I left the tent poles at home, but I brought the instructions for them.	We should be fine.	sarcasm
+cider-067	We've got a full tank, the spare tyre, and enough food to wait out the road closure.	We should be fine.	literal
+cider-068	The new washing machine finished the full cycle using half the water.	That's efficient.	literal
+cider-068	To cancel the catalogue, you have to post them a request for the cancellation form.	That's efficient.	sarcasm
+cider-069	The new manager introduced herself by explaining that nobody here knows how to do their job.	She's made a good start.	sarcasm
+cider-069	The new apprentice spotted the stock error and asked for help before processing the order.	She's made a good start.	literal
+cider-070	I found two tickets for the performance you wanted, in your usual row.	Just what I wanted.	literal
+cider-070	The parcel contains another set of printer cartridges for the printer we threw out last year.	Just what I wanted.	sarcasm
+cider-072	The sign has a large arrow, a walking time, and the name of the station.	Couldn't be clearer.	literal
+cider-072	The recipe says to add some flour and bake until it seems done.	Couldn't be clearer.	sarcasm
+cider-073	You replied to all eighty guests with my private note about how much the wedding is costing.	Nice work.	sarcasm
+cider-073	You repaired the chair without replacing any of the original wood.	Nice work.	literal
+cider-074	We've got the noisy machinery switched off and the nursery door closes properly now.	Much better.	literal
+cider-074	I fixed the dripping tap. Now the whole pipe is spraying the ceiling.	Much better.	sarcasm
+cider-075	My travel insurance paid out in points that expire before I can use them.	Lucky me.	sarcasm
+cider-075	They drew my seat number for the free upgrade on this overnight flight.	Lucky me.	literal
+cider-076	The vet said the rescued hens are ready for their new home. Is their enclosure finished?	I'm ready for the chickens.	literal
+cider-076	You've mastered boiling an egg. What challenge will your cooking career tackle next?	I'm ready for the chickens.	joke
+cider-077	The biscuit tin is empty. Do you want me to notify the authorities?	Call the mayor.	joke
+cider-077	The flood has cut off the evacuation road. Who can authorize opening the municipal depot?	Call the mayor.	literal
+cider-078	The class made clay pots. Shall I bin the cracked ones when I clear up?	I'm keeping the broken ones.	literal
+cider-078	You've dropped every biscuit in the packet. How will you divide them fairly?	I'm keeping the broken ones.	joke
+cider-080	The circus has a shared bathroom for staff. Is it empty?	There's a clown in there.	literal
+cider-080	Who took over the manager's office? Every email's signed Supreme Commander now.	There's a clown in there.	joke
+cider-081	I used the fancy napkins for our takeaway again. Will I ever be forgiven?	You'll hear from my people.	joke
+cider-081	Who will contact us about the survey once your field team has reviewed the site?	You'll hear from my people.	literal
+cider-082	The bee removal team is waiting for approval. Do you want the hive taken out of your wall?	I'd like the bees removed.	literal
+cider-082	Should I call pest control about the knitted bees on your jumper?	I'd like the bees removed.	joke
+cider-083	Your houseplant has grown another leaf. What does such dedicated service earn it?	I'm giving it a promotion.	joke
+cider-083	The shop's house coffee barely sells because nobody knows about it. What's the plan?	I'm giving it a promotion.	literal
+cider-084	Which bin should I carry out of the children's theatre after rehearsal?	Take the one with the dragon.	literal
+cider-084	These checkout queues look like the final level of your game. Which one do I tackle?	Take the one with the dragon.	joke
+cider-085	The washing machine finished without eating a sock. How shall we mark this historic occasion?	I'll get the good plates.	joke
+cider-085	My parents will be here for dinner in ten minutes. Can you set the table?	I'll get the good plates.	literal
+cider-086	The other boxer agreed to test our new fitted gloves. What are you doing with the tape?	I'm measuring my opponent.	literal
+cider-086	The cat and I both want the armchair. Why are you looking at him like that?	I'm measuring my opponent.	joke
+cider-087	I managed to answer one email before lunch. What do I deserve?	A small parade.	joke
+cider-087	What has the village arranged for the local team when they bring the cup home?	A small parade.	literal
+cider-088	The bakery delivered your crown loaf and six rolls. What should I bring to the kitchen?	Bring me the crown.	literal
+cider-088	You won our very serious contest to see who could peel an orange in one piece.	Bring me the crown.	joke
+cider-089	The robot vacuum has escaped onto the balcony again. Are you going to intervene?	I'm staying out of politics.	joke
+cider-089	Are you standing for the local council now that you've retired from teaching?	I'm staying out of politics.	literal
+cider-090	The brambles are waist-high in the back paddock. How are you clearing them without machinery?	I'm renting a goat.	literal
+cider-090	The office plants keep dying. Any thoughts on a more sustainable approach to indoor greenery?	I'm renting a goat.	joke
