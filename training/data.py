@@ -1,0 +1,130 @@
+"""A scenario, not an individual row, is the unit of splitting and resampling."""
+
+import argparse
+import csv
+import itertools
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+from tokenizers import Tokenizer
+
+from socialite import INTENTS, encode
+from socialite.assets import CACHE, digest, fetch
+
+TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
+EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual")
+
+
+@dataclass(frozen=True)
+class Turn:
+    group: str
+    previous: str
+    text: str
+    intent: str
+
+    @property
+    def label(self):
+        return INTENTS.index(self.intent)
+
+
+def load(split: str) -> list[Turn]:
+    with Path(f"data/{split}.tsv").open(encoding="utf-8", newline="") as f:
+        return [Turn(**row) for row in csv.DictReader(f, delimiter="\t")]
+
+
+def groups(rows: list[Turn]) -> list[list[int]]:
+    return [list(indices) for _, indices in itertools.groupby(range(len(rows)), lambda i: rows[i].group)]
+
+
+def contrasts(rows: list[Turn]) -> np.ndarray:
+    # Each adjacent pair shares a reply or a setup. Keep those rows in the same batch.
+    return np.array([(i, j) for unit in groups(rows) for i, j in zip(unit[::2], unit[1::2])
+                     if rows[i].intent != rows[j].intent], dtype=int).reshape(-1, 2)
+
+
+def switches(rows: list[Turn]) -> np.ndarray:
+    # In the alternatives set the shared reply sits in two different training pairs.
+    return np.array([(i, j) for unit in groups(rows) for i, j in itertools.combinations(unit, 2)
+                     if rows[i].text == rows[j].text and rows[i].intent != rows[j].intent], dtype=int).reshape(-1, 2)
+
+
+def keys(tokenizer: Tokenizer, text: str):
+    normalized = unicodedata.normalize("NFKD", text).casefold()
+    return "".join(c for c in normalized if c.isalnum()), tuple(tokenizer.encode(text, add_special_tokens=False).ids)
+
+
+def check(include_references=False):
+    fetch(CACHE)
+    tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
+    seen = {}
+    meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
+    subsets = {
+        "alternatives": meanings,
+        "dry": meanings,
+        "play": {"literal", "joke"},
+        "dictated": meanings,
+        "stress": {"literal", "joke", "sarcasm"},
+        "spoken": {"literal", "joke", "indirect"},
+        "casual": {"literal", "joke", "sarcasm", "indirect"},
+    }
+    for split in (*TRAINING, *EVALUATION):
+        rows = load(split)
+        units = groups(rows)
+        labels = subsets.get(split, set(INTENTS))
+        if len({row.group for row in rows}) != len(units) or {row.intent for row in rows} != labels:
+            raise ValueError(f"Noncontiguous groups or incomplete labels in {split}")
+        for unit in units:
+            a, b = rows[unit[0]], rows[unit[-1]]
+            if split in ("standalone", "dictated"):
+                if len(unit) != 2 or a.previous or b.previous or a.text == b.text or a.intent == b.intent:
+                    raise ValueError(f"Invalid note contrast: {a.group}")
+            elif split == "alternatives":
+                a, b, c, d = (rows[i] for i in unit)
+                if not (a.previous == b.previous != c.previous == d.previous and a.text == c.text
+                        and len({a.text, b.text, d.text}) == 3 and a.intent == d.intent != b.intent == c.intent):
+                    raise ValueError(f"Invalid alternative replies: {a.group}")
+            elif len(unit) == 4:
+                a, b, c, d = (rows[i] for i in unit)
+                if not (a.text == b.text != c.text == d.text and a.previous == c.previous != b.previous == d.previous
+                        and a.intent == d.intent != b.intent == c.intent):
+                    raise ValueError(f"Invalid two-by-two contrast: {a.group}")
+            elif len(unit) != 1 and (len(unit) != 2 or ((a.text == b.text) == (a.previous == b.previous))):
+                raise ValueError(f"Invalid scenario: {a.group}")
+        encode(tokenizer, [(r.text, r.previous) for r in rows])
+        for row in rows:
+            for turn in (row.text, row.previous):
+                if not turn:
+                    continue
+                for key in keys(tokenizer, turn):
+                    if key and seen.setdefault(key, (split, row.group)) != (split, row.group):
+                        raise ValueError(f"Utterance shared between {seen[key]} and {(split, row.group)}")
+        print(split, len(rows), "rows;", len(units), "groups;", len(switches(rows)), "switches;",
+              digest(Path(f"data/{split}.tsv")))
+
+    if include_references:
+        from training.contrasts import references
+        from training.transfer import materials
+
+        def pair_keys(pairs):
+            texts = itertools.chain.from_iterable(itertools.chain.from_iterable(pairs))
+            return {key for text in texts if text for key in keys(tokenizer, text) if key}
+
+        held_out = {k for k, (split, _) in seen.items() if split in EVALUATION}
+        for name, _, pairs in materials():
+            external = pair_keys(pairs)
+            if shared := external.intersection(seen):
+                raise ValueError(f"Utterance in {name} also present in {seen[shared.pop()]}")
+            held_out.update(external)
+            print(name, len(pairs), "evaluation pairs")
+        for name, _, pairs in references(tokenizer, ("tone", "figures")):
+            if not held_out.isdisjoint(pair_keys(pairs)):
+                raise ValueError(f"Evaluation utterance in {name} training pairs")
+            print(name, len(pairs), "training pairs")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--references", action="store_true", help="Download and check optional research sources")
+    check(parser.parse_args().references)
