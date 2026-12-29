@@ -14,7 +14,9 @@ from socialite import INTENTS, encode
 from socialite.assets import CACHE, digest, fetch
 
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
-EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual")
+CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices")
+EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
+              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls")
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,7 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
+    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls"}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -68,13 +71,24 @@ def check(include_references=False):
         "stress": {"literal", "joke", "sarcasm"},
         "spoken": {"literal", "joke", "indirect"},
         "casual": {"literal", "joke", "sarcasm", "indirect"},
+        "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
+        **{name: {"literal", "joke", "sarcasm"} for name in calls},
     }
-    for split in (*TRAINING, *EVALUATION):
+    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION):
         rows = load(split)
         units = groups(rows)
         labels = subsets.get(split, set(INTENTS))
         if len({row.group for row in rows}) != len(units) or {row.intent for row in rows} != labels:
             raise ValueError(f"Noncontiguous groups or incomplete labels in {split}")
+        if split in calls:
+            for row in rows:
+                turns = row.previous.split(" | ")
+                lengths = range(2, 13, 2) if split == "contrast/sessions" else (12,)
+                if len(turns) not in lengths or any(not text.startswith("AB"[i % 2] + ": ") or not text[3:].strip()
+                                                    for i, text in enumerate(turns)):
+                    raise ValueError(f"Malformed conversation: {row.group}")
+        if split == "contrast/calls" and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
+            raise ValueError("Expected 141 playful and 133 serious calls")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
             if split in ("standalone", "dictated"):

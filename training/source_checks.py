@@ -11,7 +11,7 @@ from tokenizers import Tokenizer
 from socialite import INTENTS, SARCASM_THRESHOLD, decisions, encode, sarcasm_scores, session
 from socialite.assets import CACHE, digest
 from training.contrasts import figure_rows, references, tone_rows
-from training.data import TRAINING, keys, load
+from training.data import CONTRAST_TRAINING, TRAINING, keys, load
 from training.evaluate import predict
 
 
@@ -26,7 +26,7 @@ def evaluate(path):
     # Exclude repeated setups as well as repeated replies from the disjoint score.
     # This can only check the inputs to our own fits, not upstream pretraining.
     seen = set()
-    for split in TRAINING:
+    for split in (*TRAINING, *CONTRAST_TRAINING):
         for row in load(split):
             for text in (row.text, row.previous):
                 seen.update(keys(tokenizer, text))

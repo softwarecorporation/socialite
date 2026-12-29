@@ -1,6 +1,6 @@
 # Fictional English exchanges
 
-Each row asks what the speaker means by `text`, given at most one `previous` turn. An empty `previous` marks a standalone note. The writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
+Each row asks what the speaker means by `text`, given the context in `previous`. An empty `previous` marks a standalone note. The writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
 
 The examples are original model-generated writing. No calls, account histories, audio, or private notes went into these files. Separate sessions wrote training, development, and test scenarios without seeing other splits or predictions. The same model family wrote most of them, so style and subject matter can carry across splits. A second family (GLM-5.3-Flash) wrote `dictated` and `casual`. All three speech-like challenges use written text, without a speech recognizer or a recording.
 
@@ -25,6 +25,23 @@ Keep each `(file, group)` together. A switch is two different setups for exactly
 | `casual.tsv` | 238 | 119 | 59 | Unpunctuated dialogue, with 60 unchanged controls |
 
 `python -m training.data --references` prints the counts and file digests. It checks the shapes of the groups and looks for repeated utterances, including matches between a question and a reply. It compares both normalized alphanumeric text and the reader's token IDs. Evaluation collisions went back to the writers before scoring. We dropped overlapping training groups in full. The check also covers the optional training comparisons and external evaluation materials. It cannot detect every paraphrase or rule out exposure during pretraining.
+
+## Fresh comparisons after the first release
+
+The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions` and two from `voices`. The checks compare an entire call history as one setup. They do not exclude individual turns such as “Yes.” from other calls.
+
+| File in `contrast/` | Rows | Groups | Switches | Role |
+| --- | ---: | ---: | ---: | --- |
+| `sessions.tsv` | 389 | 242 | 73 | Training calls with 2 to 12 preceding turns |
+| `voices.tsv` | 596 | 298 | 298 | Training pairs with one sincere, direct reading |
+| `panel_dev.tsv` | 240 | 120 | 60 | Eleven-label development set |
+| `call_dev.tsv` | 128 | 128 | 0 | Binary development set, 64 calls per class |
+| `panel.tsv` | 992 | 558 | 256 | Eleven-label test from five writers |
+| `calls.tsv` | 274 | 274 | 0 | Binary test from six writers |
+
+`panel` includes 110 notes and 110 individual exchanges, 160 simple switches, 65 pairs that keep their meaning, 65 pairs with a shared setup, and 48 four-way scenarios. In each four-way scenario, two replies cross two setups. Each reply changes meaning. Getting all four right requires information from both sides.
+
+In the call tests, A and B alternate for twelve turns. The separator is ` | `. The target always belongs to A. No later reaction is available. The question offers two choices: playful (`joke` or `sarcasm`) and serious (`literal`). Each test call appears once. The released prompt omits writer names, answers, group identifiers, and class totals. These are scripts, not recordings or transcriptions.
 
 ## The labels describe a reading, not an action
 

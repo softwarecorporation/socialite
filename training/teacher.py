@@ -14,7 +14,7 @@ import numpy as np
 
 from socialite import INTENTS
 from socialite.assets import CACHE, digest, download
-from training.data import EVALUATION, TRAINING, load
+from training.data import CONTRAST_TRAINING, EVALUATION, TRAINING, load
 
 MODEL = "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf"
 SHA256 = "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
@@ -107,7 +107,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=CACHE / "Qwen3-1.7B-Q8_0.gguf")
     parser.add_argument("--port", type=int, default=18937)
-    parser.add_argument("--split", choices=(*TRAINING, *EVALUATION), nargs="+", required=True)
+    parser.add_argument("--split", choices=(*TRAINING, *CONTRAST_TRAINING, *EVALUATION), nargs="+", required=True)
     args = parser.parse_args()
     model = download(MODEL, args.model, SHA256)
     CACHE.mkdir(exist_ok=True)
@@ -137,6 +137,7 @@ def main():
             rows = load(split)
             scores = score(connection, key, rows)
             path = CACHE / f"qwen-{split}.npz"
+            path.parent.mkdir(exist_ok=True)
             np.savez(path, scores=scores, fingerprint=fingerprint(split))
             correct = int((scores.argmax(1) == [r.label for r in rows]).sum())
             print(f"{split}: {correct}/{len(rows)} top choices match, saved {path}", flush=True)

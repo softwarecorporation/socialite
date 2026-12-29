@@ -1,0 +1,241 @@
+group	previous	text	intent
+theatre-001	The venue has finally paid the crew, including the overtime.	They really look after us.	literal
+theatre-001	They cut our meal break again and sent the managers out for dinner.	They really look after us.	sarcasm
+theatre-002	The driver insists on collecting us at the far gate, across the flooded footbridge.	That saves us a wet half-mile.	sarcasm
+theatre-002	The driver can come under the station canopy instead of meeting us at the far gate.	That saves us a wet half-mile.	literal
+theatre-003	The plumber found the leak without lifting any floorboards.	A lovely start to the morning.	literal
+theatre-003	The plumber has put his foot through the only dry ceiling.	A lovely start to the morning.	sarcasm
+theatre-004	The walking club has moved the gentle route onto a scree slope.	Just what my knees needed.	sarcasm
+theatre-004	That warm pool has eased the stiffness after yesterday's walk.	Just what my knees needed.	literal
+theatre-005	I booked two coach seats for you, and the driver has approved strapping your cello into the window one.	Even the cello gets a proper seat.	literal
+theatre-005	I booked you by the wheel arch; the driver says your cello has to lie across your knees.	Even the cello gets a proper seat.	sarcasm
+theatre-006	The scene change needs eight people. They've scheduled three.	We've got plenty of hands.	sarcasm
+theatre-006	All twelve volunteers turned up, and there are only four tables to move.	We've got plenty of hands.	literal
+theatre-007	The café has a quiet back room where our chess group can meet.	We could move in here.	joke
+theatre-007	The upstairs flat is for rent, and the landlord accepts both our dogs.	We could move in here.	literal
+theatre-008	Your cardboard crown is at home, but we need it for the parade tomorrow. Can you help?	I'll bring my crown.	literal
+theatre-008	You won one round of pub darts. Are you coming back to defend your title next week?	I'll bring my crown.	joke
+theatre-009	You keep rescuing everyone's burnt toast at these shared breakfasts.	I'm opening a toast hospital.	joke
+theatre-009	What daft business did the pottery tutor say she was starting?	I'm opening a toast hospital.	reported
+theatre-010	We've got twenty minutes to collect the costumes from three different floors.	We're running a relay.	figurative
+theatre-010	The adult athletics club booked the track for our four-person race tonight.	We're running a relay.	literal
+theatre-011	Nobody has signed the lease, and the whole tour depends on that one venue.	It's a house of cards.	figurative
+theatre-011	What did you build for the tabletop photography exercise with that old deck?	It's a house of cards.	literal
+theatre-012	The new electrician is great, but she's covering six jobs at once.	She's carrying the whole place.	figurative
+theatre-012	The giant doll's house is strapped to the removal worker's back. What's she doing?	She's carrying the whole place.	literal
+theatre-013	I can get the spare chair from the other room. Do you need a hand first?	This box is heavy.	indirect
+theatre-013	Which parcel weighs more than the courier's limit?	This box is heavy.	literal
+theatre-014	Is there a reason your car thermometer is showing four degrees?	The window's open.	literal
+theatre-014	Anything I can do to make this cold taxi ride more comfortable for you?	The window's open.	indirect
+theatre-015	Come on, stay for the late film with us.	My alarm goes off at five.	indirect
+theatre-015	What time have you set your alarm for the airport tomorrow?	My alarm goes off at five.	literal
+theatre-016	We are checking which jobs the hotel receptionist does overnight.	I answer the phone.	literal
+theatre-016	Imagine you're the only person on the hotel desk and a call comes in. What do you do?	I answer the phone.	hypothetical
+theatre-017	If you were touring with that company, where would you sleep between shows?	I'd sleep on the bus.	hypothetical
+theatre-017	They've offered a room above that noisy bar, or a bunk in the parked tour bus. Which do you want?	I'd sleep on the bus.	literal
+theatre-018	You're sorting evidence for the improv detective game. What happens to the muddy boot?	I put it in a bag.	hypothetical
+theatre-018	How do you pack your muddy boot after our Sunday walks?	I put it in a bag.	literal
+theatre-019	What did the carpenter say when you asked about the door?	It needs another coat.	reported
+theatre-019	You've sanded that door and checked the finish. Can we hang it now?	It needs another coat.	literal
+theatre-020	You've spent the afternoon in the new rehearsal room. What's it like?	It's too small for us.	literal
+theatre-020	I missed the director's message about the new rehearsal room. What was her verdict?	It's too small for us.	reported
+theatre-021	What did your passenger tell you when you reached the station?	I've left my case at home.	reported
+theatre-021	We're outside the station now. Why are you checking the empty boot?	I've left my case at home.	literal
+theatre-022	The booking is confirmed, and your closest friends can all come. What's going through your head?	I'm so relieved.	emotion
+theatre-022	What were the exact words from the bride after you found the missing rings?	I'm so relieved.	reported
+theatre-023	Our train is cancelled and the replacement bus won't take the bikes.	I could scream.	emotion
+theatre-023	In the audition exercise, your character opens the cupboard and finds a stranger. What could you do?	I could scream.	hypothetical
+theatre-024	The ceramics group gave your first bowl pride of place in the exhibition.	I'm ridiculously proud of it.	emotion
+theatre-024	What did your friend say about the wonky bowl in the exhibition?	I'm ridiculously proud of it.	reported
+theatre-025	The stair light keeps flickering. You haven't opened the fitting yet, have you?	It might be the switch.	uncertain
+theatre-025	What possibility did the electrician mention on the phone?	It might be the switch.	reported
+theatre-026	Did the mechanic have any theory about the rattling noise?	Probably a loose bracket.	reported
+theatre-026	You've only heard the van rattle once. Any idea what it is?	Probably a loose bracket.	uncertain
+theatre-027	I can't make out the last digit on the departure board. Can you?	I think it's platform six.	uncertain
+theatre-027	Can you repeat the message our friend sent about the departure platform?	I think it's platform six.	reported
+theatre-028	The taxi is booked, but you just said you're cancelling it because of the price.	I'll walk instead.	retraction
+theatre-028	We've reached the riverside path. Are you hiring a bike or heading along it on foot?	I'll walk instead.	literal
+theatre-029	The front row and balcony both have free seats. Which would you prefer?	I'll sit upstairs.	literal
+theatre-029	You said you'd sit in the front row, but the music down there is already hurting your ears.	I'll sit upstairs.	retraction
+theatre-030	You told me the back door was unlocked. I tried it and it isn't.	I got that wrong.	retraction
+theatre-030	What did the decorator say when you showed him the mismatched paint?	I got that wrong.	reported
+theatre-031	Before you moved near the station, how did you get to rehearsal?	I drove every night.	past
+theatre-031	What did the former stage manager tell you about her commute?	I drove every night.	reported
+theatre-032	What does your character say when asked about her old railway job?	I worked the early shift.	hypothetical
+theatre-032	Before you became a locksmith, what were your hours at the bakery?	I worked the early shift.	past
+theatre-033	Do you still spend Friday evenings with the board game club?	That used to be my thing.	past
+theatre-033	What did your brother say when you invited him to the board game club?	That used to be my thing.	reported
+theatre-034	They've cancelled the accessible taxi and suggested you carry the wheelchair onto a bus.	Brilliant solution.	sarcasm
+theatre-034	The ramp folds into the van without taking up any passenger seats.	Brilliant solution.	literal
+theatre-035	They've brought up the torn backdrop again, even though you weren't working that night.	I'm sick of being blamed for that backdrop.	emotion
+theatre-035	What did the fly operator say when the producer mentioned the torn backdrop again?	I'm sick of being blamed for that backdrop.	reported
+theatre-036	You've seen the water running under the shop door. Any guess where it's coming from?	Could be the flat above.	uncertain
+theatre-036	We're inventing a mystery for games night. Where could the strange knocking come from?	Could be the flat above.	hypothetical
+theatre-037	Are you coming to the pub after the evening class?	I've got a long drive.	indirect
+theatre-037	Why did you book the hire car with the extra mileage allowance?	I've got a long drive.	literal
+theatre-038	The tenants and the builder keep sending complaints through you instead of talking.	I'm the post office now.	figurative
+theatre-038	Everyone in our travel game has a job. You're the airport and she's the hotel. What are you?	I'm the post office now.	hypothetical
+theatre-039	You've bought one raffle ticket and started looking at yachts.	My retirement plan is sorted.	joke
+theatre-039	The pension adviser has finished the paperwork and confirmed your income for next year.	My retirement plan is sorted.	literal
+theatre-040	We thought we'd bring the whole group back to your flat after the gig. All right?	I need some peace.	indirect
+theatre-040	You haven't said a word since that awful row with your housemate.	I need some peace.	emotion
+theatre-041	The hotel said they'd save dinner for us, but the kitchen has thrown it away.	Such a warm welcome.	sarcasm
+theatre-041	Our hosts came out in the rain with towels and soup when we arrived.	Such a warm welcome.	emotion
+theatre-042	You said you'd sell the spare ticket. Have you changed your mind now your friend can come?	I'm keeping it.	retraction
+theatre-042	Is your camping stove going in the charity pile or staying with your kit?	I'm keeping it.	literal
+theatre-043	The cycling club wanted you to lead every ride and do all the admin too.	I had to draw a line.	figurative
+theatre-043	Why were you using chalk on the rehearsal floor before we came in?	I had to draw a line.	literal
+theatre-044	Before you bought the van, where did you store all your plumbing gear?	Everything lived in the hallway.	past
+theatre-044	In our imaginary flat above the theatre, where did we keep the props before opening night?	Everything lived in the hallway.	hypothetical
+theatre-045	The courier hasn't updated the parcel location since yesterday. Will it reach the workshop today?	I wouldn't count on it.	uncertain
+theatre-045	You said you'd definitely bring your drill tomorrow, so can we leave ours at home?	I wouldn't count on it.	retraction
+theatre-046	You look wiped out, but we're starting another complicated game. Are you joining?	My brain has clocked off.	indirect
+theatre-046	Why is it taking you so long to add up the receipts after that double shift?	My brain has clocked off.	figurative
+theatre-047	We could get stuck here overnight if the snow closes the pass. Where would you stay?	I'd take the spare room.	hypothetical
+theatre-047	What was your sister's answer when you offered her the sofa or the spare room?	I'd take the spare room.	reported
+theatre-048	Were you always into the amateur choir, or did something else fill your weekends before it?	I was all about climbing.	past
+theatre-048	Give your invented character a hobby she abandoned after moving to the coast.	I was all about climbing.	hypothetical
+theatre-049	The stage door alarm has gone off during the quietest scene again.	Excellent timing.	sarcasm
+theatre-049	Your lift arrived at the station just as we came out with our bags.	Excellent timing.	literal
+theatre-050	You promised to come to the early swim. Should I still save you a place in the car?	I'm not coming after all.	retraction
+theatre-050	What did the last message from our lift to the coast say?	I'm not coming after all.	reported
+theatre-051	I haven't checked the timetable, but the Sunday service is usually hourly. Could you catch the next one?	I might make it.	uncertain
+theatre-051	The improvisation tutor says imagine the last ferry leaving in ten minutes. Could your character reach it?	I might make it.	hypothetical
+theatre-052	Do you still take your sewing machine on every theatre tour?	It went everywhere with me.	past
+theatre-052	What did the wardrobe supervisor say about her old sewing machine?	It went everywhere with me.	reported
+theatre-053	You've survived a whole afternoon assembling that ridiculous flat-pack stool.	I deserve a medal.	joke
+theatre-053	You completed the charity swim, and the organiser says finishers need to collect their medals.	I deserve a medal.	literal
+theatre-054	Could you bring a spare E14 bulb for the green room lamp tonight?	My last E14 bulb is in the dressing-room mirror.	indirect
+theatre-054	Where did you fit the final E14 bulb from your workshop shelf?	My last E14 bulb is in the dressing-room mirror.	literal
+theatre-055	The support group has given you space to talk after a miserable month.	It feels like I can breathe again.	emotion
+theatre-055	What did the singer say after the doctor removed the nasal packing?	It feels like I can breathe again.	reported
+theatre-056	You agreed to organise the film club trip, but now the dates clash with your course.	I can't take this on.	retraction
+theatre-056	Could you add our entire kitchen refit to the jobs you're doing before Christmas?	I can't take this on.	literal
+theatre-057	You told me the matinee was at three, but your ticket says two.	The matinee starts at two.	retraction
+theatre-057	I'm arranging a lift for our friends. What time is the afternoon performance?	The matinee starts at two.	literal
+theatre-058	You haven't seen the broken latch, just the blurry picture. Can it be repaired?	A new spring should do it.	uncertain
+theatre-058	What repair did the locksmith suggest after taking the latch apart?	A new spring should do it.	reported
+theatre-059	Is the unpaid festival work still worth it to you?	I used to think so.	past
+theatre-059	You just said this adapter fits every socket, but the hotel socket is a different shape.	I used to think so.	retraction
+theatre-060	You're checking whether my old camping nickname still fits now I've bought a proper cooker.	I'm the bean king.	joke
+theatre-060	In the allotment club's make-believe village, which character are you playing?	I'm the bean king.	hypothetical
+theatre-061	The painter says the hall will take another week. What do you make of that?	At least the wet walls match our tears.	joke
+theatre-061	The painter says the hall will take another week. What do you make of that?	I'm really disappointed; we were so close.	emotion
+theatre-062	The rideshare app has sent our driver to the other entrance.	I'll message her the street name.	literal
+theatre-062	The rideshare app has sent our driver to the other entrance.	Wonderful, a walking tour with luggage.	sarcasm
+theatre-063	Can you stay and help strike the set after midnight?	The last train is at eleven forty.	indirect
+theatre-063	Can you stay and help strike the set after midnight?	I could stay if I had somewhere to sleep.	hypothetical
+theatre-064	Do you think the new bass player will fit into our group?	He seems easy enough to get along with.	uncertain
+theatre-064	Do you think the new bass player will fit into our group?	The drummer said he's lovely to work with.	reported
+theatre-065	Are you still planning to tile the bathroom yourself?	No, I'm getting someone in.	retraction
+theatre-065	Are you still planning to tile the bathroom yourself?	I'd hire a tiler if money weren't an issue.	hypothetical
+theatre-066	Our camping trip is finally booked.	I can't wait to see everyone.	emotion
+theatre-066	Our camping trip is finally booked.	I used to organise all our trips.	past
+theatre-067	Would you lead next month's photography walk?	I need a weekend without responsibilities.	indirect
+theatre-067	Would you lead next month's photography walk?	I'd lose the entire group before lunch.	joke
+theatre-068	The hotel has given away the quiet room you reserved.	Their promise wasn't worth much, then.	literal
+theatre-068	The hotel has given away the quiet room you reserved.	Clearly their booking system is flawless.	sarcasm
+theatre-069	What happens when both costume assistants call in sick?	The whole department starts taking on water.	figurative
+theatre-069	What happens when both costume assistants call in sick?	Last winter I did their jobs as well as mine.	past
+theatre-070	Would you ever leave your tools in that shared workshop?	Only if everyone had a separate locked cupboard.	hypothetical
+theatre-070	Would you ever leave your tools in that shared workshop?	The joiner next door says nothing ever goes missing.	reported
+theatre-071	Our book group has picked another six-hundred-page novel.	I'll see you all in seventeen years.	joke
+theatre-071	Our book group has picked another six-hundred-page novel.	I used to finish those on the bus to work.	past
+theatre-072	The return train is full, but there are two seats on the coach.	Actually, book the coach rather than the train.	retraction
+theatre-072	The return train is full, but there are two seats on the coach.	The coach might be cheaper anyway.	uncertain
+theatre-073	Could you cover the box office on Saturday afternoon?	That's my only afternoon with the kids.	indirect
+theatre-073	Could you cover the box office on Saturday afternoon?	Yes, send me the login and the opening time.	literal
+theatre-074	The electrician has found old wiring behind the new plaster.	We've pulled a thread and the whole jumper's coming apart.	figurative
+theatre-074	The electrician has found old wiring behind the new plaster.	It may just serve the unused cupboard.	uncertain
+theatre-075	Do you want to join the beginner dance class again?	I went every Tuesday before my hours changed.	past
+theatre-075	Do you want to join the beginner dance class again?	I'm nervous about being the slowest one there.	emotion
+theatre-076	Our driver has missed the turning for the third time.	At this rate we'll earn loyalty points from that roundabout.	joke
+theatre-076	Our driver has missed the turning for the third time.	We're certainly in expert hands.	sarcasm
+theatre-077	Is the new stage manager likely to approve an extra rehearsal?	She told me the hall budget is already spent.	reported
+theatre-077	Is the new stage manager likely to approve an extra rehearsal?	I doubt she'd agree without more ticket sales.	uncertain
+theatre-078	You said you'd host the supper club, but your oven has broken.	I've changed my mind about hosting.	retraction
+theatre-078	You said you'd host the supper club, but your oven has broken.	If we all brought cold dishes, it could still work.	hypothetical
+theatre-079	The builder has sent the revised bill for the stairs.	That number makes my stomach drop.	emotion
+theatre-079	The builder has sent the revised bill for the stairs.	My wallet has entered witness protection.	joke
+theatre-080	We can spend our last day sightseeing or just sit by the water.	Let's have a quiet day by the harbour.	literal
+theatre-080	We can spend our last day sightseeing or just sit by the water.	I haven't had a minute to sit down all week.	indirect
+theatre-081	Do you still enjoy doing sound for the touring show?	Before the cast changed, I loved it.	past
+theatre-081	Do you still enjoy doing sound for the touring show?	I'm holding the pieces together with my teeth.	figurative
+theatre-082	The walking group has put you down to lead the steep route.	I take back what I said about leading it.	retraction
+theatre-082	The walking group has put you down to lead the steep route.	The organiser said I could swap to the river path.	reported
+theatre-083	The carpenter can't come until next month.	That's an unusually long wait for her.	literal
+theatre-083	The carpenter can't come until next month.	Our tiny repair has joined the royal waiting list.	joke
+theatre-084	You can keep your old audition time or move to the morning slot.	On second thoughts, put me in the morning.	retraction
+theatre-084	You can keep your old audition time or move to the morning slot.	I'd choose morning if the train ran that early.	hypothetical
+theatre-085	The ferry company has lost the reservation for our van.	I'm furious; we confirmed it twice.	emotion
+theatre-085	The ferry company has lost the reservation for our van.	Nice to see the paperwork earning its keep.	sarcasm
+theatre-086	Can you lend the gardening club your trailer this weekend?	I'm moving a shed on Saturday.	indirect
+theatre-086	Can you lend the gardening club your trailer this weekend?	It might be back by Sunday morning.	uncertain
+theatre-087	You've been fielding messages from the cast since breakfast.	I'm a switchboard with shoes.	figurative
+theatre-087	You've been fielding messages from the cast since breakfast.	The director said to send all of them her way.	reported
+theatre-088	Will you get the old boiler fixed or replace it?	I used to mend it whenever it stopped.	past
+theatre-088	Will you get the old boiler fixed or replace it?	If the repair cost half as much, I'd keep it.	hypothetical
+theatre-089	The travel club wants everyone to carry matching umbrellas.	They'll need a border collie to round us up.	joke
+theatre-089	The travel club wants everyone to carry matching umbrellas.	We used red scarves on the previous trips.	past
+theatre-090	That rehearsal has been moved from Tuesday to Thursday.	The producer said the Tuesday booking fell through.	reported
+theatre-090	That rehearsal has been moved from Tuesday to Thursday.	In that case, I withdraw my offer to drive.	retraction
+theatre-091	The locksmith has finished and returned both keys. What happens next?	I'll pay the invoice tonight.	literal
+theatre-091	The locksmith chatted for ages about his new puppy, then returned both keys. What happens next?	I'll pay the invoice tonight.	literal
+theatre-092	The train company charged extra to reserve seats, then put us in different carriages.	Money well spent.	sarcasm
+theatre-092	The train company emailed a cheerful city guide, but our paid seat reservations still put us in different carriages.	Money well spent.	sarcasm
+theatre-093	You've been made treasurer of our tiny mushroom club.	Next stop, world domination through fungi.	joke
+theatre-093	Our tiny mushroom club voted you treasurer after an hour discussing parking charges.	Next stop, world domination through fungi.	joke
+theatre-094	Every department is waiting for the same approval, and nobody can start.	That one decision is a cork in the bottle.	figurative
+theatre-094	The designer has new glasses and the director has a new dog, but every department is still waiting for one approval.	That one decision is a cork in the bottle.	figurative
+theatre-095	Want to join us for another drink before you drive home?	I'm the driver tonight.	indirect
+theatre-095	The barman knows your cousin and has offered us all another drink before we leave. Fancy one?	I'm the driver tonight.	indirect
+theatre-096	Suppose the workshop lost power during your evening class. How would you carry on?	I'd move everyone to the courtyard.	hypothetical
+theatre-096	Suppose the workshop lost power, with the tutor halfway through a story about her holiday. How would you carry on?	I'd move everyone to the courtyard.	hypothetical
+theatre-097	What was the coach driver's instruction about the luggage labels?	She said to leave the yellow tags on.	reported
+theatre-097	The coach driver was wearing the same scarf as my aunt. What was her instruction about luggage labels?	She said to leave the yellow tags on.	reported
+theatre-098	Your friends have arranged a small birthday dinner, just the people you hoped would come.	I'm touched they remembered.	emotion
+theatre-098	Your friends booked the café with the terrible wallpaper for a small birthday dinner, just the people you hoped would come.	I'm touched they remembered.	emotion
+theatre-099	Can you tell from this distant photo whether the gutter is blocked?	It looks like leaves, but I can't be sure.	uncertain
+theatre-099	The landlord sent this distant gutter photo with a long message about parking. Can you tell whether it's blocked?	It looks like leaves, but I can't be sure.	uncertain
+theatre-100	You promised to bring the tall ladder, but it won't fit in your replacement van.	I can't bring that ladder now.	retraction
+theatre-100	You promised the tall ladder; your replacement van has heated seats but too little space for it.	I can't bring that ladder now.	retraction
+theatre-101	Before the cinema closed, where did your film group meet?	We met in the café beside the ticket desk.	past
+theatre-101	Before the cinema closed, with that huge poster of a shark in the lobby, where did your film group meet?	We met in the café beside the ticket desk.	past
+theatre-102	Are you willing to share the airport taxi with two other passengers?	Yes, as long as there's room for my bag.	literal
+theatre-102	The airport taxi has leather seats and a cracked radio screen. Are you willing to share it with two other passengers?	Yes, as long as there's room for my bag.	literal
+theatre-103	They installed the new backstage clock where nobody can see it from the wings.	That'll be a great help.	sarcasm
+theatre-103	They unveiled the new backstage clock over free biscuits; nobody can see it from the wings.	That'll be a great help.	sarcasm
+theatre-104	You've brought six kinds of cheese for a picnic with three friends.	I'm expecting a visit from the cheese police.	joke
+theatre-104	You've brought six cheeses for three friends, and the picnic basket still has last summer's beach tag on it.	I'm expecting a visit from the cheese police.	joke
+theatre-105	The dance committee keeps adding events without giving anyone time to prepare.	We're building the track in front of the train.	figurative
+theatre-105	The dance committee has changed its logo again, while adding events without giving anyone time to prepare.	We're building the track in front of the train.	figurative
+theatre-106	Could you take over the wheel for the next stretch?	I haven't slept since yesterday morning.	indirect
+theatre-106	We've finally found the radio station you like. Could you take over driving for the next stretch?	I haven't slept since yesterday morning.	indirect
+theatre-107	Imagine the venue offered you a free rehearsal room but no storage. Where would you keep the costumes?	I'd rent a cupboard at the community centre.	hypothetical
+theatre-107	Imagine the venue offered a free rehearsal room with ugly curtains but no storage. Where would you keep the costumes?	I'd rent a cupboard at the community centre.	hypothetical
+theatre-108	What did the plumber tell you about using the shower tonight?	He said to wait until the sealant sets.	reported
+theatre-108	The plumber left his blue mug behind. What did he tell you about using the shower tonight?	He said to wait until the sealant sets.	reported
+theatre-109	Your old travel friend has cancelled the reunion without suggesting another date.	I'm sad we won't get that evening together.	emotion
+theatre-109	Your old travel friend sent a photo of her new kitchen, then cancelled the reunion without suggesting another date.	I'm sad we won't get that evening together.	emotion
+theatre-110	Do you think the stage lift will be ready by Friday? The engineer hasn't sent the inspection result.	Friday seems possible, not certain.	uncertain
+theatre-110	The engineer has sent photos of the new control panel but no inspection result. Will the stage lift be ready by Friday?	Friday seems possible, not certain.	uncertain
+theatre-111	You offered to cook for the knitting group, but you've just realised you're away that night.	I need to take back my offer to cook.	retraction
+theatre-111	You offered to cook for the knitting group in their newly painted room, but you've just realised you're away that night.	I need to take back my offer to cook.	retraction
+theatre-112	Before you retired from decorating, which jobs did you prefer?	I liked the small domestic jobs best.	past
+theatre-112	You still have your old paint-spattered radio. Before you retired from decorating, which jobs did you prefer?	I liked the small domestic jobs best.	past
+theatre-113	The venue owner needs your decision about hiring the hall for the choir.	We'll take the hall for both evenings.	literal
+theatre-113	The venue owner has sent a photo of the foyer flowers and needs your choir's booking decision.	We'll take the hall for both evenings.	literal
+theatre-114	The holiday apartment's advertised sea view is entirely blocked by a concrete wall.	Quite the panorama.	sarcasm
+theatre-114	The holiday apartment has handmade soap, but its advertised sea view is entirely blocked by a concrete wall.	Quite the panorama.	sarcasm
+theatre-115	You fixed one squeaky chair and now all your friends are bringing theirs over.	My chair empire grows.	joke
+theatre-115	You fixed one squeaky chair with your neighbour's orange screwdriver, and now all your friends are bringing theirs over.	My chair empire grows.	joke
+theatre-116	Your friend keeps offering to mediate, but repeats each complaint to everyone else.	She's pouring petrol on it.	figurative
+theatre-116	Your friend brought homemade jam when she offered to mediate, but keeps repeating each complaint to everyone else.	She's pouring petrol on it.	figurative
+theatre-117	Shall we book the mountain hostel for the whole walking group? You'd need to share a large dormitory.	I do need a room to myself.	indirect
+theatre-117	The mountain hostel serves excellent breakfasts. Shall we book it for the whole group? You'd need to share a large dormitory.	I do need a room to myself.	indirect
+theatre-118	If you could redesign the backstage entrance, what would you change first?	I'd put the loading door at street level.	hypothetical
+theatre-118	If you could redesign the backstage entrance, keeping its old brass number plate, what would you change first?	I'd put the loading door at street level.	hypothetical
+theatre-119	Did the pottery tutor explain why the kiln won't be available tomorrow?	She said a heating element needs replacing.	reported
+theatre-119	The pottery tutor showed us a strange green glaze first. Did she explain why the kiln won't be available tomorrow?	She said a heating element needs replacing.	reported
+theatre-120	You're waiting for confirmation that your friend got home from the hospital. Her phone is still off.	I'm worried about her.	emotion
+theatre-120	Your friend forgot her favourite scarf here. You're still waiting to hear she got home from the hospital, and her phone is off.	I'm worried about her.	emotion

@@ -1,0 +1,597 @@
+group	previous	text	intent
+voice-001	Your toast's up. What do you like on it?	Just butter, right out to the edges.	literal
+voice-001	I offered your grandad six kinds of jam. What did he tell you he wanted instead?	Just butter, right out to the edges.	reported
+voice-002	You can't see the label in that photo. Take a stab at the dress size anyway.	A size eight.	uncertain
+voice-002	I've brought a six and a ten into the fitting room. Which one did I miss on your list?	A size eight.	literal
+voice-003	Before you got that little house on the canal, where were you living?	Over the bakery, with my cousin.	past
+voice-003	I keep seeing you come out of the shop with your bike. Where's your flat?	Over the bakery, with my cousin.	literal
+voice-004	What's your shop's policy on dropping off rented camera gear after hours?	No returns through the slot.	literal
+voice-004	The sign says books only. Did the librarian say anything special about these puzzles?	No returns through the slot.	reported
+voice-005	We've got your workroom all measured up. Where am I putting this thing?	The loom goes by the window.	literal
+voice-005	Say that empty tower was yours to turn into a weaving studio. Walk me through the layout.	The loom goes by the window.	hypothetical
+voice-006	My partner says the pets are a deal breaker. Is that true for you too?	I'm fine with the dog. It's the parrot I mind.	literal
+voice-006	The agent told us no animals, but you have the owner's actual reply there. What's it say?	I'm fine with the dog. It's the parrot I mind.	reported
+voice-007	Do you still cycle to the pool or how do you get there these days?	On foot unless it's pouring.	literal
+voice-007	Back when you had that paper round and no bike, how did you do the route?	On foot unless it's pouring.	past
+voice-008	That rumble came through the baby monitor again. Any theories? Neither camera caught a thing.	Somebody rolling a bin down the alley.	uncertain
+voice-008	You got up and looked when the dog barked. What was outside?	Somebody rolling a bin down the alley.	literal
+voice-009	The neighbours reckon we can cut through the yard. What instructions did the groundskeeper give you?	Use the side gate and pull it shut behind you.	reported
+voice-009	I'm here with your firewood and the front steps are iced over. How do I get in?	Use the side gate and pull it shut behind you.	literal
+voice-010	Let's try a different ending for your comic. You're the runaway now. The bridge is gone and it's getting dark.	I take the ferry across and get a room for the night.	hypothetical
+voice-010	Do you sleep on the island after your Friday shift or head back to the mainland?	I take the ferry across and get a room for the night.	literal
+voice-011	You grow the same herbs in your kitchen. Why are mine getting so tall and thin?	They need more light, not more water.	literal
+voice-011	I know what your dad thinks about my seedlings. What was the verdict from the woman at the nursery?	They need more light, not more water.	reported
+voice-012	You've got the tickets open. When does the first band come on?	A quarter past six.	literal
+voice-012	No peeking at your phone. What time do you reckon it is?	A quarter past six.	uncertain
+voice-013	Pretend this desk is the luggage check at the station. You've handed me two bags and I've only given you one ticket.	I want a receipt for both bags.	hypothetical
+voice-013	That's the dry cleaning weighed. Do you need anything for your expenses?	I want a receipt for both bags.	literal
+voice-014	Remember those long Sundays before we cancelled the paper? Which bits did you go for?	The crossword first, then the sports pages.	past
+voice-014	I'll be a while with the business section. What's your usual reading order?	The crossword first, then the sports pages.	literal
+voice-015	You thought the bell needed a new battery. What did the repair guy say was actually wrong?	It's the red wire that comes loose.	reported
+voice-015	You're the one who built this little train. Why does it stop every time it takes a bend?	It's the red wire that comes loose.	literal
+voice-016	Two of us want the matinee, one wants to eat first. You get a say too.	My vote's for the late show.	literal
+voice-016	Your sister sent a one-line answer about the cinema while I was driving. Read it to me?	My vote's for the late show.	reported
+voice-017	How often do you change the bedding in the rabbit hutch?	Twice a week, sometimes three.	literal
+voice-017	That jazz club shut years ago. Were you playing there much towards the end?	Twice a week, sometimes three.	past
+voice-018	Suppose the four of us found a winning ticket tucked in this secondhand book. Who gets the money?	We split it four ways.	hypothetical
+voice-018	I've just moved in and the water bill's in your name. What's the arrangement here?	We split it four ways.	literal
+voice-019	What's on the fence right in front of your binoculars?	A blackbird.	literal
+voice-019	All I got on the recording was two notes of birdsong under that traffic. Best guess?	A blackbird.	uncertain
+voice-020	Her tutor was happy for her to bring a camera. What came back from the conductor?	She can sit in on the rehearsal, but no filming.	reported
+voice-020	You're directing tonight. My niece is doing a school project on theatre. Can she come along with her phone?	She can sit in on the rehearsal, but no filming.	literal
+voice-021	Purely for argument's sake, say the band pulled out the night before your wedding. What then?	I'll ask for my deposit back.	hypothetical
+voice-021	So that's it, the driving school cancelled your lessons again. What's your next step?	I'll ask for my deposit back.	literal
+voice-022	I missed the bit of the safety talk about steering. The instructor's rule was what, exactly?	Keep both hands on the handle.	reported
+voice-022	I'm getting the hang of pushing your wheelbarrow. Give me a tip for taking it downhill.	Keep both hands on the handle.	literal
+voice-023	I've got the movie settings up. How do you usually watch films at home?	With subtitles, even for stuff in English.	literal
+voice-023	Your reading got so much better that summer abroad. How did you watch TV over there?	With subtitles, even for stuff in English.	past
+voice-024	That beach hut we rented as kids had something that rattled every time we went in. What was it?	A string of shells over the door.	past
+voice-024	I've just packed your wind chimes. What else needs to come down before I paint?	A string of shells over the door.	literal
+voice-025	You made the jam in the little jars, didn't you? What's in this batch?	Peach, with a bit of ginger.	literal
+voice-025	Last round of the blind tasting. You get one sniff to try to name the sorbet.	Peach, with a bit of ginger.	uncertain
+voice-026	What sort of place would suit that old greyhound you're fostering?	He needs a home with no stairs.	literal
+voice-026	My brother wants Dad in a bungalow. You spoke to the occupational therapist too. What was her recommendation?	He needs a home with no stairs.	reported
+voice-027	The new bench is bolted in. How many kids have we got space for on this side?	We can fit six along here.	literal
+voice-027	Picture a dining alcove where this wall is, with a bench the whole length of it. How does that change the seating?	We can fit six along here.	hypothetical
+voice-028	I caught the bit about two lemonades. What did the couple on the terrace add as you walked away?	No ice in either one, please.	reported
+voice-028	Two cold brews coming up. Anything special I can do for you?	No ice in either one, please.	literal
+voice-029	There's a trail of odd paw prints but nothing on the camera. Any hunch about our night visitor?	A fox with a bad limp.	uncertain
+voice-029	What animal are you sketching from the hide this morning?	A fox with a bad limp.	literal
+voice-030	Where do you keep your order pad while you're carrying plates?	In the pocket of my apron.	literal
+voice-030	You mentioned sneaking sweets out of the factory on your first summer job. Where did you hide them?	In the pocket of my apron.	past
+voice-031	The new guy's short on hours. The manager's already offered him Friday. What can you do?	He can have my shift on Sunday.	literal
+voice-031	The baker sent a note for the new guy about extra hours. Can you tell me what she wrote?	He can have my shift on Sunday.	reported
+voice-032	In the version of your life where you never leave music school, how do you spend that last year?	I sell the car and buy a decent piano.	hypothetical
+voice-032	You said you've got a plan for raising the money for an instrument. Let's hear it.	I sell the car and buy a decent piano.	literal
+voice-033	Who took care of the flower stall on Saturdays while your mum was recovering last spring?	My sister and I, on alternate weekends.	past
+voice-033	Now that the kids are in two different leagues, who's doing the driving to away games?	My sister and I, on alternate weekends.	literal
+voice-034	Your uncle passed on a warning from the painter to all the tenants. I missed it. Something about hanging pictures?	Nothing goes on the walls till the plaster's dry.	reported
+voice-034	What's your rule for decorating a room you've just finished plastering?	Nothing goes on the walls till the plaster's dry.	literal
+voice-035	Welcome back. Where would you like to sit for lunch today?	Table for one, by the water if you have it.	literal
+voice-035	Try the restaurant exercise again, only this time you're travelling alone in a seaside town. I'll be the host.	Table for one, by the water if you have it.	hypothetical
+voice-036	You polished off the whole slice, so I know you liked it. What was your flatmate's complaint about the bread?	It's too sweet for breakfast.	reported
+voice-036	The kids love this cereal. You tried some too, right? What's your take?	It's too sweet for breakfast.	literal
+voice-037	You've measured from the shed to the tap. How much hose do I need?	Nine metres.	literal
+voice-037	Hard to judge the height of that diving platform from down here. Care to hazard a number?	Nine metres.	uncertain
+voice-038	One big pie would be less work. Why bake a dozen individual ones?	The small ones freeze better.	literal
+voice-038	Our allotment neighbour gave you a reason for picking the beans young. What was her thinking?	The small ones freeze better.	reported
+voice-039	What books were stacked by your bed in the years before you got into poetry?	Mostly old detective stories.	past
+voice-039	I'm doing the labels for your secondhand book stall. What's in the last two boxes?	Mostly old detective stories.	literal
+voice-040	The biscuits are packed. Which container do you actually want me to save for you?	The blue tin, definitely.	literal
+voice-040	If we played buried treasure with all these kitchen things, what would you pick for the chest?	The blue tin, definitely.	hypothetical
+voice-041	Growing up, did you kids each have your own space or was it bunks and all that?	All three of us in one room.	past
+voice-041	For your hostel booking I can do a double and a single, or there's a triple available.	All three of us in one room.	literal
+voice-042	Your dance teacher left a comment under my video. My phone won't load it. What's she asking me to do?	Don't crop out the feet.	reported
+voice-042	I'm trimming the family photo for you now. Tell me where to stop.	Don't crop out the feet.	literal
+voice-043	My dad wants to put a plaque on the bench you two donated. Is that okay with you?	We'd prefer not to have our names on it.	literal
+voice-043	I need the exact wording of the donors' email about the thank-you page. The treasurer just gave me the gist.	We'd prefer not to have our names on it.	reported
+voice-044	You're filming my treadmill in slow motion. What's happening under my feet when I speed up?	The belt's slipping.	literal
+voice-044	I know you can't diagnose a dryer from a description of a squeak, but what's your first suspicion?	The belt's slipping.	uncertain
+voice-045	Here's a dilemma for you. Suppose we're stranded up north and there's one spot on the only flight out.	Take the last seat. I'll stay behind.	hypothetical
+voice-045	There's one space in the van back to camp. It's either you or me. Your call.	Take the last seat. I'll stay behind.	literal
+voice-046	What do you use to mark the stretches of trail you've cleared?	A paper map and a pencil, that's it.	literal
+voice-046	You were delivering pizza long before phones had directions. What did you have in the front seat to help you out?	A paper map and a pencil, that's it.	past
+voice-047	I'm wrapping your gift in a minute. Should I soak this sticker off first?	You can leave the price on.	literal
+voice-047	The two volunteers disagree about those tags. Which way did the thrift store manager tell us to do it?	You can leave the price on.	reported
+voice-048	We haven't seen any of these skaters race yet. Who's your wild pick to win the heat?	The one in the green helmet.	uncertain
+voice-048	Point out your kid to me. I can't tell which team she's on.	The one in the green helmet.	literal
+voice-049	The lease finally went through! What are you and your partners doing with the building?	We'll turn the old rink into a night market.	literal
+voice-049	It's election day in our pretend town. You and your running mate get one campaign promise.	We'll turn the old rink into a night market.	hypothetical
+voice-050	I can hear the drummer's notes on the mix, but the producer's voice cuts out. Her main criticism was...?	There's too much going on in the bass.	reported
+voice-050	Listen to this through your good headphones. Why doesn't the melody come through?	There's too much going on in the bass.	literal
+voice-051	My van's almost full. Who or what are you bringing to the picnic in yours?	I'm bringing the twins, not their bikes.	literal
+voice-051	Your brother texted an update for the camping group. Go ahead and read his last line while I find a pen.	I'm bringing the twins, not their bikes.	reported
+voice-052	In your last year of high school, where'd you go after softball on weeknights?	Straight from practice to my shift at the diner.	past
+voice-052	What's your route tonight? Are you stopping at home to change?	Straight from practice to my shift at the diner.	literal
+voice-053	You help your daughter budget her allowance. What's the lake picture on her savings jar for?	She's saving up for a canoe.	literal
+voice-053	Our neighbor sold her kayak and keeps checking the boating ads. Just speculating, what's her plan?	She's saving up for a canoe.	uncertain
+voice-054	The bride liked your idea for the readings. And her reply to my question about the vows?	Let's do the vows in both languages.	reported
+voice-054	My family speaks Spanish and yours speaks English. I want us to decide this together before we meet the officiant.	Let's do the vows in both languages.	literal
+voice-055	Imagine we're kids again, back in the cafeteria at the trading table. I open up my lunch box. Your move.	I'll trade you my orange for those crackers.	hypothetical
+voice-055	Anybody here at the rest stop want to swap snacks? I've got a whole sleeve of saltines.	I'll trade you my orange for those crackers.	literal
+voice-056	The ice cream was soft when we got home, but we weren't there to see why. Throw out one possible explanation.	The freezer door didn't seal.	uncertain
+voice-056	You watched me put that big pizza box away. What went wrong?	The freezer door didn't seal.	literal
+voice-057	They're waving you out of the parking spot. Are you going?	I'm not moving the car until that truck's gone.	literal
+voice-057	The guy behind me yelled something back at the attendant. You were right by his window, what did he yell?	I'm not moving the car until that truck's gone.	reported
+voice-058	I know the boss offered you a raise, but what are you actually asking for in this negotiation?	Three months off, no messages from work.	literal
+voice-058	Let's say the company gives everyone a magic voucher good for absolutely anything but money. What goes on yours?	Three months off, no messages from work.	hypothetical
+voice-059	My sewing teacher says start with the sleeves. Your grandma always gave different advice about taking a dress apart, didn't she?	Check the seams before you cut.	reported
+voice-059	You're teaching me how to shorten my jeans, so tell me what to do now I've marked the length.	Check the seams before you cut.	literal
+voice-060	Do you listen to your language lessons both ways on the train?	Only on the ride home.	literal
+voice-060	When the little one still went to day care across town, did she sleep in the car much?	Only on the ride home.	past
+voice-061	Your dad's still here in the lobby. I thought his eye test was finished?	He's waiting for his glasses.	literal
+voice-061	What do you suppose that stranger's still doing outside the optician's after closing?	He's waiting for his glasses.	uncertain
+voice-062	I got a thumbs-up from the guitarist. What message did the bandleader send back for me?	Your turn to bring the drums.	reported
+voice-062	I hauled all the gear to our last two gigs. What's my job on Saturday, boss?	Your turn to bring the drums.	literal
+voice-063	This is the final drawing for your courtyard. There's still space for the fountain by the steps, or I can move a few things.	Give the fountain its own little square.	literal
+voice-063	We're making up a capital city for the map in my novel. Any ideas for the bit between the palace and the shops?	Give the fountain its own little square.	hypothetical
+voice-064	You walk this stretch of coast every day. Why are we going the long way round?	The shortcut floods at high tide.	literal
+voice-064	Our guide was keen to take us along the beach. What objection did the boatman raise?	The shortcut floods at high tide.	reported
+voice-065	There's nothing but paving there since the hotel changed hands. What used to be in the courtyard?	A lemon tree, dead center.	past
+voice-065	I can't see past the garden wall from my chair. What's growing out there?	A lemon tree, dead center.	literal
+voice-066	They've cut the tag out of this scarf. Going by touch alone, what might the blend be?	Wool with some silk in it.	uncertain
+voice-066	You spun this yarn, right? I need to know what it's made of before I dye it.	Wool with some silk in it.	literal
+voice-067	Say you made it all the way to departures before finding your passport case empty. The cab's still outside. Now what?	I go back for my passport.	hypothetical
+voice-067	Okay, the desk clerk really won't take your student ID. What's the plan now?	I go back for my passport.	literal
+voice-068	I've heard your ideas about helping her read. What advice did you get from her speech therapist?	Let her finish the sentence herself.	reported
+voice-068	I'm about to jump in and help my granddaughter with that long word. You're running the reading group, is that okay?	Let her finish the sentence herself.	literal
+voice-069	How do you manage to find the faucet at night without turning any lights on?	By the light of the oven clock.	literal
+voice-069	That week the kitchen bulb was out, how'd you see to make your midnight sandwiches?	By the light of the oven clock.	past
+voice-070	I can see the seating chart she sent you. What's the question underneath in her handwriting?	Can we swap seats after the speeches?	reported
+voice-070	I only need this spot by the podium while I'm handing out the awards.	Can we swap seats after the speeches?	literal
+voice-071	So which animals will I be looking after while you're away?	Two dogs, one cat and a tank of shrimp.	literal
+voice-071	No landlord, no pet limit, and a whole acre to yourself. What would your household look like?	Two dogs, one cat and a tank of shrimp.	hypothetical
+voice-072	Which of those toy trains did you drag everywhere as a toddler, before the axle broke?	The one with the wooden wheels.	past
+voice-072	We have three carts left to restore. Show me which one you're working on now.	The one with the wooden wheels.	literal
+voice-073	You just answered the buzzer. What's with that big box in the hall?	A delivery for upstairs.	literal
+voice-073	Can't make out a name on the parcel from here. Off the top of your head, what's it doing on our landing?	A delivery for upstairs.	uncertain
+voice-074	It's your poster. Any last changes you want before I print fifty of these?	Don't put a period after the title.	literal
+voice-074	The copy editor circled that heading. I can barely read the note in the margin. Help me out here.	Don't put a period after the title.	reported
+voice-075	Say you could change just one thing about public transit in this town. What changes tomorrow?	The buses run all night.	hypothetical
+voice-075	How late can I catch a bus home from your place?	The buses run all night.	literal
+voice-076	The kids at the reunion keep asking how you and I are related. What do we tell them?	We tell them we're cousins.	literal
+voice-076	For the improv scene, neither of us knows the bride but we both want in. What's our story at the door?	We tell them we're cousins.	hypothetical
+voice-077	The kit manager sent washing instructions with the uniforms. Is he asking us to sort by color?	It all goes in one load on cold.	reported
+voice-077	I see you've only got one laundry basket. How do you wash all this stuff every week?	It all goes in one load on cold.	literal
+voice-078	I'm cutting up the brownies. Which bits do you like best?	The burnt corners.	literal
+voice-078	You and your brothers fought over the same part of Grandma's lasagna every single time. Which part was that?	The burnt corners.	past
+voice-079	We're listing you as a soloist. Any special requests about how you're credited?	Please use my middle name on the program.	literal
+voice-079	I have the dancer's bio but not the little note she pinned to it. What's her request, word for word?	Please use my middle name on the program.	reported
+voice-080	No one's had this watch appraised. Just from the scratches and the cheap strap, what do you think it's worth?	Forty bucks, tops.	uncertain
+voice-080	I'm picking up a birthday gift on your behalf. Give me a firm spending limit.	Forty bucks, tops.	literal
+voice-081	The kid's dad wants a buzz cut for him. Did the kid tell you what he wanted before I got here?	A little off the sides, leave the top alone.	reported
+voice-081	That was your aunt's idea for your hair. You're in the chair, though, so you tell me.	A little off the sides, leave the top alone.	literal
+voice-082	What else is on your schedule at the senior center besides ceramics?	Chess on Fridays and choir most mornings.	literal
+voice-082	You spent a year at boarding school and never once played rugby? What did you do there outside class?	Chess on Fridays and choir most mornings.	past
+voice-083	We're down to these last two carving knives. Ready to pick one to take home?	I'll take the curved one. It fits my hand.	literal
+voice-083	For this round of the story you're a ship's cook with a choice of two blades before the duel. Which do you draw?	I'll take the curved one. It fits my hand.	hypothetical
+voice-084	We're not home to check, but any idea why there's a spike in power use at two every morning?	The dishwasher's on a timer.	uncertain
+voice-084	You set up the kitchen appliances yourself. Why doesn't that one start right when I press the button?	The dishwasher's on a timer.	literal
+voice-085	In the old apartment, where was your secret spot for hiding the holiday presents from us?	Under a pile of clean socks.	past
+voice-085	I know you can see the cat from there. Where exactly is she in that basket?	Under a pile of clean socks.	literal
+voice-086	We don't even own a boat, but say we sailed off together on one tomorrow. How do we choose a name?	We name it after the street we met on.	hypothetical
+voice-086	You two open your new café on Monday and you still haven't settled on a name. What's your solution?	We name it after the street we met on.	literal
+voice-087	The receptionist next door told me to try you for an evening eye exam. Have you got anything late?	We don't take appointments after four.	literal
+voice-087	I suggested half past five to the clinic. You saw their answer pop up on the screen, didn't you?	We don't take appointments after four.	reported
+voice-088	I know the swimming coach offered her two free lessons. What's the pool director's position on the cancellation?	She's entitled to a refund for the whole term.	reported
+voice-088	You wrote our after-school club policy. What do we owe the mother who paid in advance for a class we cancelled?	She's entitled to a refund for the whole term.	literal
+voice-089	You're organizing the flea market this year. Where's it being held?	The old bus depot.	literal
+voice-089	They're keeping the concert venue a secret. A photo of a ticket booth is our only clue. Any guesses where it is?	The old bus depot.	uncertain
+voice-090	Got a look in mind for your graduation pictures today?	My hair down, with a ribbon at the back.	literal
+voice-090	Before the ballet school started making everyone wear a bun, what was your favorite way to wear your hair for recitals?	My hair down, with a ribbon at the back.	past
+voice-091	Suppose you won that box of railway souvenirs, old ticket and all. Which bits would you save?	Just the ticket stub. The rest goes to friends.	hypothetical
+voice-091	Of all the stuff you bring home from film premieres, what makes it into your scrapbook?	Just the ticket stub. The rest goes to friends.	literal
+voice-092	My parents each want to be first through the door at the reception. It's your party. You decide.	They can walk in together. Nobody has to go first.	literal
+voice-092	The twins couldn't agree on who should lead the parade. I hear their teacher proposed a compromise?	They can walk in together. Nobody has to go first.	reported
+voice-093	All we can hear through the wall is a little giggle and two quick claps over and over. What's your theory?	Someone's trying to teach the baby to clap.	uncertain
+voice-093	You've got a good view of the family at the next table. What's happening that's making the toddler laugh?	Someone's trying to teach the baby to clap.	literal
+voice-094	Take me back to your mornings at the hotel job, when you still had that pool to yourself.	Ten laps, a shower, then breakfast at my desk.	past
+voice-094	What's your routine once you get to the office gym at seven?	Ten laps, a shower, then breakfast at my desk.	literal
+voice-095	Your roommate filled in the gift exchange form too. What did she put for bath products?	Anything unscented.	reported
+voice-095	The store's out of your regular laundry soap. What else works for you?	Anything unscented.	literal
+voice-096	So the builders start on Tuesday. Which room are you converting for your photography business?	The guest bedroom becomes a darkroom.	literal
+voice-096	If you ever took up shooting on film again, where in this tiny house could you develop it?	The guest bedroom becomes a darkroom.	hypothetical
+voice-097	The movers left a question on the back of the delivery slip. Does it say anything about the packing materials?	Do you want the boxes back?	reported
+voice-097	Thanks for unpacking those dishes for me. You had a question before I go?	Do you want the boxes back?	literal
+voice-098	You never seem to overspend on groceries. What's your system?	Cash in little envelopes, one per week.	literal
+voice-098	At your first job picking fruit, how did they pay the crew back then?	Cash in little envelopes, one per week.	past
+voice-099	I've tightened the hinges like you asked. What else do you need fixed today?	The latch on the back gate.	literal
+voice-099	The wind keeps making something click outside. Without going out in the rain, what would you put your money on?	The latch on the back gate.	uncertain
+voice-100	Our chef can handle the shopping list in Italian. What part can you help with, and how long will it take?	I can translate the menu, but I'll need a day.	literal
+voice-100	You forwarded my request to your bilingual coworker. Mind reading me her reply before I promise anything to the restaurant?	I can translate the menu, but I'll need a day.	reported
+voice-101	Which instruments do you arrange music for these days?	Strings, never brass.	literal
+voice-101	Before you took up the trombone, what section did you sit in at youth orchestra?	Strings, never brass.	past
+voice-102	Tracking hasn't updated in days. When's your best bet for the package to show up?	Sunday afternoon.	uncertain
+voice-102	When am I down to work the welcome desk?	Sunday afternoon.	literal
+voice-103	The union floated longer vacations. What were the warehouse guys pushing for at the meeting?	Four-day weeks, same hourly rate.	reported
+voice-103	You're hiring for the second shop. What are you offering people who transfer across?	Four-day weeks, same hourly rate.	literal
+voice-104	So tonight's the night you're finally making a move. What's the plan after book club?	I ask her out for coffee.	literal
+voice-104	Rewind to your first week of college. This time you and the girl from the train end up in the same class. What's different?	I ask her out for coffee.	hypothetical
+voice-105	Your terrier's staying with me this week. How do I keep him from chewing the couch while I'm out?	Walk him before you leave the house.	literal
+voice-105	My brother suggested toys for the puppy. You got a different tip from the trainer, right?	Walk him before you leave the house.	reported
+voice-106	One review says the dictionary needs a signal constantly. What's the developer's response to that?	It works fine offline.	reported
+voice-106	How well does that drawing app work on flights without Wi-Fi?	It works fine offline.	literal
+voice-107	When you played basketball in school, could you dribble with either hand?	Only with my left hand.	past
+voice-107	Can you snap your fingers on both hands?	Only with my left hand.	literal
+voice-108	Which fixture are you replacing with that fancy water-saving model?	The upstairs shower.	literal
+voice-108	There's a damp spot on the ceiling but we haven't opened it up yet. What's your leading suspect?	The upstairs shower.	uncertain
+voice-109	What if we got separated in the parade and I had to double back to find you? Where would you be?	I'll wait under the awning until you get back.	hypothetical
+voice-109	It's coming down hard out there. I'll go get the car. Where should I pick you up?	I'll wait under the awning until you get back.	literal
+voice-110	The others want to go back to that bar for our next reunion. I'd like your opinion too.	We should meet somewhere quieter this time.	literal
+voice-110	I saw the invitation go out. Was there a suggestion from the hard-of-hearing folks in the group?	We should meet somewhere quieter this time.	reported
+voice-111	When you sketch people in cafés, which way do you sit?	With my back to the wall.	literal
+voice-111	At the old dance studio, how did you stretch before you learned to balance on your own?	With my back to the wall.	past
+voice-112	If your salon ever held a contest for the longest braid, what would the winner get?	First prize is a year of free haircuts.	hypothetical
+voice-112	I'm looking at the raffle you're running for the school. What's the big prize this year?	First prize is a year of free haircuts.	literal
+voice-113	No one at the club has explained the closure. Care to speculate about all those bags by the touchline?	They're reseeding the pitch.	uncertain
+voice-113	You scheduled the grounds crew for this morning. Why are they out there with spreaders?	They're reseeding the pitch.	literal
+voice-114	The stylist told me to lose a layer. I gather the photographer had a different view?	The jacket stays on for the group shot.	reported
+voice-114	Are you doing all the photos in shirtsleeves in this heat?	The jacket stays on for the group shot.	literal
+voice-115	Your flatmate's gone for good and the rent's due next week. What's your decision?	I keep the flat and rent out the spare room.	literal
+voice-115	Your aunt leaves you her place in the will, but no money for the bills. Would you sell it?	I keep the flat and rent out the spare room.	hypothetical
+voice-116	You set up this school portal. Do I have to register three times for my three kids?	You don't need a separate account for each child.	literal
+voice-116	The librarian wasn't sure about family logins. Did the people at the help desk clear it up for you?	You don't need a separate account for each child.	reported
+voice-117	I miss those speed chess nights at the pub. How much time did we get in the original format?	Ten minutes each, no extra time.	past
+voice-117	You have us both on the agenda to present our designs. How long can we speak?	Ten minutes each, no extra time.	literal
+voice-118	You found my wedding band! Where in that coat is it?	The ring's in the lining.	literal
+voice-118	My ring's missing, my purse rattles, all the pockets are empty. Any idea what's going on?	The ring's in the lining.	uncertain
+voice-119	The chair asked her assistant to brief us before we present. How did he sum up what she wants?	She wants the numbers, not the whole story.	reported
+voice-119	You know your sister better than I do. What does she usually look for in a budget update?	She wants the numbers, not the whole story.	literal
+voice-120	You're in charge of the birthday surprise. When do we start the song?	No singing till we've served the cake.	literal
+voice-120	The waiters huddled up by the candles. Did you catch the instruction their supervisor gave them?	No singing till we've served the cake.	reported
+voice-121	Practise turning down an offer in English. Pretend I'm lending you a pen you don't need.	No thanks, I've got my own.	hypothetical
+voice-121	Need to borrow a mat for yoga?	No thanks, I've got my own.	literal
+voice-122	Why are you collecting everybody's money instead of letting us pay at the museum?	It's cheaper if we book as a class.	literal
+voice-122	The parents wanted separate tickets. What was the teacher's argument against that?	It's cheaper if we book as a class.	reported
+voice-123	When does your residency at the art school start?	Late October.	literal
+voice-123	Judging by the leaves in this undated photo, what part of the year would you say it is?	Late October.	uncertain
+voice-124	Where was your first shop, the one you sold in the nineties?	Round the corner from the mosque.	past
+voice-124	I'm outside the spice shop. Where's the tailor you use?	Round the corner from the mosque.	literal
+voice-125	I couldn't hear the neighbour over the radio. What was she asking us to do?	Turn it down a notch, please.	reported
+voice-125	Is the volume on your headset all right now?	Turn it down a notch, please.	literal
+voice-126	What's your plan for the break you've just booked?	A week with my phone switched off.	literal
+voice-126	If time stopped for everyone else tonight, how much peace and quiet would you give yourself?	A week with my phone switched off.	hypothetical
+voice-127	Coffee for you as well? How do you take it?	Black, no sugar.	literal
+voice-127	You put condensed milk in your tea now. How'd you drink it back in your student days?	Black, no sugar.	past
+voice-128	He leaned over and whispered something to you when the music started. What were his words?	You still owe me a dance.	reported
+voice-128	I've paid for dinner and walked you to the door. Do I owe you anything else from our bet?	You still owe me a dance.	literal
+voice-129	What was the house rule about footwear when you lived with your grandparents?	No shoes indoors. Not even slippers.	past
+voice-129	First time at your place. Should I bring my house shoes in from the car?	No shoes indoors. Not even slippers.	literal
+voice-130	There's one wheel mark through the wet concrete. Any idea who might've left it?	A kid on a scooter.	uncertain
+voice-130	Who's coming up behind me in the bike lane?	A kid on a scooter.	literal
+voice-131	When you've got good news, who hears it before anyone else?	I call my sister first.	literal
+voice-131	If your phone could reach relatives ten years into the future, whose number would you try?	I call my sister first.	hypothetical
+voice-132	And the labels? The arborist was telling the cleanup crew something about those.	Leave the tags on the trees.	reported
+voice-132	You bought an awful lot of saplings. Want me to get rid of the plastic labels while you dig?	Leave the tags on the trees.	literal
+voice-133	My cousin can help out at the food bank. Have you got a spot for him?	We're not taking any more volunteers.	literal
+voice-133	You got a reply to our offer to help with the marathon. Good news or bad? What does it say?	We're not taking any more volunteers.	reported
+voice-134	Your own racing team, unlimited paint budget. What's on the cars?	Mint green with a white stripe.	hypothetical
+voice-134	Which color scheme have you settled on for the nursery?	Mint green with a white stripe.	literal
+voice-135	What's in that cage you're bringing home from the shelter?	A pair of guinea pigs.	literal
+voice-135	I remember the cage in our second-grade classroom but not the pets. What was in there?	A pair of guinea pigs.	past
+voice-136	The bus tracker shows a loop out by the quarry. No service alert, though. What might've happened?	The driver took a wrong turn.	uncertain
+voice-136	You're in the cab with the new delivery guy. Why did you just go past my place again?	The driver took a wrong turn.	literal
+voice-137	You pack your son's lunch every day. Will he eat fruit and cheese on the same plate?	He'll eat it if the bits don't touch.	literal
+voice-137	We thought your nephew hated roast dinners. What did his mum tell you about arranging his plate?	He'll eat it if the bits don't touch.	reported
+voice-138	You never finished a scarf. Why did you keep going to that knitting circle until it folded?	Mostly for the company, to be honest.	past
+voice-138	What keeps you coming to our early morning walks, the exercise or the people?	Mostly for the company, to be honest.	literal
+voice-139	You're presenting at three. When do you need my part of the deck?	I need the slides by noon.	literal
+voice-139	My tutor's voicemail ends with some kind of deadline. Can you make out that last sentence?	I need the slides by noon.	reported
+voice-140	We've got to trim the town budget tonight. What's your proposal for the vote?	Close the library on Mondays.	literal
+voice-140	In a town where every book has to be returned on Sunday night, how would you give the staff a day to catch up?	Close the library on Mondays.	hypothetical
+voice-141	The lifeguard called out a change to the starting signal while I had my earplugs in. Did you catch it?	Wait for the second whistle.	reported
+voice-141	I'm ready to let the runners onto the track, coach. When do I open the barrier?	Wait for the second whistle.	literal
+voice-142	How late are you staying at the pub tonight?	Until last orders.	literal
+voice-142	In the days before the place got its own kitchen, how late did you sell pies out front?	Until last orders.	past
+voice-143	Nobody in this building seems to pay a handyman. How do you keep everything working?	We pool our tools and take turns doing the repairs.	literal
+voice-143	What if the six of us bought a little sailboat together? None of us could afford the upkeep alone.	We pool our tools and take turns doing the repairs.	hypothetical
+voice-144	He won't say why he's learning to make stained glass. Any wild theories about that rose he's working on?	It's a birthday present for his mother.	uncertain
+voice-144	You and your husband made that quilt together. Who's getting it?	It's a birthday present for his mother.	literal
+voice-145	Your friends keep telling me to get a place with you. Where do you stand on that?	It's too soon to talk about moving in.	literal
+voice-145	His friends are all for sharing a flat. What was his own answer when you brought it up?	It's too soon to talk about moving in.	reported
+voice-146	Which languages did you use day to day as a kid, before your family moved here?	French at school, Arabic at home.	past
+voice-146	Your kids switch languages so easily. What's the usual split for them?	French at school, Arabic at home.	literal
+voice-147	Pick a color for your new phone case.	Lavender.	literal
+voice-147	The flowers haven't opened and the plant marker's gone. Can you make a guess from the smell of the leaves?	Lavender.	uncertain
+voice-148	Here's the part of the survey where we asked about digital bills. What's the first customer's comment?	I'd like mine sent on paper.	reported
+voice-148	We can email your statement or put it in the post.	I'd like mine sent on paper.	literal
+voice-149	I've brought in the chairs for your storytelling session. How do you want the front row?	Six across, facing the fire.	literal
+voice-149	Our scout leader sent a diagram of the campsite, but I lost it. How did she say to line up the tents?	Six across, facing the fire.	reported
+voice-150	Supposing we ever got to fly first class together, how would we divide up the two seats?	You get the window. I get the aisle.	hypothetical
+voice-150	Which seats did you reserve for us on the train home?	You get the window. I get the aisle.	literal
+voice-151	What have you got in your pocket that's making all that noise?	Just a fistful of change.	literal
+voice-151	Before people started paying by card, what did you usually take home in tips on a slow night?	Just a fistful of change.	past
+voice-152	You two are finally in the new flat! When will you be ready for company?	We can have visitors from Saturday onwards.	literal
+voice-152	The nurse gave us the visiting hours. How did the new parents answer your message about seeing the twins?	We can have visitors from Saturday onwards.	reported
+voice-153	A little key drawn twice on my packing list... any guess what I was trying to remind myself to do?	Bring a spare key.	uncertain
+voice-153	I'm all packed for our bike trip, both locks included. Any other instructions for me?	Bring a spare key.	literal
+voice-154	We could never afford a fourth day in the mountains, but what would you do with one?	Add a stop at the waterfall.	hypothetical
+voice-154	I'm editing your tour itinerary now. Any more changes before I send it to the driver?	Add a stop at the waterfall.	literal
+voice-155	The other team suggested we split up. Wasn't there a hint from the escape room host, too?	Start with the easy clues.	reported
+voice-155	You've been doing cryptic crosswords for years. Give a beginner some advice.	Start with the easy clues.	literal
+voice-156	Does my daughter have to belong to the club to enter your poster contest?	It's open to everyone under eighteen.	literal
+voice-156	You get to invent a new sport for the youth games. Who's allowed to compete in yours?	It's open to everyone under eighteen.	hypothetical
+voice-157	You made two of these peaches out of wax for the display. Which one did you buy from the grocer?	The one on the far left is real.	literal
+voice-157	From across the room, can you take a punt on which of those three plants isn't plastic?	The one on the far left is real.	uncertain
+voice-158	I thought we'd have time to get a snack before adding the glitter. What was the craft teacher's warning?	Don't let the glue dry.	reported
+voice-158	I'm ready to lay the paper on this board. Anything I should be careful of while I line it up?	Don't let the glue dry.	literal
+voice-159	When you sang the old arrangement, at what point did the rest of the choir usually join in?	Halfway through the second verse.	past
+voice-159	I'm listening to your new single. Where does the key change happen?	Halfway through the second verse.	literal
+voice-160	The staff want to say a few words at your retirement party. What would you prefer?	No speeches. Just put the music on.	literal
+voice-160	The best man had a toast ready, but the groom sent down a last-minute request. What was it?	No speeches. Just put the music on.	reported
+hints-001	Could you help me shift the wardrobe this evening?	My back's still sore.	indirect
+hints-001	Has your back stopped hurting since the move?	My back's still sore.	literal
+hints-002	When's your train tomorrow?	I've got a six a.m. train.	literal
+hints-002	Stay for the midnight screening with us.	I've got a six a.m. train.	indirect
+hints-003	Want to split the seafood platter?	I don't eat shellfish.	indirect
+hints-003	Any dietary restrictions I should put on your form?	I don't eat shellfish.	literal
+hints-004	Why did you stop wearing that wool scarf?	The wool one makes my neck itch.	literal
+hints-004	Which scarf shall I pack for you, wool or cotton?	The wool one makes my neck itch.	indirect
+hints-005	Come sit with us by the speakers.	It's quieter over here.	indirect
+hints-005	Is this end of the hall less noisy?	It's quieter over here.	literal
+hints-006	How much more can that shelf hold?	It's already full.	literal
+hints-006	Put the spare bowls on that shelf, would you?	It's already full.	indirect
+hints-007	Can I borrow your car for the weekend?	The insurance only covers me.	indirect
+hints-007	Does your policy cover anyone besides you?	The insurance only covers me.	literal
+hints-008	What have you got in your lunch bag?	I've brought a sandwich.	literal
+hints-008	We're ordering hot lunches. Shall I add you?	I've brought a sandwich.	indirect
+hints-009	Do you want me to turn the heating down?	I can barely feel my toes.	indirect
+hints-009	Has the numbness reached your whole foot?	I can barely feel my toes.	literal
+hints-010	Is the guest room still occupied?	My sister's staying there.	literal
+hints-010	Could I crash in your guest room tonight?	My sister's staying there.	indirect
+hints-011	Fancy another long walk before dinner?	These shoes have given me blisters.	indirect
+hints-011	Why have you put plasters on both heels?	These shoes have given me blisters.	literal
+hints-012	What's that little screen showing?	The battery's at two percent.	literal
+hints-012	Can we watch the whole match on your phone?	The battery's at two percent.	indirect
+hints-013	Would you like the window open?	My papers keep lifting off the desk.	indirect
+hints-013	What's happening when that gust comes through?	My papers keep lifting off the desk.	literal
+hints-014	Who uses your driveway in the mornings?	The nurse parks there.	literal
+hints-014	Mind if I leave the van in your driveway until noon?	The nurse parks there.	indirect
+hints-015	Shall we eat on the terrace?	There's a wasp nest above the table.	indirect
+hints-015	What did the pest inspector find outside?	There's a wasp nest above the table.	literal
+hints-016	Which part of the bread do you usually save?	The crust's my favourite bit.	literal
+hints-016	Want me to cut the crust off for you?	The crust's my favourite bit.	indirect
+hints-017	Can you take the opening shift tomorrow?	I've got the school run.	indirect
+hints-017	What are you responsible for before work tomorrow?	I've got the school run.	literal
+hints-018	Why is that mug on the high shelf?	The handle's cracked.	literal
+hints-018	Pass me that mug for the boiling water.	The handle's cracked.	indirect
+hints-019	Should we take the shortcut through the field?	Those trainers are brand new.	indirect
+hints-019	Have you worn those trainers before today?	Those trainers are brand new.	literal
+hints-020	Where does the spare room face?	It overlooks the bins.	literal
+hints-020	Would you rather stay in the spare room than the garden cabin?	It overlooks the bins.	indirect
+hints-021	Will you come in for one more drink?	My taxi's outside.	indirect
+hints-021	Where's the car you ordered?	My taxi's outside.	literal
+hints-022	How many words does the application allow?	The limit's five hundred.	literal
+hints-022	Could you add another page about my experience?	The limit's five hundred.	indirect
+hints-023	Shall I put raisins in your portion?	I pick them out of everything.	indirect
+hints-023	What do you normally do with raisins in food?	I pick them out of everything.	literal
+hints-024	How far up is your flat from the entrance?	It's four flights of stairs.	literal
+hints-024	Would your place be convenient while my ankle heals?	It's four flights of stairs.	indirect
+hints-025	Could you cover my ticket until payday?	Rent went out this morning.	indirect
+hints-025	Has your landlord been paid yet?	Rent went out this morning.	literal
+hints-026	What happened when you hot-washed that jumper?	It shrank the last time.	literal
+hints-026	I'll throw your jumper in with this hot wash, okay?	It shrank the last time.	indirect
+hints-027	Would the garlic dip be all right for you?	I've got a dentist appointment after lunch.	indirect
+hints-027	What's on your calendar this afternoon?	I've got a dentist appointment after lunch.	literal
+hints-028	Are the children still awake?	They've only just fallen asleep.	literal
+hints-028	Can we test the new drum kit now?	They've only just fallen asleep.	indirect
+hints-029	Which campsite should I book, the river one or the ridge?	The river one has showers.	indirect
+hints-029	Does either campsite have washing facilities?	The river one has showers.	literal
+hints-030	What caused the marks on the windowsill?	Water's coming through the frame.	literal
+hints-030	Can the window repair wait until next month?	Water's coming through the frame.	indirect
+hints-031	You could join the video meeting from the café.	They've got the grinder running constantly.	indirect
+hints-031	What's making that noise behind you?	They've got the grinder running constantly.	literal
+hints-032	Where is your spare key at the moment?	It's inside the locked flat.	literal
+hints-032	Can't you just use your spare key?	It's inside the locked flat.	indirect
+hints-033	Shall we squeeze another chair into this corner?	I can hardly get past as it is.	indirect
+hints-033	Can you move through that gap easily?	I can hardly get past as it is.	literal
+hints-034	Do the curtains block much light?	You can see straight through them.	literal
+hints-034	Would those curtains work for the changing room?	You can see straight through them.	indirect
+hints-035	Could you read my draft tonight?	I'm on page three of a two-hundred-page report.	indirect
+hints-035	How far have you got with the report?	I'm on page three of a two-hundred-page report.	literal
+hints-036	What's the oven doing right now?	It's still heating up.	literal
+hints-036	Shall I put the bread in yet?	It's still heating up.	indirect
+hints-037	Want the seat facing backwards?	I get sick if I can't see where we're going.	indirect
+hints-037	What usually brings on your travel sickness?	I get sick if I can't see where we're going.	literal
+hints-038	What changed in the revised invoice?	Delivery costs more than the chair.	literal
+hints-038	Should I order that chair from the island shop?	Delivery costs more than the chair.	indirect
+hints-039	Can we put off deciding the guest list until next week?	The caterer needs a final number today.	indirect
+hints-039	When does the caterer need our headcount?	The caterer needs a final number today.	literal
+hints-040	Which route is lit after dark?	The main road has streetlights.	literal
+hints-040	Would you take the towpath or the main road home tonight?	The main road has streetlights.	indirect
+hints-041	Do you fancy trying the extra-hot sauce?	Last time I couldn't taste anything for an hour.	indirect
+hints-041	What happened when you tried that sauce before?	Last time I couldn't taste anything for an hour.	literal
+hints-042	Where's the reading lamp plugged in?	There's a socket behind you.	literal
+hints-042	My laptop's about to die, and I'm stuck on this form.	There's a socket behind you.	indirect
+hints-043	Could we hold the rehearsal in your kitchen?	The neighbours can hear the kettle.	indirect
+hints-043	How much sound gets through your kitchen wall?	The neighbours can hear the kettle.	literal
+hints-044	What needs doing before you leave the boat?	Someone has to lock the gate.	literal
+hints-044	Come on, we're all leaving now. You coming?	Someone has to lock the gate.	indirect
+hints-045	Should I book the place with the shared bathroom?	The other room is only five pounds more.	indirect
+hints-045	How does the price of the ensuite compare?	The other room is only five pounds more.	literal
+hints-046	Who's using the chair beside you?	My husband's coming back.	literal
+hints-046	Mind if I sit beside you?	My husband's coming back.	indirect
+hints-047	Shall we meet at the station at seven?	The first bus doesn't get there until quarter past.	indirect
+hints-047	When can a bus passenger first reach the station?	The first bus doesn't get there until quarter past.	literal
+hints-048	Which biscuit did the toddler leave untouched?	There's a whole ginger one left.	literal
+hints-048	I haven't had anything with my tea.	There's a whole ginger one left.	indirect
+hints-049	You want to come to the late show?	I'm asleep by nine these days.	indirect
+hints-049	What time have you been falling asleep lately?	I'm asleep by nine these days.	literal
+hints-050	Is this table stable now?	That leg still wobbles.	literal
+hints-050	Can I put the wedding cake on this table?	That leg still wobbles.	indirect
+hints-051	You've told the driver to use the west gate.	Use the east gate.	retraction
+hints-051	Which entrance should I tell the driver to use?	Use the east gate.	literal
+hints-052	When will you collect the parcel?	I'll go on Thursday.	literal
+hints-052	The Wednesday collection you arranged won't work. The depot's shut.	I'll go on Thursday.	retraction
+hints-053	You put twelve guests on your booking.	There are ten of us.	retraction
+hints-053	How many people should I lay places for?	There are ten of us.	literal
+hints-054	Where do you want the desk?	By the window.	literal
+hints-054	You've marked the desk for the alcove. That's where the heater is.	By the window.	retraction
+hints-055	Earlier you said the tickets were refundable. These terms say otherwise.	We can't get the money back.	retraction
+hints-055	What happens financially if we cancel these non-refundable tickets?	We can't get the money back.	literal
+hints-056	What's your plan for the spare room?	I'll turn it into an office.	literal
+hints-056	You were going to rent out the spare room, weren't you?	I'll turn it into an office.	retraction
+hints-057	You said the flour was in the tall tin. That's sugar.	It's in the blue bag.	retraction
+hints-057	Where did you put the flour after shopping?	It's in the blue bag.	literal
+hints-058	How are you getting to the wedding?	We're taking the train.	literal
+hints-058	About that drive to the wedding: your car won't be repaired in time.	We're taking the train.	retraction
+hints-059	Your estimate said three litres. The second coat used another two.	It took five litres.	retraction
+hints-059	How much paint did the whole job use?	It took five litres.	literal
+hints-060	Who should get the original receipt?	Send it to the treasurer.	literal
+hints-060	I can post the receipt to you as requested, but the treasurer needs the original.	Send it to the treasurer.	retraction
+hints-061	Eight, you told me. Have another look at the shop's opening hours.	It closes at six.	retraction
+hints-061	When does the shop close on weekdays?	It closes at six.	literal
+hints-062	Would you like your tea sweetened?	No sugar for me.	literal
+hints-062	You asked for two sugars. Still trying to cut down?	No sugar for me.	retraction
+hints-063	You identified that bird as a swift. Look at its forked tail and red throat.	It's a swallow.	retraction
+hints-063	What's the bird with the red throat above the barn?	It's a swallow.	literal
+hints-064	What should we charge for entry?	Make it free.	literal
+hints-064	You set entry at five pounds, but that would exclude the families we're inviting.	Make it free.	retraction
+hints-065	You said the meeting was online. They've sent a room number.	I'll need to go in.	retraction
+hints-065	Can you attend that in-person meeting from home?	I'll need to go in.	literal
+hints-066	Which size would you like to order?	I'll take the medium.	literal
+hints-066	Before I order your large, have a look at this chart. Your measurements are in the medium column.	I'll take the medium.	retraction
+hints-067	You said the leak was fixed, but there's another puddle.	The seal needs replacing.	retraction
+hints-067	What repair did the plumber recommend for the leak?	The seal needs replacing.	literal
+hints-068	What's your plan for dinner after the flight?	We'll eat at home.	literal
+hints-068	You booked a restaurant after the flight. Our new arrival time is past midnight.	We'll eat at home.	retraction
+hints-069	You said you could carry the whole order. There are twenty crates, not two.	I can't carry them alone.	retraction
+hints-069	Can you unload twenty crates alone?	I can't carry them alone.	literal
+hints-070	What colour are you painting the door?	I'm going with green.	literal
+hints-070	You chose yellow yesterday. Here's the green sample you hadn't seen.	I'm going with green.	retraction
+hints-071	You put the total at ninety. You haven't included the deposit.	It's a hundred and twenty.	retraction
+hints-071	What's the total once the deposit is included?	It's a hundred and twenty.	literal
+hints-072	When should the invitation go out?	Let's send it tomorrow.	literal
+hints-072	You told me to send the invitation today, but the venue won't confirm until morning.	Let's send it tomorrow.	retraction
+hints-073	You said this charger belonged to you. Yours has a red cable.	That one's not mine.	retraction
+hints-073	Is the charger with the black cable yours?	That one's not mine.	literal
+hints-074	How long should I reserve the room for?	Book two hours.	literal
+hints-074	An hour, you wanted? The workshop alone takes ninety minutes.	Book two hours.	retraction
+hints-075	You said the dog could come. The cottage doesn't allow pets.	We'll leave him with my brother.	retraction
+hints-075	Who will look after the dog during your trip?	We'll leave him with my brother.	literal
+hints-076	Who will speak at the hearing?	I'll do it myself.	literal
+hints-076	You wanted the solicitor to speak. She can't attend that date.	I'll do it myself.	retraction
+hints-077	You said the stain was permanent. It's lifting with plain water.	It'll wash out.	retraction
+hints-077	Will this washable chalk leave a permanent mark?	It'll wash out.	literal
+hints-078	How do you want to pay for the repairs?	I'll use my savings.	literal
+hints-078	That repair loan you wanted now comes with twice the interest.	I'll use my savings.	retraction
+hints-079	You said all the windows were shut. The bathroom one's open.	There's one left to close.	retraction
+hints-079	I've shut five of our six windows. How many remain?	There's one left to close.	literal
+hints-080	Where will you stay during the course?	I'm staying at the hostel.	literal
+hints-080	You said you'd stay with your cousin, but she's away for the whole course.	I'm staying at the hostel.	retraction
+hints-081	Can the chair give us an extension without the board's approval?	Her hands are tied.	figurative
+hints-081	In the escape act, can the assistant move her hands?	Her hands are tied.	literal
+hints-082	What did you do after throwing the ball for the dog?	I let it lie.	literal
+hints-082	Did you challenge the nasty remark about your work?	I let it lie.	figurative
+hints-083	Why did the budget discussion turn into a shouting match?	He poured oil on the fire.	figurative
+hints-083	How did the cook make the campfire flare up?	He poured oil on the fire.	literal
+hints-084	Where is the skater standing in that photograph?	She's on thin ice.	literal
+hints-084	Will they tolerate another missed shift from the new hire?	She's on thin ice.	figurative
+hints-085	Why won't the two departments share their findings?	There's a wall between them.	figurative
+hints-085	Are the sink and the toilet in one open space?	There's a wall between them.	literal
+hints-086	What happened to the little bookshop after its rent doubled?	It went under.	figurative
+hints-086	Did your fishing float stay on the surface when the fish pulled?	It went under.	literal
+hints-087	Was it easy to get the landlord to approve those repairs?	We had to move mountains.	figurative
+hints-087	What did the map editor require when it generated peaks across every road?	We had to move mountains.	literal
+hints-088	Did you cook the rice in an open pot?	I kept a lid on it.	literal
+hints-088	Did you let the argument spread beyond your team?	I kept a lid on it.	figurative
+hints-089	Why has the committee stopped debating that proposal?	It's dead in the water.	figurative
+hints-089	Is the fish in the pond still moving?	It's dead in the water.	literal
+hints-090	Were the puppeteers outside the rubber giant, working him with rods?	They got under his skin.	literal
+hints-090	Why did he lose patience with those persistent critics?	They got under his skin.	figurative
+hints-091	How did you get everyone talking at the awkward workshop?	I broke the ice.	figurative
+hints-091	How did you free the bucket frozen into the pond?	I broke the ice.	literal
+hints-092	What did the stagehands do to make the sailor puppet lean over?	They pulled his strings.	literal
+hints-092	Why did the director suddenly reverse his vote after meeting the donors?	They pulled his strings.	figurative
+hints-093	What happened to your anger after you read her apology?	It melted away.	figurative
+hints-093	What happened to the thin snow on the warm pavement?	It melted away.	literal
+hints-094	Why did the campaign lose momentum after such a busy launch?	It ran out of steam.	figurative
+hints-094	Why did the little steam engine stop with an empty boiler?	It ran out of steam.	literal
+hints-095	Did the negotiator accept their first offer?	She dug her heels in.	figurative
+hints-095	How did the rider signal the horse with the backs of her boots?	She dug her heels in.	literal
+hints-096	Why could you still see part of the buried garden hose?	We only scratched the surface.	literal
+hints-096	Did the short documentary explain the whole history of the strike?	We only scratched the surface.	figurative
+hints-097	Why is the new supervisor avoiding the pay dispute?	It's a hot potato.	figurative
+hints-097	Why did you drop that baked potato so quickly?	It's a hot potato.	literal
+hints-098	How did you make the square tiles fit around the curved hearth?	I cut corners.	literal
+hints-098	Why weren't all those safety checks finished before you opened?	I cut corners.	figurative
+hints-100	How did you divide the top and bottom halves of your poster?	I drew a line.	literal
+hints-100	Did you agree to lend him money after he stopped paying you back?	I drew a line.	figurative
+hints-101	What did your food festival do for that little town?	We put it on the map.	figurative
+hints-101	What did you do after finding the unmarked spring during your survey?	We put it on the map.	literal
+hints-102	Who drove the final stretch after you got tired?	He took the wheel.	literal
+hints-102	Who assumed control of the failing project after the manager left?	He took the wheel.	figurative
+hints-103	Why did the blunt performance review bother you so much?	It hit a nerve.	figurative
+hints-103	Why did the needle cause a jolt down your arm?	It hit a nerve.	literal
+hints-104	What did the delivery robot do at the edge of the test course?	It hit a brick wall.	literal
+hints-104	Why did the merger talks stop when the regulators got involved?	It hit a brick wall.	figurative
+hints-105	How did you keep working with the supplier after that disagreement?	We built a bridge.	figurative
+hints-105	How did the trail crew cross the narrow stream permanently?	We built a bridge.	literal
+hints-106	How did your pet lizard escape from that wooden box?	He slipped through the cracks.	literal
+hints-106	Why did none of the support agencies notice the isolated tenant?	He slipped through the cracks.	figurative
+hints-107	Did she speak up about the suspicious expense claims?	She blew the whistle.	figurative
+hints-107	How did the referee signal the end of the match?	She blew the whistle.	literal
+hints-108	What happened when you lowered the boat into the shallow pond?	It barely made a ripple.	literal
+hints-108	Did the announcement attract much attention in the industry?	It barely made a ripple.	figurative
+hints-109	Why hasn't the budget gap disappeared despite all those cuts?	We're swimming against the tide.	figurative
+hints-109	Why are we making so little progress toward the buoy?	We're swimming against the tide.	literal
+hints-110	Is the glue on the repaired vase strong enough?	It's holding together.	literal
+hints-110	Has your coalition survived the latest disagreement?	It's holding together.	figurative
+hints-111	The search team found your missing dog asleep in a shed.	That's a relief.	emotion
+hints-111	Is this carved panel a flat painting or a relief?	That's a relief.	literal
+hints-112	What expression did you paint on the abandoned toy's face?	A little sad.	literal
+hints-112	The café where we met is closing tomorrow.	A little sad.	emotion
+hints-113	They've given the apprenticeship to you.	Wonderful.	emotion
+hints-113	What's the craftsmanship like on the old glass roof?	Wonderful.	literal
+hints-114	In the story, is the day of the funeral a joyful occasion?	Such a sad day.	literal
+hints-114	It would have been your father's birthday today. I brought some flowers.	Such a sad day.	emotion
+hints-115	The vet says your cat can come home tonight.	I'm over the moon.	emotion
+hints-115	Where's your marker in the scale model? Mine is beside the sun.	I'm over the moon.	literal
+hints-116	Was that jolt from the electric fence or did a thorn catch you?	That was a shock.	literal
+hints-116	Your quiet little exhibition has sold out on its first morning.	That was a shock.	emotion
+hints-117	They've cancelled the service again, and you're still stuck out there.	Unbelievable.	emotion
+hints-117	Does the novel make the detective's overnight recovery seem medically credible?	Unbelievable.	literal
+hints-118	What atmosphere do the narrow corridors and distant footsteps give the film?	Pretty tense.	literal
+hints-118	Only ten minutes until your results go up.	Pretty tense.	emotion
+hints-119	Your handmade bowl survived the firing without a single crack.	Brilliant.	emotion
+hints-119	How bright is the light from that exposed welding arc?	Brilliant.	literal
+hints-120	Describe the expression on the carved king's face.	Absolutely furious.	literal
+hints-120	They've sold your bike after promising to keep it safe.	Absolutely furious.	emotion
+hints-121	Your whole family came across the country for your birthday. Look around you.	So much happiness in one room.	emotion
+hints-121	What stands out about the crowd scene you've drawn?	So much happiness in one room.	literal
+hints-122	What mood does that muted trumpet give the final passage?	Lonely.	literal
+hints-122	Everyone left after dinner. Now the house feels enormous.	Lonely.	emotion
+hints-123	Your landlord returned the entire deposit.	Lovely.	emotion
+hints-123	What's the garden like once the roses open?	Lovely.	literal
+hints-124	What's the weather like up on the exposed ridge?	Miserable.	literal
+hints-124	You've missed the whole festival with this flu. Rotten timing.	Miserable.	emotion
+hints-126	What sort of face did you give the comic's grumpy cloud?	Cross.	literal
+hints-126	Your flatmate's used the last of your medicine again.	Cross.	emotion
+hints-127	The grant is yours. You can finally start the community kitchen.	Delighted.	emotion
+hints-127	Which expression is the illustrator giving the child opening the box?	Delighted.	literal
+hints-128	How does the hot metal smell when the coating burns off?	Horrible.	literal
+hints-128	They won't let you say goodbye before she leaves.	Horrible.	emotion
+hints-129	Your first student just sent a photo of her graduation certificate.	So proud.	emotion
+hints-129	What posture did you give the peacock in your drawing?	So proud.	literal
+hints-130	What mood are you trying to evoke in this landscape painting?	Uneasy.	literal
+hints-130	Someone tried your door handle again last night, then?	Uneasy.	emotion
+hints-131	The whole street paid for your mother's ramp without being asked.	That's a beautiful thing.	emotion
+hints-131	What's your opinion of this little hand-carved bird?	That's a beautiful thing.	literal
+hints-132	What quality does that quiet closing chord have?	Peaceful.	literal
+hints-132	It's settled. Nobody's going to take your house. You can sit in your garden again.	Peaceful.	emotion
+hints-133	They blamed you in front of everyone for a mistake you warned them about.	Livid.	emotion
+hints-133	What colour are the bruises along the fallen fruit's skin?	Livid.	literal
+hints-134	What's the view like beyond those bare trees in winter?	Very bleak.	literal
+hints-134	The appeal failed. That was your last chance to get the funding back.	Very bleak.	emotion
+hints-135	Your old neighbour left you her entire collection of garden notebooks.	That's precious.	emotion
+hints-135	Is the tiny stone in that ring costume glass or a valuable gem?	That's precious.	literal
+hints-136	What sort of ending does your new novel have?	Heartbreaking.	literal
+hints-136	The shelter sent a photo of him waiting by the door for his old family.	Heartbreaking.	emotion
+hints-137	You can leave the hospital today. Everything came back clear.	Ecstatic.	emotion
+hints-137	What sort of trance does the dancer's uplifted pose portray?	Ecstatic.	literal
+hints-138	Does this mushroom smell sweet or unpleasant?	Disgusting.	literal
+hints-138	They charged those families to collect blankets that had been donated for free.	Disgusting.	emotion
+hints-139	Your daughter just took her first steps toward you.	Pure joy.	emotion
+hints-139	What emotion is the bright yellow figure meant to represent in your mural?	Pure joy.	literal
+hints-140	Does that storage box feel full when you lift it?	It feels empty.	literal
+hints-140	Your dad's old workshop, without him or any of his tools. I'm sorry.	It feels empty.	emotion
