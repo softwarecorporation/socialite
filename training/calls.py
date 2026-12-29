@@ -114,6 +114,14 @@ def score(split, rows, results, responses):
         if pairs is not None and name.endswith(("/last", "/alone")) and (calls[pairs[:, 0]] != calls[pairs[:, 1]]).any():
             raise ValueError(f"{name} gave different answers to the same ending")
         run.update(metrics(gold, calls, pairs=pairs), decisions="".join(np.where(calls, "J", "S")))
+        # Only the dedicated classifier returns probabilities over these two choices.
+        if "playful_probability" in run:
+            p = np.asarray(run["playful_probability"])
+            if not ((0 <= p) & (p <= 1)).all() or not np.array_equal(p > 0.5, calls):
+                raise ValueError(f"{name} probabilities disagree with the call decisions")
+            confident = np.maximum(p, 1 - p) >= 0.9
+            run.update(brier=float(np.square(p - gold).mean()), at_least_90=int(confident.sum()),
+                       correct_at_least_90=int((confident & (calls == gold)).sum()))
         if name != primary:
             run["reader_minus_model"] = metrics(gold, selected, calls, pairs)
     return {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),

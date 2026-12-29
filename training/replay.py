@@ -1,0 +1,140 @@
+"""Reproduce the comparison with the exact packaged reader and both original controls."""
+
+import argparse
+import json
+from functools import partial
+from pathlib import Path
+
+import numpy as np
+
+from socialite.assets import CACHE, verify
+from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities
+from training import calls, evaluate, transfer
+from training.data import load
+from training.represent import input_digests
+
+BENCH = Path("benchmarks/contrast")
+PANEL = "contrast/panel"
+DIALOGUE = (PANEL, "contrast/confirmation_dev", "test", "stress", "spoken", "dictated", "casual")
+CALLS = ("contrast/calls", "contrast/history")
+CONTROLS = (CACHE / "mean.onnx", CACHE / "reader.onnx")
+
+
+def frozen():
+    selection = json.loads((BENCH / "selection.json").read_text())
+    plan = selection["recipe"]
+    if selection["revision"] != REVISIONS[plan["size"]] or selection["upstream_sha256"] != FILES[plan["size"]]:
+        raise ValueError("Decoder revision differs from the selection record")
+    if selection["inputs_sha256"] != input_digests():
+        raise ValueError("Benchmark files differ from the selection record")
+    if [run["seed"] for run in selection["fits"]] != [42, 43, 44, 45, 46]:
+        raise ValueError("Expected the five frozen fits in seed order")
+    models = {}
+    for run in selection["fits"]:
+        seed = run["seed"]
+        path = WEIGHTS if seed == 42 else BENCH / "seeds" / f"{seed}.npz"
+        verify(path, run["reader_sha256"])
+        with np.load(path, allow_pickle=False) as weights:
+            if str(weights["size"]) != plan["size"] or any(
+                weights[f"{task}_{key}"].tolist() != plan[task][key]
+                for task in ("intent", "call") for key in ("form", "layers")
+            ):
+                raise ValueError(f"Mismatch between fitted and selected model: {path}")
+            models[seed] = (run["reader_sha256"], dict(weights))
+    return models
+
+
+def predict(reader, task):
+    # Every unique input runs alone, exactly as in read() and call(). Reuse its
+    # state across the five heads, never across suites or in the public reader.
+    cache = {}
+
+    def classify(turns, weights):
+        for key in dict.fromkeys(turns):
+            if key not in cache:
+                cache[key] = reader.features(*key, task)
+                if len(cache) % 100 == 0:
+                    print(task, len(cache), "unique inputs", flush=True)
+        features = np.concatenate([cache[key] for key in turns])
+        scores = probabilities(features, weights, task)
+        selected = decisions(scores) if task == "intent" else scores[:, 1] > scores[:, 0]
+        return selected, scores, None
+
+    return classify
+
+
+def conversations(reader, split, rows, models, controls):
+    classify = predict(reader, "call")
+    results = {}
+    for mode, turns in calls.conditions(rows):
+        for seed, (sha, weights) in models.items():
+            if seed != 42 and mode != "full":
+                continue
+            name = mode if seed == 42 else f"seed-{seed}"
+            selected, scores, _ = classify(turns, weights)
+            results[f"socialite/{name}"] = {"sha256": sha, "decisions": selected,
+                                           "playful_probability": scores[:, 1].tolist()}
+    # The dedicated call head is the primary comparison. Also report how the
+    # eleven-way head does under the same forced choice as the older readers.
+    sha, weights = models[42]
+    _, probs, _ = predict(reader, "intent")([(r.text, r.previous) for r in rows], weights)
+    results["socialite/intent"] = {"sha256": sha, "decisions": calls.binary(probs)}
+    responses = sorted((BENCH / "answers" / Path(split).name).glob("*.txt"))
+    return calls.score(split, rows, {**results, **controls}, responses)
+
+
+def write(path, result):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print("Wrote", path, flush=True)
+
+
+def replay(directory, out, suites):
+    models = frozen()
+    original = json.loads(Path("benchmarks/selection.json").read_text())
+    verify(CONTROLS[0], original["reference"][0]["reader_sha256"])
+    verify(CONTROLS[1], original["finalists"][original["selected"]]["fits"][0]["reader_sha256"])
+    controls = {}
+    # Release the CPU sessions before loading the larger decoder.
+    for split in suites:
+        if split in CALLS:
+            controls[split] = calls.compact(calls.ordered(split), CONTROLS)
+        elif split == "transfer":
+            for path in CONTROLS:
+                write(out / f"transfer-{path.stem}.json", transfer.evaluate(path))
+        elif split in DIALOGUE:
+            rows = load(split)
+            controls[split] = [evaluate.evaluate(path, rows) for path in CONTROLS]
+    reader = ContextReader(directory)
+    out.mkdir(parents=True, exist_ok=True)
+    for split in suites:
+        destination = out / f"{Path(split).name}.json"
+        print("Reading", split, flush=True)
+        if split in CALLS:
+            write(destination, conversations(reader, split, calls.ordered(split), models, controls[split]))
+            continue
+        classify = predict(reader, "intent")
+        if split == "transfer":
+            sha, weights = models[42]
+            call = partial(predict(reader, "call"), weights=weights)
+            write(destination, transfer.measure(partial(classify, weights=weights), sha, call))
+            continue
+        rows = load(split)
+        reference, original = controls[split]
+        for seed, (sha, weights) in models.items():
+            if seed != 42 and split != PANEL:
+                continue
+            run = evaluate.measure(rows, partial(classify, weights=weights), sha)
+            readings = out / "readings.json" if split == PANEL and seed == 42 else None
+            result = evaluate.report(split, rows, run, reference, readings, original)
+            write(destination if seed == 42 else out / "seeds" / f"{seed}.json", result)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, default=CACHE / "context")
+    parser.add_argument("--out", type=Path, default=CACHE / "replay")
+    suites = (*DIALOGUE, *CALLS, "transfer")
+    parser.add_argument("--only", choices=suites, nargs="+", default=suites)
+    args = parser.parse_args()
+    replay(args.directory, args.out, args.only)

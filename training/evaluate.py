@@ -229,6 +229,11 @@ def report(split, rows, run, reference=None, readings=None, original=None):
                  for row, p, a, b in zip(rows, predicted, without, old, strict=True)]
         detail = {"split_sha256": result["split_sha256"], "reader_sha256": stats["sha256"],
                   "reference_sha256": baseline["sha256"], "cases": cases}
+        if original is not None:
+            prior, choices, _ = original
+            detail["original_sha256"] = prior["sha256"]
+            for case, choice in zip(cases, choices, strict=True):
+                case["original"] = names[choice]
         readings.write_text(json.dumps(detail, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 

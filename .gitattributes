@@ -6,3 +6,4 @@ training/contrast.md text eol=lf
 benchmarks/**/*.json text eol=lf
 benchmarks/contrast/answers/**/*.txt text eol=lf
 *.onnx binary
+*.npz binary

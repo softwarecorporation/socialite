@@ -1,3 +1,4 @@
+import hashlib
 import json
 import statistics
 import subprocess
@@ -10,12 +11,33 @@ import numpy as np
 
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training.calls import answers, binary, conditions, metrics, ordered
+from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import Turn
 from training.evaluate import compare, measure, summarize, utility
+from training.replay import CALLS, DIALOGUE
+from training.represent import FORMS, inputs
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_fitting_excludes_replay_sets_even_when_the_task_matches(self):
+        for form, task in FORMS.items():
+            split = "contrast/history_dev" if task == "call" else "contrast/panel_dev"
+            rows, prompts, _ = inputs(split, "4B", form)
+            self.assertEqual(len(prompts), len(rows))
+            self.assertIn(rows[0].text, prompts[0])
+            for withheld in (*CALLS, *DIALOGUE):
+                with self.subTest(form=form, split=withheld), self.assertRaises(ValueError):
+                    inputs(withheld, "4B", form)
+
+    def test_replayed_question_order_matches_the_blind_sessions(self):
+        # The answers contain numbers, not transcripts. Reordering the input would
+        # silently score a different conversation against each saved answer.
+        record = Path("benchmarks/contrast/answers/README.md").read_text(encoding="utf-8")
+        for flags in ([], ["--split", "history", "--half", "1"], ["--split", "history", "--half", "2"]):
+            with self.subTest(flags=flags):
+                data = subprocess.check_output([sys.executable, "-m", "training.calls", "--questions", *flags])
+                self.assertIn(hashlib.sha256(data).hexdigest(), record)
+
     def test_binary_call_comparison_weights_classes_equally_and_requires_every_answer(self):
         gold = np.array([True, False, False, False])
         # Neither joke nor sarcasm wins on its own in the first example.
@@ -34,6 +56,15 @@ class BenchmarkTests(unittest.TestCase):
         for bad in ("001 S", "001 J\n001 S", "001 S\n002 ?", "002 J\n003 S"):
             with self.assertRaises(ValueError):
                 answers(bad, 2)
+
+    def test_call_confidence_counts_serious_answers_and_high_confidence_errors(self):
+        rows = [Turn("a", "", "I ordered a pair.", "literal"),
+                Turn("b", "", "We're going to need a bigger sky.", "joke"),
+                Turn("c", "", "It's on the counter.", "literal")]
+        run = {"decisions": np.array([False, False, True]), "playful_probability": [0.1, 0.5, 0.96]}
+        result = score("contrast/call_dev", rows, {"local": run}, [])["models"]["local"]
+        self.assertEqual((result["at_least_90"], result["correct_at_least_90"]), (2, 1))
+        self.assertAlmostEqual(result["brier"], (0.1**2 + 0.5**2 + 0.96**2) / 3)
 
     def test_history_sessions_hide_the_other_reading_and_resample_whole_pairs(self):
         rows = ordered("contrast/history")

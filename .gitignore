@@ -10,6 +10,8 @@ __pycache__/
 !benchmarks/mean.onnx
 *.pt
 *.npz
+!socialite/context.npz
+!benchmarks/contrast/seeds/*.npz
 *.safetensors
 /node_modules/
 /dist/
