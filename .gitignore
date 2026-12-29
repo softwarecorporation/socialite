@@ -1,0 +1,11 @@
+/.cache/
+/.venv/
+/.sdt/
+/.sdtignore
+.env*
+__pycache__/
+*.onnx
+!socialite/intent.onnx
+*.pt
+*.npz
+*.safetensors

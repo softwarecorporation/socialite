@@ -1,0 +1,1123 @@
+group	previous	text	intent
+ironic-001	I had a go at both. The tap's stopped dripping, but the fan sounds like a tractor.	Nice work on that tap.	literal
+ironic-001	I had a go at both. The tap still drips a cupful an hour, but the fan's down to a whisper.	Nice work on that tap.	sarcasm
+ironic-001	I had a go at both. The tap's stopped dripping, but the fan sounds like a tractor.	I love how quiet that fan is now.	sarcasm
+ironic-001	I had a go at both. The tap still drips a cupful an hour, but the fan's down to a whisper.	I love how quiet that fan is now.	literal
+ironic-002	Got the shelf dead level. The coat hooks came off the wall with the first jacket.	That shelf's lined up beautifully.	literal
+ironic-002	Books slide off one end of my new shelf. The hooks are holding six winter coats.	That shelf's lined up beautifully.	sarcasm
+ironic-002	Got the shelf dead level. The coat hooks came off the wall with the first jacket.	Those hooks aren't going anywhere.	sarcasm
+ironic-002	Books slide off one end of my new shelf. The hooks are holding six winter coats.	Those hooks aren't going anywhere.	literal
+ironic-003	I got the yolks just the way you like them, nice and runny. The coffee tastes like hot water.	You nailed the eggs.	literal
+ironic-003	I cooked the yolks rock hard instead of runny. The coffee's strong and rich.	You nailed the eggs.	sarcasm
+ironic-003	I got the yolks just the way you like them, nice and runny. The coffee tastes like hot water.	Now that's a proper cup of coffee.	sarcasm
+ironic-003	I cooked the yolks rock hard instead of runny. The coffee's strong and rich.	Now that's a proper cup of coffee.	literal
+ironic-004	At the park the dog came the second I called, then dragged me all the way home on the lead.	That's some impressive recall.	literal
+ironic-004	At the park I had to chase the dog down after calling him ten times. He walked home on a loose lead.	That's some impressive recall.	sarcasm
+ironic-004	At the park the dog came the second I called, then dragged me all the way home on the lead.	He's got lovely lead manners.	sarcasm
+ironic-004	At the park I had to chase the dog down after calling him ten times. He walked home on a loose lead.	He's got lovely lead manners.	literal
+ironic-005	The wine stain came right out of your tablecloth. Your wool jumper's doll-sized now, though.	You got my tablecloth looking good as new.	literal
+ironic-005	There's still a big purple wine stain on your tablecloth. Your wool jumper came out soft and the same size it went in.	You got my tablecloth looking good as new.	sarcasm
+ironic-005	The wine stain came right out of your tablecloth. Your wool jumper's doll-sized now, though.	You really know how to wash wool.	sarcasm
+ironic-005	There's still a big purple wine stain on your tablecloth. Your wool jumper came out soft and the same size it went in.	You really know how to wash wool.	literal
+ironic-006	I've grown enough basil for a winter's worth of pesto, but I killed every last tomato seedling.	Basil's clearly your specialty.	literal
+ironic-006	My basil's shriveled to a stick, but every tomato seedling is putting out new leaves.	Basil's clearly your specialty.	sarcasm
+ironic-006	I've grown enough basil for a winter's worth of pesto, but I killed every last tomato seedling.	Those tomatoes are off to a flying start.	sarcasm
+ironic-006	My basil's shriveled to a stick, but every tomato seedling is putting out new leaves.	Those tomatoes are off to a flying start.	literal
+ironic-007	When the power went out, that little flashlight lit up the whole kitchen. The power bank gave my phone one percent and died.	That flashlight really packs a punch.	literal
+ironic-007	When the power went out, that little flashlight barely lit up my hand. The power bank charged my phone twice.	That flashlight really packs a punch.	sarcasm
+ironic-007	When the power went out, that little flashlight lit up the whole kitchen. The power bank gave my phone one percent and died.	I'm sold on that power bank.	sarcasm
+ironic-007	When the power went out, that little flashlight barely lit up my hand. The power bank charged my phone twice.	I'm sold on that power bank.	literal
+ironic-008	The new dishwasher got even the burnt cheese off the pan. Our freezer let all the ice cubes melt overnight.	That dishwasher earns its keep.	literal
+ironic-008	The new dishwasher left every bit of burnt cheese stuck to the pan. Our freezer made a tray of ice in an hour.	That dishwasher earns its keep.	sarcasm
+ironic-008	The new dishwasher got even the burnt cheese off the pan. Our freezer let all the ice cubes melt overnight.	That's a freezer you can count on.	sarcasm
+ironic-008	The new dishwasher left every bit of burnt cheese stuck to the pan. Our freezer made a tray of ice in an hour.	That's a freezer you can count on.	literal
+ironic-009	You can't see a single join in the wallpaper I hung. I did get white gloss all over the carpet.	Beautiful job matching up the wallpaper.	literal
+ironic-009	I left a gap at every join in the wallpaper, but not a drop of white gloss hit the carpet.	Beautiful job matching up the wallpaper.	sarcasm
+ironic-009	You can't see a single join in the wallpaper I hung. I did get white gloss all over the carpet.	You kept that carpet spotless.	sarcasm
+ironic-009	I left a gap at every join in the wallpaper, but not a drop of white gloss hit the carpet.	You kept that carpet spotless.	literal
+ironic-010	She was asleep five minutes into my lullaby. Finding the wipes in the diaper bag I packed took half an hour.	That song works like a charm.	literal
+ironic-010	She screamed through six rounds of my lullaby. I had the wipes right on top in the diaper bag.	That song works like a charm.	sarcasm
+ironic-010	She was asleep five minutes into my lullaby. Finding the wipes in the diaper bag I packed took half an hour.	You've got that diaper bag nicely organized.	sarcasm
+ironic-010	She screamed through six rounds of my lullaby. I had the wipes right on top in the diaper bag.	You've got that diaper bag nicely organized.	literal
+ironic-011	Those blackout curtains? Pitch black in the bedroom at noon. The hall rug slides six feet if you sneeze.	Those curtains really keep the light out.	literal
+ironic-011	Those blackout curtains? Every ray of sunshine comes through at dawn. The hall rug hasn't budged an inch.	Those curtains really keep the light out.	sarcasm
+ironic-011	Those blackout curtains? Pitch black in the bedroom at noon. The hall rug slides six feet if you sneeze.	Great grip on that rug.	sarcasm
+ironic-011	Those blackout curtains? Every ray of sunshine comes through at dawn. The hall rug hasn't budged an inch.	Great grip on that rug.	literal
+ironic-012	Not one squirrel got past my guard on the bird feeder. The dog walked straight through my new gate into the vegetable patch.	Clever bit of squirrel-proofing there.	literal
+ironic-012	The squirrels climbed right past my guard to the bird feeder. My new gate kept the dog out of the vegetable patch all week.	Clever bit of squirrel-proofing there.	sarcasm
+ironic-012	Not one squirrel got past my guard on the bird feeder. The dog walked straight through my new gate into the vegetable patch.	That gate's doing its job.	sarcasm
+ironic-012	The squirrels climbed right past my guard to the bird feeder. My new gate kept the dog out of the vegetable patch all week.	That gate's doing its job.	literal
+ironic-013	I marked each moving box with the room it goes in. Half the plates broke because I didn't wrap them.	You've made it easy to tell where the boxes go.	literal
+ironic-013	I wrote 'stuff' on every moving box. I wrapped the plates so well not one got chipped.	You've made it easy to tell where the boxes go.	sarcasm
+ironic-013	I marked each moving box with the room it goes in. Half the plates broke because I didn't wrap them.	That's how you pack china.	sarcasm
+ironic-013	I wrote 'stuff' on every moving box. I wrapped the plates so well not one got chipped.	That's how you pack china.	literal
+ironic-014	Got the kitchen tiles gleaming, only now there are big streaks down every window I washed.	I'd hire you to do my floors.	literal
+ironic-014	Left muddy mop marks all over the kitchen tiles. The windows I washed dried crystal clear.	I'd hire you to do my floors.	sarcasm
+ironic-014	Got the kitchen tiles gleaming, only now there are big streaks down every window I washed.	You've got a real knack for windows.	sarcasm
+ironic-014	Left muddy mop marks all over the kitchen tiles. The windows I washed dried crystal clear.	You've got a real knack for windows.	literal
+ironic-015	I sliced the bread paper-thin for the tea sandwiches. My homemade mayo split into a puddle of oil.	You could work at the deli with slices like that.	literal
+ironic-015	I cut the bread into great big doorstops for the tea sandwiches. My homemade mayo came out thick and silky.	You could work at the deli with slices like that.	sarcasm
+ironic-015	I sliced the bread paper-thin for the tea sandwiches. My homemade mayo split into a puddle of oil.	That's mayo I'd pay good money for.	sarcasm
+ironic-015	I cut the bread into great big doorstops for the tea sandwiches. My homemade mayo came out thick and silky.	That's mayo I'd pay good money for.	literal
+ironic-016	The sofa I measured for slipped through the door with an inch to spare. The blinds I ordered are a foot too short.	You got the sofa measurements spot on.	literal
+ironic-016	The sofa I measured for is three inches too wide to get through the door. The blinds I ordered fit the window exactly.	You got the sofa measurements spot on.	sarcasm
+ironic-016	The sofa I measured for slipped through the door with an inch to spare. The blinds I ordered are a foot too short.	You sized those blinds just right.	sarcasm
+ironic-016	The sofa I measured for is three inches too wide to get through the door. The blinds I ordered fit the window exactly.	You sized those blinds just right.	literal
+ironic-017	Ten minutes with the new heater and the den was toasty. Even with the purifier on, it stank of fried fish all night.	That little heater means business.	literal
+ironic-017	The new heater ran all night and the den's still freezing. The purifier cleared the fried fish smell in ten minutes.	That little heater means business.	sarcasm
+ironic-017	Ten minutes with the new heater and the den was toasty. Even with the purifier on, it stank of fried fish all night.	That purifier's brilliant at getting rid of smells.	sarcasm
+ironic-017	The new heater ran all night and the den's still freezing. The purifier cleared the fried fish smell in ten minutes.	That purifier's brilliant at getting rid of smells.	literal
+ironic-018	The groceries came right on the dot. Every egg in the carton was cracked.	Can't beat that delivery time.	literal
+ironic-018	The groceries came three hours late. All two dozen eggs arrived without so much as a crack.	Can't beat that delivery time.	sarcasm
+ironic-018	The groceries came right on the dot. Every egg in the carton was cracked.	They sure handled those eggs with care.	sarcasm
+ironic-018	The groceries came three hours late. All two dozen eggs arrived without so much as a crack.	They sure handled those eggs with care.	literal
+ironic-019	I opened with an ace, then put an easy volley straight into the net.	Killer serve!	literal
+ironic-019	I opened with a double fault, then put an easy volley right past him for a winner.	Killer serve!	sarcasm
+ironic-019	I opened with an ace, then put an easy volley straight into the net.	Sweet touch on the volley.	sarcasm
+ironic-019	I opened with a double fault, then put an easy volley right past him for a winner.	Sweet touch on the volley.	literal
+ironic-020	Both mugs held hot tea without leaking. The rims on my bowls came out all jagged.	I'd take a set of those mugs for my tea.	literal
+ironic-020	Tea poured through cracks in both mugs. The rims on my bowls came out silky smooth.	I'd take a set of those mugs for my tea.	sarcasm
+ironic-020	Both mugs held hot tea without leaking. The rims on my bowls came out all jagged.	Lovely finish on those bowl rims.	sarcasm
+ironic-020	Tea poured through cracks in both mugs. The rims on my bowls came out silky smooth.	Lovely finish on those bowl rims.	literal
+ironic-021	Every row on my scarf is exactly the same width. Somehow I knitted two left mittens.	Such even rows on that scarf!	literal
+ironic-021	I dropped so many stitches my scarf's half as wide at one end. The mittens came out a perfect pair, one left and one right.	Such even rows on that scarf!	sarcasm
+ironic-021	Every row on my scarf is exactly the same width. Somehow I knitted two left mittens.	You got the mittens just right.	sarcasm
+ironic-021	I dropped so many stitches my scarf's half as wide at one end. The mittens came out a perfect pair, one left and one right.	You got the mittens just right.	literal
+ironic-022	I kept a rock-steady beat on drums, but I sang the harmony flat all the way through.	You could set a clock by your drumming.	literal
+ironic-022	I kept speeding up and slowing down on drums, but I sang the harmony right on pitch.	You could set a clock by your drumming.	sarcasm
+ironic-022	I kept a rock-steady beat on drums, but I sang the harmony flat all the way through.	You're right in tune on that harmony.	sarcasm
+ironic-022	I kept speeding up and slowing down on drums, but I sang the harmony right on pitch.	You're right in tune on that harmony.	literal
+ironic-023	I got every feather in focus on the owl. In my other shot I cut the top off the clock tower.	Incredible detail on that owl.	literal
+ironic-023	My owl photo's one big brown blur. In my other shot I framed the whole clock tower neatly between two trees.	Incredible detail on that owl.	sarcasm
+ironic-023	I got every feather in focus on the owl. In my other shot I cut the top off the clock tower.	Love how you framed the tower.	sarcasm
+ironic-023	My owl photo's one big brown blur. In my other shot I framed the whole clock tower neatly between two trees.	Love how you framed the tower.	literal
+ironic-024	Landed my kickflip clean! Tried a boardslide on the rail and ended up in the hedge.	You've got that kickflip down.	literal
+ironic-024	Missed the board completely on my kickflip. Slid the whole length of the rail and rolled away clean!	You've got that kickflip down.	sarcasm
+ironic-024	Landed my kickflip clean! Tried a boardslide on the rail and ended up in the hedge.	You made that rail look easy.	sarcasm
+ironic-024	Missed the board completely on my kickflip. Slid the whole length of the rail and rolled away clean!	You made that rail look easy.	literal
+ironic-025	Six trout on my homemade lure before breakfast. The patch on my waders let in half the creek.	That lure's a fish magnet!	literal
+ironic-025	Not a single bite on my homemade lure all morning. The patch on my waders kept me bone dry.	That lure's a fish magnet!	sarcasm
+ironic-025	Six trout on my homemade lure before breakfast. The patch on my waders let in half the creek.	That's a fine patch job on the waders.	sarcasm
+ironic-025	Not a single bite on my homemade lure all morning. The patch on my waders kept me bone dry.	That's a fine patch job on the waders.	literal
+ironic-026	I shaved a minute off my official 5K time, but my watch put half the route in the lake.	You were flying out there.	literal
+ironic-026	I ran my slowest 5K ever, but my watch traced every bend in the lakeside path exactly.	You were flying out there.	sarcasm
+ironic-026	I shaved a minute off my official 5K time, but my watch put half the route in the lake.	That's some precise tracking.	sarcasm
+ironic-026	I ran my slowest 5K ever, but my watch traced every bend in the lakeside path exactly.	That's some precise tracking.	literal
+ironic-027	Our kite flew higher than the trees. My paper glider went nose first into my shoe.	You've got a champion kite there.	literal
+ironic-027	Our kite wouldn't get off the ground. My paper glider sailed the length of the garden.	You've got a champion kite there.	sarcasm
+ironic-027	Our kite flew higher than the trees. My paper glider went nose first into my shoe.	That glider really goes the distance.	sarcasm
+ironic-027	Our kite wouldn't get off the ground. My paper glider sailed the length of the garden.	That glider really goes the distance.	literal
+ironic-028	Pub quiz tonight: ten out of ten on history, couldn't name a single band in the music round.	I want you on my team for history.	literal
+ironic-028	Pub quiz tonight: zero out of ten on history, got every band in the music round.	I want you on my team for history.	sarcasm
+ironic-028	Pub quiz tonight: ten out of ten on history, couldn't name a single band in the music round.	You know your bands!	sarcasm
+ironic-028	Pub quiz tonight: zero out of ten on history, got every band in the music round.	You know your bands!	literal
+ironic-029	Since I worked on the bike, it shifts like butter. The back brake won't even slow the wheel.	Nice work tuning those gears.	literal
+ironic-029	Since I worked on the bike, I can't change gears at all. The back brake stops the wheel the instant I squeeze it.	Nice work tuning those gears.	sarcasm
+ironic-029	Since I worked on the bike, it shifts like butter. The back brake won't even slow the wheel.	Plenty of stopping power in that rear brake.	sarcasm
+ironic-029	Since I worked on the bike, I can't change gears at all. The back brake stops the wheel the instant I squeeze it.	Plenty of stopping power in that rear brake.	literal
+ironic-030	In the game I hit every target with my bow, then crashed the cart before the first turn.	Deadly aim with that bow.	literal
+ironic-030	In the game I missed every target with my bow, then drove the cart round the whole course without a scratch.	Deadly aim with that bow.	sarcasm
+ironic-030	In the game I hit every target with my bow, then crashed the cart before the first turn.	You can drive my cart any day.	sarcasm
+ironic-030	In the game I missed every target with my bow, then drove the cart round the whole course without a scratch.	You can drive my cart any day.	literal
+ironic-031	I got every line of the play word for word. Came on a whole scene early, though.	Your memory for dialogue is incredible.	literal
+ironic-031	I blanked on every line of the play, but I walked onstage right on cue.	Your memory for dialogue is incredible.	sarcasm
+ironic-031	I got every line of the play word for word. Came on a whole scene early, though.	Perfect timing on your entrance.	sarcasm
+ironic-031	I blanked on every line of the play, but I walked onstage right on cue.	Perfect timing on your entrance.	literal
+ironic-032	Our tent stayed bone dry through the downpour. Couldn't get the camp stove to boil even a cup of water.	Now that's a tent I'd take camping.	literal
+ironic-032	We had two inches of rain inside the tent. The camp stove boiled a whole pot of water in three minutes.	Now that's a tent I'd take camping.	sarcasm
+ironic-032	Our tent stayed bone dry through the downpour. Couldn't get the camp stove to boil even a cup of water.	That stove's a little powerhouse.	sarcasm
+ironic-032	We had two inches of rain inside the tent. The camp stove boiled a whole pot of water in three minutes.	That stove's a little powerhouse.	literal
+ironic-033	My chess opening won me a rook, but I blew a winning endgame.	That's how you open a game!	literal
+ironic-033	My chess opening cost me a rook, but I turned a lost endgame into a win.	That's how you open a game!	sarcasm
+ironic-033	My chess opening won me a rook, but I blew a winning endgame.	You sure know how to close one out.	sarcasm
+ironic-033	My chess opening cost me a rook, but I turned a lost endgame into a win.	You sure know how to close one out.	literal
+ironic-034	I sanded the chair seat smooth as glass. The legs are so uneven it rocks every time I sit down.	What a lovely smooth seat.	literal
+ironic-034	I left splinters all over the chair seat. All four legs sit perfectly flat on the floor.	What a lovely smooth seat.	sarcasm
+ironic-034	I sanded the chair seat smooth as glass. The legs are so uneven it rocks every time I sit down.	You've got those legs good and steady.	sarcasm
+ironic-034	I left splinters all over the chair seat. All four legs sit perfectly flat on the floor.	You've got those legs good and steady.	literal
+ironic-035	The design I printed on my shirt came out razor sharp. The black dye washed straight out of my tote.	That's a crisp print on the shirt.	literal
+ironic-035	The design I printed on my shirt came out a big smudge. My tote's still jet black after ten washes.	That's a crisp print on the shirt.	sarcasm
+ironic-035	The design I printed on my shirt came out razor sharp. The black dye washed straight out of my tote.	You got that dye to stick!	sarcasm
+ironic-035	The design I printed on my shirt came out a big smudge. My tote's still jet black after ten washes.	You got that dye to stick!	literal
+ironic-036	We stayed on the beat through the whole routine. I dropped my partner in the dip.	You two have terrific rhythm.	literal
+ironic-036	We were half a beat behind the whole routine. I eased my partner into the dip and swept her right back up.	You two have terrific rhythm.	sarcasm
+ironic-036	We stayed on the beat through the whole routine. I dropped my partner in the dip.	Smooth work on that dip.	sarcasm
+ironic-036	We were half a beat behind the whole routine. I eased my partner into the dip and swept her right back up.	Smooth work on that dip.	literal
+ironic-037	I kept the surprise party a secret for a month and then left the birthday cake on the bus.	You're good at keeping a secret.	literal
+ironic-037	I accidentally told the birthday girl all about the surprise party. I got the cake here without a smudge on the icing.	You're good at keeping a secret.	sarcasm
+ironic-037	I kept the surprise party a secret for a month and then left the birthday cake on the bus.	I knew I could trust you with the cake.	sarcasm
+ironic-037	I accidentally told the birthday girl all about the surprise party. I got the cake here without a smudge on the icing.	I knew I could trust you with the cake.	literal
+ironic-038	My playlist kept everybody dancing for hours. I set the lights so low we couldn't see our dinner.	You really know how to fill a dance floor.	literal
+ironic-038	My playlist cleared the dance floor in one song. I gave the room a warm glow with just enough light to see our dinner.	You really know how to fill a dance floor.	sarcasm
+ironic-038	My playlist kept everybody dancing for hours. I set the lights so low we couldn't see our dinner.	You got the lighting just right for dinner.	sarcasm
+ironic-038	My playlist cleared the dance floor in one song. I gave the room a warm glow with just enough light to see our dinner.	You got the lighting just right for dinner.	literal
+ironic-039	I got us front-row seats for the show, then booked a hotel ninety minutes from the theater.	Sweet seats you got us.	literal
+ironic-039	I got us seats behind a pillar, but the hotel I booked is right next door to the theater.	Sweet seats you got us.	sarcasm
+ironic-039	I got us front-row seats for the show, then booked a hotel ninety minutes from the theater.	That hotel couldn't be more convenient.	sarcasm
+ironic-039	I got us seats behind a pillar, but the hotel I booked is right next door to the theater.	That hotel couldn't be more convenient.	literal
+ironic-040	Made it to brunch right on time. Brought the one kind of juice everybody hates.	Love how punctual you are.	literal
+ironic-040	Showed up forty minutes late to brunch. Brought everybody's favorite juice.	Love how punctual you are.	sarcasm
+ironic-040	Made it to brunch right on time. Brought the one kind of juice everybody hates.	You know our taste in juice.	sarcasm
+ironic-040	Showed up forty minutes late to brunch. Brought everybody's favorite juice.	You know our taste in juice.	literal
+ironic-041	My wedding toast had the whole room in stitches. Every group photo caught me mid-blink.	You should do stand-up with that material.	literal
+ironic-041	My jokes got dead silence during the wedding toast. I came out looking great in every group photo.	You should do stand-up with that material.	sarcasm
+ironic-041	My wedding toast had the whole room in stitches. Every group photo caught me mid-blink.	The camera loves you.	sarcasm
+ironic-041	My jokes got dead silence during the wedding toast. I came out looking great in every group photo.	The camera loves you.	literal
+ironic-042	I brought enough chili for all twelve of us to have seconds. Guess how many spoons I packed? Three.	You judged the chili portions beautifully.	literal
+ironic-042	I brought chili for three people instead of twelve. We had enough spoons for everybody and a dozen extras.	You judged the chili portions beautifully.	sarcasm
+ironic-042	I brought enough chili for all twelve of us to have seconds. Guess how many spoons I packed? Three.	You had us covered for spoons.	sarcasm
+ironic-042	I brought chili for three people instead of twelve. We had enough spoons for everybody and a dozen extras.	You had us covered for spoons.	literal
+ironic-043	Everyone found the cabin first try with my directions. The door code I sent didn't work for anybody.	You give really clear directions.	literal
+ironic-043	My directions sent everyone to a dead end. The door code I sent worked on the first try.	You give really clear directions.	sarcasm
+ironic-043	Everyone found the cabin first try with my directions. The door code I sent didn't work for anybody.	That code worked a treat.	sarcasm
+ironic-043	My directions sent everyone to a dead end. The door code I sent worked on the first try.	That code worked a treat.	literal
+ironic-044	My shortcut shaved half an hour off the drive. Then I circled for an hour without finding a single parking spot.	What a time-saver that shortcut is.	literal
+ironic-044	My shortcut added half an hour to the drive, but I found us free parking right by the door.	What a time-saver that shortcut is.	sarcasm
+ironic-044	My shortcut shaved half an hour off the drive. Then I circled for an hour without finding a single parking spot.	You're a wizard at finding parking.	sarcasm
+ironic-044	My shortcut added half an hour to the drive, but I found us free parking right by the door.	You're a wizard at finding parking.	literal
+ironic-045	She loved the puzzle I gave her so much she asked for another one. She hated the scented candle.	Great call on the puzzle.	literal
+ironic-045	She hated the puzzle I gave her. She loved the scented candle so much she ordered three more.	Great call on the puzzle.	sarcasm
+ironic-045	She loved the puzzle I gave her so much she asked for another one. She hated the scented candle.	You picked a winner with that candle.	sarcasm
+ironic-045	She hated the puzzle I gave her. She loved the scented candle so much she ordered three more.	You picked a winner with that candle.	literal
+ironic-046	The picnic spot I picked had shade for all of us. My leaky cooler soaked everybody's sandwiches.	You found us some lovely shade.	literal
+ironic-046	The picnic spot I picked was in full sun without a tree in sight. My cooler kept everybody's sandwiches cold and dry.	You found us some lovely shade.	sarcasm
+ironic-046	The picnic spot I picked had shade for all of us. My leaky cooler soaked everybody's sandwiches.	That's a great cooler for sandwiches.	sarcasm
+ironic-046	The picnic spot I picked was in full sun without a tree in sight. My cooler kept everybody's sandwiches cold and dry.	That's a great cooler for sandwiches.	literal
+ironic-047	Took me two minutes to teach everyone the card game. I dealt three people the wrong number of cards.	You're a natural at explaining games.	literal
+ironic-047	Twenty minutes into my explanation nobody knew how to play. I dealt everyone exactly seven cards like I was supposed to.	You're a natural at explaining games.	sarcasm
+ironic-047	Took me two minutes to teach everyone the card game. I dealt three people the wrong number of cards.	I'd put you in charge of dealing.	sarcasm
+ironic-047	Twenty minutes into my explanation nobody knew how to play. I dealt everyone exactly seven cards like I was supposed to.	I'd put you in charge of dealing.	literal
+ironic-048	I booked a karaoke room with plenty of space for all twelve of us. My mic cut out every other word.	You got us just the right size room.	literal
+ironic-048	I booked a six-person karaoke room for twelve of us. My mic came through loud and clear all night.	You got us just the right size room.	sarcasm
+ironic-048	I booked a karaoke room with plenty of space for all twelve of us. My mic cut out every other word.	That's one reliable mic.	sarcasm
+ironic-048	I booked a six-person karaoke room for twelve of us. My mic came through loud and clear all night.	That's one reliable mic.	literal
+ironic-049	My roommate kept my fern green all summer. He brought my car back with the tank empty.	I'd let him look after my plants.	literal
+ironic-049	My roommate let my fern dry to a crisp. He brought my car back with a full tank.	I'd let him look after my plants.	sarcasm
+ironic-049	My roommate kept my fern green all summer. He brought my car back with the tank empty.	He's welcome to borrow my car anytime.	sarcasm
+ironic-049	My roommate let my fern dry to a crisp. He brought my car back with a full tank.	He's welcome to borrow my car anytime.	literal
+ironic-050	The place I chose had six mains for our vegan friends. Our table was so close to the speakers we had to text each other.	You really took care of the vegans.	literal
+ironic-050	Not one vegan main at the place I chose. Our table was quiet enough for us to talk without raising our voices.	You really took care of the vegans.	sarcasm
+ironic-050	The place I chose had six mains for our vegan friends. Our table was so close to the speakers we had to text each other.	Great table for a catch-up.	sarcasm
+ironic-050	Not one vegan main at the place I chose. Our table was quiet enough for us to talk without raising our voices.	Great table for a catch-up.	literal
+ironic-051	The bartender switched to our game as soon as I asked. I wore our rivals' scarf by mistake.	You've got some pull with the bartender.	literal
+ironic-051	I asked three times and the bartender still wouldn't put our game on. I wore our team colors from head to toe.	You've got some pull with the bartender.	sarcasm
+ironic-051	The bartender switched to our game as soon as I asked. I wore our rivals' scarf by mistake.	That's how you dress for your team!	sarcasm
+ironic-051	I asked three times and the bartender still wouldn't put our game on. I wore our team colors from head to toe.	That's how you dress for your team!	literal
+ironic-052	The two friends I set up talked until closing and made a second date. The cab I booked never showed.	You've got a gift for matchmaking.	literal
+ironic-052	The two friends I set up walked out after five awkward minutes. The cab I booked was waiting outside right on time.	You've got a gift for matchmaking.	sarcasm
+ironic-052	The two friends I set up talked until closing and made a second date. The cab I booked never showed.	That's a cab service you can count on.	sarcasm
+ironic-052	The two friends I set up walked out after five awkward minutes. The cab I booked was waiting outside right on time.	That's a cab service you can count on.	literal
+ironic-053	I collected every cent people owed for the beach house. I sent the room list to the wrong group chat.	I'd put you in charge of collecting the money again.	literal
+ironic-053	I couldn't get a penny out of anyone for the beach house. I made sure every guest got the room list.	I'd put you in charge of collecting the money again.	sarcasm
+ironic-053	I collected every cent people owed for the beach house. I sent the room list to the wrong group chat.	Good job getting the room list out to everyone.	sarcasm
+ironic-053	I couldn't get a penny out of anyone for the beach house. I made sure every guest got the room list.	Good job getting the room list out to everyone.	literal
+ironic-054	Our new neighbor remembered all six of our names. His dog stole every dinner roll off the table.	What a memory for names!	literal
+ironic-054	Our new neighbor got all six of our names wrong. His dog sat quietly beside the dinner rolls and didn't touch one.	What a memory for names!	sarcasm
+ironic-054	Our new neighbor remembered all six of our names. His dog stole every dinner roll off the table.	That's one well-behaved dog.	sarcasm
+ironic-054	Our new neighbor got all six of our names wrong. His dog sat quietly beside the dinner rolls and didn't touch one.	That's one well-behaved dog.	literal
+ironic-055	I made the text on my slides big enough to read from the back row. I ran twenty minutes over my slot.	Smart choice of font size.	literal
+ironic-055	The text on my slides was too small to read past the front row. I wrapped up with a minute to spare.	Smart choice of font size.	sarcasm
+ironic-055	I made the text on my slides big enough to read from the back row. I ran twenty minutes over my slot.	You stuck to the schedule beautifully.	sarcasm
+ironic-055	The text on my slides was too small to read past the front row. I wrapped up with a minute to spare.	You stuck to the schedule beautifully.	literal
+ironic-056	I caught every typo on the menu, then sent it to print with last year's prices.	You've got a sharp eye for typos.	literal
+ironic-056	I missed a typo in every dish name, but I made sure every price matched this week's list.	You've got a sharp eye for typos.	sarcasm
+ironic-056	I caught every typo on the menu, then sent it to print with last year's prices.	Good work keeping those prices current.	sarcasm
+ironic-056	I missed a typo in every dish name, but I made sure every price matched this week's list.	Good work keeping those prices current.	literal
+ironic-057	The morning shift left the counter spotless. Their till was fifty bucks short.	They know how to leave a clean counter.	literal
+ironic-057	The morning shift left crumbs and syrup all over the counter. Their till balanced to the penny.	They know how to leave a clean counter.	sarcasm
+ironic-057	The morning shift left the counter spotless. Their till was fifty bucks short.	They've got the cash side down.	sarcasm
+ironic-057	The morning shift left crumbs and syrup all over the counter. Their till balanced to the penny.	They've got the cash side down.	literal
+ironic-058	Our new headsets cut out all the traffic noise. The height levers on the new office chairs broke on day one.	Those headsets really filter out the racket.	literal
+ironic-058	Clients can hear every passing truck through our new headsets. The new office chairs adjust easily to fit everyone here.	Those headsets really filter out the racket.	sarcasm
+ironic-058	Our new headsets cut out all the traffic noise. The height levers on the new office chairs broke on day one.	I like how easy those chairs are to adjust.	sarcasm
+ironic-058	Clients can hear every passing truck through our new headsets. The new office chairs adjust easily to fit everyone here.	I like how easy those chairs are to adjust.	literal
+ironic-059	Our buyer got the paper for half price. The pens she picked dried up on day one.	What a deal she got us on the paper.	literal
+ironic-059	Our buyer paid double the going rate for paper. The pens she picked are still writing six months later.	What a deal she got us on the paper.	sarcasm
+ironic-059	Our buyer got the paper for half price. The pens she picked dried up on day one.	She knows how to pick a pen that'll last.	sarcasm
+ironic-059	Our buyer paid double the going rate for paper. The pens she picked are still writing six months later.	She knows how to pick a pen that'll last.	literal
+ironic-060	I did the rota without a single double shift. Nobody got the weekend off they asked for.	Good work avoiding doubles.	literal
+ironic-060	I put everyone on double shifts, but they all got the weekend off they asked for.	Good work avoiding doubles.	sarcasm
+ironic-060	I did the rota without a single double shift. Nobody got the weekend off they asked for.	Nice of you to honour those weekend requests.	sarcasm
+ironic-060	I put everyone on double shifts, but they all got the weekend off they asked for.	Nice of you to honour those weekend requests.	literal
+ironic-061	The new printer kicked out a hundred pages in a minute. The scanner chopped the bottom off every receipt.	That printer really flies.	literal
+ironic-061	The new printer took ten minutes to spit out one page. The scanner caught every receipt edge to edge.	That printer really flies.	sarcasm
+ironic-061	The new printer kicked out a hundred pages in a minute. The scanner chopped the bottom off every receipt.	That scanner doesn't miss a thing.	sarcasm
+ironic-061	The new printer took ten minutes to spit out one page. The scanner caught every receipt edge to edge.	That scanner doesn't miss a thing.	literal
+ironic-062	The interns found their desks in no time with my map. After my time clock demo they all punched out instead of in.	That's a handy map you drew.	literal
+ironic-062	My map sent the interns to a broom closet instead of their desks. After my time clock demo they all punched in first try.	That's a handy map you drew.	sarcasm
+ironic-062	The interns found their desks in no time with my map. After my time clock demo they all punched out instead of in.	That time clock demo really did the trick.	sarcasm
+ironic-062	My map sent the interns to a broom closet instead of their desks. After my time clock demo they all punched in first try.	That time clock demo really did the trick.	literal
+ironic-063	I got the client to sign for another year. Turns out I forgot to file my travel expenses for three months.	That's how you hang on to a client.	literal
+ironic-063	I lost the client at renewal. I've filed every travel receipt on time for the last three months.	That's how you hang on to a client.	sarcasm
+ironic-063	I got the client to sign for another year. Turns out I forgot to file my travel expenses for three months.	You're right on top of your expenses.	sarcasm
+ironic-063	I lost the client at renewal. I've filed every travel receipt on time for the last three months.	You're right on top of your expenses.	literal
+ironic-064	Pulled twelve perfect espresso shots in a row this morning. My milk foam looked like dishwater.	You've mastered the espresso shot.	literal
+ironic-064	Burnt every shot of espresso I pulled this morning. The milk foam was silky enough for latte art.	You've mastered the espresso shot.	sarcasm
+ironic-064	Pulled twelve perfect espresso shots in a row this morning. My milk foam looked like dishwater.	I'd love that foam on my latte.	sarcasm
+ironic-064	Burnt every shot of espresso I pulled this morning. The milk foam was silky enough for latte art.	I'd love that foam on my latte.	literal
+ironic-065	I got the right label on all eighty cartons, then stacked the pallet so badly it toppled before we moved it.	I'd trust you to label our orders.	literal
+ironic-065	I mixed up the labels on all eighty cartons. The pallet I stacked didn't shift an inch on the truck.	I'd trust you to label our orders.	sarcasm
+ironic-065	I got the right label on all eighty cartons, then stacked the pallet so badly it toppled before we moved it.	You know how to stack a pallet.	sarcasm
+ironic-065	I mixed up the labels on all eighty cartons. The pallet I stacked didn't shift an inch on the truck.	You know how to stack a pallet.	literal
+ironic-066	I found a venue well under budget. The projector I rented wouldn't put a picture on the wall.	You got a steal on that venue.	literal
+ironic-066	My venue cost twice our entire budget. The projector I rented threw a bright, sharp picture across the wall.	You got a steal on that venue.	sarcasm
+ironic-066	I found a venue well under budget. The projector I rented wouldn't put a picture on the wall.	That projector was worth the rental fee.	sarcasm
+ironic-066	My venue cost twice our entire budget. The projector I rented threw a bright, sharp picture across the wall.	That projector was worth the rental fee.	literal
+ironic-067	I fixed the bug that was wiping people's drafts. My update broke every link in the help menu.	Nice fix for the draft problem.	literal
+ironic-067	My update's still wiping people's drafts. I got every link in the help menu working again.	Nice fix for the draft problem.	sarcasm
+ironic-067	I fixed the bug that was wiping people's drafts. My update broke every link in the help menu.	You got that help menu back in shape.	sarcasm
+ironic-067	My update's still wiping people's drafts. I got every link in the help menu working again.	You got that help menu back in shape.	literal
+ironic-068	Our new dispatcher matched each driver with the closest pickup. Then she sent everyone home at rush hour.	Nice short runs to those pickups.	literal
+ironic-068	Our new dispatcher sent each driver to the farthest pickup, but she had every cab on the road for rush hour.	Nice short runs to those pickups.	sarcasm
+ironic-068	Our new dispatcher matched each driver with the closest pickup. Then she sent everyone home at rush hour.	She really knows when to staff up.	sarcasm
+ironic-068	Our new dispatcher sent each driver to the farthest pickup, but she had every cab on the road for rush hour.	She really knows when to staff up.	literal
+ironic-069	I got her hair color exactly like the photo. She asked for a quarter inch off and I took four inches.	You're brilliant at matching color.	literal
+ironic-069	She wanted chestnut like the photo and I gave her orange. I took off just the quarter inch she asked for.	You're brilliant at matching color.	sarcasm
+ironic-069	I got her hair color exactly like the photo. She asked for a quarter inch off and I took four inches.	That's what I call a careful trim.	sarcasm
+ironic-069	She wanted chestnut like the photo and I gave her orange. I took off just the quarter inch she asked for.	That's what I call a careful trim.	literal
+ironic-070	Every student put a hand up for my opening question. My instructions for the lab left them all lost.	You got them involved right from the start.	literal
+ironic-070	Not one hand went up for my opening question. Everybody knew exactly what to do after I explained the lab.	You got them involved right from the start.	sarcasm
+ironic-070	Every student put a hand up for my opening question. My instructions for the lab left them all lost.	You made that lab crystal clear.	sarcasm
+ironic-070	Not one hand went up for my opening question. Everybody knew exactly what to do after I explained the lab.	You made that lab crystal clear.	literal
+ironic-071	The signs we hung led everyone straight to the front desk. The ticket machine gave every visitor number one.	Those signs are doing their job.	literal
+ironic-071	Our signs sent everybody to the loading dock instead of the front desk. The machine gave out all fifty tickets in order.	Those signs are doing their job.	sarcasm
+ironic-071	The signs we hung led everyone straight to the front desk. The ticket machine gave every visitor number one.	Nice orderly numbering system.	sarcasm
+ironic-071	Our signs sent everybody to the loading dock instead of the front desk. The machine gave out all fifty tickets in order.	Nice orderly numbering system.	literal
+ironic-072	We finished the mural a day early. I painted the shop name in crooked letters and spelled it wrong.	You folks know how to beat a deadline.	literal
+ironic-072	We finished the mural a week late. I painted the shop name to match the logo right down to the last letter.	You folks know how to beat a deadline.	sarcasm
+ironic-072	We finished the mural a day early. I painted the shop name in crooked letters and spelled it wrong.	That lettering's flawless.	sarcasm
+ironic-072	We finished the mural a week late. I painted the shop name to match the logo right down to the last letter.	That lettering's flawless.	literal
+play-001	Can you keep the preschoolers together on the museum trip?	I'll have them pair up and hold hands.	literal
+play-001	How will you get all those sheep down the hill?	I'll have them pair up and hold hands.	joke
+play-001	Can you keep the preschoolers together on the museum trip?	I'll send the dog around behind them.	joke
+play-001	How will you get all those sheep down the hill?	I'll send the dog around behind them.	literal
+play-002	How long do you give the fish before you pack up?	An hour without a nibble and I move on.	literal
+play-002	What would make you cut a first date short?	An hour without a nibble and I move on.	joke
+play-002	How long do you give the fish before you pack up?	If they start going on about their ex, I'm out.	joke
+play-002	What would make you cut a first date short?	If they start going on about their ex, I'm out.	literal
+play-003	Your brother won't get out of bed for school.	Open the curtains and yell that the bus is here.	literal
+play-003	My bread dough still hasn't risen.	Open the curtains and yell that the bus is here.	joke
+play-003	Your brother won't get out of bed for school.	Try a warm spot under a damp dish towel.	joke
+play-003	My bread dough still hasn't risen.	Try a warm spot under a damp dish towel.	literal
+play-004	How do you get the last few olives out of that jar?	I use a tiny fork with a very long handle.	literal
+play-004	What's your trick for getting the last guests to leave a party?	I use a tiny fork with a very long handle.	joke
+play-004	How do you get the last few olives out of that jar?	I put on my pajamas and wait for them to take the hint.	joke
+play-004	What's your trick for getting the last guests to leave a party?	I put on my pajamas and wait for them to take the hint.	literal
+play-005	The weeds are back in my flower beds.	Spread a few inches of mulch over the ground.	literal
+play-005	How do we keep strangers from crashing the reception?	Spread a few inches of mulch over the ground.	joke
+play-005	The weeds are back in my flower beds.	Post someone at the gate with a guest list.	joke
+play-005	How do we keep strangers from crashing the reception?	Post someone at the gate with a guest list.	literal
+play-006	The wind's tied my hair in knots.	Work in some conditioner and comb from the ends.	literal
+play-006	This gravy's gone all lumpy.	Work in some conditioner and comb from the ends.	joke
+play-006	The wind's tied my hair in knots.	Run it through a fine sieve.	joke
+play-006	This gravy's gone all lumpy.	Run it through a fine sieve.	literal
+play-007	My phone's out of storage again.	Try deleting a few games you never play.	literal
+play-007	I can't close my suitcase with all this stuff in it.	Try deleting a few games you never play.	joke
+play-007	My phone's out of storage again.	You sit on it and I'll pull the zipper.	joke
+play-007	I can't close my suitcase with all this stuff in it.	You sit on it and I'll pull the zipper.	literal
+play-008	What if people come back for seconds at the potluck?	I've got another pan of lasagna in the oven.	literal
+play-008	What if the audience wants an encore?	I've got another pan of lasagna in the oven.	joke
+play-008	What if people come back for seconds at the potluck?	We'll get them to sing the last chorus with us this time.	joke
+play-008	What if the audience wants an encore?	We'll get them to sing the last chorus with us this time.	literal
+play-009	People keep skipping our weekly staff meeting.	Send out calendar invites and copy their managers.	literal
+play-009	The puppies just ignore me when I call.	Send out calendar invites and copy their managers.	joke
+play-009	People keep skipping our weekly staff meeting.	Crouch down and shake the treat bag.	joke
+play-009	The puppies just ignore me when I call.	Crouch down and shake the treat bag.	literal
+play-010	I'm pitching a tent by myself for the first time.	Start by driving a stake into the ground at each corner.	literal
+play-010	I've got two minutes to pitch my idea to investors.	Start by driving a stake into the ground at each corner.	joke
+play-010	I'm pitching a tent by myself for the first time.	Lead with the problem and show how you'll make money.	joke
+play-010	I've got two minutes to pitch my idea to investors.	Lead with the problem and show how you'll make money.	literal
+play-011	How'd you get all those deer in one photo?	I hid in the bushes by the watering hole.	literal
+play-011	How'd you get such a good shot of the wedding party?	I hid in the bushes by the watering hole.	joke
+play-011	How'd you get all those deer in one photo?	I lined them up on the church steps by height.	joke
+play-011	How'd you get such a good shot of the wedding party?	I lined them up on the church steps by height.	literal
+play-012	How tight should the dog's collar be?	You want room for two fingers underneath.	literal
+play-012	How do I know if an engagement ring fits?	You want room for two fingers underneath.	joke
+play-012	How tight should the dog's collar be?	It should slip over the knuckle with just a little resistance.	joke
+play-012	How do I know if an engagement ring fits?	It should slip over the knuckle with just a little resistance.	literal
+play-013	My date's barely said a word all evening.	Ask about the worst job they ever had.	literal
+play-013	I can't get a sound out of this old radio.	Ask about the worst job they ever had.	joke
+play-013	My date's barely said a word all evening.	Turn up the volume and wiggle the antenna.	joke
+play-013	I can't get a sound out of this old radio.	Turn up the volume and wiggle the antenna.	literal
+play-014	The stereo speakers are practically touching.	Let's put one on each side of the TV.	literal
+play-014	You've scheduled the two keynote speakers back to back.	Let's put one on each side of the TV.	joke
+play-014	The stereo speakers are practically touching.	We could slip a coffee break between them.	joke
+play-014	You've scheduled the two keynote speakers back to back.	We could slip a coffee break between them.	literal
+play-015	How do you pick a babysitter?	I check references and arrange a paid trial afternoon.	literal
+play-015	Tell me your secret for picking a ripe watermelon.	I check references and arrange a paid trial afternoon.	joke
+play-015	How do you pick a babysitter?	I knock gently and listen for a hollow sound.	joke
+play-015	Tell me your secret for picking a ripe watermelon.	I knock gently and listen for a hollow sound.	literal
+play-016	Where's a good spot for my new fern?	On the bathroom windowsill for all that lovely humidity.	literal
+play-016	Where should we seat the groom's single brother?	On the bathroom windowsill for all that lovely humidity.	joke
+play-016	Where's a good spot for my new fern?	At the singles table next to the maid of honor.	joke
+play-016	Where should we seat the groom's single brother?	At the singles table next to the maid of honor.	literal
+play-017	These hedges are looking pretty shaggy.	I'll bring my electric hedge trimmer over.	literal
+play-017	My bangs are getting in my eyes again.	I'll bring my electric hedge trimmer over.	joke
+play-017	These hedges are looking pretty shaggy.	A couple of little hair clips should do the trick.	joke
+play-017	My bangs are getting in my eyes again.	A couple of little hair clips should do the trick.	literal
+play-018	The ends of this rope keep unraveling.	Wrap each end tightly with waxed twine.	literal
+play-018	I need to tie up the loose ends in my novel.	Wrap each end tightly with waxed twine.	joke
+play-018	The ends of this rope keep unraveling.	Give each one a paragraph in the epilogue.	joke
+play-018	I need to tie up the loose ends in my novel.	Give each one a paragraph in the epilogue.	literal
+play-019	My sisters still aren't speaking after the wedding.	Get them together for coffee with a neutral third party.	literal
+play-019	My laptop and the printer won't talk to each other.	Get them together for coffee with a neutral third party.	joke
+play-019	My sisters still aren't speaking after the wedding.	Check that they're on the same wireless network.	joke
+play-019	My laptop and the printer won't talk to each other.	Check that they're on the same wireless network.	literal
+play-020	I can't reach the mixing bowls on the top shelf.	That's what the little stepladder's for.	literal
+play-020	Those high notes are just out of my reach.	That's what the little stepladder's for.	joke
+play-020	I can't reach the mixing bowls on the top shelf.	I can transpose the whole thing down a third.	joke
+play-020	Those high notes are just out of my reach.	I can transpose the whole thing down a third.	literal
+play-021	Can we get a little more heat out of this campfire?	Feed it some dry twigs and fan the embers.	literal
+play-021	Our book club discussion could use a spark.	Feed it some dry twigs and fan the embers.	joke
+play-021	Can we get a little more heat out of this campfire?	Bring up the movie adaptation and watch things heat up.	joke
+play-021	Our book club discussion could use a spark.	Bring up the movie adaptation and watch things heat up.	literal
+play-022	Anyone got an extension for my mower cord?	There's a fifty-foot one hanging in the garage.	literal
+play-022	I need an extension on my history paper.	There's a fifty-foot one hanging in the garage.	joke
+play-022	Anyone got an extension for my mower cord?	Ask your professor for another week.	joke
+play-022	I need an extension on my history paper.	Ask your professor for another week.	literal
+play-023	What'll keep our best engineers from leaving?	Let them work from home three days a week.	literal
+play-023	How do we keep these balloons from floating away?	Let them work from home three days a week.	joke
+play-023	What'll keep our best engineers from leaving?	Tie a little weight to each one.	joke
+play-023	How do we keep these balloons from floating away?	Tie a little weight to each one.	literal
+play-024	How do you track growth at the bakery?	We compare sales with the same month last year.	literal
+play-024	How do you keep track of how tall the twins are getting?	We compare sales with the same month last year.	joke
+play-024	How do you track growth at the bakery?	A pencil mark on the kitchen doorframe every birthday.	joke
+play-024	How do you keep track of how tall the twins are getting?	A pencil mark on the kitchen doorframe every birthday.	literal
+play-025	How will I spot your suitcase on the carousel?	Look for the orange tag on the handle.	literal
+play-025	How do I find your cat in a yard this big?	Look for the orange tag on the handle.	joke
+play-025	How will I spot your suitcase on the carousel?	Open a can of tuna and see who comes running.	joke
+play-025	How do I find your cat in a yard this big?	Open a can of tuna and see who comes running.	literal
+play-026	How do you get that old truck going in winter?	I plug in the engine heater the night before.	literal
+play-026	What gets you moving for the early shift?	I plug in the engine heater the night before.	joke
+play-026	How do you get that old truck going in winter?	A strong coffee and a brisk walk around the block.	joke
+play-026	What gets you moving for the early shift?	A strong coffee and a brisk walk around the block.	literal
+play-027	Both my teenagers want to ride up front.	Let them play rock, paper, scissors for it.	literal
+play-027	We're down to two finalists for the dean's job.	Let them play rock, paper, scissors for it.	joke
+play-027	Both my teenagers want to ride up front.	Have each give a lecture and take questions from the faculty.	joke
+play-027	We're down to two finalists for the dean's job.	Have each give a lecture and take questions from the faculty.	literal
+play-028	What goes on top of a shepherd's pie?	A thick layer of mashed potatoes roughed up with a fork.	literal
+play-028	What kind of head protection do I need for skating?	A thick layer of mashed potatoes roughed up with a fork.	joke
+play-028	What goes on top of a shepherd's pie?	A snug helmet with a good chin strap.	joke
+play-028	What kind of head protection do I need for skating?	A snug helmet with a good chin strap.	literal
+play-029	Got any plans for all those extra tomatoes?	I'm turning them into sauce and freezing it in batches.	literal
+play-029	What are you doing with those old family photos?	I'm turning them into sauce and freezing it in batches.	joke
+play-029	Got any plans for all those extra tomatoes?	I'm scanning them for the family tree.	joke
+play-029	What are you doing with those old family photos?	I'm scanning them for the family tree.	literal
+play-030	How should I greet a guest at the hotel desk?	Smile and ask what name the booking's under.	literal
+play-030	How do I introduce myself to a nervous dog?	Smile and ask what name the booking's under.	joke
+play-030	How should I greet a guest at the hotel desk?	Turn sideways and let them sniff you first.	joke
+play-030	How do I introduce myself to a nervous dog?	Turn sideways and let them sniff you first.	literal
+play-031	The whole band speeds up halfway through the song.	Ten minutes a day with a metronome should help.	literal
+play-031	Cars fly down this street even during school hours.	Ten minutes a day with a metronome should help.	joke
+play-031	The whole band speeds up halfway through the song.	Let's petition the city for speed bumps.	joke
+play-031	Cars fly down this street even during school hours.	Let's petition the city for speed bumps.	literal
+play-032	I'd like a bit more spin on my tennis serve.	Brush up the back of the ball as you swing.	literal
+play-032	Can we put a positive spin on a losing season?	Brush up the back of the ball as you swing.	joke
+play-032	I'd like a bit more spin on my tennis serve.	Tell the press it was a valuable learning experience.	joke
+play-032	Can we put a positive spin on a losing season?	Tell the press it was a valuable learning experience.	literal
+play-033	Both our strikers freeze when they have to take a penalty.	Have them practice in front of a noisy crowd.	literal
+play-033	The pipes under the house freeze every winter.	Have them practice in front of a noisy crowd.	joke
+play-033	Both our strikers freeze when they have to take a penalty.	Wrap them in foam insulation before the first frost.	joke
+play-033	The pipes under the house freeze every winter.	Wrap them in foam insulation before the first frost.	literal
+play-034	My wedding vows could use a touch of sweetness.	Add that story about your first kiss.	literal
+play-034	This tea's a little bitter for me.	Add that story about your first kiss.	joke
+play-034	My wedding vows could use a touch of sweetness.	Try a spoonful of honey.	joke
+play-034	This tea's a little bitter for me.	Try a spoonful of honey.	literal
+play-035	The garden gate squeaks loud enough to wake the neighbors.	Try a drop of oil on each hinge.	literal
+play-035	Dad's snoring so loud I can hear him downstairs.	Try a drop of oil on each hinge.	joke
+play-035	The garden gate squeaks loud enough to wake the neighbors.	A gentle nudge onto one side usually does it.	joke
+play-035	Dad's snoring so loud I can hear him downstairs.	A gentle nudge onto one side usually does it.	literal
+play-036	How do I save my work on this computer?	Click the disk icon and pick a file name.	literal
+play-036	How can I save my seat while I grab popcorn?	Click the disk icon and pick a file name.	joke
+play-036	How do I save my work on this computer?	Drape your jacket over it.	joke
+play-036	How can I save my seat while I grab popcorn?	Drape your jacket over it.	literal
+play-037	What stopped the birds from stealing your cherries?	I put a plastic owl on guard.	literal
+play-037	What finally stopped people at work from stealing your yogurt?	I put a plastic owl on guard.	joke
+play-037	What stopped the birds from stealing your cherries?	I sent them a stern email about respecting other people's food.	joke
+play-037	What finally stopped people at work from stealing your yogurt?	I sent them a stern email about respecting other people's food.	literal
+play-038	I'm getting cold feet about singing my first solo.	Imagine the warm applause you'll get at the end.	literal
+play-038	My feet get so cold when we go skiing.	Imagine the warm applause you'll get at the end.	joke
+play-038	I'm getting cold feet about singing my first solo.	Wear wool socks and loosen the boot buckles a bit.	joke
+play-038	My feet get so cold when we go skiing.	Wear wool socks and loosen the boot buckles a bit.	literal
+play-039	How'd you sort out that mountain of loose socks?	I matched the stripes first and left the singles in a drawer.	literal
+play-039	How did you pair up all the roommates?	I matched the stripes first and left the singles in a drawer.	joke
+play-039	How'd you sort out that mountain of loose socks?	I used a survey about bedtimes and cleaning habits.	joke
+play-039	How did you pair up all the roommates?	I used a survey about bedtimes and cleaning habits.	literal
+play-040	How much should I tip our waiter?	Twenty percent if you liked the service.	literal
+play-040	How far should I tip the watering can?	Twenty percent if you liked the service.	joke
+play-040	How much should I tip our waiter?	Just enough for a steady trickle, not a flood.	joke
+play-040	How far should I tip the watering can?	Just enough for a steady trickle, not a flood.	literal
+play-041	Where will the visiting judges stay during the fair?	They each get a suite overlooking the lake.	literal
+play-041	Where should we keep the pumpkins till the fair?	They each get a suite overlooking the lake.	joke
+play-041	Where will the visiting judges stay during the fair?	On wooden pallets in a dry shed.	joke
+play-041	Where should we keep the pumpkins till the fair?	On wooden pallets in a dry shed.	literal
+play-042	How do you keep cut flowers fresh all week?	I trim the stems and change the water every morning.	literal
+play-042	How do you keep your stand-up routine fresh on tour?	I trim the stems and change the water every morning.	joke
+play-042	How do you keep cut flowers fresh all week?	I write a new joke about each town we visit.	joke
+play-042	How do you keep your stand-up routine fresh on tour?	I write a new joke about each town we visit.	literal
+play-043	How'd you calm those two feuding neighbors down?	I got them to shake hands and call a truce.	literal
+play-043	How'd you cool those pies in time for the sale?	I got them to shake hands and call a truce.	joke
+play-043	How'd you calm those two feuding neighbors down?	I set them on a wire rack by the open window.	joke
+play-043	How'd you cool those pies in time for the sale?	I set them on a wire rack by the open window.	literal
+play-044	How do you decide when it's time to replace the mayor?	We put it to a vote every four years.	literal
+play-044	How do you tell when it's time to toss the milk?	We put it to a vote every four years.	joke
+play-044	How do you decide when it's time to replace the mayor?	A quick sniff and a check for lumps.	joke
+play-044	How do you tell when it's time to toss the milk?	A quick sniff and a check for lumps.	literal
+play-045	I'd love to get hummingbirds to visit the porch.	Hang out a feeder full of sugar water.	literal
+play-045	We need more customers in the shoe shop.	Hang out a feeder full of sugar water.	joke
+play-045	I'd love to get hummingbirds to visit the porch.	Put up a big half-price sign where they can see it.	joke
+play-045	We need more customers in the shoe shop.	Put up a big half-price sign where they can see it.	literal
+play-046	I'm training for my first half marathon.	Build up the mileage slowly and take Sundays off.	literal
+play-046	I want to teach my goldfish to swim through a hoop.	Build up the mileage slowly and take Sundays off.	joke
+play-046	I'm training for my first half marathon.	Reward each successful pass with a tiny food pellet.	joke
+play-046	I want to teach my goldfish to swim through a hoop.	Reward each successful pass with a tiny food pellet.	literal
+play-047	We're an egg short for these muffins.	A quarter cup of applesauce can stand in.	literal
+play-047	We're missing a violinist for tonight's concert.	A quarter cup of applesauce can stand in.	joke
+play-047	We're an egg short for these muffins.	I'll see if anyone from the music school can fill in.	joke
+play-047	We're missing a violinist for tonight's concert.	I'll see if anyone from the music school can fill in.	literal
+play-048	I need a better balance between work and home.	Close the laptop at six and take weekends off.	literal
+play-048	I can't keep my balance on this surfboard.	Close the laptop at six and take weekends off.	joke
+play-048	I need a better balance between work and home.	Bend your knees and look at the horizon.	joke
+play-048	I can't keep my balance on this surfboard.	Bend your knees and look at the horizon.	literal
+play-049	We've got a gap between acts while they move the piano.	I'll fill it with five minutes of stand-up.	literal
+play-049	There's a hole in the heel of my sock.	I'll fill it with five minutes of stand-up.	joke
+play-049	We've got a gap between acts while they move the piano.	I'll get my darning needle and some matching yarn.	joke
+play-049	There's a hole in the heel of my sock.	I'll get my darning needle and some matching yarn.	literal
+play-050	How can I find the leak in my air mattress?	Brush on soapy water and watch for bubbles.	literal
+play-050	How can I tell who's leaking our surprise party plans?	Brush on soapy water and watch for bubbles.	joke
+play-050	How can I find the leak in my air mattress?	Tell each suspect a different date and see which one leaks.	joke
+play-050	How can I tell who's leaking our surprise party plans?	Tell each suspect a different date and see which one leaks.	literal
+play-051	Want to split the firewood?	Sure, I'll get the axe and the chopping block.	literal
+play-051	Want to split the dinner bill?	Sure, I'll get the axe and the chopping block.	joke
+play-051	Want to split the firewood?	Sure, let's put half on each card.	joke
+play-051	Want to split the dinner bill?	Sure, let's put half on each card.	literal
+play-052	How should I address the judge in court?	Say Your Honor and stand when you speak.	literal
+play-052	How do I address an envelope going overseas?	Say Your Honor and stand when you speak.	joke
+play-052	How should I address the judge in court?	Put the country in capital letters on the last line.	joke
+play-052	How do I address an envelope going overseas?	Put the country in capital letters on the last line.	literal
+play-053	Can you cover the front desk while I'm at lunch?	Sure, just show me how to transfer calls.	literal
+play-053	Can you cover the grill before it rains?	Sure, just show me how to transfer calls.	joke
+play-053	Can you cover the front desk while I'm at lunch?	I'll tie a tarp over it.	joke
+play-053	Can you cover the grill before it rains?	I'll tie a tarp over it.	literal
+play-054	I'd like this basil plant to branch out more.	Pinch off the top just above a pair of leaves.	literal
+play-054	I want to branch out in my career.	Pinch off the top just above a pair of leaves.	joke
+play-054	I'd like this basil plant to branch out more.	Try a short assignment in another department.	joke
+play-054	I want to branch out in my career.	Try a short assignment in another department.	literal
+play-055	Any idea how to get rid of this tune stuck in my head?	Try singing it all the way through to the last note.	literal
+play-055	How do we get rid of the broken recliner?	Try singing it all the way through to the last note.	joke
+play-055	Any idea how to get rid of this tune stuck in my head?	Leave it at the curb on bulk pickup day.	joke
+play-055	How do we get rid of the broken recliner?	Leave it at the curb on bulk pickup day.	literal
+play-056	I found three bugs in the new calendar app.	File a report for each one with steps to reproduce it.	literal
+play-056	There are tiny bugs all over my roses.	File a report for each one with steps to reproduce it.	joke
+play-056	I found three bugs in the new calendar app.	Knock them off with a strong spray of water.	joke
+play-056	There are tiny bugs all over my roses.	Knock them off with a strong spray of water.	literal
+play-057	I don't think I can finish this enormous sandwich.	Ask for a box and take the rest home.	literal
+play-057	I'm not sure I can finish this marathon.	Ask for a box and take the rest home.	joke
+play-057	I don't think I can finish this enormous sandwich.	Walk the next mile and save your strength for the last hill.	joke
+play-057	I'm not sure I can finish this marathon.	Walk the next mile and save your strength for the last hill.	literal
+play-058	That dark hallway could use a little brightening up.	A couple of wall sconces would help.	literal
+play-058	Could you lighten up your mystery novel a bit?	A couple of wall sconces would help.	joke
+play-058	That dark hallway could use a little brightening up.	I could throw in a few one-liners for comic relief.	joke
+play-058	Could you lighten up your mystery novel a bit?	I could throw in a few one-liners for comic relief.	literal
+play-059	My climbing beans keep getting tangled together.	Give each one a separate pole to climb.	literal
+play-059	How can I stop the panelists talking over one another?	Give each one a separate pole to climb.	joke
+play-059	My climbing beans keep getting tangled together.	Only let them speak when they're holding the microphone.	joke
+play-059	How can I stop the panelists talking over one another?	Only let them speak when they're holding the microphone.	literal
+play-060	How should I frame my request for a raise?	Start with how much you've saved the company.	literal
+play-060	How should I frame this old portrait?	Start with how much you've saved the company.	joke
+play-060	How should I frame my request for a raise?	I'd go with a cream mat and a narrow oak frame.	joke
+play-060	How should I frame this old portrait?	I'd go with a cream mat and a narrow oak frame.	literal
+play-061	What's kept that boat going for fifty years?	Fresh paint and a yearly check for barnacles.	literal
+play-061	What's the secret to fifty years of marriage?	Fresh paint and a yearly check for barnacles.	joke
+play-061	What's kept that boat going for fifty years?	Regular date nights and separate blankets.	joke
+play-061	What's the secret to fifty years of marriage?	Regular date nights and separate blankets.	literal
+play-062	Can you fit me in for a haircut?	I've got a cancellation tomorrow at four.	literal
+play-062	Can you fit these folding chairs in the car?	I've got a cancellation tomorrow at four.	joke
+play-062	Can you fit me in for a haircut?	Only if we fold the back seats down.	joke
+play-062	Can you fit these folding chairs in the car?	Only if we fold the back seats down.	literal
+play-063	Any ideas for breaking the ice at orientation?	Have everyone share an embarrassing childhood story.	literal
+play-063	How do we break up the ice on the front steps?	Have everyone share an embarrassing childhood story.	joke
+play-063	Any ideas for breaking the ice at orientation?	Get a shovel and chip away at the edges.	joke
+play-063	How do we break up the ice on the front steps?	Get a shovel and chip away at the edges.	literal
+play-064	How much time should I allow for the beef roast?	About twenty minutes a pound, plus time to rest.	literal
+play-064	How early should we get to the airport?	About twenty minutes a pound, plus time to rest.	joke
+play-064	How much time should I allow for the beef roast?	Two hours before departure to get through security.	joke
+play-064	How early should we get to the airport?	Two hours before departure to get through security.	literal
+play-065	My friend needs some support after a tough breakup.	Take dinner over and just listen for a while.	literal
+play-065	This tomato plant could use some support.	Take dinner over and just listen for a while.	joke
+play-065	My friend needs some support after a tough breakup.	A bamboo stake and a couple of soft ties should do it.	joke
+play-065	This tomato plant could use some support.	A bamboo stake and a couple of soft ties should do it.	literal
+play-066	My bike chain's gone rusty in the shed.	Try a little oil and a good scrub with a wire brush.	literal
+play-066	I'm rusty on the piano after all these years.	Try a little oil and a good scrub with a wire brush.	joke
+play-066	My bike chain's gone rusty in the shed.	Start with ten minutes of scales every day.	joke
+play-066	I'm rusty on the piano after all these years.	Start with ten minutes of scales every day.	literal
+play-067	Any tips for making a good impression on my new boss?	A firm handshake and steady eye contact.	literal
+play-067	How can I get a nice clear print of the dog's paw?	A firm handshake and steady eye contact.	joke
+play-067	Any tips for making a good impression on my new boss?	Press gently into the clay and lift straight up.	joke
+play-067	How can I get a nice clear print of the dog's paw?	Press gently into the clay and lift straight up.	literal
+play-068	What's a polite way to finish a complaint letter?	Thank them for their time and ask for a reply in writing.	literal
+play-068	How are we closing the circus show?	Thank them for their time and ask for a reply in writing.	joke
+play-068	What's a polite way to finish a complaint letter?	A drumroll, a bow and two confetti cannons.	joke
+play-068	How are we closing the circus show?	A drumroll, a bow and two confetti cannons.	literal
+play-069	How did you settle on a name for the baby?	We tried shouting each one across the playground.	literal
+play-069	How'd you choose a paint color for the kitchen?	We tried shouting each one across the playground.	joke
+play-069	How did you settle on a name for the baby?	We ruled out anything that clashed with the cabinets.	joke
+play-069	How'd you choose a paint color for the kitchen?	We ruled out anything that clashed with the cabinets.	literal
+play-070	The projector goes to sleep halfway through every movie.	Go into settings and turn off the sleep timer.	literal
+play-070	Your uncle always nods off during our movie nights.	Go into settings and turn off the sleep timer.	joke
+play-070	The projector goes to sleep halfway through every movie.	Bring out the strong coffee before the opening credits.	joke
+play-070	Your uncle always nods off during our movie nights.	Bring out the strong coffee before the opening credits.	literal
+play-071	What do I wear to serve dinner at the banquet?	Black trousers, a white shirt and a bow tie.	literal
+play-071	What should I put on before we open the beehive?	Black trousers, a white shirt and a bow tie.	joke
+play-071	What do I wear to serve dinner at the banquet?	A bee suit with a veil and long gloves.	joke
+play-071	What should I put on before we open the beehive?	A bee suit with a veil and long gloves.	literal
+play-072	Where do I start tracing my family roots?	Ask your oldest relatives about their grandparents.	literal
+play-072	How do I trace the tree roots under this flower bed?	Ask your oldest relatives about their grandparents.	joke
+play-072	Where do I start tracing my family roots?	Dig carefully with a hand trowel and follow the thickest one.	joke
+play-072	How do I trace the tree roots under this flower bed?	Dig carefully with a hand trowel and follow the thickest one.	literal
+sense-001	Why is there a trail of dried pintos all the way from the pantry?	I spilled the beans.	literal
+sense-001	How did your cousins find out you two were eloping?	I spilled the beans.	figurative
+sense-002	The pups missed their evening walk. Why didn't you wake them?	I thought it best to let sleeping dogs lie.	literal
+sense-002	How come you never brought up that old dispute over the will?	I thought it best to let sleeping dogs lie.	figurative
+sense-003	I thought that kitchen was empty. Do you smell onions?	Something's cooking in there.	literal
+sense-003	The directors have been in that conference room with our biggest rival for three hours.	Something's cooking in there.	figurative
+sense-004	He kissed her and then what? This page ends in the middle of a sentence.	Maybe it's time to turn the page.	literal
+sense-004	My ex has remarried and I'm still living like he'll come home tomorrow.	Maybe it's time to turn the page.	figurative
+sense-005	Can you get another scoop of flour out of that wooden barrel?	We're scraping the bottom of the barrel now.	literal
+sense-005	One of our finalists listed perfect attendance in kindergarten as a job qualification.	We're scraping the bottom of the barrel now.	figurative
+sense-006	This crowbar's too short.	We could use a little more leverage.	literal
+sense-006	They won't even discuss severance.	We could use a little more leverage.	figurative
+sense-007	How thorough are we going to be in this survey of beetles under rocks?	We'll leave no stone unturned.	literal
+sense-007	Will you investigate every lead in the theft of the scholarship money?	We'll leave no stone unturned.	figurative
+sense-008	Will those clip-on lamps help me see the underside of the engine?	They should shed some light on it.	literal
+sense-008	Would the director's diaries tell us why the film was scrapped?	They should shed some light on it.	figurative
+sense-009	Is the bottom button on my coat still attached?	It's hanging by a thread.	literal
+sense-009	How's the truce holding up?	It's hanging by a thread.	figurative
+sense-010	Should I let go of this mooring rope now?	Hold the line.	literal
+sense-010	They want us to settle for half the raise we agreed on. What's our move?	Hold the line.	figurative
+sense-011	What's that crunching under your boots by the compost bin?	I'm walking on eggshells.	literal
+sense-011	How tense is it at home since the fight?	I'm walking on eggshells.	figurative
+sense-012	The course zigzags around those flags. Any rules about shortcuts?	Don't cut corners.	literal
+sense-012	We can shave a day off the job if we skip the wiring tests.	Don't cut corners.	figurative
+sense-013	I can barely make out the original pattern on this quilt.	The patches took over.	literal
+sense-013	How did such a simple law turn into a tangle of amendments?	The patches took over.	figurative
+sense-014	Please don't kneel in all that broken china. You'll cut yourself.	Somebody's got to pick up the pieces.	literal
+sense-014	Half the troupe walked out on opening night. Why are you still here?	Somebody's got to pick up the pieces.	figurative
+sense-015	The sink's dripping faster. Should we swap the bowl for a pail?	A bigger bucket won't fix the leak.	literal
+sense-015	Our new hires quit within weeks, so management wants to double the recruiting budget.	A bigger bucket won't fix the leak.	figurative
+sense-016	I'll just block the kettle vent.	The steam has to go somewhere. I'd rather choose where it comes out.	literal
+sense-016	No more complaints at staff meetings. That's the new rule.	The steam has to go somewhere. I'd rather choose where it comes out.	figurative
+sense-017	I dropped the needle, but it's still attached to this spool.	Follow the thread.	literal
+sense-017	We know one donor secretly paid for both campaigns. Where do we go from here?	Follow the thread.	figurative
+sense-018	Why are you putting samples of six different clays in the kiln?	I want to see what survives the heat.	literal
+sense-018	All the candidates have made fine promises. Why wait until after the debates to endorse one?	I want to see what survives the heat.	figurative
+sense-019	What do you think of that freshly painted cottage we're looking to buy?	The paint looks good. How's the foundation?	literal
+sense-019	Do you think the new branding will save the struggling museum?	The paint looks good. How's the foundation?	figurative
+sense-020	Is that folding table steady enough for the wedding cake?	It's a little wobbly.	literal
+sense-020	How solid is the prosecution's case?	It's a little wobbly.	figurative
+sense-021	Won't your toes get squashed in those hiking boots?	I left myself some wiggle room.	literal
+sense-021	What if the buyer offers less than your asking price?	I left myself some wiggle room.	figurative
+sense-022	What does that tiny motor do inside the model train?	It keeps the wheels turning. Take it away and the whole thing stops.	literal
+sense-022	What does a modest monthly grant actually do for the theater?	It keeps the wheels turning. Take it away and the whole thing stops.	figurative
+sense-023	What protects a rhinoceros from thorny bushes?	A thick skin.	literal
+sense-023	What's the most useful thing ten years on the comedy circuit gave you?	A thick skin.	figurative
+sense-024	Can I give this loop of yarn sticking out of your sweater a tug?	Pull on that and the whole thing could unravel.	literal
+sense-024	What if we asked why all the witnesses used the very same words?	Pull on that and the whole thing could unravel.	figurative
+sense-025	Could we dig up that old oak by hand?	The roots go deep.	literal
+sense-025	Why is that superstition still so hard to shake?	The roots go deep.	figurative
+sense-026	This lot was a swamp before they filled it in. Would you put a house here?	I wouldn't build on that until I knew what was underneath.	literal
+sense-026	Our whole theory rests on one anonymous tip.	I wouldn't build on that until I knew what was underneath.	figurative
+sense-027	Should I dig up these late irises? They're all leaves.	Give them time to bloom.	literal
+sense-027	Our youngest dancers seem shy compared with the seniors.	Give them time to bloom.	figurative
+sense-028	The roosters could share a pen.	I'd rather not have feathers flying.	literal
+sense-028	Why did you seat the rival captains at opposite ends of the table?	I'd rather not have feathers flying.	figurative
+sense-029	Are we going to try rowing back up the estuary against this current?	We'll wait for the tide to turn.	literal
+sense-029	Are we still going to ask for funding while public opinion is so hostile?	We'll wait for the tide to turn.	figurative
+sense-030	The sun's out down here. How's the visibility up on the ridge?	I'm still in a fog.	literal
+sense-030	After speaking to both lawyers, do you understand who owns the house?	I'm still in a fog.	figurative
+sense-031	What did the farmers do with that hillside they'd never plowed before?	They broke new ground.	literal
+sense-031	Did the quartet do anything at the festival that hadn't been done before?	They broke new ground.	figurative
+sense-032	No flags here. How do I tell which way the wind's blowing?	Watch which way the grass bends.	literal
+sense-032	How do I tell who really runs a place like this?	Watch which way the grass bends.	figurative
+sense-033	I thought I'd pull this seedling out every week to check the roots.	How's anything supposed to grow if you keep digging it up?	literal
+sense-033	We could move the apprentice to a different department every day until we find a good fit.	How's anything supposed to grow if you keep digging it up?	figurative
+sense-034	Is it just the bait compartment that smells, or the rest of the cooler too?	The whole thing stinks.	literal
+sense-034	That no-bid contract went straight to the treasurer's son.	The whole thing stinks.	figurative
+sense-035	What did you and the crew do when the storm warning came over the radio?	We battened down the hatches.	literal
+sense-035	How did your family handle the news that the mill was closing?	We battened down the hatches.	figurative
+sense-036	There's a ridge route and a river road. Which is safer in a flood?	Take the high road.	literal
+sense-036	My opponent's spreading rumors. Should I return the favor?	Take the high road.	figurative
+sense-038	Are you coating this piece of ginger in sugar too?	I won't sugarcoat it.	literal
+sense-038	If the news from the lab is bad, tell me straight.	I won't sugarcoat it.	figurative
+sense-039	Do we follow this bank all the way or cross at the footbridge up ahead?	We'll cross that bridge when we come to it.	literal
+sense-039	What if our baby hates the nursery we picked?	We'll cross that bridge when we come to it.	figurative
+sense-040	This new tablet's practically the size of a grape.	That's a hard pill to swallow.	literal
+sense-040	I have to sell my grandmother's house just to pay the inheritance tax.	That's a hard pill to swallow.	figurative
+sense-041	Did your row of dominoes make it all the way across the gym this time?	Once the first domino fell, the rest followed.	literal
+sense-041	How'd you get a whole street of stubborn owners to sell?	Once the first domino fell, the rest followed.	figurative
+sense-042	How did the marching band wind up at the cemetery instead of the stadium?	Somewhere along the way we took a wrong turn.	literal
+sense-042	This was supposed to be a discussion about transit. Why are we arguing about hats?	Somewhere along the way we took a wrong turn.	figurative
+sense-043	I thought your granddad had retired from driving the school bus.	He's still behind the wheel.	literal
+sense-043	Didn't your father step back when you took over the business?	He's still behind the wheel.	figurative
+sense-044	Could you touch bottom out by the diving board?	I was in over my head.	literal
+sense-044	How did it go when you tried to tutor your teenager in calculus?	I was in over my head.	figurative
+sense-045	The milk's starting to foam. Is that all right?	Just don't let it boil over.	literal
+sense-045	The argument in the lobby's getting louder.	Just don't let it boil over.	figurative
+sense-046	Does anyone help me haul myself up that rope in the fitness test?	You have to pull your own weight.	literal
+sense-046	I hear there's no rent at the farm co-op. What's the catch?	You have to pull your own weight.	figurative
+sense-047	The car's rolling downhill and there's a van right in front of us!	Hit the brakes!	literal
+sense-047	They want to open ten stores before the first one turns a profit.	Hit the brakes!	figurative
+sense-048	Would you eat that tiny chocolate truffle plain or with a flake of sea salt?	I'd take that with a grain of salt.	literal
+sense-048	The owner says we'll all be millionaires by next year.	I'd take that with a grain of salt.	figurative
+sense-049	The crust is pale and the dough's sticky in the middle.	It's still half-baked.	literal
+sense-049	That's your whole proposal? A slogan and a sketch on a napkin?	It's still half-baked.	figurative
+sense-050	Why are you waving me through the intersection?	We've got the green light.	literal
+sense-050	Did the permit come through for the block party?	We've got the green light.	figurative
+sense-051	Why is your sister on that platform above the marionettes?	She's the one pulling the strings.	literal
+sense-051	The chairman checks with his assistant before every vote. What's her role?	She's the one pulling the strings.	figurative
+sense-052	The high jump final's on hold. What did the officials just do?	They raised the bar.	literal
+sense-052	It's much harder to get a residency here than it was last year.	They raised the bar.	figurative
+sense-053	You really don't like that artificial sweetener?	It leaves a bad taste in my mouth.	literal
+sense-053	The executives voted themselves bonuses while half the shops were closing.	It leaves a bad taste in my mouth.	figurative
+sense-054	How do you catch so many mullet in one throw?	I'm casting a wide net.	literal
+sense-054	You're sending the job posting to every college in the country?	I'm casting a wide net.	figurative
+sense-056	Our canoe's spinning around!	Could we please paddle in the same direction?	literal
+sense-056	Our two organizers keep sending the public contradictory messages.	Could we please paddle in the same direction?	figurative
+sense-057	Would you like another helping of potatoes?	No, thank you. I have quite enough on my plate as it is.	literal
+sense-057	Can you run the spring fundraiser too?	No, thank you. I have quite enough on my plate as it is.	figurative
+sense-058	Who showed you where the spare mooring lines were coiled up?	My aunt showed me the ropes.	literal
+sense-058	You found your way around the newsroom awfully fast.	My aunt showed me the ropes.	figurative
+sense-059	Is the car really stuck in that little snowdrift?	One good push should do it.	literal
+sense-059	How close are we to our fundraising goal?	One good push should do it.	figurative
+sense-060	Why not drink that apple juice as soon as you press it?	I like to let it ferment a little.	literal
+sense-060	Why keep an idea for a novel to yourself for so long?	I like to let it ferment a little.	figurative
+sense-061	Do you want that thick white strip left on the roast?	Let's trim the fat.	literal
+sense-061	This budget has three pages of perks and one page of actual work.	Let's trim the fat.	figurative
+sense-062	Did my arrow even graze the bull's-eye?	You missed the mark.	literal
+sense-062	Was my speech any good? It was supposed to make the parents feel welcome.	You missed the mark.	figurative
+sense-063	Why is everyone sitting so still in that little dinghy?	Nobody wants to rock the boat.	literal
+sense-063	Not one person objected when the chair changed the rules mid-vote.	Nobody wants to rock the boat.	figurative
+sense-064	Can I still catch the 7:10 from platform four?	That train has left the station.	literal
+sense-064	How about making the sequel a musical now that filming's done?	That train has left the station.	figurative
+sense-065	How did six trained chefs ruin a single pan of risotto?	Too many cooks.	literal
+sense-065	We've got eight editors revising the same paragraph.	Too many cooks.	figurative
+sense-066	Everybody saw the top cards when I dropped them.	Time to reshuffle the deck.	literal
+sense-066	The same five officers have held the same five jobs for twenty years. No wonder we're out of ideas.	Time to reshuffle the deck.	figurative
+sense-067	Why are we practicing landings on the ground in our first paragliding lesson?	Learn how to land before you try to fly.	literal
+sense-067	Any advice for a kid putting every penny into a first business?	Learn how to land before you try to fly.	figurative
+sense-068	How long was that homemade glider in the air?	It never got off the ground.	literal
+sense-068	What became of the scheme to turn the old mill into a concert hall?	It never got off the ground.	figurative
+sense-069	I had to spit out half that caramel just to get my jaw moving.	You bit off more than you could chew.	literal
+sense-069	I volunteered to direct two plays and teach night school. I haven't slept in a week.	You bit off more than you could chew.	figurative
+sense-070	You don't fancy the smoked trout?	I'd like to see what else is on the menu.	literal
+sense-070	Neither of those loan packages appeals to you?	I'd like to see what else is on the menu.	figurative
+sense-071	How did you signal to the ref that your boxer couldn't go on?	I threw in the towel.	literal
+sense-071	Did you ever get a patent after all those rejections?	I threw in the towel.	figurative
+sense-072	How was the walk from the beach to the campsite?	An uphill climb, all the way.	literal
+sense-072	What was it like persuading a council full of drivers to fund bike lanes?	An uphill climb, all the way.	figurative
+sense-073	Why did you come back onstage after taking your bows?	They asked for an encore.	literal
+sense-073	You retired from teaching last June. How come you're back in a classroom?	They asked for an encore.	figurative
+sense-074	The alarm panel still thinks the door's open.	It needs a reset.	literal
+sense-074	This partnership has turned into one long argument over who did what five years ago.	It needs a reset.	figurative
+sense-075	How much can I load onto this flimsy shelf?	I wouldn't put much weight on it.	literal
+sense-075	Should one lukewarm review stop me from auditioning again?	I wouldn't put much weight on it.	figurative
+sense-076	Did you buy the camper outright?	We're still paying for it.	literal
+sense-076	The council closed the last clinic in town a decade ago.	We're still paying for it.	figurative
+sense-077	How do I drain this old tub?	Pull the plug.	literal
+sense-077	We've used up our entire budget and still don't have a prototype. What's your recommendation?	Pull the plug.	figurative
+sense-078	Why did you switch from bass drum to flute after eight seasons?	I got tired of beating the same drum.	literal
+sense-078	Why'd you stop asking for longer lunch breaks at every meeting?	I got tired of beating the same drum.	figurative
+sense-079	How's your headlamp after a week of camping?	My batteries are dead.	literal
+sense-079	How are you feeling after three consecutive night shifts?	My batteries are dead.	figurative
+sense-080	Why does she play that one long note before the rest of the band joins in?	Everyone else tunes to her.	literal
+sense-080	Why does the whole family look at your mother before they laugh at a joke?	Everyone else tunes to her.	figurative
+sense-081	My wallet's gone and somebody's emptied my backpack.	You've been robbed.	literal
+sense-081	The mechanic charged me three hours' labor for changing a light bulb.	You've been robbed.	figurative
+sense-082	Are you onstage for the whole show?	I work behind the scenes.	literal
+sense-082	Your wife gets all the credit for organizing the fair. What's your role?	I work behind the scenes.	figurative
+sense-083	What did you do once you had the fern laid flat between the pages?	I closed the book on it.	literal
+sense-083	Are you still interested in reviving that partnership?	I closed the book on it.	figurative
+sense-084	What happened when your uncle plugged in the old electric griddle?	He blew a fuse.	literal
+sense-084	Your uncle saw the dent in his van, then?	He blew a fuse.	figurative
+sense-085	Our doorbell rings whenever we switch on the porch light.	We must have gotten our wires crossed.	literal
+sense-085	I'm at the airport. Wait, you're at the train station?	We must have gotten our wires crossed.	figurative
+sense-086	What's the harm in leaving a few dollars unpaid on the loan?	Even small debts accrue interest.	literal
+sense-086	Why bother settling every petty grievance as it comes up?	Even small debts accrue interest.	figurative
+sense-087	The camera's picking up glare off the water.	Maybe put a filter on that.	literal
+sense-087	My draft reply to the dean starts with three swear words.	Maybe put a filter on that.	figurative
+sense-088	Do these rubbings of an eagle and a sheaf of wheat come from different coins?	They're two sides of the same coin.	literal
+sense-088	How do you explain his generosity and his need for approval?	They're two sides of the same coin.	figurative
+sense-089	What happened when you turned that little ring on the lens?	All at once, everything came into focus.	literal
+sense-089	Did finding the second set of accounts help you understand the collapse?	All at once, everything came into focus.	figurative
+sense-090	That toy won't stop singing.	I wish I knew where the off switch was.	literal
+sense-090	Do you ever get a break from that running commentary in your head?	I wish I knew where the off switch was.	figurative
+sense-091	Where's that beautiful mural that used to be on the gym wall?	They painted right over it.	literal
+sense-091	I don't see the strike mentioned anywhere in the factory's official history.	They painted right over it.	figurative
+sense-092	I'll put today's whole haul from the hens in this wicker hamper.	Don't put all your eggs in one basket.	literal
+sense-092	We could rely on a single donor to fund the entire festival.	Don't put all your eggs in one basket.	figurative
+sense-093	Can you make out the forecast through all that static?	There's so much noise I can't pick out the signal.	literal
+sense-093	Did you manage to identify a trend in all those conflicting polls?	There's so much noise I can't pick out the signal.	figurative
+sense-094	We can only afford to replace a few links in this rusty chain.	Start with the weakest link. Strengthening the others won't help much until you fix that one.	literal
+sense-094	Where should I focus my coaching with a relay team that keeps losing?	Start with the weakest link. Strengthening the others won't help much until you fix that one.	figurative
+sense-095	Why do you need nine pencils to draw a storm cloud?	There's more than one shade of gray.	literal
+sense-095	Is everyone who opposed the strike a villain, then?	There's more than one shade of gray.	figurative
+sense-096	Are the bronze letters already embedded in the granite marker?	Nothing's set in stone yet.	literal
+sense-096	Is next month's rehearsal schedule final?	Nothing's set in stone yet.	figurative
+sense-097	Why'd you wince when I pressed your shoulder?	You hit a sore spot.	literal
+sense-097	Why did your uncle go quiet when I mentioned the last election?	You hit a sore spot.	figurative
+sense-098	I've checked under the stage and in the wings. No kitten.	Shall we look behind the curtain?	literal
+sense-098	The brochure says every penny goes to families in need.	Shall we look behind the curtain?	figurative
+sense-099	Did the lock make a noise when I turned the key?	Something clicked.	literal
+sense-099	Did anything in today's geometry lesson finally make sense?	Something clicked.	figurative
+sense-100	The portrait's almost finished, but there's bare canvas all around her.	I'd fill in some of the background.	literal
+sense-100	The dialogue sounds real, but I don't know where these two grew up or how they met.	I'd fill in some of the background.	figurative
+sense-101	What's that grinding noise from my bicycle after our ride on the beach?	Sand in the gears.	literal
+sense-101	What did a third round of approvals add to a process that used to run smoothly?	Sand in the gears.	figurative
+sense-102	Why are you waving that boy back from the middle of the frozen pond?	He's on thin ice.	literal
+sense-102	Will the coach keep him on after that second outburst?	He's on thin ice.	figurative
+sense-103	The station clock's been running fast since June.	I wouldn't set my watch by it.	literal
+sense-103	The committee promises to deliver a verdict at noon tomorrow.	I wouldn't set my watch by it.	figurative
+sense-104	Did she actually finish before they stopped the race?	She crossed the line. I saw it myself.	literal
+sense-104	Did the interviewer go too far by reading the guest's private letters on air?	She crossed the line. I saw it myself.	figurative
+sense-105	That thud upstairs sounded like somebody kicking off a shoe. Can we start recording?	I'd wait for the other shoe to drop.	literal
+sense-105	They froze travel and canceled the picnic. Is that the end of the cuts?	I'd wait for the other shoe to drop.	figurative
+sense-106	Should we tack another forty minutes onto this one-act comedy?	Don't give it a second act.	literal
+sense-106	The neighbors have stopped gossiping about my parking dispute. Maybe I should send that letter anyway.	Don't give it a second act.	figurative
+sense-107	Why not take the icy path down from the lodge?	It's a slippery slope.	literal
+sense-107	Surely making one tiny exception to the gift ban won't hurt.	It's a slippery slope.	figurative
+sense-108	My front bumper's almost touching the garage wall.	Hang on. Back up a little.	literal
+sense-108	So I turned down the inheritance, sold the house and moved to a lighthouse.	Hang on. Back up a little.	figurative
+sense-109	How cold was the water when you first plunged into the lake?	It took my breath away.	literal
+sense-109	What did you think of the symphony's finale?	It took my breath away.	figurative
+sense-110	That old chalkboard menu still lists yesterday's specials.	Let's wipe the slate clean.	literal
+sense-110	Neither of us is getting anywhere keeping score of old insults.	Let's wipe the slate clean.	figurative
+sense-111	I've swept up ants three times today and they keep coming back.	Instead of chasing them around, find out what they're feeding on.	literal
+sense-111	New rumors spring up at the office every week, even after we put out denials.	Instead of chasing them around, find out what they're feeding on.	figurative
+sense-112	If the margins were blank, where did you read the scribe's tiny corrections?	I read between the lines.	literal
+sense-112	Nobody asked you to resign. How did you know they wanted you gone?	I read between the lines.	figurative
+sense-114	The cat's still out. How's she going to get in?	Leave the door open and let her decide when she's ready.	literal
+sense-114	If she turns down our offer this time, what should we do about next year?	Leave the door open and let her decide when she's ready.	figurative
+sense-115	Both these mirrors have hanging wires. I'll just slip them over the same nail.	That's a lot to hang on one nail.	literal
+sense-115	If our sole witness can remember a license plate from ten years ago, we can prove the whole case.	That's a lot to hang on one nail.	figurative
+sense-116	What did you pull out of the bag of letter tiles?	I drew a blank.	literal
+sense-116	What happened when the quiz host asked you to name a planet?	I drew a blank.	figurative
+sense-117	That wrestling move looked painful. What did they do to you?	They twisted my arm.	literal
+sense-117	I thought you swore you'd never judge another pie contest.	They twisted my arm.	figurative
+sense-118	Who does the princess marry in the last chapter of your new book?	The ending hasn't been written yet.	literal
+sense-118	Everyone's calling the team a failure with six games left.	The ending hasn't been written yet.	figurative
+sense-119	Remember trying on those clown shoes when you were six?	Those were big shoes to fill.	literal
+sense-119	What was it like succeeding such a popular principal?	Those were big shoes to fill.	figurative
+sense-120	If I add another layer of frosting, will anyone notice how long I left it in the oven?	More icing won't save a burnt cake.	literal
+sense-120	Maybe the audience won't notice the weak plot if we spend more on costumes.	More icing won't save a burnt cake.	figurative
+sense-121	How's that corset now that I've tightened the laces?	I can barely breathe.	literal
+sense-121	What's it like living with parents who monitor your every move?	I can barely breathe.	figurative
+sense-122	I need all these jam jars clear for tomorrow's craft class.	Start by peeling off the labels.	literal
+sense-122	The kids see each other as either jocks or nerds. How do we change that?	Start by peeling off the labels.	figurative
+sense-123	Can all nine of us fit in your tent at the campsite?	It's a big tent.	literal
+sense-123	Will the party accept members who disagree on taxes?	It's a big tent.	figurative
+sense-124	How do these numbered specks turn into a rabbit?	Connect the dots.	literal
+sense-124	His new car, the missing receipts, the extra bank account. What are you saying?	Connect the dots.	figurative
+sense-125	Does that passenger coming off the train need a hand?	He's carrying a lot of baggage.	literal
+sense-125	Why does your boyfriend get so nervous when you talk about commitment?	He's carrying a lot of baggage.	figurative
+sense-126	How do you know that secondhand mattress is so lumpy?	I slept on it.	literal
+sense-126	You were ready to quit last night. What changed?	I slept on it.	figurative
+sense-127	These blankets feel lovely. What did you do to them?	I warmed them up.	literal
+sense-127	How did you get the crowd ready for the headliner?	I warmed them up.	figurative
+sense-128	Did you manage to spread mulch over the entire garden?	I left a lot of ground uncovered.	literal
+sense-128	You fit the entire history of philosophy into one lecture?	I left a lot of ground uncovered.	figurative
+sense-129	Where am I supposed to put this dust if I haven't got a dustpan?	Whatever you do, don't sweep it under the rug.	literal
+sense-129	The safety report's embarrassing. Do we really have to publish it?	Whatever you do, don't sweep it under the rug.	figurative
+sense-130	Did that little earthquake cause those lines in the plaster?	The cracks were there from the beginning.	literal
+sense-130	Did the dispute over royalties cause the band to split up?	The cracks were there from the beginning.	figurative
+sense-131	I'd like somewhere to write notes when I print these pages.	Leave a little room in the margins.	literal
+sense-131	My schedule allows exactly two minutes between appointments.	Leave a little room in the margins.	figurative
+sense-132	Those ducks are asleep across the pond. Will they notice if I skip a stone here?	The ripples will reach them.	literal
+sense-132	Will the cuts in the capital affect the little towns out here?	The ripples will reach them.	figurative
+sense-133	I can see our street on the map, but I can't tell which end of town we're in.	Zoom out a little. What else can you see?	literal
+sense-133	Does one bad grade mean I'll never get into college?	Zoom out a little. What else can you see?	figurative
+sense-134	I bet I can tune the highest string up another octave.	Even a good string will snap if you keep tightening it.	literal
+sense-134	Why can't we keep raising the quota every time the crew meets it?	Even a good string will snap if you keep tightening it.	figurative
+sense-135	The mat by the front door is down to bare rubber.	We've worn out the welcome mat.	literal
+sense-135	We've been sleeping on their couch for a month. Maybe we should find a place.	We've worn out the welcome mat.	figurative
+sense-136	How do you go downstairs on crutches?	One step at a time.	literal
+sense-136	How do you get your life back in order after a fire?	One step at a time.	figurative
+sense-137	How did you lure the chickens back into the pen?	I left a trail of crumbs.	literal
+sense-137	How did you help your readers work out who the murderer was?	I left a trail of crumbs.	figurative
+sense-138	Does that red ribbon mark where the first story in this collection finishes?	It's a bookmark, not the end of the story.	literal
+sense-138	Everyone's acting like signing the ceasefire means the war is over.	It's a bookmark, not the end of the story.	figurative
+sense-139	How was that first spoonful of cough syrup?	It didn't go down well.	literal
+sense-139	Did the team like the idea of mandatory Saturday practice?	It didn't go down well.	figurative
+sense-140	Should we wait for the rest of the class to find page ninety?	We're all on the same page.	literal
+sense-140	Does the whole board understand exactly what we're voting on?	We're all on the same page.	figurative
+sense-141	Did you two manage to hold on to that slippery trout?	It slipped through our fingers.	literal
+sense-141	How close did you come to winning the championship?	It slipped through our fingers.	figurative
+sense-142	Why have you stopped lowering the camera into the well?	I'm at the end of my rope.	literal
+sense-142	Can you take another night of the neighbors drilling through the bedroom wall?	I'm at the end of my rope.	figurative
+sense-143	Where did the library assistants put that returned atlas?	They shelved it.	literal
+sense-143	What happened to the idea of moving classes to the afternoon?	They shelved it.	figurative
+sense-144	Has the flint in this lighter given out completely?	There's still a spark.	literal
+sense-144	Think there's any hope for the two of us after all these years apart?	There's still a spark.	figurative
+stable-001	What time does the dance start?	The first dance starts at seven.	literal
+stable-001	"The flyer says ""Dance till your socks quit."" When do we get going?"	The first dance starts at seven.	literal
+stable-002	I'm free to help with dinner now.	Rinse the beans for me, please.	literal
+stable-002	These onions are killing my eyes. Give me another job.	Rinse the beans for me, please.	literal
+stable-003	Is there room inside for my bike?	There's space under the stairs for your bike.	literal
+stable-003	Somebody's chained a bathtub to the bike rack outside.	There's space under the stairs for your bike.	literal
+stable-004	How much is a day pass?	Six bucks for the day.	literal
+stable-004	I swear the fare goes up every time I blink. How much for today?	Six bucks for the day.	literal
+stable-005	What size jars do you need?	I need two small ones.	literal
+stable-005	I've got a jar big enough to bathe a duck in. Will that do?	I need two small ones.	literal
+stable-006	I'm looking for the spare key.	It's in the blue tin by the door.	literal
+stable-006	"Before you say ""under the mat,"" I already looked there twice."	It's in the blue tin by the door.	literal
+stable-007	Which setting should I use for these shirts?	Wash them on cold.	literal
+stable-007	This washer sounds like a bag of forks. Hot or cold for this lot?	Wash them on cold.	literal
+stable-008	I'm the first one here at the theater.	Save four seats.	literal
+stable-008	Everyone's bailing. Save how many seats?	Save four seats.	literal
+stable-009	What goes in this bin?	Only glass goes in there.	literal
+stable-009	I hate these tiny signs. Is that meant to be a bottle?	Only glass goes in there.	literal
+stable-010	What do you take in your coffee?	Just a splash of oat milk, thanks.	literal
+stable-010	Milk with your morning mud?	Just a splash of oat milk, thanks.	literal
+stable-011	Which way to the trailhead?	Take the path behind the cabin.	literal
+stable-011	That wooden arrow points straight up. Where do we go from here?	Take the path behind the cabin.	literal
+stable-012	How's the projector working?	The picture's fine, but there's no sound.	literal
+stable-012	Please tell me the projector's done throwing its little tantrum.	The picture's fine, but there's no sound.	literal
+stable-013	Who's got the van today?	The catering crew has it till noon.	literal
+stable-013	Did the van get abducted? It's not in its spot.	The catering crew has it till noon.	literal
+stable-014	I haven't opened this kind of lid before.	Press down and twist to the left.	literal
+stable-014	That childproof cap's got me beat.	Press down and twist to the left.	literal
+stable-015	Where should I leave the package?	Leave it on the back porch.	literal
+stable-015	My last parcel ended up in a hedge. Where should I put yours?	Leave it on the back porch.	literal
+stable-016	Do any of these windows open?	Yeah, both windows by the sink open.	literal
+stable-016	It feels like soup in here. Can we get some air?	Yeah, both windows by the sink open.	literal
+stable-017	What's the green stuff on your pizza?	That's spinach and basil.	literal
+stable-017	My kid says those green bits are lizard toes.	That's spinach and basil.	literal
+stable-018	How much charge has your phone got?	I'm at forty percent.	literal
+stable-018	Two dead phones and one heroic charger. How's your battery doing?	I'm at forty percent.	literal
+stable-019	I'll catch up with you after the show.	Meet me by the ticket booth.	literal
+stable-019	I'll lose you in that mob!	Meet me by the ticket booth.	literal
+stable-020	Which network do I pick?	The guest network ends in a five.	literal
+stable-020	"Someone named their Wi-Fi ""Share Your Soup."" Which one's for guests?"	The guest network ends in a five.	literal
+stable-021	When does your shift end?	I'm off at three today.	literal
+stable-021	I bet they're keeping you there till the sun burns out.	I'm off at three today.	literal
+stable-022	Any food allergies I should know about?	I'm allergic to cashews.	literal
+stable-022	The cook's in a panic about the nuts in the salad. Any you can't eat?	I'm allergic to cashews.	literal
+stable-023	What color thread is that?	It's dark gray.	literal
+stable-023	"The pattern calls it ""storm at sea."" What color is that in daylight?"	It's dark gray.	literal
+stable-024	I need an outlet for my charger.	There's a socket behind the sofa.	literal
+stable-024	They painted over the outlet again. Lovely. Got another one?	There's a socket behind the sofa.	literal
+stable-025	We're going bowling this Saturday.	You need a reservation on weekends.	literal
+stable-025	The alley was packed like a sardine tin last weekend. Do we just show up?	You need a reservation on weekends.	literal
+stable-026	How are you getting to the market?	I'm walking there.	literal
+stable-026	The bus is touring every pothole in town. How are you heading over?	I'm walking there.	literal
+stable-027	I'm ready to slice these potatoes.	Cut them a quarter inch thick.	literal
+stable-027	My slices look like doorstops next to yours. How thin should I go?	Cut them a quarter inch thick.	literal
+stable-028	What's our row number?	We're in row twelve.	literal
+stable-028	"The usher said to ""pack climbing gear"" for our seats. How far back are we?"	We're in row twelve.	literal
+stable-029	What temperature is the oven at?	It's at 180 degrees.	literal
+stable-029	The knob fell off again, of course. What's the oven thermometer showing?	It's at 180 degrees.	literal
+stable-030	When do I feed the fish?	Feed them at noon.	literal
+stable-030	Feeding time for the finned freeloaders?	Feed them at noon.	literal
+stable-031	What should I bring to practice?	Bring the cones and a whistle.	literal
+stable-031	I'm not hauling half the shed again. Which gear do we actually need?	Bring the cones and a whistle.	literal
+stable-032	How long is the ferry ride?	The crossing takes twenty minutes.	literal
+stable-032	I'm queasy just looking at that boat. How long are we on it?	The crossing takes twenty minutes.	literal
+stable-033	The lift is out and we're on the ninth floor.	Just what my knees were hoping for.	sarcasm
+stable-033	"The porter called those nine flights of stairs ""a chance to stretch."""	Just what my knees were hoping for.	sarcasm
+stable-034	Did the painters seal the window shut?	Beautiful work. Who needs fresh air?	sarcasm
+stable-034	They painted right over the latch. I can't even crack the window!	Beautiful work. Who needs fresh air?	sarcasm
+stable-035	Both finals are set for the same hour.	What a triumph of scheduling.	sarcasm
+stable-035	Apparently I'm meant to sit two exams in two buildings at once.	What a triumph of scheduling.	sarcasm
+stable-036	You'll need to collect your parcel at the depot across town.	So glad I paid extra for home delivery.	sarcasm
+stable-036	"The depot? What happened to ""doorstep delivery""?"	So glad I paid extra for home delivery.	sarcasm
+stable-037	How was the three-hour check-in?	Love a quick check-in.	sarcasm
+stable-037	I aged about a decade in that meeting.	Love a quick check-in.	sarcasm
+stable-038	How's the view from our room over the loading dock?	Ah, the scenic view we paid for.	sarcasm
+stable-038	Our window frames a dumpster perfectly.	Ah, the scenic view we paid for.	sarcasm
+stable-039	Did you have to fill in your address all four times?	Now that's what I call cutting paperwork.	sarcasm
+stable-039	How many times do I have to tell this form where I live?	Now that's what I call cutting paperwork.	sarcasm
+stable-040	Can you sleep through the drum lesson next door?	Perfect conditions for a nap.	sarcasm
+stable-040	My ceiling's shaking from that drum practice. How's the nap going?	Perfect conditions for a nap.	sarcasm
+stable-041	Our new tent leaks over both sleeping bags.	Good thing we bought the waterproof one.	sarcasm
+stable-041	My pillow's practically floating in our brand-new tent.	Good thing we bought the waterproof one.	sarcasm
+stable-042	They announced the deadline an hour after it passed.	How thoughtful of them to give us so much notice.	sarcasm
+stable-042	"The email says ""Apply by noon."" They sent it at one."	How thoughtful of them to give us so much notice.	sarcasm
+stable-043	What's that little hat for?	The cactus wants to look less prickly in its dating photo.	joke
+stable-043	Am I seeing things or is that cactus all dressed up?	The cactus wants to look less prickly in its dating photo.	joke
+stable-044	What should we call the bakery's softball team?	The Bun Runners. We knead the exercise.	joke
+stable-044	"Not ""Team Bread"" again. Any better names?"	The Bun Runners. We knead the exercise.	joke
+stable-045	The cat's back on the windowsill.	He's ticketing pigeons for double parking.	joke
+stable-045	The cat's been glaring at those pigeons like they owe him money.	He's ticketing pigeons for double parking.	joke
+stable-046	Why'd you bring two spoons for one bowl?	That's my stunt spoon for the dangerous bites.	joke
+stable-046	"The server said ""one spoon each."" What's the spare for?"	That's my stunt spoon for the dangerous bites.	joke
+stable-047	I heard you practicing trumpet by the pond.	Three ducks answered and one asked for a duet.	joke
+stable-047	Was that trumpet practice or a goose fight?	Three ducks answered and one asked for a duet.	joke
+stable-048	What does that robot do?	It's auditioning for the kitchen ballet.	joke
+stable-048	I thought that robot was meant to clean. Why's it spinning in circles?	It's auditioning for the kitchen ballet.	joke
+stable-049	They still need acts for the office talent show.	I'll juggle one grape and call it a solo act.	joke
+stable-049	"Got any of those ""hidden talents""?"	I'll juggle one grape and call it a solo act.	joke
+stable-050	Who ate the rest of the pie?	The crumbs have advised me to get a lawyer.	joke
+stable-050	Don't tell me the pie grew legs and walked out.	The crumbs have advised me to get a lawyer.	joke
+stable-051	Can we fit another plant in here?	The bathtub's still available for a small rainforest.	joke
+stable-051	If you buy one more fern, we'll need a bigger flat.	The bathtub's still available for a small rainforest.	joke
+stable-052	What's the dog digging for?	He's opening a branch of the bone bank.	joke
+stable-052	That dog's dug a crater in the lawn. What's he up to?	He's opening a branch of the bone bank.	joke
+stable-053	How's the night crew getting on with the new boss?	The new boss is the glue holding that crew together.	figurative
+stable-053	I was worried the night crew would fall apart without the old boss.	The new boss is the glue holding that crew together.	figurative
+stable-054	I'm checking where our deliveries slow down.	Every order hits a brick wall at dispatch.	figurative
+stable-054	My takeout's an hour late again!	Every order hits a brick wall at dispatch.	figurative
+stable-055	Are the repairs nearly done?	We've still got a mountain of work ahead.	figurative
+stable-055	"They said ""just a few touch-ups."" Can we move back in soon?"	We've still got a mountain of work ahead.	figurative
+stable-056	How are things between the two departments?	They're walking on eggshells around each other.	figurative
+stable-056	I heard they nearly came to blows over a printer.	They're walking on eggshells around each other.	figurative
+stable-057	The clinic got the grant last month.	That grant gave the clinic a lifeline.	figurative
+stable-057	You looked ready to throw in the towel before that funding arrived.	That grant gave the clinic a lifeline.	figurative
+stable-058	Why do you check every invoice yourself?	Little errors snowball fast.	figurative
+stable-058	"The accountant says ""Trust the totals."" Still going through each one?"	Little errors snowball fast.	figurative
+stable-059	How much say do the tenants have?	Our voices get buried under the landlords' demands.	figurative
+stable-059	"The board promised us ""a seat at the table."" Is anyone listening?"	Our voices get buried under the landlords' demands.	figurative
+stable-060	What's the risk of using a single supplier?	We're balancing the whole business on one wobbly leg.	figurative
+stable-060	Only one supplier? That scares me.	We're balancing the whole business on one wobbly leg.	figurative
+stable-061	How are the reading workshops going?	We're finally finding our rhythm.	figurative
+stable-061	I heard the first session was a train wreck. Any better now?	We're finally finding our rhythm.	figurative
+stable-062	What does the garden mean to you?	That little patch of dirt is my anchor.	figurative
+stable-062	With all that chaos at home, I bet you practically live at the allotment.	That little patch of dirt is my anchor.	figurative
+stable-063	Are you joining us for drinks tonight?	My alarm's set for four in the morning.	indirect
+stable-063	Fancy a drink after that rotten shift? I could sure use one.	My alarm's set for four in the morning.	indirect
+stable-064	Is this an okay spot for the fan?	My papers are blowing all over the desk.	indirect
+stable-064	I'm roasting. Mind if I leave the fan pointed this way?	My papers are blowing all over the desk.	indirect
+stable-065	Do you have everything you need for dinner?	The salt's a bit out of my reach.	indirect
+stable-065	Great, the waiter's vanished. Need anything?	The salt's a bit out of my reach.	indirect
+stable-066	I could use a hand with the sofa on Saturday.	I'm on a double shift that day.	indirect
+stable-066	Help me move that monster Saturday? Pizza's on me.	I'm on a double shift that day.	indirect
+stable-067	There's another slice of cake here for you.	I can barely do up my belt as it is.	indirect
+stable-067	Another slice of edible bliss?	I can barely do up my belt as it is.	indirect
+stable-068	I'm about to turn the music up.	I'm trying to finish this chapter.	indirect
+stable-068	The neighbors love my playlist. Shall I crank it up?	I'm trying to finish this chapter.	indirect
+stable-069	Need any help with that table?	There's a free end over here.	indirect
+stable-069	I'd offer to supervise, but you look ready to drop that table.	There's a free end over here.	indirect
+stable-070	Can we talk right here?	The whole queue can hear us.	indirect
+stable-070	Don't keep me in suspense. Tell me while we wait in line.	The whole queue can hear us.	indirect
+stable-071	Shall I leave the window open?	The baby's cot is right in that draft.	indirect
+stable-071	This breeze is glorious. Want the window open all night?	The baby's cot is right in that draft.	indirect
+stable-072	Can I borrow your car tomorrow?	Mine's booked in for repairs tomorrow.	indirect
+stable-072	My car's decided it's a lawn ornament. Any chance I can use yours tomorrow?	Mine's booked in for repairs tomorrow.	indirect
+stable-073	Here's where the footbridge would go.	If we had a bridge, we'd cut ten minutes off the walk.	hypothetical
+stable-073	That detour's a nightmare. Imagine a bridge across the creek.	If we had a bridge, we'd cut ten minutes off the walk.	hypothetical
+stable-074	We've got one spare tire in the trunk.	Suppose we got two flats on the same stretch.	hypothetical
+stable-074	Just one spare? Feeling lucky?	Suppose we got two flats on the same stretch.	hypothetical
+stable-075	How would you set up your own studio?	If the roof could take it, I'd add a skylight.	hypothetical
+stable-075	My landlord thinks a closet counts as a studio. What would yours look like?	If the roof could take it, I'd add a skylight.	hypothetical
+stable-076	What's the backup plan for the outdoor ceremony?	If it rained, we'd move the chairs into the barn.	hypothetical
+stable-076	My sister's convinced it'll pour the second we say our vows.	If it rained, we'd move the chairs into the barn.	hypothetical
+stable-077	How much space does the counter take up?	With the counter gone, we could fit three more tables.	hypothetical
+stable-077	I'm tired of that counter eating half the room.	With the counter gone, we could fit three more tables.	hypothetical
+stable-078	Could a four-day week work here?	Say we worked longer days and took Fridays off.	hypothetical
+stable-078	"The staff keep chanting ""Give us Friday back."" How would that work?"	Say we worked longer days and took Fridays off.	hypothetical
+stable-079	I've got room for the seedlings indoors.	They'd thrive if they had a sunny windowsill.	hypothetical
+stable-079	I swear the frost's hunting down my tomatoes. Could they survive inside?	They'd thrive if they had a sunny windowsill.	hypothetical
+stable-080	What's an example of a tie in this game?	Imagine we both reached the finish on the same turn.	hypothetical
+stable-080	This rulebook's torture. When's it a draw?	Imagine we both reached the finish on the same turn.	hypothetical
+stable-081	That shed's sitting empty now.	We could turn it into a workshop if we ran power out there.	hypothetical
+stable-081	The shed's a graveyard for broken rakes. Any better ideas?	We could turn it into a workshop if we ran power out there.	hypothetical
+stable-082	How much of a rent hike could we handle?	If rent went up ten percent, we'd have to move.	hypothetical
+stable-082	I'm dreading that rent increase.	If rent went up ten percent, we'd have to move.	hypothetical
+stable-083	What did the tailor think of the fit?	She said she could let the waist out.	reported
+stable-083	I'm scared those trousers are beyond saving. Any word from the tailor?	She said she could let the waist out.	reported
+stable-084	I'm checking whether the cabins are ready for us.	The director says the cabins are open.	reported
+stable-084	Still a raccoon convention in those cabins?	The director says the cabins are open.	reported
+stable-085	The dough's ready for the next step.	Our instructor said to fold it twice.	reported
+stable-085	This recipe reads like a riddle. What did your instructor tell you?	Our instructor said to fold it twice.	reported
+stable-086	What did the cyclists think of the route?	"They called the last hill ""a real slog."""	reported
+stable-086	The riders came in caked in mud. How'd they rate the ride?	"They called the last hill ""a real slog."""	reported
+stable-087	Is the landlord okay with a cat?	He told us one indoor cat was fine.	reported
+stable-087	I heard the landlord has a thing against anything with whiskers.	He told us one indoor cat was fine.	reported
+stable-088	We're waiting for the library to reopen.	According to the librarian, it'll reopen in two weeks.	reported
+stable-088	"That sign still says ""See you soon."" Got anything more specific?"	According to the librarian, it'll reopen in two weeks.	reported
+stable-089	Any feedback on my poster?	One judge said the title was hard to read.	reported
+stable-089	I know the colors could wake the dead. What did the judges think?	One judge said the title was hard to read.	reported
+stable-090	What did the garage find?	The mechanic told me the drive belt's loose.	reported
+stable-090	Did the mechanics figure out why the car's squealing like a pig?	The mechanic told me the drive belt's loose.	reported
+stable-091	The tide's still a long way out.	Our guide warned us the water comes in fast.	reported
+stable-091	A little water never scared me. Why leave the beach already?	Our guide warned us the water comes in fast.	reported
+stable-092	How'd the twins like the puppet show?	"They kept saying, ""More fox, please!"""	reported
+stable-092	Those puppets gave me the creeps. What did the kids say?	"They kept saying, ""More fox, please!"""	reported
+stable-093	We're down to the last few boxes before the move.	I'm sad to leave this neighborhood.	emotion
+stable-093	Moving day! Excited yet?	I'm sad to leave this neighborhood.	emotion
+stable-094	You're up next for the solo.	Singing solo makes me so nervous.	emotion
+stable-094	Your hands are shaking worse than that wobbly music stand.	Singing solo makes me so nervous.	emotion
+stable-095	What's it like having your sister home?	I'm so glad she's back.	emotion
+stable-095	They lost her bags, but your sister made it home at last!	I'm so glad she's back.	emotion
+stable-096	How was it seeing the old classroom?	I miss those afternoons by the window.	emotion
+stable-096	I swear that place shrank. Did it bring anything back for you?	I miss those afternoons by the window.	emotion
+stable-097	The new rota has you down for Saturdays and Sundays.	Losing my weekends really ticks me off.	emotion
+stable-097	"They call that mess ""an even split."" How do you feel about it?"	Losing my weekends really ticks me off.	emotion
+stable-098	How are you handling the wait for results?	I feel sick with worry.	emotion
+stable-098	Still jumping at every ringtone?	I feel sick with worry.	emotion
+stable-099	How does it feel to finish your first quilt?	I'm proud of every stitch.	emotion
+stable-099	"They said ""start with a potholder."" How's that first quilt?"	I'm proud of every stitch.	emotion
+stable-100	The inspector just left.	What a relief to have that over with.	emotion
+stable-100	The inspector finally put that clipboard away. Can you breathe again?	What a relief to have that over with.	emotion
+stable-101	How's your first week in the dorm going?	Honestly, I feel pretty lonely here.	emotion
+stable-101	Everyone says dorm life's one long party. What's it like for you?	Honestly, I feel pretty lonely here.	emotion
+stable-102	How are you feeling about the trip?	I can't wait to see the coast.	emotion
+stable-102	Even after that booking fiasco, are you looking forward to going?	I can't wait to see the coast.	emotion
+stable-103	The shed key's somewhere on this ring.	I think it's the brass one.	uncertain
+stable-103	This key ring's absurd. Which one?	I think it's the brass one.	uncertain
+stable-104	When are they due back?	Maybe around six, give or take.	uncertain
+stable-104	"Any bets on when ""back in a jiffy"" actually is?"	Maybe around six, give or take.	uncertain
+stable-105	Let's use our pass for the balcony.	I'm not sure the pass covers the balcony.	uncertain
+stable-105	This ticket's a maze of fine print. Is the balcony extra?	I'm not sure the pass covers the balcony.	uncertain
+stable-106	How far is the next stop?	A mile or so, I'd guess.	uncertain
+stable-106	My feet are filing a complaint. How far now?	A mile or so, I'd guess.	uncertain
+stable-107	Does this sauce have sesame in it?	Possibly. I can't quite tell.	uncertain
+stable-107	I swear I can taste sesame. Is that what's in here?	Possibly. I can't quite tell.	uncertain
+stable-108	There's a coat on the team bench.	Could be the keeper's.	uncertain
+stable-108	The ref says that huge coat isn't his. Any guesses?	Could be the keeper's.	uncertain
+stable-109	Is that the last batch?	I reckon there's one more, but I could be wrong.	uncertain
+stable-109	Please tell me I never have to see another tray of rolls.	I reckon there's one more, but I could be wrong.	uncertain
+stable-110	How old is this building?	My best guess is about eighty years.	uncertain
+stable-110	It looks older than dirt. Any idea how long it's been here?	My best guess is about eighty years.	uncertain
+stable-111	I'm getting the room ready for the meeting.	There's a chance they'll postpone it.	uncertain
+stable-111	Half the committee's sick. Are we really still meeting?	There's a chance they'll postpone it.	uncertain
+stable-112	Do these two pieces fit together?	They look close, but I'm not convinced.	uncertain
+stable-112	This puzzle's pure evil. Do those bits go together or what?	They look close, but I'm not convinced.	uncertain
+stable-113	How many chairs should I set out?	Twelve, no, make that fourteen.	retraction
+stable-113	You said a dozen. Please tell me you're sticking to that.	Twelve, no, make that fourteen.	retraction
+stable-114	I need to get the ladder.	By the fence. Wait, I put it in the shed.	retraction
+stable-114	Has that ladder grown legs again?	By the fence. Wait, I put it in the shed.	retraction
+stable-115	I need a date for the flyer.	The sixth. Sorry, I mean the sixteenth.	retraction
+stable-115	"The printer says ""one last change."" What date do we want?"	The sixth. Sorry, I mean the sixteenth.	retraction
+stable-116	I've got both lamps ready for you.	Scratch that. I'll take just the floor lamp.	retraction
+stable-116	I thought you were dead set on buying the pair.	Scratch that. I'll take just the floor lamp.	retraction
+stable-117	What happened with the missing parcel?	I take back what I said about the driver. The parcel was downstairs.	retraction
+stable-117	So the courier's a thief now? That's a bit much.	I take back what I said about the driver. The parcel was downstairs.	retraction
+stable-118	Which side did you mean for the entrance?	I meant the right side, not the left.	retraction
+stable-118	The arrow's bent like a pretzel. Left or right?	I meant the right side, not the left.	retraction
+stable-119	We need someone to cover lunch.	Sure. Hang on, no, I've got an appointment.	retraction
+stable-119	You'd be a lifesaver if you could cover lunch.	Sure. Hang on, no, I've got an appointment.	retraction
+stable-120	How much did the fabric cost?	Eight a meter, not eight a yard like I said.	retraction
+stable-120	"The shop claimed it was ""a steal."" How much did you pay?"	Eight a meter, not eight a yard like I said.	retraction
+stable-121	Is the pool closed all week?	I got that wrong. It's only closed Monday.	retraction
+stable-121	You said a whole week without swimming. Seriously?	I got that wrong. It's only closed Monday.	retraction
+stable-122	Who's bringing dessert?	My cousin. No, that's drinks. I'm bringing dessert.	retraction
+stable-122	I refuse to sit through another potluck without cake. Who's on dessert?	My cousin. No, that's drinks. I'm bringing dessert.	retraction
+stable-123	How did you get to school as a kid?	I used to ride the bus with my sister.	past
+stable-123	My dad says his walk to school took half the morning. Did you walk too?	I used to ride the bus with my sister.	past
+stable-124	I don't remember what was here before the gym.	It used to be a furniture shop.	past
+stable-124	Please tell me this place wasn't always full of sweaty socks.	It used to be a furniture shop.	past
+stable-125	What were weekends like when you lived by the lake?	Most Saturdays we fished off the dock.	past
+stable-125	I bet you spent every summer there swatting mosquitoes.	Most Saturdays we fished off the dock.	past
+stable-126	How did your family handle laundry back then?	Every load went on the line out back.	past
+stable-126	"My uncle calls dryers ""the height of luxury."" How did you dry clothes?"	Every load went on the line out back.	past
+stable-127	Were you close to the other apprentices?	All six of us were friends back then.	past
+stable-127	I heard the workshop was a soap opera. Did you get along?	All six of us were friends back then.	past
+stable-128	I can't remember the corner shop's hours back then.	It stayed open till midnight in those days.	past
+stable-128	"Remember the sign that said ""Never shut""? Was that true?"	It stayed open till midnight in those days.	past
+stable-129	What kind of work did you do before this?	I worked in a department store for years.	past
+stable-129	You fold shirts like you've had military training. What was your last job?	I worked in a department store for years.	past
+stable-130	It's hard to picture this coast before the hotels.	It was all dunes and beach grass.	past
+stable-130	"My aunt says the coast's ""unrecognizable."" What's changed?"	It was all dunes and beach grass.	past
+stable-131	How did you spend breaks at your first job?	We always played cards out on the steps.	past
+stable-131	Breaks in that broom cupboard of a lounge?	We always played cards out on the steps.	past
+stable-132	Did you grow up with pets?	We had two old hounds when I was little.	past
+stable-132	You flinched at that bark. Were dogs ever your thing?	We had two old hounds when I was little.	past
