@@ -11,7 +11,7 @@ from torch.nn import functional as F
 
 from socialite import INTENTS
 from socialite.assets import CACHE, digest
-from socialite.context import FILES, REVISIONS, decisions, probabilities
+from socialite.context import FILES, REVISIONS, decisions, probabilities, views
 from training.data import groups, load, switches
 from training.represent import DEV, RANKING, STATES, TRAIN, input_digests, inputs, read_states, state_path
 
@@ -19,8 +19,10 @@ from training.represent import DEV, RANKING, STATES, TRAIN, input_digests, input
 def matrix(directory, size, form, layers, splits):
     blocks, rows = [], []
     for split in splits:
-        part, _, signature = inputs(split, size, form)
-        features = [read_states(state_path(directory, size, form, n, split), signature, n) for n in layers]
+        features = []
+        for name, selected in views(form, layers):
+            part, _, signature = inputs(split, size, name)
+            features.extend(read_states(state_path(directory, size, name, n, split), signature, n) for n in selected)
         if any(len(block) != len(part) for block in features):
             raise ValueError(f"Incomplete features for {split}")
         blocks.append(np.concatenate(features, axis=1))
@@ -45,7 +47,7 @@ def targets(rows, task):
 
 
 def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, balance, joint, cross,
-        ranking=0, relative=None):
+        ranking=0, relative=None, interaction=0):
     torch.manual_seed(seed)
     y = targets(rows, task)
     pairs = torch.from_numpy(switches(rows))
@@ -59,6 +61,12 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
     std = train.std(0).clamp_min(1e-7)
     x = (train - mean) / std
     differences = {}
+    if interaction:
+        grids = torch.tensor([g for g in groups(rows) if len(g) == 4])
+        if task != "call" or not len(grids) or not (y[grids].sum(1) == 2).all():
+            raise ValueError("The interaction loss needs balanced two-by-two calls")
+        # A history-only or reply-only feature cancels in this signed contrast.
+        contrasts = (x[grids] * (2 * y[grids] - 1).unsqueeze(2)).mean(1)
     if ranking:
         if task != "intent" or not relative:
             raise ValueError("Ranking needs the supplementary intent comparisons")
@@ -83,6 +91,8 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
             loss = loss + joint * torch.logsumexp(F.pad(gaps, (1, 0)), dim=1).mean()
         if cross:
             loss = loss + cross * F.softplus(gaps.sum(1)).mean()
+        if interaction:
+            loss = loss + interaction * F.softplus(1 - contrasts @ (w[:, 1] - w[:, 0])).mean()
         for column, delta in differences.items():
             # Rank one centered logit. A non-sarcastic turn is not necessarily literal.
             margin = delta @ (w[:, column] - w.mean(1))

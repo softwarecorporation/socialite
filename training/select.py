@@ -10,7 +10,7 @@ import torch
 from socialite.assets import CACHE
 from socialite.context import REVISIONS
 from training.readout import comparisons, development, fit, matrix
-from training.represent import DEV, FORMS, STATES, TRAIN, input_digests
+from training.represent import DEV, FIRST_FORMS, STATES, TRAIN, input_digests
 
 LAYERS = (16, 20, 24, 27, 30, 32)
 BASE = dict(regularization=0.02, balance=0.45, dropout=0.2, joint=0, cross=0)
@@ -32,7 +32,7 @@ def quality(task, result):
 
 
 def trial(directory, size, form, layers, loss, *, pilot=False, control=False):
-    task = FORMS[form]
+    task = FIRST_FORMS[form]
     splits = TRAIN[task]
     if pilot and task == "intent":
         splits = ("pilot",)
@@ -58,7 +58,7 @@ def screen(directory):
         tasks = {}
         for task in DEV:
             trials = [trial(directory, size, form, [layer], dict(BASE, dropout=0), pilot=True)
-                      for form in FORMS if FORMS[form] == task for layer in LAYERS]
+                      for form in FIRST_FORMS if FIRST_FORMS[form] == task for layer in LAYERS]
             tasks[task] = sorted(trials, key=lambda t: -t["mean"])
         sizes[size] = {"mean": mean(r[0]["mean"] for r in tasks.values()), **tasks}
     # Prefer the smaller download unless the larger model gains more than one point.

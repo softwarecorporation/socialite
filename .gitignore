@@ -12,6 +12,7 @@ __pycache__/
 *.npz
 !socialite/context.npz
 !benchmarks/contrast/seeds/*.npz
+!benchmarks/replication/seeds/*.npz
 *.safetensors
 /node_modules/
 /dist/

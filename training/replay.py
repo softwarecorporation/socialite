@@ -10,29 +10,30 @@ import numpy as np
 from socialite.assets import CACHE, verify
 from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities
 from training import calls, evaluate, transfer
-from training.data import load
-from training.represent import input_digests
+from training.data import REPLICATION, load
+from training.represent import input_digests, replication_digests
 
 BENCH = Path("benchmarks/contrast")
+FOLLOWUP = Path("benchmarks/replication")
 PANEL = "contrast/panel"
 DIALOGUE = (PANEL, "contrast/confirmation_dev", "test", "stress", "spoken", "dictated", "casual")
 CALLS = ("contrast/calls", "contrast/history")
 CONTROLS = (CACHE / "mean.onnx", CACHE / "reader.onnx")
 
 
-def frozen():
-    selection = json.loads((BENCH / "selection.json").read_text())
+def frozen(folder=BENCH):
+    selection = json.loads((folder / "selection.json").read_text())
     plan = selection["recipe"]
     if selection["revision"] != REVISIONS[plan["size"]] or selection["upstream_sha256"] != FILES[plan["size"]]:
         raise ValueError("Decoder revision differs from the selection record")
-    if selection["inputs_sha256"] != input_digests():
+    if selection["inputs_sha256"] != (replication_digests() if folder == FOLLOWUP else input_digests()):
         raise ValueError("Benchmark files differ from the selection record")
     if [run["seed"] for run in selection["fits"]] != [42, 43, 44, 45, 46]:
         raise ValueError("Expected the five frozen fits in seed order")
     models = {}
     for run in selection["fits"]:
         seed = run["seed"]
-        path = WEIGHTS if seed == 42 else BENCH / "seeds" / f"{seed}.npz"
+        path = WEIGHTS if folder == FOLLOWUP and seed == 42 else folder / "seeds" / f"{seed}.npz"
         verify(path, run["reader_sha256"])
         with np.load(path, allow_pickle=False) as weights:
             if str(weights["size"]) != plan["size"] or any(
@@ -52,7 +53,7 @@ def predict(reader, task):
     def classify(turns, weights):
         for key in dict.fromkeys(turns):
             if key not in cache:
-                cache[key] = reader.features(*key, task)
+                cache[key] = reader.features(*key, task, weights)
                 if len(cache) % 100 == 0:
                     print(task, len(cache), "unique inputs", flush=True)
         features = np.concatenate([cache[key] for key in turns])
@@ -63,7 +64,14 @@ def predict(reader, task):
     return classify
 
 
-def conversations(reader, split, rows, models, controls):
+def responses(split):
+    if split == "replication/history":
+        return []
+    directory = FOLLOWUP / "answers" if split in REPLICATION else BENCH / "answers" / Path(split).name
+    return sorted(directory.glob("*.txt"))
+
+
+def conversations(reader, split, rows, models, controls, first=None):
     classify = predict(reader, "call")
     results = {}
     for mode, turns in calls.conditions(rows):
@@ -76,11 +84,16 @@ def conversations(reader, split, rows, models, controls):
                                            "playful_probability": scores[:, 1].tolist()}
     # The dedicated call head is the primary comparison. Also report how the
     # eleven-way head does under the same forced choice as the older readers.
+    full = [(r.text, r.previous) for r in rows]
     sha, weights = models[42]
-    _, probs, _ = predict(reader, "intent")([(r.text, r.previous) for r in rows], weights)
+    _, probs, _ = predict(reader, "intent")(full, weights)
     results["socialite/intent"] = {"sha256": sha, "decisions": calls.binary(probs)}
-    responses = sorted((BENCH / "answers" / Path(split).name).glob("*.txt"))
-    return calls.score(split, rows, {**results, **controls}, responses)
+    if first is not None:
+        # The two classifiers need separate state caches because their inputs can differ.
+        sha, weights = first
+        selected, scores, _ = predict(reader, "call")(full, weights)
+        results["first-9b/full"] = {"sha256": sha, "decisions": selected, "playful_probability": scores[:, 1].tolist()}
+    return calls.score(split, rows, {**results, **controls}, responses(split))
 
 
 def write(path, result):
@@ -89,17 +102,18 @@ def write(path, result):
     print("Wrote", path, flush=True)
 
 
-def replay(directory, out, suites):
-    models = frozen()
+def replay(directory, out, suites, replication):
+    first = frozen()[42] if replication else None
+    models = frozen(FOLLOWUP if replication else BENCH)
     original = json.loads(Path("benchmarks/selection.json").read_text())
     verify(CONTROLS[0], original["reference"][0]["reader_sha256"])
     verify(CONTROLS[1], original["finalists"][original["selected"]]["fits"][0]["reader_sha256"])
     controls = {}
     # Release the CPU sessions before loading the larger decoder.
     for split in suites:
-        if split in CALLS:
+        if split in (*CALLS, *REPLICATION):
             controls[split] = calls.compact(calls.ordered(split), CONTROLS)
-        elif split == "transfer":
+        elif split == "transfer" and not replication:
             for path in CONTROLS:
                 write(out / f"transfer-{path.stem}.json", transfer.evaluate(path))
         elif split in DIALOGUE:
@@ -108,10 +122,11 @@ def replay(directory, out, suites):
     reader = ContextReader(directory)
     out.mkdir(parents=True, exist_ok=True)
     for split in suites:
-        destination = out / f"{Path(split).name}.json"
+        folder = out / "regression" if replication and split in CALLS else out
+        destination = folder / f"{Path(split).name}.json"
         print("Reading", split, flush=True)
-        if split in CALLS:
-            write(destination, conversations(reader, split, calls.ordered(split), models, controls[split]))
+        if split in (*CALLS, *REPLICATION):
+            write(destination, conversations(reader, split, calls.ordered(split), models, controls[split], first))
             continue
         classify = predict(reader, "intent")
         if split == "transfer":
@@ -133,8 +148,12 @@ def replay(directory, out, suites):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
-    parser.add_argument("--out", type=Path, default=CACHE / "replay")
-    suites = (*DIALOGUE, *CALLS, "transfer")
-    parser.add_argument("--only", choices=suites, nargs="+", default=suites)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--replication", action="store_true", help="Replay the new calls and first-round regressions")
+    parser.add_argument("--only", nargs="+")
     args = parser.parse_args()
-    replay(args.directory, args.out, args.only)
+    suites = (*(REPLICATION if args.replication else DIALOGUE), *CALLS, "transfer")
+    if args.only and not set(args.only).issubset(suites):
+        parser.error(f"Choose among {', '.join(suites)} for this round")
+    out = args.out or CACHE / ("replication" if args.replication else "replay")
+    replay(args.directory, out, args.only or suites, args.replication)

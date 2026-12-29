@@ -11,7 +11,7 @@ import numpy as np
 from tokenizers import Tokenizer
 
 from socialite.assets import CACHE, digest
-from socialite.context import Encoder, REVISIONS, fetch, render
+from socialite.context import CAPTION_END, CAPTION_TOKENS, Encoder, REVISIONS, fetch, render
 from training.contrasts import references
 from training.data import CONTRAST_TRAINING, TRAINING, groups, load
 
@@ -24,7 +24,9 @@ DEV = {
     "intent": ("dev", "contrast/panel_dev", "contrast/grid_dev"),
     "call": ("contrast/call_dev", "contrast/history_dev", "contrast/call_grid_dev"),
 }
-FORMS = {"labels": "intent", "frame": "intent", "judge": "call", "match": "call"}
+FIRST_FORMS = {"labels": "intent", "frame": "intent", "judge": "call", "match": "call"}
+CALL_FORMS = ("literal", "listener", "examples", "evidence")
+FORMS = {**FIRST_FORMS, **dict.fromkeys(CALL_FORMS, "call"), "caption": "call"}
 PILOT = {"train": 950, "contrast/voices": 160, "contrast/shifts": 260, "contrast/sessions": 210,
          "contrast/distance": 160, "play": 140, "dry": 120}
 RANKING = {"tone": "sarcasm", "figures": "figurative"}
@@ -36,6 +38,12 @@ def input_digests():
              *Path("data").glob("*.tsv"), *Path("data/contrast").glob("*.tsv"),
              *Path("benchmarks/contrast/answers").rglob("*.txt")]
     return {str(path): digest(path) for path in sorted(paths)}
+
+
+def replication_digests():
+    paths = [Path("training/replication.md"), Path("benchmarks/contrast/selection.json"),
+             *Path("data/replication").glob("*.tsv"), *Path("benchmarks/replication/answers").glob("*.txt")]
+    return {**input_digests(), **{str(path): digest(path) for path in sorted(paths)}}
 
 
 def inputs(split, size, form):
@@ -69,7 +77,8 @@ def inputs(split, size, form):
         prompts = [render(r.text, r.previous, form) for r in rows]
     else:
         raise ValueError(f"{split} is not a fitting or calibration split")
-    signature = json.dumps([REVISIONS[size], prompts], ensure_ascii=False).encode()
+    generation = [CAPTION_TOKENS, CAPTION_END] if form == "caption" else []
+    signature = json.dumps([REVISIONS[size], prompts, *generation], ensure_ascii=False).encode()
     return rows, prompts, hashlib.sha256(signature).hexdigest()
 
 
@@ -103,7 +112,7 @@ def extract(encoder, directory, size, form, layers, split):
     states = np.empty((len(prompts), width * len(missing)), dtype=np.float32)
     for i in range(0, len(prompts), 256):
         part = prompts[i:i + 256]
-        states[i:i + len(part)] = encoder.encode(part, missing)
+        states[i:i + len(part)] = encoder.encode(part, missing, caption=form == "caption")
         print(form, split, i + len(part), "of", len(prompts), "seconds", round(time.monotonic() - started, 1), flush=True)
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for layer, x in zip(missing, np.split(states, len(missing), axis=1), strict=True):
@@ -127,6 +136,8 @@ def main():
     subset.add_argument("--ranking", action="store_true", help="Also encode the Tone and Fig-QA training comparisons")
     args = parser.parse_args()
     task = FORMS[args.form]
+    if args.form == "caption" and args.size != "9B":
+        parser.error("The caption experiment uses the 9B language head")
     if (args.pilot or args.ranking) and task != "intent":
         parser.error("--pilot and --ranking apply only to intent representations")
     if args.download:
