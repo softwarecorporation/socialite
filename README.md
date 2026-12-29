@@ -86,7 +86,9 @@ Keep the source text and the speaker’s identity separate from the prediction. 
 
 ## Run the benchmark site
 
-The site displays saved predictions. It does not collect text or run an inference service. Install Crepuscularity 0.16.5, put `crepus` on your path or set `CREPUS` to its absolute path, then run:
+The site displays saved predictions. It does not collect text or run an inference service.
+
+Install Bun and [Crepuscularity 0.16.5](references.MD#what-runs-on-the-benchmark-page). The Linux x86-64 release needs glibc 2.39 or later and the XKB runtime, even for a static build. On Ubuntu 24.04, install `libxkbcommon-x11-0`. Put `crepus` on your path or set `CREPUS` to its absolute path, then run:
 
 ```sh
 bun install --frozen-lockfile
