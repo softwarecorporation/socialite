@@ -103,7 +103,7 @@ input { margin: 0; accent-color: var(--ink); }
   --grid: #e8e8e5;
   position: relative;
   margin: 43px 0 50px 44px;
-  height: clamp(240px, 100vh - 565px, 422px);
+  height: clamp(240px, 100vh - 604px, 422px);
 }
 .scale {
   position: absolute;
@@ -120,7 +120,7 @@ input { margin: 0; accent-color: var(--ink); }
 .scale span:last-child::after { background: #ababaa; }
 #bars { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); height: 100%; }
 .column { position: relative; text-align: center; }
-.measures { display: flex; height: 100%; align-items: end; justify-content: center; gap: 7px; }
+.measures { display: flex; height: 100%; align-items: end; justify-content: center; gap: 9px; }
 .measures > div {
   position: relative;
   background: var(--color);
@@ -269,7 +269,7 @@ footer a { font-family: Inter, sans-serif; letter-spacing: 0; }
   .plot { --labels: 84px; --figures: 36px; }
   .category { font-size: 12px; }
   .measures span { left: calc(100% + 4px); font-size: 10.5px; }
-  #detail { font-size: 12.5px; min-height: 70px; }
+  #detail { font-size: 12.5px; min-height: 70px; text-wrap: balance; }
   .story { margin-top: 44px; padding-top: 48px; }
   .conversations { grid-template-columns: 1fr; }
   .exchange { gap: 11px; padding: 20px 6px; }
