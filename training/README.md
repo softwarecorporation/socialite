@@ -1,10 +1,108 @@
 # Reproduce the comparison
 
-Run the commands from the repository root with Python 3.12. The [selection protocol](protocol.md) defines the score and the development set. The [data guide](../data/README.md) describes the groups. See [references.MD](../references.MD) for the sources, licenses and changes to the original tasks.
+Run these commands from the repository root with Python 3.12. The [new protocol](contrast.md) separates model selection from the fresh tests. The [original protocol](protocol.md) covers the two ONNX readers. See the [data guide](../data/README.md) for the groups and [references.MD](../references.MD) for licenses and changes to the original tasks.
 
-## Score the published model
+## Check the external comparisons on a CPU
 
-Start with a clean virtual environment. You don't need a GPU, a text generation server or the training dependencies to score the published reader.
+You can verify the table without downloading the decoder or calling a model provider. The test checks the frozen inputs and weights, orders the original scripts, and scores the [anonymous responses](../benchmarks/contrast/answers) against the same labels. It recovers Socialite's choices from the saved probabilities. This checks the arithmetic and the pairing of calls with answers. To regenerate those probabilities, run the full replay below.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -k test_call_scores_replay -v
+```
+
+## Replay the call and intent comparisons
+
+The local context reader uses MLX on Apple silicon. The two older readers run on the CPU. Use separate environments because the original training code and MLX use different versions of `tokenizers`. They share `.cache` in the repository root.
+
+```sh
+python3.12 -m venv .venv
+python3.12 -m venv .cache/mlx
+P=.venv/bin/python
+M=.cache/mlx/bin/python
+"$P" -m pip install -r requirements.txt
+"$M" -m pip install -r requirements-mlx.txt
+"$P" -m socialite prepare
+"$P" - <<'PY'
+from pathlib import Path
+from socialite.assets import CACHE, assemble
+assemble(CACHE, Path('benchmarks/mean.onnx'), CACHE / 'mean.onnx')
+PY
+"$M" -m socialite.context prepare
+"$P" -m training.data --references
+"$P" -m unittest discover -s tests -v
+"$M" -m training.replay
+```
+
+The first run downloads the pinned model files and research materials. The replay checks the data, weights, and recorded answers before inference. It scores each distinct input alone and reuses its decoder state across the five fits. The repeat fits measure sensitivity to training noise. The reader never averages their predictions.
+
+Compare `.cache/replay` with [the published results](../benchmarks/contrast). To replay only the binary tests, use `"$M" -m training.replay --only contrast/calls contrast/history`. Each letter in `models.<name>.decisions` corresponds to one entry in `cases`. `J` means playful. `S` means serious. The [external runs](../benchmarks/contrast/answers) are fixed responses. Replay scores those responses locally without contacting any provider.
+
+The dedicated binary classifier also reports `playful_probability` in case order. `brier` is the mean squared difference from the answer, with playful coded as 1 and serious as 0. Lower is better. Always giving a 50% probability scores 0.25. `correct_at_least_90` counts correct choices among the `at_least_90` calls where either answer had probability 0.90 or higher. The other systems supplied choices, not comparable probabilities.
+
+`panel.json` reports the eleven-way test. `comparison` measures the difference against the simpler reader. `vs_original` measures it against Socialite v1. `context_effect` removes the previous line from Socialite itself. Each interval resamples complete scenarios. `readings.json` contains the individual choices. The [call protocol](contrast.md) explains why forcing the same classifier to choose between two alternatives is a different test.
+
+`head_ece_10` groups the highest probability into ten equal-width bins. It averages the absolute difference between accuracy and confidence in each bin, weighted by the number of examples. It includes the choices the reader withheld. `confirmation_dev.json` repeats this check on examples from three other writers who did not supply the calibration data.
+
+## Repeat the decoder selection and training
+
+Keep `P` and `M` from the previous commands. Model selection needs both downloads, about 9 GB together, plus the intermediate states and Python environments. The extraction batches up to 2,048 tokens for 4B and 1,024 for 9B, including right padding. Replay and live inference always process a single input at a time. To refit only the published recipe, skip the screening and tuning steps as described below.
+
+```sh
+"$P" -m pip install -r training/requirements.txt
+for size in 4B 9B; do
+  for form in labels frame; do
+    "$M" -m training.represent --directory ".cache/$size" --download \
+      --size "$size" --form "$form" --pilot --layers 16 20 24 27 30 32
+  done
+  for form in judge match; do
+    "$M" -m training.represent --directory ".cache/$size" --download \
+      --size "$size" --form "$form" --layers 16 20 24 27 30 32
+  done
+done
+"$P" -m training.select screen
+```
+
+Read the `selected` entry in `.cache/selection/screen.json`. The next step extracts the full intent training set at the two shortlisted blocks, plus the relative comparisons from Tone and Fig-QA. The binary screen already computed every training call.
+
+```sh
+"$P" - <<'PY'
+import json, subprocess
+from pathlib import Path
+spec = json.loads(Path('.cache/selection/screen.json').read_text())['selected']
+intent = spec['intent']
+subprocess.run(['.cache/mlx/bin/python', '-m', 'training.represent',
+                '--directory', '.cache/' + spec['size'], '--size', spec['size'],
+                '--form', intent['form'], '--ranking', '--layers', *map(str, intent['layers'])], check=True)
+PY
+"$P" -m training.select tune
+"$P" -m training.readout --recipe .cache/selection/recipe.json
+```
+
+To **refit only the published recipe**, use the two prepared environments and install `training/requirements.txt` in the CPU environment. Run this block instead of the two loops, screening and tuning. It uses the decoder from `socialite.context prepare`.
+
+```sh
+"$P" - <<'PY'
+import json, subprocess
+from pathlib import Path
+spec = json.loads(Path('benchmarks/contrast/selection.json').read_text())['recipe']
+for task in ('intent', 'call'):
+    part = spec[task]
+    extra = ['--ranking'] if part['loss'].get('ranking') else []
+    subprocess.run(['.cache/mlx/bin/python', '-m', 'training.represent',
+                    '--size', spec['size'], '--form', part['form'], *extra,
+                    '--layers', *map(str, part['layers'])], check=True)
+Path('.cache/recipe.json').write_text(json.dumps(spec))
+PY
+"$P" -m training.readout --recipe .cache/recipe.json
+```
+
+Compare `.cache/fitted/fit.json` with [the selection record](../benchmarks/contrast/selection.json). Check the decoder revision, input digests, feature digests, development counts and weight digests, in that order. `context-42.npz` is the primary fit. Changing hardware, kernels, precision or batch shape can change floating-point results. `training.replay` uses the frozen weights in the checkout, never a newer fit from `.cache`.
+
+## Score the original ONNX readers
+
+For this comparison alone, you don't need a GPU, a text generation server or the training dependencies.
 
 ```sh
 python3.12 -m venv .venv
@@ -69,7 +167,7 @@ Compare [Socialite](../benchmarks/transfer.json) and the [simpler reader](../ben
 
 The source checks compare the five original outputs with the unmodified encoder on the source test batches. The binary sarcasm check excludes every turn that overlaps any candidate's training text. The metaphor check uses the source development set because its test labels are hidden. It measures the figurative score, not multiple-choice accuracy.
 
-## Fit a reader
+## Fit the original ONNX readers
 
 Install the training dependencies and check the input files before fitting. The recorded fits used Python 3.12.13 and PyTorch 2.8.0 on Apple silicon. Use `--device cpu` on other platforms. Hardware and library versions can affect weights and the selected epoch. Compare actual predictions as well as graph digests.
 
@@ -80,7 +178,7 @@ python -m training.data --references
 
 The nine finalists share 7,337 turns. The selected recipe adds 888 examples from `play`, for 8,225 turns in 4,482 scenarios. Of these, 1,384 are standalone notes. The trainer also removes the setup from 2,045 ambiguous replies. It assigns 30% of the target to each of the two intended labels and spreads the remaining 40% uniformly over all eleven classes. Those extra rows receive weight 0.25. The model never trains on an `unknown` label.
 
-To fit the published reader, run the first command. For the matched control, run the second. The two runs use the same examples, objective and seed.
+To fit Socialite v1, run the first command. For the simpler reader, run the second. The two runs use the same examples, objective and seed.
 
 ```sh
 python -m training.fit --out .cache/selected-42 --device mps --seed 42 \
@@ -93,7 +191,7 @@ python -m training.fit --out .cache/mean-42 --device mps --seed 42 \
 
 The original encoder stays frozen. Both models share its first two layers with their intent branch. Each branch starts with a copy of the last four layers and fine-tunes that copy. The original five predictions still use all six unmodified layers.
 
-Socialite learns where to look with four attention queries. One reads the reply, one reads the preceding line and two can read both. A missing preceding line contributes zeros to its pool. The simpler model averages all unpadded token states with `--pooling mean`. This changes the classifier input from 1,536 values to 384. The comparison therefore tests two designs with different capacities: 7,498,763 trainable parameters in Socialite’s branch and 7,200,011 in the control.
+Socialite v1 learns where to look with four attention queries. One reads the reply, one reads the preceding line and two can read both. A missing preceding line contributes zeros to its pool. The simpler model averages all unpadded token states with `--pooling mean`. This changes the classifier input from 1,536 values to 384. The comparison therefore tests two designs with different capacities: 7,498,763 trainable parameters in v1’s branch and 7,200,011 in the control.
 
 The trainer keeps related examples together. `--paired joint` compares the two intended labels within each exchange and gives more weight to the harder side. `--paired rank` compares each label across the two examples. Both objectives supplement cross-entropy. Each fit selects its epoch and temperature on development, checks exported probabilities and decisions, and writes `fit.json`, `intent.onnx` and `reader.onnx` into the output directory.
 

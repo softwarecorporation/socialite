@@ -1,9 +1,8 @@
 # These bytes are hashed or replayed by the benchmark, including on CRLF checkouts.
-data/*.tsv text eol=lf
-data/contrast/*.tsv text eol=lf
+data/**/*.tsv text eol=lf
 training/protocol.md text eol=lf
 training/contrast.md text eol=lf
 benchmarks/**/*.json text eol=lf
-benchmarks/contrast/answers/**/*.txt text eol=lf
+benchmarks/**/answers/**/*.txt text eol=lf
 *.onnx binary
 *.npz binary
