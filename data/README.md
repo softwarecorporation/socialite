@@ -75,7 +75,9 @@ The second set uses the same question, ordering procedure and [scoring rules](..
 
 In [48 additional scenarios](replication/crossed.tsv), each of two replies follows each of two histories. The final four turns are identical. For example, one atlas lies flat and another snaps shut. Switch which atlas does what, then change which one the speaker praises. A reader needs both the earlier facts and the final line to get all four answers right.
 
-Four independent sessions wrote 12 scenarios each. `loom` and `peel` used `openai/gpt-6.3-astra`. `reed` and `flint` used `openai/gpt-6.1-sol`. The first two groups of scenarios in file order (`loom` and `reed`) contrast sarcasm with sincerity. The rest contrast jokes with serious proposals. All 192 calls count, including ambiguous ones. This is a separate local test. Its 96 pairs do not contribute to either round's rankings or model selection.
+Four independent sessions wrote 12 scenarios each. `loom` and `peel` used `openai/gpt-6.3-astra`. `reed` and `flint` used `openai/gpt-6.1-sol`. The `loom` and `reed` scripts contrast sarcasm with sincerity. The others contrast jokes with serious proposals. All 192 calls count, including ambiguous ones. This is a separate local test. Its 96 pairs do not contribute to either round's rankings or model selection.
+
+The first commit included a draft of `peel` in which the clue always appeared on turn four. Before screening or scoring, we replaced it with the writer's final version. The clue now varies from turn one to turn eight. All group IDs and labels stayed the same. The other writers still have patterns: for example, the first change in `reed` always comes on turn two.
 
 ## The labels describe a reading, not an action
 
