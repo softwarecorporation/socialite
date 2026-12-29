@@ -2,6 +2,7 @@
 data/**/*.tsv text eol=lf
 training/protocol.md text eol=lf
 training/contrast.md text eol=lf
+training/replication.md text eol=lf
 benchmarks/**/*.json text eol=lf
 benchmarks/**/answers/**/*.txt text eol=lf
 *.onnx binary
