@@ -16,10 +16,11 @@ from socialite.assets import CACHE, digest, fetch
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
 CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
                      "contrast/frames", "contrast/crosscalls", "contrast/conversations")
+REPLICATION = ("replication/calls", "replication/history")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
               "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
               "contrast/history_dev", "contrast/history", "contrast/grid_dev", "contrast/call_grid_dev",
-              "contrast/confirmation_dev")
+              "contrast/confirmation_dev", *REPLICATION)
 
 
 @dataclass(frozen=True)
@@ -65,9 +66,9 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
-    history = {"contrast/distance", "contrast/history_dev", "contrast/history"}
+    history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history"}
     crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev"}
-    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls"}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls"}
     calls = {"contrast/sessions", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
@@ -93,8 +94,10 @@ def check(include_references=False):
                 if len(turns) not in lengths or any(not text.startswith("AB"[i % 2] + ": ") or not text[3:].strip()
                                                     for i, text in enumerate(turns)):
                     raise ValueError(f"Malformed conversation: {row.group}")
-        if split == "contrast/calls" and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
+        if split.endswith("/calls") and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
             raise ValueError("Expected 141 playful and 133 serious calls")
+        if split.endswith("/history") and len(units) != 80:
+            raise ValueError("Expected 80 pairs of calls")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
             if split in singles and len(unit) != 1:

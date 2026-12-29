@@ -61,6 +61,12 @@ Three other writers supplied `confirmation_dev`: 40 pairs of punctuated dialogue
 
 In the call tests, A and B alternate for twelve turns. The separator is ` | `. The target always belongs to A. No later reaction is available. The question offers two choices: playful (`joke` or `sarcasm`) and serious (`literal`). Each target appears once in `calls`. In `history`, the target and at least the last four turns stay the same while an earlier fact changes the intended reading. Each of two blind sessions gets one member of every pair. The released prompt omits writer names, answers, group identifiers, and class totals. These are scripts, not recordings or transcriptions.
 
+## A second set of calls tests changes to the binary reader
+
+After scoring the first set, six new writing sessions produced [274 calls](replication/calls.tsv) with the same class counts: 141 playful, 133 serious. Two other sessions produced [80 pairs](replication/history.tsv) with identical endings. Two writers replaced one overlapping target apiece before any reader saw the calls. We kept all 434 examples. The 274 calls go to each available model. The pairs are a separate local check.
+
+The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
+
 ## The labels describe a reading, not an action
 
 | Intent | Intended use |

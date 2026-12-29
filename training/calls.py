@@ -22,7 +22,7 @@ For each case, return its three-digit number, a space and one letter, J or S. Gi
 
 def ordered(split):
     rows = load(split)
-    if split in ("contrast/history", "contrast/history_dev"):
+    if Path(split).name in ("history", "history_dev"):
         # Each blind session gets just one of the two possible histories per reply.
         halves = [[], []]
         for i, j in groups(rows):
@@ -100,7 +100,7 @@ def score(split, rows, results, responses):
     primary = next(iter(results))
     selected = results[primary]["decisions"]
     pairs = None
-    if split in ("contrast/history", "contrast/history_dev"):
+    if Path(split).name in ("history", "history_dev"):
         positions = {}
         for i, row in enumerate(rows):
             positions.setdefault(row.group, []).append(i)
@@ -146,16 +146,17 @@ def compact(rows, paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("calls", "call_dev", "history", "history_dev"), default="calls")
+    parser.add_argument("--split", choices=("calls", "call_dev", "history", "history_dev",
+                                           "replication/calls", "replication/history"), default="calls")
     parser.add_argument("--questions", action="store_true", help="Print unlabelled examples in the comparison order")
     parser.add_argument("--half", type=int, choices=(1, 2), help="Print one blind session of the history test")
     parser.add_argument("--reader", type=Path, default=CACHE / "reader.onnx")
     parser.add_argument("--reference", type=Path, nargs="*", default=[], help="Other local ONNX readers")
     parser.add_argument("--responses", type=Path, nargs="*", default=[], help="One plain text file per model")
     args = parser.parse_args()
-    split = f"contrast/{args.split}"
+    split = args.split if "/" in args.split else f"contrast/{args.split}"
     rows = ordered(split)
-    if args.half and not (args.questions and args.split.startswith("history")):
+    if args.half and not (args.questions and Path(split).name.startswith("history")):
         parser.error("Use --half with --questions on a history split")
     if args.questions:
         size = len(rows) // 2 if args.half else len(rows)

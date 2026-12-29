@@ -33,7 +33,8 @@ RANKING = {"tone": "sarcasm", "figures": "figurative"}
 def input_digests():
     # Seal the evaluation files as opaque bytes. No test labels or model answers enter a fit.
     paths = [Path("training/contrast.md"), Path("benchmarks/selection.json"),
-             *Path("data").rglob("*.tsv"), *Path("benchmarks/contrast/answers").rglob("*.txt")]
+             *Path("data").glob("*.tsv"), *Path("data/contrast").glob("*.tsv"),
+             *Path("benchmarks/contrast/answers").rglob("*.txt")]
     return {str(path): digest(path) for path in sorted(paths)}
 
 
