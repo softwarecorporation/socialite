@@ -1,0 +1,18 @@
+{
+  "name": "socialite-benchmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun site/build.ts",
+    "check": "bun run build && tsc --noEmit --strict --lib ESNext,DOM,DOM.Iterable --target ESNext --module preserve --skipLibCheck --allowImportingTsExtensions site/*.ts",
+    "dev": "bun run build && WRANGLER_SEND_METRICS=false wrangler dev"
+  },
+  "dependencies": {
+    "@tschk/moonshine-dom": "0.4.49"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "6.0.3",
+    "wrangler": "4.101.0"
+  }
+}

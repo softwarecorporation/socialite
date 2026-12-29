@@ -1,0 +1,189 @@
+group	previous	text	intent
+commitment-001	So where do they put your cello on the plane?	It's getting the window seat. I'll sit in the middle.	literal
+commitment-001	Wait, you're flying home with that little cactus on your lap?	It's getting the window seat. I'll sit in the middle.	joke
+commitment-003	Hey, can you give me a hand moving this couch?	Hang on, I'll grab the other end.	literal
+commitment-003	Have you seen the size of this burrito they gave me?	Hang on, I'll grab the other end.	joke
+commitment-004	The printer just did all forty pages double sided without jamming once.	I'll call the local paper and see if they'll send a photographer.	joke
+commitment-004	How do we get some coverage of the community garden opening on Saturday?	I'll call the local paper and see if they'll send a photographer.	literal
+commitment-005	Are you folks all done with your main courses?	Could we see the dessert menu?	literal
+commitment-005	The kids just served us grass and a rock on paper plates.	Could we see the dessert menu?	joke
+commitment-006	What'd you find under the couch cushions there, a dime and two pennies?	Actually, I'm thinking of retiring early.	joke
+commitment-006	With the house paid off, are you still gonna work till you're sixty-five?	Actually, I'm thinking of retiring early.	literal
+commitment-007	That little band we both liked is free the day of the ceremony.	Let's book them for the wedding.	literal
+commitment-007	Listen to those frogs out back. They're singing in harmony tonight.	Let's book them for the wedding.	joke
+commitment-008	Well, moving that one flowerpot freed up about six inches of balcony.	I was thinking we could put in a pool.	joke
+commitment-008	So now the shed's gone, what do you wanna do with the backyard?	I was thinking we could put in a pool.	literal
+commitment-009	Oh hey, your diploma came in the mail today.	I'm gonna frame it and hang it over the fireplace.	literal
+commitment-009	Here's your receipt. Uh, you saved three cents.	I'm gonna frame it and hang it over the fireplace.	joke
+commitment-010	Can Dad come in the blanket fort too?	I'll need to see some ID.	joke
+commitment-010	I'm here to pick up a registered letter.	I'll need to see some ID.	literal
+commitment-011	The film's in Swedish. How much Swedish do you understand?	Can we turn the subtitles on?	literal
+commitment-011	Did you catch what my two year old just yelled at us from the swing?	Can we turn the subtitles on?	joke
+commitment-012	See that elbow behind the reporter on TV? That's me.	Oh wow, can I get your autograph?	joke
+commitment-012	I actually wrote that bird guide you've got there.	Oh wow, can I get your autograph?	literal
+commitment-013	So the whole job, parts and labor, comes to eighteen hundred.	Is there any way I could pay in installments?	literal
+commitment-013	You're still gonna owe me seven cents for that stamp.	Is there any way I could pay in installments?	joke
+commitment-014	Your face is bright red. How hot was that pepper?	Could you bring me the fire extinguisher?	joke
+commitment-014	We need the safety equipment out here before they'll let us light the grill.	Could you bring me the fire extinguisher?	literal
+commitment-015	We can shoot that scene again. What would you do different?	Next time I want a fan blowing my hair back.	literal
+commitment-015	Wow, that was quite an entrance you made in your new bathrobe.	Next time I want a fan blowing my hair back.	joke
+commitment-016	You really do love that new dishwasher, huh?	We're getting married in June.	joke
+commitment-016	You two finally set a date?	We're getting married in June.	literal
+commitment-017	There's a guy out front asking to see the doctor.	Could you ask him if he has an appointment?	literal
+commitment-017	There's a pigeon tapping on the clinic window again.	Could you ask him if he has an appointment?	joke
+commitment-018	Um, they said it'll be another four minutes till the bus comes.	I'm gonna pitch my tent right here.	joke
+commitment-018	The trail keeps going or we can stop here for the night.	I'm gonna pitch my tent right here.	literal
+commitment-019	When we separate, how do you see this working with the kids?	How about joint custody? We could switch on Sundays.	literal
+commitment-019	When we move out, which one of us gets the good waffle iron?	How about joint custody? We could switch on Sundays.	joke
+commitment-020	Your first loaf of bread came out kinda heavy, didn't it?	I'm gonna use it as a doorstop.	joke
+commitment-020	Why'd you bring that brick in from the yard?	I'm gonna use it as a doorstop.	literal
+commitment-021	Some folks at the tables wanna know when they can come up and ask for songs.	I'll be taking requests after the break.	literal
+commitment-021	You know we can hear every word you're singing in the shower from down here, right?	I'll be taking requests after the break.	joke
+commitment-022	You coming in? The kids are having a pillow fight.	Wait up, let me get my helmet.	joke
+commitment-022	Hey, we're taking the bikes out now if you're coming.	Wait up, let me get my helmet.	literal
+commitment-023	You trained six new hires at your last job. Recruiters like that.	Yeah, that's going on my resume.	literal
+commitment-023	Hey, you untangled both sets of earbuds with one hand.	Yeah, that's going on my resume.	joke
+commitment-024	That spider in the corner above the tub, I swear he was here last month.	He starts paying rent on the first.	joke
+commitment-024	Did you and your brother settle on when he'd start chipping in for the room?	He starts paying rent on the first.	literal
+commitment-025	I've got this old chest freezer for sale if you're still interested.	Would you take a hundred bucks for it?	literal
+commitment-025	Look at this pebble I just shook out of my shoe. It's perfectly round.	Would you take a hundred bucks for it?	joke
+commitment-026	Whoa, did you just toss that tea bag into the mug from across the kitchen?	I think I'm ready to go pro.	joke
+commitment-026	You had a good year on the amateur circuit. What's next?	I think I'm ready to go pro.	literal
+commitment-027	We can't keep doing these free shows and still cover the theater rent.	Maybe we should start charging admission.	literal
+commitment-027	That's the fourth neighbor who's stopped to watch you try to fold that stroller.	Maybe we should start charging admission.	joke
+commitment-028	The puddle by the mailbox is almost up to the laces on my shoes.	I'll bring my snorkel.	joke
+commitment-028	If you swim out past those rocks you can see all kinds of little fish.	I'll bring my snorkel.	literal
+commitment-029	So what's the little brown puppy gonna be called?	I kinda wanna name him Biscuit.	literal
+commitment-029	That lint ball under your bed's about the size of a hamster.	I kinda wanna name him Biscuit.	joke
+commitment-030	I asked the kids who sings better, you or the dog. They both picked the dog.	I want a recount.	joke
+commitment-030	They're saying you lost that seat on the town council by two votes.	I want a recount.	literal
+commitment-031	You still like that place by the lake now that you've seen the inside?	I'll put in an offer first thing Monday.	literal
+commitment-031	Hey, check out the little beach house the kids just made out of sand.	I'll put in an offer first thing Monday.	joke
+commitment-032	Did you see your baby niece catch that sock in midair?	I want her in goal on Saturday.	joke
+commitment-032	The new girl on our team played keeper for three seasons.	I want her in goal on Saturday.	literal
+commitment-033	We'd like you to handle scheduling on top of your regular duties.	I think it's time we talked about a raise.	literal
+commitment-033	Oh, hey, thanks for handing me the remote, honey.	I think it's time we talked about a raise.	joke
+commitment-034	You've gotta get those brownies past a whole busload of hungry kids.	I'll see if we can get a police escort.	joke
+commitment-034	The charity ride's gonna cross two pretty busy intersections downtown.	I'll see if we can get a police escort.	literal
+commitment-035	Oh, you're full? You've still got half your pasta there.	Could I get a box for the rest?	literal
+commitment-035	I see you left one grain of rice on your plate.	Could I get a box for the rest?	joke
+commitment-036	You've been sitting in that furniture store display for twenty minutes now.	I'm moving in next weekend.	joke
+commitment-036	So what's the verdict on that room near campus?	I'm moving in next weekend.	literal
+commitment-037	Those bushes by the gate are getting pretty shaggy.	I'll go get the hedge trimmer.	literal
+commitment-037	How long's it been since you trimmed that mustache?	I'll go get the hedge trimmer.	joke
+commitment-038	My kid says your drawing of a horse looks just like a baked potato.	I'd like a second opinion.	joke
+commitment-038	The dentist thinks you need three root canals. How do you feel about that?	I'd like a second opinion.	literal
+commitment-039	There's nowhere to buy food along that trail and we won't be back till dark.	Let me pack a lunch for the trip.	literal
+commitment-039	Come see my new desk. It's, uh, three cubicles down from yours.	Let me pack a lunch for the trip.	joke
+commitment-040	Here come the ducks up the boat ramp in a nice straight line.	Tickets out, please. One at a time.	joke
+commitment-040	Okay, I've got the whole tour group lined up for you at the turnstile.	Tickets out, please. One at a time.	literal
+commitment-041	I found an original map of the town from before the big fire.	Let's see if the museum wants it.	literal
+commitment-041	I found a french fry under your car seat. That thing's hard as a rock.	Let's see if the museum wants it.	joke
+commitment-042	I'll trade you this green pen for that purple one you've got there.	Throw in your pickup and you've got a deal.	joke
+commitment-042	I can do ten grand for the boat and trailer. The pickup's separate.	Throw in your pickup and you've got a deal.	literal
+commitment-043	When they give you that medal you'll have a few seconds at the mic.	I'd like to thank my coach and my family.	literal
+commitment-043	Look at that, you got the fitted sheet to fold up perfectly flat.	I'd like to thank my coach and my family.	joke
+commitment-044	You're really into that gravy, aren't you?	Yeah, could I get a straw?	joke
+commitment-044	Anything else you need with that shake?	Yeah, could I get a straw?	literal
+commitment-045	The show's had a good run here. What are you doing with it next?	I'm taking it on tour.	literal
+commitment-045	That little dance you did trying to get out of your jeans was something else.	I'm taking it on tour.	joke
+commitment-046	Thanks for rolling your chair two feet over here to help me.	I'm putting in for mileage.	joke
+commitment-046	Are you just eating the cost of those drives to the other office?	I'm putting in for mileage.	literal
+commitment-047	You missed the last train and it's a long way back to your hotel.	Could you call me a cab?	literal
+commitment-047	How are the legs after all those squats? Just three steps to the couch.	Could you call me a cab?	joke
+commitment-048	There, I got the toilet unclogged. The bathroom's open again.	Can I cut the ribbon?	joke
+commitment-048	We're looking for volunteers for the opening ceremony at the new library.	Can I cut the ribbon?	literal
+deferral-001	When's the last bus out of here?	My last bus leaves in six minutes.	literal
+deferral-001	Stay for another game of pool?	My last bus leaves in six minutes.	indirect
+deferral-003	You know that folding ladder of yours? Where'd it end up?	It's up at the cabin till spring.	literal
+deferral-003	You know that folding ladder of yours? Could I borrow it today?	It's up at the cabin till spring.	indirect
+deferral-004	Shall we take the ferry back this time?	I spent the whole crossing feeling sick.	indirect
+deferral-004	How'd you feel on the ferry last time?	I spent the whole crossing feeling sick.	literal
+deferral-005	How come you never put your drawings on display?	They're pretty personal, actually.	literal
+deferral-005	Could I put your drawings up in the hall?	They're pretty personal, actually.	indirect
+deferral-006	Jog at dawn tomorrow?	I'm strictly an evening runner.	indirect
+deferral-006	Morning or evening runs?	I'm strictly an evening runner.	literal
+deferral-007	what's all that noise on your end	they're drilling right above me	literal
+deferral-007	could you record your bit of the narration now	they're drilling right above me	indirect
+deferral-008	Oh hey, wanna grab some lunch with us?	I just had a huge bowl of noodles.	indirect
+deferral-008	Oh hey, what'd you end up having for lunch?	I just had a huge bowl of noodles.	literal
+deferral-009	I forget, when's this loaf gonna be ready to slice?	Needs a good half hour to cool.	literal
+deferral-009	That smells good. Let's cut into the loaf while it's hot.	Needs a good half hour to cool.	indirect
+deferral-010	We've got a spare ticket for tonight's concert. Interested?	My sitter just canceled on me.	indirect
+deferral-010	What happened with your sitter for tonight?	My sitter just canceled on me.	literal
+deferral-011	How'd you get that suitcase to close?	I had to sit on it to get it zipped.	literal
+deferral-011	Could you fit my coat in your suitcase?	I had to sit on it to get it zipped.	indirect
+deferral-012	What if we did six cities in seven days?	I like to unpack once and stay put.	indirect
+deferral-012	What's your idea of a good week away?	I like to unpack once and stay put.	literal
+deferral-013	And, uh, when are you expecting those proofs?	The printer's sending the proofs over tomorrow morning.	literal
+deferral-013	Could you, uh, approve the whole print run today?	The printer's sending the proofs over tomorrow morning.	indirect
+deferral-014	come on in for another swim with us	i'm still freezing from that first dip	indirect
+deferral-014	how you feeling now you warmed up yet	i'm still freezing from that first dip	literal
+deferral-015	Remind me what we set aside for a hotel.	We've got a hundred and twenty a night, tops.	literal
+deferral-015	How about that place for two hundred a night?	We've got a hundred and twenty a night, tops.	indirect
+deferral-016	Can you haul my couch over tonight?	The van's in the shop till Friday.	indirect
+deferral-016	You got your van back yet?	The van's in the shop till Friday.	literal
+deferral-017	When you go hiking, do you prefer company or going solo?	I like having the trail to myself.	literal
+deferral-017	A bunch of us are hiking on Sunday. Feel like joining us?	I like having the trail to myself.	indirect
+deferral-018	While we're at it, let's throw your sweater in with these towels.	The tag says hand wash only.	indirect
+deferral-018	Tell me again, how are you supposed to wash that sweater?	The tag says hand wash only.	literal
+deferral-019	Why are you holding your hands up like that?	I've got dough all over my hands.	literal
+deferral-019	Give me a hand folding these clean sheets?	I've got dough all over my hands.	indirect
+deferral-020	we're watching the final at ours fancy coming over	i told my dad i'd watch it at his place	indirect
+deferral-020	you know where you're watching the final yet	i told my dad i'd watch it at his place	literal
+deferral-021	How much time do you like to leave between flights?	I like a full hour to change planes.	literal
+deferral-021	Shall we book the one with the twenty-minute connection?	I like a full hour to change planes.	indirect
+deferral-022	We're talking about the ending. Wanna join in?	I'm only on chapter two.	indirect
+deferral-022	How far have you got in the book?	I'm only on chapter two.	literal
+deferral-023	What's the signal like where you are?	I'm barely getting audio as it is.	literal
+deferral-023	Mind switching your camera on for a bit?	I'm barely getting audio as it is.	indirect
+deferral-024	Would you help judge the baking contest this year?	I've got a pie in the running myself.	indirect
+deferral-024	You entered something in the baking contest too, right?	I've got a pie in the running myself.	literal
+deferral-025	So, the puppy doing any better with fireworks?	She still hides under the bed when they start.	literal
+deferral-025	What if we brought the puppy to the fireworks?	She still hides under the bed when they start.	indirect
+deferral-026	Fancy doing the flea market with us at nine tomorrow?	I'm serving breakfast from seven till eleven.	indirect
+deferral-026	What time's your shift at the shelter tomorrow?	I'm serving breakfast from seven till eleven.	literal
+deferral-027	how much battery's left on your phone	i'm down to like three percent	literal
+deferral-027	let's film the whole set on your phone	i'm down to like three percent	indirect
+deferral-028	How about we all chip in for one big grocery run?	I like keeping my food budget separate.	indirect
+deferral-028	How do you usually handle groceries with roommates?	I like keeping my food budget separate.	literal
+deferral-029	How's it going with your new sewing machine?	Uh, I'm still figuring out how to thread the machine.	literal
+deferral-029	Could you hem these pants before we head out?	Uh, I'm still figuring out how to thread the machine.	indirect
+deferral-030	Another scary movie at my place tonight?	I'm still having nightmares about the last one.	indirect
+deferral-030	Any luck sleeping since we saw that horror movie?	I'm still having nightmares about the last one.	literal
+deferral-031	How much cash have you got left?	I've got just enough for the bus home.	literal
+deferral-031	Could you lend me a tenner till payday?	I've got just enough for the bus home.	indirect
+deferral-032	What if we painted the bedroom bright orange?	I like soft, muted colors where I sleep.	indirect
+deferral-032	What kind of colors do you like in a bedroom?	I like soft, muted colors where I sleep.	literal
+deferral-033	Where'd you say you were spending the night?	I've got a bed booked at the lodge.	literal
+deferral-033	We've got room in our tent if you're interested.	I've got a bed booked at the lodge.	indirect
+deferral-034	think i could crash in your spare room this weekend	my folks are in there till monday	indirect
+deferral-034	so who's in the spare room at the moment	my folks are in there till monday	literal
+deferral-035	What are you waiting on before you decide about the job?	I'd like to read the contract first.	literal
+deferral-035	They want you to start soon. Why not take the job today?	I'd like to read the contract first.	indirect
+deferral-036	We're a player short for soccer tonight. You in?	I'm still limping just walking to the car.	indirect
+deferral-036	How's your ankle now the wrap's off?	I'm still limping just walking to the car.	literal
+deferral-037	Which do you enjoy more, singing or watching?	Oh, I'm happiest out here in the audience.	literal
+deferral-037	Come up and sing this next one with me?	Oh, I'm happiest out here in the audience.	indirect
+deferral-038	Would it be all right to park on your lawn?	The sod only went down yesterday.	indirect
+deferral-038	Is that a new lawn you've got out front?	The sod only went down yesterday.	literal
+deferral-039	does coffee keep you up	i'll be wide awake till four	literal
+deferral-039	how about espresso with dessert	i'll be wide awake till four	indirect
+deferral-040	Wanna take that pottery class together this term?	I'm already taking the most they'll let me.	indirect
+deferral-040	What's your course load like this term?	I'm already taking the most they'll let me.	literal
+deferral-041	How many of those essays have you got left to mark?	I've still got thirty essays to mark by noon.	literal
+deferral-041	Could you give my draft a read before lunch today?	I've still got thirty essays to mark by noon.	indirect
+deferral-042	Let's put the rug back down.	The varnish is still tacky.	indirect
+deferral-042	Did the floor dry overnight?	The varnish is still tacky.	literal
+deferral-043	So what made you give up the Saturday shift?	I'm keeping Saturdays free for my kids.	literal
+deferral-043	So how about joining our Saturday bowling league?	I'm keeping Saturdays free for my kids.	indirect
+deferral-044	hey would you take the top bunk tonight	i still get dizzy on ladders	indirect
+deferral-044	hey how are you with heights these days	i still get dizzy on ladders	literal
+deferral-045	You do okay sitting in direct sun?	I burn in about ten minutes.	literal
+deferral-045	Let's grab that table in the sun.	I burn in about ten minutes.	indirect
+deferral-046	Drinks with the cast after rehearsal tonight?	I've gotta go straight home and let the dog out.	indirect
+deferral-046	What are you doing once rehearsal wraps up?	I've gotta go straight home and let the dog out.	literal
+deferral-047	What did they say about lifting after surgery?	I'm only cleared to lift ten pounds.	literal
+deferral-047	Could you help me lift this dresser into the truck?	I'm only cleared to lift ten pounds.	indirect
+deferral-048	you up for a whiskey tasting with us	i'm off the booze till the end of the month	indirect
+deferral-048	how long are you giving up booze for	i'm off the booze till the end of the month	literal

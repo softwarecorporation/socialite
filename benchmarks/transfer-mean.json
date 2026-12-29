@@ -1,0 +1,209 @@
+{
+  "sha256": "4c65b0de9c49193fec1948a1ae3495414a61775a1bb42288d92d0d4232246e48",
+  "refusals": {
+    "pairs": 33,
+    "ranked": 30,
+    "ties": 0,
+    "positive": 17,
+    "literal": 29,
+    "both": 15,
+    "false_literal": 15,
+    "abstentions": 2
+  },
+  "idioms": {
+    "pairs": 20,
+    "ranked": 10,
+    "ties": 0,
+    "positive": 4,
+    "literal": 2,
+    "both": 0,
+    "false_literal": 1,
+    "abstentions": 11
+  },
+  "idioms_high_literality": {
+    "pairs": 11,
+    "ranked": 5,
+    "ties": 0,
+    "positive": 2,
+    "literal": 2,
+    "both": 0,
+    "false_literal": 1,
+    "abstentions": 6
+  },
+  "nominal_metaphors": {
+    "pairs": 120,
+    "ranked": 98,
+    "ties": 0,
+    "positive": 72,
+    "literal": 19,
+    "both": 9,
+    "false_literal": 4,
+    "abstentions": 110
+  },
+  "metaphors_matched_prefix": {
+    "pairs": 19,
+    "ranked": 18,
+    "ties": 0,
+    "positive": 14,
+    "literal": 3,
+    "both": 2,
+    "false_literal": 1,
+    "abstentions": 16
+  },
+  "turcan_A": {
+    "pairs": 10,
+    "ranked": 10,
+    "ties": 0,
+    "positive": 3,
+    "literal": 4,
+    "both": 1,
+    "false_literal": 4,
+    "abstentions": 9,
+    "tone": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 0
+    },
+    "served": {
+      "true_positive": 3,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 3
+    }
+  },
+  "turcan_E": {
+    "pairs": 20,
+    "ranked": 20,
+    "ties": 0,
+    "positive": 17,
+    "literal": 8,
+    "both": 5,
+    "false_literal": 2,
+    "abstentions": 9,
+    "tone": {
+      "true_positive": 4,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 4
+    },
+    "served": {
+      "true_positive": 17,
+      "false_positive": 4,
+      "only_ironic_side_flagged": 13
+    }
+  },
+  "ironic_criticism": {
+    "pairs": 5,
+    "ranked": 5,
+    "ties": 0,
+    "positive": 3,
+    "literal": 3,
+    "both": 1,
+    "false_literal": 1,
+    "abstentions": 1,
+    "tone": {
+      "true_positive": 1,
+      "false_positive": 1,
+      "only_ironic_side_flagged": 0
+    },
+    "served": {
+      "true_positive": 3,
+      "false_positive": 2,
+      "only_ironic_side_flagged": 1
+    }
+  },
+  "ironic_praise": {
+    "pairs": 5,
+    "ranked": 4,
+    "ties": 0,
+    "positive": 4,
+    "literal": 1,
+    "both": 1,
+    "false_literal": 0,
+    "abstentions": 2,
+    "tone": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 0
+    },
+    "served": {
+      "true_positive": 4,
+      "false_positive": 3,
+      "only_ironic_side_flagged": 1
+    }
+  },
+  "many": {
+    "pairs": 9,
+    "ranked": 6,
+    "ties": 0,
+    "positive": 0,
+    "literal": 8,
+    "both": 0,
+    "false_literal": 8,
+    "abstentions": 2,
+    "tone": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 0
+    },
+    "served": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 0
+    }
+  },
+  "rated_irony": {
+    "pairs": 14,
+    "ranked": 7,
+    "ties": 0,
+    "positive": 10,
+    "literal": 2,
+    "both": 0,
+    "false_literal": 4,
+    "abstentions": 1,
+    "tone": {
+      "true_positive": 2,
+      "false_positive": 2,
+      "only_ironic_side_flagged": 0
+    },
+    "served": {
+      "true_positive": 10,
+      "false_positive": 11,
+      "only_ironic_side_flagged": 1
+    }
+  },
+  "caption_description": {
+    "pairs": 48,
+    "ranked": 19,
+    "ties": 0,
+    "positive": 8,
+    "literal": 28,
+    "both": 6,
+    "false_literal": 5,
+    "abstentions": 21,
+    "joke_or_sarcasm": 13,
+    "either_with_literal_control": 8
+  },
+  "caption_reappraisal": {
+    "pairs": 48,
+    "ranked": 28,
+    "ties": 0,
+    "positive": 8,
+    "literal": 27,
+    "both": 6,
+    "false_literal": 5,
+    "abstentions": 23,
+    "joke_or_sarcasm": 13,
+    "either_with_literal_control": 7
+  },
+  "confrontations": {
+    "pairs": 4,
+    "ranked": 3,
+    "ties": 0,
+    "positive": 0,
+    "literal": 0,
+    "both": 0,
+    "false_literal": 0,
+    "abstentions": 4,
+    "joke_or_sarcasm": 2,
+    "either_with_literal_control": 0
+  }
+}

@@ -1,0 +1,161 @@
+group	previous	text	intent
+joke-001		I signed up for the gym, so technically I'm an athlete who just hasn't started yet.	joke
+joke-001		I finally signed up for the gym today and I'm actually going three times a week.	literal
+joke-002		I've been eating salad every day this week and I feel great.	literal
+joke-002		I ate a salad today, which cancels out the three cookies, by law.	joke
+joke-003		My guitar and I are in a long-distance relationship, I keep it in the closet.	joke
+joke-003		I've been practicing guitar every evening and I can finally play a full song.	literal
+joke-004		I woke up at six today and got so much done before noon.	literal
+joke-004		I'm a morning person now, meaning I groan at the sunrise instead of noon.	joke
+joke-005		My savings strategy is bold: skip one coffee, buy two more to celebrate.	joke
+joke-005		I cut back on coffee shop drinks and saved forty dollars this month.	literal
+joke-006		I spent the weekend cleaning the whole apartment and it looks amazing.	literal
+joke-006		I cleaned my apartment today, so please no one open any closet doors.	joke
+joke-007		I ran five kilometers today, mostly away from my responsibilities.	joke
+joke-007		I ran a full five kilometers this morning without stopping once.	literal
+joke-008		I cooked dinner at home four nights this week and it's saving money.	literal
+joke-008		My smoke alarm reviews my cooking nightly, five stars, very loud.	joke
+joke-009		My reading stack is now load-bearing furniture, so I technically live in a library.	joke
+joke-009		I finished two books this month, which is more than all last year.	literal
+joke-010		I started the new job on Monday and the team has been welcoming.	literal
+joke-010		New job update: the badge photo makes me look like a wanted poster.	joke
+joke-011		The plant survived a month with me, which qualifies me as a botanist.	joke
+joke-011		My plant is finally thriving after I fixed the watering schedule.	literal
+joke-012		I cleared my entire inbox this afternoon and answered everything urgent.	literal
+joke-012		My inbox says zero unread, which means the database is broken, surely.	joke
+joke-013		This weekend's agenda is ambitious: couch, blanket, and a bag of chips.	joke
+joke-013		I'm looking forward to a quiet weekend with no plans at all.	literal
+joke-014		I tried the spin class tonight and it was hard but I liked it.	literal
+joke-014		I survived spin class, my legs have filed a formal complaint though.	joke
+joke-015		I speak fluent Spanish for about four sentences, then it's hand signals.	joke
+joke-015		I've been studying Spanish for two months and can hold basic conversations.	literal
+joke-016		I got a new phone today and the battery life is so much better.	literal
+joke-016		My new phone is amazing, it now lasts almost a full commute.	joke
+joke-017		Dessert and I are taking a break, it's not me, it's the cheesecake.	joke
+joke-017		I'm skipping dessert this week to see if it helps my energy.	literal
+joke-018		The mechanic fixed my car today and it drives like new again.	literal
+joke-018		My car got fixed, so it can break down somewhere more scenic now.	joke
+joke-019		I turned in the report early, the teacher will suspect a body double.	joke
+joke-019		I finished the report a day early and proofread it twice.	literal
+joke-020		We got the keys to the new place and move in next weekend.	literal
+joke-020		I own more boxes than furniture, so moving day is basically packing theater.	joke
+sarcasm-001		Oh great, another two-hour commute, my favorite way to start the day.	sarcasm
+sarcasm-001		The roads were clear this morning and my commute took twenty minutes.	literal
+sarcasm-002		The picnic was lovely, the weather stayed sunny the whole afternoon.	literal
+sarcasm-002		Perfect beach day, the wind nearly carried off our umbrella and towels.	sarcasm
+sarcasm-003		Wonderful meeting, we only circled the same point for two straight hours.	sarcasm
+sarcasm-003		The meeting was productive, we finished early with clear decisions.	literal
+sarcasm-004		The update went smoothly and my laptop runs faster now.	literal
+sarcasm-004		Fantastic update, my laptop now crashes when I open a spreadsheet.	sarcasm
+sarcasm-005		Love the midnight drilling, really helps me practice my three a.m. staring.	sarcasm
+sarcasm-005		The neighbors finished their renovation, it's peaceful again at night.	literal
+sarcasm-006		The restaurant was great, our meals came out hot and fast.	literal
+sarcasm-006		Lovely dinner, nothing like waiting ninety minutes for cold pasta.	sarcasm
+sarcasm-007		Amazing battery life, it died twice on my twenty-minute walk.	sarcasm
+sarcasm-007		The new battery lasts all day, I only charge it at night.	literal
+sarcasm-008		The group project went well, everyone did their share on time.	literal
+sarcasm-008		Great teamwork, I only wrote the whole report myself at midnight.	sarcasm
+sarcasm-009		Sure, take the elevator, it only stops at every single floor.	sarcasm
+sarcasm-009		The elevator was fixed yesterday, no more climbing nine flights.	literal
+sarcasm-010		The hotel Wi-Fi was fast, our video calls never dropped once.	literal
+sarcasm-010		Top-notch Wi-Fi here, I mailed my files because uploading kept failing.	sarcasm
+sarcasm-011		Love a five-hour gate delay, it really rounds out the vacation.	sarcasm
+sarcasm-011		Our flight left right on time and we landed early.	literal
+sarcasm-012		The parking garage had open spots and the rate was fair.	literal
+sarcasm-012		Great parking deal, forty dollars to circle the lot for an hour.	sarcasm
+sarcasm-013		Brilliant printer, it jammed on the only page I needed.	sarcasm
+sarcasm-013		The printer worked perfectly and printed all sixty pages.	literal
+sarcasm-014		Customer service fixed my billing error in five minutes.	literal
+sarcasm-014		Fantastic support, I only got transferred six times before the line died.	sarcasm
+sarcasm-015		Thanks for the dish mountain, I especially admired the fossilized pan.	sarcasm
+sarcasm-015		My roommate washed the dishes right after dinner tonight.	literal
+sarcasm-016		They fixed the office heating, it's comfortable all day now.	literal
+sarcasm-016		Cozy office today, I typed the whole report wearing mittens.	sarcasm
+sarcasm-017		Great delivery, the fragile box arrived already opened and dented.	sarcasm
+sarcasm-017		The package arrived a day early, everything packed well.	literal
+sarcasm-018		The new keyboard is accurate, I barely make typos now.	literal
+sarcasm-018		Love this autocorrect, it turns my name into a vegetable.	sarcasm
+sarcasm-019		Two and a half hours well spent, I guessed the twist from the trailer.	sarcasm
+sarcasm-019		The movie was excellent, the plot kept us guessing till the end.	literal
+sarcasm-020		The gym was quiet today, every machine was free when I wanted it.	literal
+sarcasm-020		Perfect gym hour, I only waited twenty minutes for one treadmill.	sarcasm
+figurative-001		Work lately is a pressure cooker, and the lid is starting to rattle.	figurative
+figurative-001		Work has been stressful lately, I need a break soon.	literal
+figurative-002		I'm finally recovering, my energy is coming back each day.	literal
+figurative-002		I'm climbing out of a deep well, one rung at a time.	figurative
+figurative-003		I'm digging myself out of a financial pit, one shovel at a time.	figurative
+figurative-003		I'm paying down my credit card balance steadily each month.	literal
+figurative-004		This week is packed, I have meetings every single afternoon.	literal
+figurative-004		This week is a minefield, one wrong step and my schedule explodes.	figurative
+figurative-005		Sleep is a distant shore we can see but never reach these days.	figurative
+figurative-005		The baby wakes every two hours, so we're exhausted.	literal
+figurative-006		I got the promotion, I now manage the whole design team.	literal
+figurative-006		I finally reached the mountaintop after years of climbing that ladder.	figurative
+figurative-007		I'm standing at a fork in the road, and both paths look steep.	figurative
+figurative-007		I'm deciding whether to take the job offer in another city.	literal
+figurative-008		My brother and I talked everything out, we're close again.	literal
+figurative-008		My brother and I finally tore down the wall between us.	figurative
+figurative-009		After thirty years of rowing, my father finally reached calm waters.	figurative
+figurative-009		My father retired last month after teaching for thirty years.	literal
+figurative-010		I passed my driving test yesterday after months of lessons.	literal
+figurative-010		I finally got my wings, the road is mine now.	figurative
+figurative-011		The market fell off a cliff this week, taking our savings along.	figurative
+figurative-011		The market dropped sharply this week and our portfolio suffered.	literal
+figurative-012		I have twelve deadlines this month and it's a lot to handle.	literal
+figurative-012		The deadlines are circling like sharks, and my boat has a leak.	figurative
+figurative-013		This city is a crowd of strangers, and I'm a ghost drifting through it.	figurative
+figurative-013		Moving to a new city was harder than I expected, I feel lonely.	literal
+figurative-014		I'm sticking to my meal plan strictly this month.	literal
+figurative-014		I'm holding the line on my meal plan, no breaches so far.	figurative
+figurative-015		That friendship was a candle that burned down to almost nothing.	figurative
+figurative-015		My old friend and I rarely talk now, we've drifted apart.	literal
+figurative-016		I'm training for the marathon, my longest run is eighteen miles.	literal
+figurative-016		I'm forging my legs into engines, mile by mile, for this marathon.	figurative
+figurative-017		My résumés are messages in bottles, drifting toward silent shores.	figurative
+figurative-017		I've sent thirty applications and only heard back twice.	literal
+figurative-018		I'm trying to cut my screen time, it had gotten out of hand.	literal
+figurative-018		My phone was a magnet, and I'm learning to escape its pull.	figurative
+figurative-019		The office is a tinderbox, and I'm carrying a bucket between two fires.	figurative
+figurative-019		There's tension between two coworkers, I'm trying to mediate.	literal
+figurative-020		I graduated yesterday, four years of hard work finally paid off.	literal
+figurative-020		Four years of sowing, and yesterday I finally harvested.	figurative
+indirect-001		It's awfully warm in here, and the air feels completely still.	indirect
+indirect-001		It's stuffy in here, could you open the window, please?	literal
+indirect-002		I can't come to the party Saturday, I'm exhausted and staying home.	literal
+indirect-002		Saturday sounds wonderful, though I've barely slept all week, honestly.	indirect
+indirect-003		My phone just hit five percent, and my charger's still at home.	indirect
+indirect-003		Can I borrow your phone charger for about an hour?	literal
+indirect-004		Please keep it down after ten, I start work at six.	literal
+indirect-004		Some of us start calls at six in the morning, just saying.	indirect
+indirect-005		These boxes are heavier than they look, and my hands are full.	indirect
+indirect-005		Could you help me carry these boxes to the car?	literal
+indirect-006		No dessert for me tonight, thanks, I'm watching my sugar.	literal
+indirect-006		That cake looks incredible, though one bite would undo my whole week.	indirect
+indirect-007		My car's in the shop, and the last train leaves at eight-thirty.	indirect
+indirect-007		Could you give me a ride to the station around eight?	literal
+indirect-008		Could you lower the music a little while I take this call?	literal
+indirect-008		The client on this call might prefer hearing fewer drums.	indirect
+indirect-009		My calendar is solid through the fifteenth, so I'm practically living at my desk.	indirect
+indirect-009		I can't take another project this month, my plate is full.	literal
+indirect-010		Would you mind switching seats so I can sit beside my son?	literal
+indirect-010		That's my son by the window, and this is our first flight together.	indirect
+indirect-011		Rent cleared my account this morning, so my wallet is on a diet.	indirect
+indirect-011		I'm sorry, I can't lend money right now, things are tight.	literal
+indirect-012		Could you pass the salt when you get a chance?	literal
+indirect-012		This stew is missing something, and it's sitting right beside you.	indirect
+indirect-013		The sink has developed its own tiny ecosystem, scientists would study it.	indirect
+indirect-013		Please clean your dishes tonight, the sink is overflowing.	literal
+indirect-014		I can't join the call at five, I'm picking up my daughter.	literal
+indirect-014		Five is school pickup hour, and the playground doesn't do video calls.	indirect
+indirect-015		Our train leaves at ten, and this dessert plate is nearly empty.	indirect
+indirect-015		Could we get the check, please? We need to catch a train.	literal
+indirect-016		Would you smoke on the balcony? The smell bothers the baby.	literal
+indirect-016		The baby's room shares this wall, and her pediatrician mentioned smoke particles travel.	indirect
+indirect-017		My out-of-office starts Friday, and my family has claimed the whole weekend.	indirect
+indirect-017		I won't be checking email this weekend, I'm offline both days.	literal
+indirect-018		Could I get some water, please, when you have a second?	literal
+indirect-018		After that spicy dish, this table seems oddly dry.	indirect
+indirect-019		My spot exists in theory, though it currently hosts a very large van.	indirect
+indirect-019		Could you park a bit closer to your door? My spot is blocked.	literal
+indirect-020		I'd rather not talk about that, it's not my business.	literal
+indirect-020		She isn't here to defend herself, so maybe we let it rest.	indirect

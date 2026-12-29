@@ -1,0 +1,5 @@
+# These bytes are hashed or replayed by the benchmark, including on CRLF checkouts.
+data/*.tsv text eol=lf
+training/protocol.md text eol=lf
+benchmarks/**/*.json text eol=lf
+*.onnx binary

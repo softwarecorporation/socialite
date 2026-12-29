@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Socialite: How much does context matter?</title>
+  <meta name="description" content="See how one line changes a local model’s reading of a joke, a hint or a direct answer. Explore {{total}} fictional English examples, including the mistakes.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://socialite.tsc.hk/">
+  <meta property="og:title" content="Socialite: How much does context matter?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://socialite.tsc.hk/">
+  <meta property="og:description" content="Give one reply two different meanings. See when a small, local model can tell them apart.">
+  <meta property="og:image" content="https://socialite.tsc.hk/benchmark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="report.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <div class="masthead">
+      <a class="wordmark" href="#top"><img src="mark.svg" width="26" height="26" alt="">Socialite</a>
+      <nav aria-label="On this page">
+        <a href="#results">Results</a>
+        <a href="#examples">Same reply</a>
+        <a href="#tests">Harder tests</a>
+        <a href="#method">Method</a>
+      </nav>
+      <a class="source" href="https://github.com/softwarecorporation/socialite/tree/{{revision}}">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" id="results" aria-labelledby="title">
+      <h1 id="title">How much does context matter?</h1>
+      <p class="lead">Socialite reads intent on your device. On {{total}} AI-written replies and notes, it got <strong>{{full}}</strong> right with context and <strong>{{alone}}</strong> without it. A simpler model trained on the same examples got <strong>{{control}}</strong> with context.</p>
+      <noscript>Enable JavaScript to filter the examples, or <a href="readings.json">read the predictions</a>.</noscript>
+      <p id="unavailable" role="alert" hidden>The interactive controls couldn’t load. <a href="readings.json">Open the data</a> or <a href="./">try again</a>.</p>
+      <figure id="report" aria-labelledby="chart-title">{{chart}}</figure>
+      <div class="caption">
+        <span>Undecided answers count as misses. The {{notes}} notes had no preceding line in either run.</span>
+        <a href="readings.json" download="socialite-readings.json">Download predictions ↓</a>
+      </div>
+    </section>
+
+    <section class="story" id="examples" aria-labelledby="pair-title">
+      <h2 id="pair-title">Same reply, different meaning</h2>
+      <p>We put the same reply after two different lines. Each time, the writer meant it literally in only one exchange. Socialite got <em>both</em> readings right in <strong>{{solved}} of {{pairs}} pairs</strong>. The simpler model got both right in <strong>{{controlSolved}}</strong>.</p>
+      <div id="explorer">{{examples}}</div>
+    </section>
+
+    <section class="story" id="tests" aria-labelledby="test-title">
+      <h2 id="test-title">Could the question give it away?</h2>
+      <p>Ask what a friend said and a model might guess the answer is a quote. We replaced each reply with a single mask token. Socialite still matched both labels in <strong>{{masked}} of {{pairs}} pairs</strong>. Of the {{solved}} pairs it solved with the reply visible, it missed {{needed}} when we hid it.</p>
+      <div class="comparison" id="comparison">
+        <table>
+          <caption>Same test, three ways of reading it</caption>
+          <thead><tr><th scope="col">Reader</th><th scope="col">Correct<br>of {{total}}</th><th scope="col">Both right<br>of {{pairs}}</th><th scope="col">No<br>call</th><th scope="col">False<br>literal</th></tr></thead>
+          <tbody>{{scores}}</tbody>
+        </table>
+        <p class="note">The simpler model trained on the same examples. It averages the whole exchange instead of tracking each speaker’s words separately. “No call” means the model couldn’t decide. A false literal is a line it took at face value when the writer meant something else.</p>
+      </div>
+      <p>Adding the previous line turned {{gained}} misses into correct answers and {{lost}} correct answers into misses. In {{fromAbstention}} of those {{gained}} gains, Socialite had been undecided about the reply alone.</p>
+      <p>On the <strong>{{answered}} replies where it chose a label both ways</strong>, Socialite got {{rightWith}} right with context and {{rightWithout}} without it.</p>
+      <a class="data-link" href="results.json" download="socialite-results.json">Download test results ↓</a>
+    </section>
+
+    <section class="story" id="challenges" aria-labelledby="challenge-title">
+      <h2 id="challenge-title">Which line was sarcastic?</h2>
+      <p>The pizza came in twelve minutes, but all the olives were on one slice. “They didn’t keep us waiting” is sincere. “Everybody gets a fair share of the olives” is sarcastic. Now imagine an evenly topped pizza that took an hour and a half to arrive. Both meanings flip.</p>
+      <p>We tried this with jokes and sarcasm. Socialite got <strong>all four readings right in {{complete}} of {{crossed}} scenarios</strong>. The simpler model did so in <strong>{{controlComplete}}</strong>.</p>
+      <div class="comparison">
+        <table>
+          <caption>Four more tests, separate from the main score</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">Socialite</th><th scope="col">Simpler model</th></tr></thead>
+          <tbody>{{challenges}}</tbody>
+        </table>
+        <p class="note">The top line counts correct turns. The lower line counts scenarios where every turn was correct. Each scenario has two or four turns. All examples are written, including the ones that sound like speech.</p>
+      </div>
+      <h3>When people wrote the examples</h3>
+      <p>We tested both models on examples that researchers wrote for studies of language. In four studies of irony, the same remark followed two different setups. To score a point, a model had to call the ironic version sarcastic and the sincere version literal.</p>
+      <div class="comparison" id="studies">
+        <table>
+          <caption>Pairs with both readings correct</caption>
+          <thead><tr><th scope="col">Study material</th><th scope="col">Socialite</th><th scope="col">Simpler model</th></tr></thead>
+          <tbody>{{studies}}</tbody>
+        </table>
+        <p class="note">Every row requires the exact intended label on one side and a literal reading on the other. Some studies reuse situations. None of these scores measure accuracy on spontaneous conversation.</p>
+      </div>
+      <p>What if we count the jokes alone? Without seeing the pictures, Socialite called <strong>{{captions}} captions</strong> jokes. If we accept sarcasm too, the count is {{playful}}.</p>
+      <a class="data-link" href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks">See all the test files ↗</a>
+    </section>
+
+    <section class="story" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How we tested Socialite</h2>
+      <p>Separate AI writing sessions created the fictional training and test examples. We checked for repeated lines, kept related examples together and chose the model on 480 development examples before scoring any of these tests.</p>
+      <details>
+        <summary>What counts as a correct reading?</summary>
+        <p>The reader chooses one of eleven meanings or says it can’t decide. It gets credit only for the writer’s exact label. A joke marked sarcastic counts as a miss, even if a person might accept both.</p>
+      </details>
+      <details>
+        <summary>What did the model see?</summary>
+        <p>One line of English text and, when available, the line immediately before it. No audio, facial expressions or later reactions. The reply-only comparison uses the same model with the preceding line removed.</p>
+        <p>We trained the intent classifier on {{trainingRows}} examples. For {{strippedRows}} ambiguous replies, we also showed it the reply alone and gave credit to both possible meanings. The finished model is one {{size}} MiB file that runs offline on a CPU. This page displays saved results.</p>
+      </details>
+      <details>
+        <summary>What changed for replies and notes?</summary>
+        <p>On the {{dialogue}} replies, Socialite got {{withLine}} right with the previous line and {{withoutLine}} without it. It got {{rightNotes}} of {{notes}} standalone notes right in both runs. The headline includes both kinds of text.</p>
+        <p>Sometimes the setup changes but the meaning should stay the same. Socialite got both readings right in {{invariants}} such pairs.</p>
+        <p>We resampled whole scenarios 10,000 times. Across all {{total}} examples, the 95% interval for the change in accuracy from adding context was {{interval}} percentage points.</p>
+      </details>
+      <details>
+        <summary>How did a larger language model do?</summary>
+        <p>We made both models choose a label on every example. Socialite’s intent classifier got {{headChoices}} of {{total}} right. A language model with 1.7 billion parameters shown 22 examples got {{teacherChoices}} right. With the same sarcasm detector applied to both, the counts were {{headWithTone}} and {{teacherWithTone}}.</p>
+        <p>This tests one prompt with a fixed list of choices. Neither model could skip a question or explain its answer. The chart above lets Socialite decline to answer.</p>
+      </details>
+      <details>
+        <summary>Does the comparison with the simpler model hold up?</summary>
+        <p>We trained Socialite and the simpler model with five different random seeds. Socialite got more answers right in {{repeatWins}} runs. The difference in correct answers (Socialite minus the simpler model) ranged from {{minGap}} to {{maxGap}} on the same {{total}} examples.</p>
+        <p>We picked the seed for the published weights before testing. For that seed, the 95% interval for the accuracy difference between the models was {{againstMean}} percentage points.</p>
+      </details>
+      <details>
+        <summary>Can the scores predict performance on real calls?</summary>
+        <p>No. These examples have deliberately chosen meanings. A real speaker can mean several things at once. A prediction is never evidence of a promise, a correction or permission to act.</p>
+      </details>
+      <p class="links"><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#readme">Run Socialite locally ↗</a> <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/protocol.md">Read the protocol ↗</a></p>
+    </section>
+  </main>
+  <footer><span>Socialite</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

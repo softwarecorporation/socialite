@@ -1,0 +1,239 @@
+group	previous	text	intent
+everyday-001	the shelter said they need homes for the new kittens	im adopting every single one of them	literal
+everyday-001	youve been watching cat videos for three hours straight	im adopting every single one of them	joke
+everyday-002	the pipe burst and flooded the hallway again	oh great thats just what we needed	sarcasm
+everyday-002	the spare key was in the drawer the whole time	oh great thats just what we needed	literal
+everyday-003	whats taking so long in the kitchen	the dishes are still soaking	literal
+everyday-003	we need a fourth player for board games tonight	the dishes are still soaking	indirect
+everyday-004	you burned the garlic bread again didnt you	ill make forty cupcakes to make up for it	joke
+everyday-004	we still need a dessert for the office potluck	ill make forty cupcakes to make up for it	literal
+everyday-005	the boss gave everyone an extra day off after the launch	wow this day just keeps getting better	literal
+everyday-005	the printer ate our only copy of the report	wow this day just keeps getting better	sarcasm
+everyday-007	the truck cab only fits five and we are seven	ill ride in the truck bed if i have to	literal
+everyday-007	you packed your whole kitchen for a weekend trip	ill ride in the truck bed if i have to	joke
+everyday-008	we drove two hours to a trailhead that was closed	yeah that plan went perfectly	sarcasm
+everyday-008	we caught the earlier ferry and beat the crowds	yeah that plan went perfectly	literal
+everyday-009	is it too late to call the pharmacy	its almost eleven	literal
+everyday-009	one more episode and then the group call	its almost eleven	indirect
+everyday-010	you always say that then quit after two slices	i can eat the whole thing myself	joke
+everyday-010	we ordered the big pizza and i already had two slices	i can eat the whole thing myself	literal
+everyday-011	the neighbor sold us her extra tickets at face value	that worked out great for us	literal
+everyday-011	the caterer canceled the morning of the wedding	that worked out great for us	sarcasm
+everyday-012	come help me haul the mulch bags now	im still on the clock	indirect
+everyday-012	are you home yet	im still on the clock	literal
+everyday-013	grandpa asked me to keep telling that fishing story at dinners	ill tell it a hundred more times	literal
+everyday-013	youve told that fishing story at every dinner this month	ill tell it a hundred more times	joke
+everyday-014	we took the side roads and hit a festival closure	that was a smart call	sarcasm
+everyday-014	we took the side roads and skipped the bridge traffic	that was a smart call	literal
+everyday-015	can you hold my phone for a second	my hands are full of flour	literal
+everyday-015	come taste the test batch we just pulled from the oven	my hands are full of flour	indirect
+everyday-016	you bought that shark costume for one party and never wore it	ill wear the costume every weekend then	joke
+everyday-016	the aquarium needs mascot volunteers for the weekend tours	ill wear the costume every weekend then	literal
+everyday-017	i halved your workload to free up your afternoons	sure that helps a lot	literal
+everyday-017	i tripled your workload to save you time	sure that helps a lot	sarcasm
+everyday-018	drive out to the outlet mall with us this afternoon	the laundry is still on the wash cycle	indirect
+everyday-018	how much longer on the towels	the laundry is still on the wash cycle	literal
+everyday-019	the wedding party starts dance practice next week	ill learn the whole dance before the wedding	literal
+everyday-019	you have two left feet and you know it	ill learn the whole dance before the wedding	joke
+everyday-020	the electrician canceled and the walls stay open all weekend	perfect now everything is on schedule	sarcasm
+everyday-020	the electrician came early and finished before lunch	perfect now everything is on schedule	literal
+everyday-021	who else do you need to call tonight	i still owe my sister a call	literal
+everyday-021	stay for the second movie with us	i still owe my sister a call	indirect
+everyday-022	your one basil plant died in a week	ill grow enough tomatoes for the whole street	joke
+everyday-022	the community garden gave us a bigger plot this year	ill grow enough tomatoes for the whole street	literal
+everyday-023	the puppy slept through the whole car ride	that couldnt have gone better	literal
+everyday-023	the puppy threw up on the passenger seat twice	that couldnt have gone better	sarcasm
+everyday-024	come help me assemble the bookshelf upstairs	the kettle just went off	indirect
+everyday-024	is the tea ready yet	the kettle just went off	literal
+everyday-025	two runners dropped out of the charity relay	ill run the whole relay by myself	literal
+everyday-025	you call taking the stairs once a day training	ill run the whole relay by myself	joke
+everyday-026	the movers lost the box with the couch legs	great now we can relax	sarcasm
+everyday-026	the movers finished early and nothing came off the truck broken	great now we can relax	literal
+everyday-027	why do we need to swing by your place first	i left my wallet at home	literal
+everyday-027	lets split the lunch bill three ways here	i left my wallet at home	indirect
+everyday-028	you unraveled your last attempt twice	ill knit ten scarves this weekend	joke
+everyday-028	the winter scarf drive needs fifty handmade donations	ill knit ten scarves this weekend	literal
+everyday-029	i admitted the mistake and she just showed me the fix	that was the right thing to do	literal
+everyday-029	i admitted the mistake and she reported me to the manager	that was the right thing to do	sarcasm
+everyday-030	join us for the big group dinner downtown	its my turn to cook tonight	indirect
+everyday-030	are we eating in or going out tonight	its my turn to cook tonight	literal
+everyday-031	the toddlers always raid the snack table at family parties	ill watch the snack table all night	literal
+everyday-031	you finished the snack bowl before the guests arrived	ill watch the snack table all night	joke
+everyday-032	i fixed the wobbly chair with more tape and it still collapsed	im shocked it actually worked	sarcasm
+everyday-032	i fixed the wobbly chair with a nickel and some tape	im shocked it actually worked	literal
+everyday-033	is the deck ready for the furniture yet	i havent finished the porch railing	literal
+everyday-033	can you help me stain my fence this weekend	i havent finished the porch railing	indirect
+everyday-034	you still order chicken fingers everywhere we go	ill translate the whole menu for you	joke
+everyday-034	the new place only prints the menu in french	ill translate the whole menu for you	literal
+everyday-035	the clerk carried the boxes out to the car for us	yeah real helpful of him	literal
+everyday-035	the clerk watched us juggle eight boxes and kept scanning	yeah real helpful of him	sarcasm
+everyday-036	give me a ride to the airport at dawn	the car is at the shop until the weekend	indirect
+everyday-036	how are we getting to the hardware store tomorrow	the car is at the shop until the weekend	literal
+everyday-037	we still need someone to take the tent and the cooler	ill carry the tent and the cooler too	literal
+everyday-037	your backpack was too heavy before we even left the driveway	ill carry the tent and the cooler too	joke
+everyday-038	the guide said the trail is past the big rock or maybe left	well that clears everything up	sarcasm
+everyday-038	the guide drew a simple map and marked the trail split clearly	well that clears everything up	literal
+everyday-039	when is the first draft due	my draft is due at noon	literal
+everyday-039	skip your morning block and join the funnel review	my draft is due at noon	indirect
+everyday-040	you wore two different socks to the interview	ill match all fifteen pairs then	joke
+everyday-040	the sock drawer has fifteen odd pairs and no matches	ill match all fifteen pairs then	literal
+everyday-041	the bakery line moved fast and the bread is still warm	totally worth the wait	literal
+everyday-041	the bakery sold out just as we reached the counter	totally worth the wait	sarcasm
+everyday-042	navigate for me on the drive up north	i left my charger at the office	indirect
+everyday-042	why is your phone about to die	i left my charger at the office	literal
+everyday-043	whoever usually hosts broke her wrist and cant cook this year	ill cook the whole dinner myself this year	literal
+everyday-043	you think toast is a cooking achievement	ill cook the whole dinner myself this year	joke
+everyday-044	the order came with pickles after i asked for none	great this is exactly what i ordered	sarcasm
+everyday-044	the order came with the extra sauce i asked for	great this is exactly what i ordered	literal
+everyday-045	how many cups have you had this morning	i havent had coffee yet	literal
+everyday-045	come on this early walk with me right now	i havent had coffee yet	indirect
+everyday-046	you slept through three alarms this morning	ill be your personal alarm clock then	joke
+everyday-046	my phone alarm died and my shift starts at six	ill be your personal alarm clock then	literal
+everyday-047	i found twenty dollars in my winter coat	this is my lucky day	literal
+everyday-047	i found a parking ticket on the windshield this morning	this is my lucky day	sarcasm
+everyday-048	help me haul the new couch up the stairs	my elbow is still taped up	indirect
+everyday-048	are you playing in the pickup game tonight	my elbow is still taped up	literal
+everyday-049	the fence looks rough before the block party	ill paint the whole fence on my day off	literal
+everyday-049	you painted one board and called it done last time	ill paint the whole fence on my day off	joke
+everyday-050	we painted the shared fence bright purple at midnight	oh good the neighbors will love that	sarcasm
+everyday-050	we planted sunflowers along the shared fence	oh good the neighbors will love that	literal
+everyday-051	why are you walking to the far stop	the bus pass expired last week	literal
+everyday-051	take the express bus with me and skip the walk	the bus pass expired last week	indirect
+everyday-052	you dropped the balls twice during your one trick	ill teach the whole class to juggle	joke
+everyday-052	the field day stations need one more activity	ill teach the whole class to juggle	literal
+everyday-053	we drilled the practice questions every night this week	sure now im totally ready for this	literal
+everyday-053	i only read the chapter titles last night	sure now im totally ready for this	sarcasm
+everyday-054	run to the corner store for me	im mid-sentence on the essay	indirect
+everyday-054	can you check the group chat for a second	im mid-sentence on the essay	literal
+everyday-055	the concert is across town and the buses stop at ten	ill drive everyone there and back	literal
+everyday-055	you took forty minutes to find the car yesterday	ill drive everyone there and back	joke
+everyday-056	i hid the spare key under the doormat like always	nice now nobody will find it	sarcasm
+everyday-056	i bolted a lockbox behind the gate and only we have the code	nice now nobody will find it	literal
+everyday-057	are you still up for karaoke tonight	my voice is almost gone	literal
+everyday-057	do the intro announcement at the showcase	my voice is almost gone	indirect
+everyday-058	you once hired a guy to hang one picture	ill fix every leaky faucet in the building	joke
+everyday-058	the super said we can trade repairs for rent credit	ill fix every leaky faucet in the building	literal
+everyday-059	the landlord fixed the boiler the same day we called last winter	that always works out fine	literal
+everyday-059	im sure the landlord will fix the heat any day now	that always works out fine	sarcasm
+everyday-060	host the book club here this month	the spare room is still a storage pile	indirect
+everyday-060	how is the spare room coming along	the spare room is still a storage pile	literal
+stable-001	my car died in the parking lot and im stuck	ill come pick you up after work	literal
+stable-001	the car is in the shop until friday at least	ill come pick you up after work	literal
+stable-002	i used the last of the good beans this morning	ill grab a bag on my way home	literal
+stable-002	we ran out of coffee right before my shift	ill grab a bag on my way home	literal
+stable-003	im working late tonight so dont wait on dinner	ill put your plate in the fridge then	literal
+stable-003	the meeting ran long and i just left the office	ill put your plate in the fridge then	literal
+stable-004	i left my keys on your kitchen table last night	where are you right now	literal
+stable-004	i locked my keys in the car again somehow	where are you right now	literal
+stable-005	my phone fell in the sink and wont turn on	can you text me from your laptop then	literal
+stable-005	the screen finally gave up after that drop last week	can you text me from your laptop then	literal
+stable-006	there is a redelivery notice on the door for tomorrow	want me to deal with the package	literal
+stable-006	the delivery needs a signature and im tied up at work	want me to deal with the package	literal
+stable-007	its pouring and the bus stop has no cover	take the big umbrella by the door	literal
+stable-007	looks like rain all afternoon according to the forecast	take the big umbrella by the door	literal
+stable-008	we could catch the late showing instead of dinner first	lets just go to the later showing	literal
+stable-008	the early showing is sold out for tonight	lets just go to the later showing	literal
+stable-009	im feverish and i cant stop coughing all night	stay home and rest ill cover your shift	literal
+stable-009	my throat is wrecked and my head is pounding	stay home and rest ill cover your shift	literal
+stable-010	i got hit with a surprise bill this week	i can spot you until payday	literal
+stable-010	rent cleared and my account is basically empty now	i can spot you until payday	literal
+stable-011	im lost and this neighborhood all looks the same	dont move ill talk you through it	literal
+stable-011	the gps keeps rerouting me into the same street	dont move ill talk you through it	literal
+stable-012	im about to head to the store what should i grab	ill text you what we need	literal
+stable-012	im at the store and forgot the list at home	ill text you what we need	literal
+stable-013	the dog got out through the gate again	check the park he always goes there	literal
+stable-013	a neighbor says the dog was wandering down the street	check the park he always goes there	literal
+stable-014	the printer is out of toner and the cabinet is locked	use the one down the hall	literal
+stable-014	the printer jammed right before my presentation	use the one down the hall	literal
+stable-015	my flight got delayed six hours at the gate	are they putting you up in a hotel	literal
+stable-015	the airline moved my flight to tomorrow morning	are they putting you up in a hotel	literal
+stable-016	moms birthday dinner is set for saturday at six	what should we get her this year	literal
+stable-016	i completely forgot moms birthday is next week	what should we get her this year	literal
+stable-017	the sink is full of dishes and guests come tomorrow	ill handle the dishes tonight then	literal
+stable-017	we host book club here tomorrow night remember	ill handle the dishes tonight then	literal
+stable-018	the clinic called twice already and i havent picked up	call them back before five	literal
+stable-018	the doctor called twice while i was in the shower	call them back before five	literal
+stable-019	the movers canceled on us for saturday morning	should we push everything to sunday	literal
+stable-019	saturday looks like rain so moving day might be rough	should we push everything to sunday	literal
+stable-020	the laptop wont charge no matter which outlet i try	try holding the power button for ten seconds	literal
+stable-020	my laptop died mid essay and i lost two pages	try holding the power button for ten seconds	literal
+stable-021	your laundry has been sitting in the dryer since morning	ill come pull my stuff out now	literal
+stable-021	you left a load in the washer and people are waiting	ill come pull my stuff out now	literal
+stable-022	theres a big concert downtown tonight so streets are jammed	take the side streets instead	literal
+stable-022	the highway is backed up from an accident near the exit	take the side streets instead	literal
+stable-023	i borrowed that thriller from the library yesterday	no spoilers please	literal
+stable-023	im halfway through the thriller everyone recommended	no spoilers please	literal
+stable-024	the team wants to reschedule the demo before launch	ill send you my availability after lunch	literal
+stable-024	we still need to find a slot for the client demo	ill send you my availability after lunch	literal
+stable-025	were doing tacos on friday you should come over	ill bring the drinks then	literal
+stable-025	friday is our usual pizza night if you want in	ill bring the drinks then	literal
+stable-026	i finally booked that haircut i kept putting off	which day did they give you	literal
+stable-026	the barber bumped my appointment to next week	which day did they give you	literal
+stable-027	the wifi dropped again in the middle of my call	restart the router and wait a minute	literal
+stable-027	every device in the house is offline right now	restart the router and wait a minute	literal
+stable-028	my camera roll got wiped before i saved the graduation shots	did anyone else take pictures that day	literal
+stable-028	i took photos at the graduation but they all came out blurry	did anyone else take pictures that day	literal
+stable-029	i slept through my alarm again and missed the train	set three alarms not one	literal
+stable-029	my shift starts an hour earlier starting tomorrow	set three alarms not one	literal
+stable-030	we got the couch halfway up the stairs and hit the landing	take the legs off and try again	literal
+stable-030	the couch wont fit through the doorway no matter how we turn it	take the legs off and try again	literal
+stable-031	if we win the lottery im buying a llama farm	you know i expect a cut of that	joke
+stable-031	im quitting everything to open a pirate breakfast truck	you know i expect a cut of that	joke
+stable-032	new house rule whoever complains does the dishes for a month	the committee will hear your appeal	joke
+stable-032	im declaring this couch a no chore zone forever	the committee will hear your appeal	joke
+stable-033	im training for the world championship of hitting snooze buttons	ill be your coach i take payment in snacks	joke
+stable-033	i plan to nap professionally if anyone will pay me	ill be your coach i take payment in snacks	joke
+stable-034	im going as a wall so i can blend into the background	very on brand for you	joke
+stable-034	my plan is to stand by the snacks and avoid all small talk	very on brand for you	joke
+stable-035	lets sell everything and sail around the world next year	ill start practicing my tiny umbrella drinks	joke
+stable-035	were opening a tiki bar on a beach and never coming back	ill start practicing my tiny umbrella drinks	joke
+stable-036	the cat has learned to open doors so sleep with one eye open	im convinced these animals are plotting something	joke
+stable-036	the parrot and the ferret both learned your morning routine	im convinced these animals are plotting something	joke
+stable-037	im writing my memoir called i survived monday a thousand times	ill pre order two copies	joke
+stable-037	chapter one of my book is called the great nap of last summer	ill pre order two copies	joke
+stable-038	the toddler union is demanding juice at all hours	tell them negotiations are ongoing	joke
+stable-038	the dog formally requested a raise in treats per hour	tell them negotiations are ongoing	joke
+stable-039	im building a trapdoor to escape awkward conversations	ill draft the blueprints this weekend	joke
+stable-039	i need a secret exit from every meeting that runs long	ill draft the blueprints this weekend	joke
+stable-040	were having cereal for dinner and calling it self care	this is why were friends	joke
+stable-040	the plan is pancakes for dinner and zero regrets	this is why were friends	joke
+stable-041	the app crashed three times during my demo	well thats going smoothly	sarcasm
+stable-041	the printer ate my report and shredded the spare	well thats going smoothly	sarcasm
+stable-042	the practice test i aced was nothing like the real one	great use of my time	sarcasm
+stable-042	i studied all week and still failed by two points	great use of my time	sarcasm
+stable-043	the plumber fixed one leak and created two more	money well spent obviously	sarcasm
+stable-043	the repair took two weeks and it rattles worse now	money well spent obviously	sarcasm
+stable-044	we packed for sunshine and got snowed on at the trailhead	the forecast really earned its pay this time	sarcasm
+stable-044	the forecast said sunny and it poured all day on our hike	the forecast really earned its pay this time	sarcasm
+stable-045	my video froze for the entire client presentation	technology is truly our friend	sarcasm
+stable-045	the call dropped right as i said the important number	technology is truly our friend	sarcasm
+stable-046	the shelf i built leans like its about to run	masterpiece of engineering right there	sarcasm
+stable-046	the sofa arrived with three legs and a deep scratch	masterpiece of engineering right there	sarcasm
+stable-047	the concert line moved ten feet in two hours	what a seamless operation	sarcasm
+stable-047	we missed the opening act waiting in the security line	what a seamless operation	sarcasm
+stable-048	the cake collapsed the second i opened the oven	nailed it as always	sarcasm
+stable-048	the recipe served four and fed exactly one hungry teenager	nailed it as always	sarcasm
+stable-049	i woke up early to beat traffic and sat in it anyway	genius plan highly effective	sarcasm
+stable-049	the shortcut added forty minutes to the drive	genius plan highly effective	sarcasm
+stable-050	the new patch fixed one bug and unlocked six more	another flawless release	sarcasm
+stable-050	the update deleted my bookmarks and doubled my startup time	another flawless release	sarcasm
+stable-051	its freezing in here and the window is wide open	ill close it in a second	indirect
+stable-051	the draft coming through that window is unreal today	ill close it in a second	indirect
+stable-052	id love to see that band but im flat broke this month	no worries well catch the next one	indirect
+stable-052	a whole weekend camping sounds amazing but my back has other plans	no worries well catch the next one	indirect
+stable-053	my hands are full and the door is right there	ive got it ill hold the door	indirect
+stable-053	that door is heavier than it looks i swear	ive got it ill hold the door	indirect
+stable-054	i skipped lunch today and that plate is right there	just take one theyre for sharing	indirect
+stable-054	those cookies smell incredible from across the room	just take one theyre for sharing	indirect
+stable-055	im swamped with deadlines until the end of the month	understood well find another time	indirect
+stable-055	my calendar looks like a traffic jam right now	understood well find another time	indirect
+stable-056	my ride fell through and its already dark out	stay put im leaving now	indirect
+stable-056	the last bus left twenty minutes ago apparently	stay put im leaving now	indirect
+stable-057	my phone is at two percent and i have a long call ahead	heres my spare cable and plug	indirect
+stable-057	i forgot my charger and my battery is almost gone	heres my spare cable and plug	indirect
+stable-058	im absolutely stuffed i barely finished my plate	ill wrap up the rest for later	indirect
+stable-058	that was so good but i couldnt eat another bite	ill wrap up the rest for later	indirect
+stable-059	the baby just fell asleep after two hours of trying	ill keep it down in here	indirect
+stable-059	im on a call with the embassy in five minutes	ill keep it down in here	indirect
+stable-060	ill see how im feeling closer to the weekend	sure just let me know	indirect
+stable-060	im planning a quiet one at home that night i think	sure just let me know	indirect

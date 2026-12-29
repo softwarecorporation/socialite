@@ -1,0 +1,889 @@
+group	previous	text	intent
+playanswers-002	Where'd you park?	In the photo booth. Four shots of the bumper for a dollar.	joke
+playanswers-002	Where'd you park?	Round back. I got the space by the bent sign.	literal
+playanswers-003	What woke you up so early?	A delivery van was backing down the alley just before six.	literal
+playanswers-003	What woke you up so early?	Somebody was carrying a harp downstairs, one note at a time.	joke
+playanswers-004	Did you save me a seat?	Yep, I wrapped one in foil and put it in the freezer.	joke
+playanswers-004	Did you save me a seat?	Yep, I put my red sweater on one in the back row.	literal
+playanswers-005	What are you growing on the balcony?	Mostly herbs. The chives are finally coming up along the edge.	literal
+playanswers-005	What are you growing on the balcony?	A second balcony. Six inches of railing so far.	joke
+playanswers-006	What size shoes do you wear?	Six at the heel, eleven at the toes.	joke
+playanswers-006	What size shoes do you wear?	An eight in these, a nine in boots.	literal
+playanswers-007	How was the movie?	A bit long, but the chase through the market was worth it.	literal
+playanswers-007	How was the movie?	So quiet I heard a man three rows back peel a grape.	joke
+playanswers-008	How did you get that stain out?	A hole punch. It's an eyelet now.	joke
+playanswers-008	How did you get that stain out?	I rubbed dish soap in before the wash.	literal
+playanswers-009	What are we supposed to bring to the picnic?	We're doing bread and cheese. Can you pick up a baguette?	literal
+playanswers-009	What are we supposed to bring to the picnic?	We're bringing shade. Grab the big elm by the lower branches.	joke
+playanswers-010	Can I borrow your bike this afternoon?	Sure, just fold the wings in before you go under the railway bridge.	joke
+playanswers-010	Can I borrow your bike this afternoon?	Sure. There's a wrench in the basket if you need to lower the seat.	literal
+playanswers-011	What's your new place like?	I like it. Both bedrooms get sun first thing in the morning.	literal
+playanswers-011	What's your new place like?	Pretty quiet except at high tide when the stairs come in.	joke
+playanswers-012	How can you tell when the macaroni's ready?	Wait for the first little elbow to hook over the rim.	joke
+playanswers-012	How can you tell when the macaroni's ready?	Bite one. You want a firm center, not a crunch.	literal
+playanswers-013	Have you been running long?	Since March. My first run was one lap around the block.	literal
+playanswers-013	Have you been running long?	Since breakfast. I can't find the exit and the laps keep starting again.	joke
+playanswers-014	Which way does this train go?	Sideways till it's clear of the others.	joke
+playanswers-014	Which way does this train go?	West, then north at the paper mill.	literal
+playanswers-016	Who cuts your hair these days?	Two finches working for nesting material.	joke
+playanswers-016	Who cuts your hair these days?	The barber next to the grocery.	literal
+playanswers-017	Want the window open?	Just a crack, please. It's getting stuffy back here.	literal
+playanswers-017	Want the window open?	Just wide enough to let that one cloud out.	joke
+playanswers-018	How deep is the pool?	Deep enough for a second lifeguard halfway down.	joke
+playanswers-018	How deep is the pool?	Twelve feet out by the diving board.	literal
+playanswers-019	What did you get up to over the weekend?	I stripped the paint off a chair and fixed the shed door.	literal
+playanswers-019	What did you get up to over the weekend?	Matched up the two halves of every walnut in a pound bag.	joke
+playanswers-020	When do you usually do laundry?	The morning I have to wear a pillowcase to breakfast.	joke
+playanswers-020	When do you usually do laundry?	Wednesday evenings, when the machines downstairs are mostly free.	literal
+playanswers-021	Did your package turn up?	It did. The driver left it inside the side gate.	literal
+playanswers-021	Did your package turn up?	Most of it. The long end's coming round by barge.	joke
+playanswers-022	How was your first piano lesson?	Lovely. They let me take middle C home in a paper bag.	joke
+playanswers-022	How was your first piano lesson?	Good. I can play a little tune with just my right hand.	literal
+playanswers-023	Which of these peaches should I pick?	I'd go for the smaller one that smells sweet near the stem.	literal
+playanswers-023	Which of these peaches should I pick?	The one with the deep crease will fold flat for the bus.	joke
+playanswers-024	How much is the rent on that cabin?	Two jars of honey a month, three when the landlord comes out of hibernation.	joke
+playanswers-024	How much is the rent on that cabin?	Eight hundred a month. That gets you heat and water, but you pay for electricity.	literal
+playanswers-025	Could you pass the salt?	Here you go. The lid on this one sticks a bit.	literal
+playanswers-025	Could you pass the salt?	Hang on. It's just rounding the butter on the dining room railway.	joke
+playanswers-026	Where'd you get that scarf?	A magician pulled it out of my sleeve in installments.	joke
+playanswers-026	Where'd you get that scarf?	At the outdoor market by the station last winter.	literal
+playanswers-027	Does that old radio work?	Only if I prop the antenna against the window frame.	literal
+playanswers-027	Does that old radio work?	It picks up the shipping forecast from the bathtub upstairs.	joke
+playanswers-028	What time should we head out?	First chime of noon. I'll need the other eleven for my boots.	joke
+playanswers-028	What time should we head out?	Let's go at noon. The road gets busy when the mill breaks for lunch.	literal
+playanswers-029	What are you using as a bookmark?	My ticket from the ferry home.	literal
+playanswers-029	What are you using as a bookmark?	Ham, so the dog can find my place.	joke
+playanswers-030	How was the camping trip?	We folded the tent up wrong on Sunday and brought quite a bit of the hill home with us.	joke
+playanswers-030	How was the camping trip?	We got soaked that first night. Then the sun came out and we had the whole lake to ourselves.	literal
+playanswers-031	Do you sleep on your back or your side?	Mostly my left side, with a pillow between my knees.	literal
+playanswers-031	Do you sleep on your back or your side?	On my side, propped between two nice heavy bookends.	joke
+playanswers-032	Any idea why the bus is late?	It's taking a run at the hill from two towns back.	joke
+playanswers-032	Any idea why the bus is late?	Apparently they're down to one lane again at the bridge.	literal
+playanswers-034	How much milk do you put on your cereal?	Right up to the portholes on the submarine I keep in there.	joke
+playanswers-034	How much milk do you put on your cereal?	Nearly half a cup. I like the flakes to go soft before I start.	literal
+playanswers-035	Has the dog learned any tricks?	She brings my slippers to me now.	literal
+playanswers-035	Has the dog learned any tricks?	She can fetch her own echo from the quarry.	joke
+playanswers-036	What's the dress code for dinner?	Black tie below the waist. All the tables are glass.	joke
+playanswers-036	What's the dress code for dinner?	A shirt with a collar, I think. We went without ties last time.	literal
+playanswers-037	Was it hard to put the bookcase together?	The back panel took a couple of tries, but everything else went smoothly.	literal
+playanswers-037	Was it hard to put the bookcase together?	Only the last shelf. We had to slide it in from next door.	joke
+playanswers-038	What's in that thermos?	Hot water with a smaller, colder thermos floating in it.	joke
+playanswers-038	What's in that thermos?	Ginger tea with a spoonful of honey and some lemon.	literal
+playanswers-039	Are you any good at darts?	I play once a week and can usually hit a double.	literal
+playanswers-039	Are you any good at darts?	From this very stool I hit a bullseye two pubs down.	joke
+playanswers-040	How long does your phone battery last?	Three hours, or six with a tailwind.	joke
+playanswers-040	How long does your phone battery last?	A day and a half on low brightness.	literal
+playanswers-041	Where do you keep the spare towels?	In the hall closet on the shelf above the sheets.	literal
+playanswers-041	Where do you keep the spare towels?	Under the rug in case the bathroom gets out.	joke
+playanswers-042	Did you get a good view of the parade?	Excellent. I was the front half of the mayor's horse.	joke
+playanswers-042	Did you get a good view of the parade?	We did. We got there early enough to sit on the library steps.	literal
+playanswers-043	Got any ideas for this leftover rice?	Chill it now and fry it with spring onions and eggs tomorrow.	literal
+playanswers-043	Got any ideas for this leftover rice?	Make a bed of rice and turn one corner down for the peas.	joke
+playanswers-044	Where are we meeting after the show?	Inside the big letter O over the box office.	joke
+playanswers-044	Where are we meeting after the show?	Outside the side entrance, next to the ice cream stand.	literal
+playanswers-045	How was the flight?	A little bumpy coming in.	literal
+playanswers-045	How was the flight?	Low. A sheep licked my window.	joke
+playanswers-046	Who won the game last night?	The home team, once they caught the goalposts.	joke
+playanswers-046	Who won the game last night?	The visitors, with a goal in extra time.	literal
+playanswers-047	What do you reckon is making that squeak?	Probably the loose belt on the dryer downstairs.	literal
+playanswers-047	What do you reckon is making that squeak?	Somebody's winding the mouse up for another lap.	joke
+playanswers-048	Is it worth taking a jacket?	I'd take two. That wind can get the first one off you in seconds.	joke
+playanswers-048	Is it worth taking a jacket?	Take the thin one at least. You can really feel that wind out on the pier.	literal
+playanswers-049	Have you finished that puzzle yet?	Just about. I've got a patch of sky left in the corner.	literal
+playanswers-049	Have you finished that puzzle yet?	Almost. The couple in the cottage keep shutting the door on the last piece.	joke
+playanswers-050	How did the job interview go?	Bit long. I had to demonstrate a six-month gap in my work history.	joke
+playanswers-050	How did the job interview go?	They asked about my last project and invited me back on Thursday.	literal
+playanswers-051	What's your favorite part of the fair?	The big wheel at dusk. From the top you can see the lights come on all over town.	literal
+playanswers-051	What's your favorite part of the fair?	I like getting measured for the rides to see how much I've grown since the last one.	joke
+playanswers-052	Can you tell which suitcase is yours?	See the one wagging its handle? That's mine.	joke
+playanswers-052	Can you tell which suitcase is yours?	Mine's the gray one with the yellow ribbon.	literal
+playanswers-053	How spicy is that curry?	Hot at first. Once that wears off you can really taste the coconut.	literal
+playanswers-053	How spicy is that curry?	I set my spoon on the menu and it toasted the prices.	joke
+playanswers-054	Would you rather have a bath or a shower?	A shower. I like my water in individual portions.	joke
+playanswers-054	Would you rather have a bath or a shower?	A bath, please. My legs are sore from the hike.	literal
+playanswers-055	What are you listening to?	A quartet recorded in a church.	literal
+playanswers-055	What are you listening to?	The gap between tracks, on repeat.	joke
+playanswers-056	Did you find a place for the new lamp?	It's in the fridge so I can see after the door shuts.	joke
+playanswers-056	Did you find a place for the new lamp?	Right beside my armchair. There's an outlet in the floor there.	literal
+playanswers-057	How often do you water that cactus?	Once a month in summer.	literal
+playanswers-057	How often do you water that cactus?	One thimbleful on its birthday.	joke
+playanswers-058	Where's a good spot to fish around here?	At the library when the trout come in to return things.	joke
+playanswers-058	Where's a good spot to fish around here?	Under the footbridge, just where the river starts to bend.	literal
+playanswers-059	What do you want on your half of the pizza?	Mushrooms and red onion, with a few extra olives if there's room.	literal
+playanswers-059	What do you want on your half of the pizza?	All the crust, please. Cut my half out all the way around.	joke
+playanswers-060	How did you two meet?	We grabbed opposite ends of the same sandwich two train stops apart.	joke
+playanswers-060	How did you two meet?	We were both in the Tuesday night drawing class at the community center.	literal
+playanswers-061	Can we squeeze another chair in here?	Sure, just scoot that big planter away from the door a bit.	literal
+playanswers-061	Can we squeeze another chair in here?	Easily, if we let a little air out of the table.	joke
+playanswers-062	What's your trick for folding fitted sheets?	I leave the mattress in and put a knee in the middle.	joke
+playanswers-062	What's your trick for folding fitted sheets?	I tuck the corners into each other before folding the sides in.	literal
+playanswers-063	Are the walls thin in your building?	I can hear the neighbors talking, but I can't make out words.	literal
+playanswers-063	Are the walls thin in your building?	I can tell when the fellow next door switches from pen to pencil.	joke
+playanswers-064	Did you bring any snacks for the drive?	A peanut per mile, laid out along the dash.	joke
+playanswers-064	Did you bring any snacks for the drive?	Pretzels, plus a couple of pears from the market.	literal
+playanswers-066	Which trail did you take up the mountain?	The seam up the back where they stitched the two slopes together.	joke
+playanswers-066	Which trail did you take up the mountain?	Blue trail. We picked it up at the old stone hut by the lake.	literal
+playanswers-067	Is your watch still slow?	About six minutes a week, even with the new battery.	literal
+playanswers-067	Is your watch still slow?	It's just gone noon on the day I bought it.	joke
+playanswers-068	What does that switch do?	It turns off the stripes on the upstairs wallpaper.	joke
+playanswers-068	What does that switch do?	It turns on the light over the back steps.	literal
+playanswers-069	Did anybody dance at the wedding?	Nearly everybody. Even the photographer put the camera down for a song.	literal
+playanswers-069	Did anybody dance at the wedding?	The cake started it. The figures on top joined in later.	joke
+playanswers-070	How full is the freezer?	I'm keeping the last two degrees of cold in a jug.	joke
+playanswers-070	How full is the freezer?	I could fit a loaf in if I moved the ice trays.	literal
+playanswers-071	What happened to your umbrella?	The wind bent a couple of ribs on the walk home.	literal
+playanswers-071	What happened to your umbrella?	It opened upside down and sailed off with a puddle in it.	joke
+playanswers-072	Do you get many stars out your way?	Only the ones that get caught in the aerial on the roof.	joke
+playanswers-072	Do you get many stars out your way?	On a clear night I can see quite a few from the porch.	literal
+playanswers-073	Is the cat happy in the new apartment?	She's picked a sunny spot and started eating normally again.	literal
+playanswers-073	Is the cat happy in the new apartment?	Delighted. She's had the locks changed on my bedroom already.	joke
+playanswers-074	How many people are coming to brunch?	Seven plus a barbershop quartet sharing one boiled egg.	joke
+playanswers-074	How many people are coming to brunch?	Eight so far, including the two who are bringing fruit.	literal
+playanswers-075	Should we walk or get a cab?	Let's walk. The footpath by the canal is open again.	literal
+playanswers-075	Should we walk or get a cab?	Let's walk there and get a cab back to collect our feet.	joke
+playanswers-076	What did you buy at the flea market?	Binoculars that make things look slightly more expensive.	joke
+playanswers-076	What did you buy at the flea market?	A brass hook for my coat and two old maps.	literal
+playanswers-077	How's that new mattress?	Firmer than the old one. I'm finally sleeping through the night without waking up sore.	literal
+playanswers-077	How's that new mattress?	So springy I see the top of the wardrobe every time I turn over.	joke
+playanswers-078	Have you tried the soup?	I did. Had to send a little tugboat out for the spoon.	joke
+playanswers-078	Have you tried the soup?	I had a spoonful. It needs just a bit more salt.	literal
+playanswers-079	Can I use your phone for a second?	Sure, it's charging next to the bowl of fruit.	literal
+playanswers-079	Can I use your phone for a second?	Sure. Wind it twice if you're calling across the river.	joke
+playanswers-080	Do you get much mail here?	The mailman backs his truck right into the letter slot.	joke
+playanswers-080	Do you get much mail here?	Quite a bit. Most of it goes straight in the recycling.	literal
+playanswers-081	How do you get your dog to sit still for photos?	I hold a treat just above the lens and tell him to wait.	literal
+playanswers-081	How do you get your dog to sit still for photos?	I tell him it's a painting and he's getting paid by the hour.	joke
+playanswers-082	What was the museum like?	Tiny. The dinosaur's tail had to go in the post office.	joke
+playanswers-082	What was the museum like?	We loved it. The fossil room alone kept us busy for nearly an hour.	literal
+playanswers-083	Where do you disappear to at lunchtime?	Over to the footbridge. I like to watch the barges come through.	literal
+playanswers-083	Where do you disappear to at lunchtime?	Over to the town map. I cover the red dot's lunch break.	joke
+playanswers-084	What's your idea of a perfect day off?	A breakfast so leisurely I can butter each hole in a crumpet separately.	joke
+playanswers-084	What's your idea of a perfect day off?	A late breakfast, a long swim and a book on the porch.	literal
+playanswers-085	How did the driving test go?	I passed on the first try. Had to take two runs at parallel parking, though.	literal
+playanswers-085	How did the driving test go?	I passed. They drew a tiny roundabout on my license for extra practice.	joke
+playanswers-086	What kind of music do you play at home?	Waltzes. My three-legged record player knows the steps.	joke
+playanswers-086	What kind of music do you play at home?	I put on old soul records when I'm making dinner.	literal
+playanswers-087	Where's the ice cream scoop?	I left it in the sink under the green mixing bowl.	literal
+playanswers-087	Where's the ice cream scoop?	By the pond, for scooping up the moon before it melts.	joke
+playanswers-088	Did the plumber find the leak?	Yes. Someone left a tap running in the painting over the mantel.	joke
+playanswers-088	Did the plumber find the leak?	He did. One of the joints behind the bathroom sink had come loose.	literal
+playanswers-089	What color are you painting the boat?	Dark blue below the rail, with a thin white stripe.	literal
+playanswers-089	What color are you painting the boat?	Clear. I'm still looking for the hat I dropped overboard.	joke
+playanswers-090	How long is your commute?	One full shave on the way in and half a beard coming back.	joke
+playanswers-090	How long is your commute?	Thirty minutes on the tram, plus a short walk at either end.	literal
+playanswers-091	What would you like for your birthday?	A good pair of gloves I can wear on the bike.	literal
+playanswers-091	What would you like for your birthday?	A little brass handle for pulling the weekend closer.	joke
+playanswers-092	How was the concert?	Very loud. I got home half a beat ahead of my trousers.	joke
+playanswers-092	How was the concert?	A bit loud for me. The drums drowned out the singer for most of it.	literal
+playanswers-093	Are the tomatoes ripe yet?	The small ones by the fence are ready to pick this afternoon.	literal
+playanswers-093	Are the tomatoes ripe yet?	Two are at the kitchen door holding sprigs of basil.	joke
+playanswers-094	Can you give me a hand with this rug?	I'll grab the fringe. You keep it from getting any altitude.	joke
+playanswers-094	Can you give me a hand with this rug?	Sure, I'll roll it up while you move the chairs.	literal
+playanswers-095	Is the sea cold today?	It took a few minutes before I could put my shoulders under.	literal
+playanswers-095	Is the sea cold today?	I dipped a toe in and came out wearing an ice skate.	joke
+playanswers-096	Do you remember where we left the car keys?	In the lot, planted six inches apart in hopes of a van.	joke
+playanswers-096	Do you remember where we left the car keys?	I think they're in the little dish by the front door.	literal
+playanswers-097	Are you going to finish those fries?	Take all you want. I'm trying to leave enough room for that apple pie.	literal
+playanswers-097	Are you going to finish those fries?	All but the long one I use to point at the map.	joke
+playanswers-098	How's the new dishwasher?	The plates come out spotless. The roses come out in a bunch.	joke
+playanswers-098	How's the new dishwasher?	Much quieter, and the glasses come out without any streaks.	literal
+playanswers-099	Where should I sign this housewarming card?	In the blank space under the drawing of the house.	literal
+playanswers-099	Where should I sign this housewarming card?	By the garden gate. The people in the picture will bring it in.	joke
+playanswers-100	Why'd you set your alarm so early?	I want to see where the sun puts its ladder.	joke
+playanswers-100	Why'd you set your alarm so early?	I need to catch the first train to the coast.	literal
+playanswers-101	What's for dessert?	Baked pears with a drizzle of cream and a few almonds.	literal
+playanswers-101	What's for dessert?	Whipped cream with the whisk still in it for structural support.	joke
+playanswers-102	Did you get much snow?	I left a nose print in the lawn from the upstairs window.	joke
+playanswers-102	Did you get much snow?	Two or three inches in the yard. It's already melted off the sidewalks.	literal
+playanswers-103	Have you got room in your suitcase?	There's a gap by the shoes if you need it.	literal
+playanswers-103	Have you got room in your suitcase?	A small single with a view of the laundry.	joke
+playanswers-104	Is there a trick to getting the baby to sleep?	I open the atlas to a page where it's already nighttime.	joke
+playanswers-104	Is there a trick to getting the baby to sleep?	I hum a tune and walk slowly around the room.	literal
+playanswers-105	Where did you learn to swim?	At the pool behind my old school. They had free lessons on Saturdays.	literal
+playanswers-105	Where did you learn to swim?	In a wave. My first lesson went past three towns.	joke
+playanswers-106	Is there a good view from the hotel?	Nice enough. They roll it up at ten and show a cheaper one.	joke
+playanswers-106	Is there a good view from the hotel?	Oh, lovely. We watch the fishing boats come in without getting out of bed.	literal
+playanswers-107	Do you need the receipt for those boots?	Keep it till I've tried them on with my thicker socks.	literal
+playanswers-107	Do you need the receipt for those boots?	Yes. I'm halfway through it and I'm rooting for the boots.	joke
+playanswers-108	Where's the corkscrew?	Still working its way up the spiral staircase.	joke
+playanswers-108	Where's the corkscrew?	Second drawer on the left, behind the measuring cups.	literal
+playanswers-109	What do you do when you can't sleep?	I put on a quiet podcast and turn the screen off.	literal
+playanswers-109	What do you do when you can't sleep?	I tuck the loose ends of the dark under all the doors.	joke
+playanswers-110	Did you manage to fix that flat tire?	I stuffed it with enough old road maps to get me home.	joke
+playanswers-110	Did you manage to fix that flat tire?	I did. It just needed a patch where the thorn went through.	literal
+playanswers-111	What are you doing with all those lemons?	Making a pitcher of lemonade and saving the peel for cake.	literal
+playanswers-111	What are you doing with all those lemons?	Fitting them with little wheels for the downhill part of the recipe.	joke
+playanswers-112	How much farther do we have to go?	One more fold in the map, unless there's a town in the crease.	joke
+playanswers-112	How much farther do we have to go?	Two blocks, I think. It's the blue door on the right just past the bakery.	literal
+playwordplay-001		A teaspoon slipped through the cutlery basket. I found it wedged under the dishwasher arm.	literal
+playwordplay-001		The spoons elected a spokespoon to represent them in the dishwasher's next full revolution.	joke
+playwordplay-002		Please shelve the cliffhangers well back from the edge.	joke
+playwordplay-002		Please shelve the climbing guides beside the window.	literal
+playwordplay-003		Our gate squeaks when it swings open. On the way back it makes a lower note.	literal
+playwordplay-003		The gate gave a long creak, then asked if I'd like to hear the album.	joke
+playwordplay-004		One dip in the onion dye and we had a dozen hard-boiled redheads.	joke
+playwordplay-004		I simmered the eggs with red onion skins. The shells turned a deep rusty orange.	literal
+playwordplay-005		A harbour seal can sleep upright in the water with just the tip of its nose showing.	literal
+playwordplay-005		Down at the harbour, a seal balanced the entire sea on the tip of its nose.	joke
+playwordplay-006		A mug was fired on Friday. On Monday the studio took it back as a pencil holder.	joke
+playwordplay-006		The studio kiln needs all weekend to cool. We can collect our mugs after pottery class on Monday.	literal
+playwordplay-007		Yesterday's baguettes are on sale at half price.	literal
+playwordplay-007		Yesterday's baguettes are now available in walking lengths.	joke
+playwordplay-008		When the crossing guard raised one hand, even the stripes stopped halfway across the road.	joke
+playwordplay-008		On hot days the crossing guard props an umbrella in a traffic cone for shade.	literal
+playwordplay-009		I found four brown buttons at the bottom of the old biscuit tin.	literal
+playwordplay-009		Four buttons in the biscuit tin are trying to pass themselves off as chocolate chips.	joke
+playwordplay-010		For today's outdoor rehearsal the brass band will be accompanied by one very confident duck.	joke
+playwordplay-010		The brass band will rehearse on the green if it's dry. Bring a peg for your music.	literal
+playwordplay-011		At low tide a second flight of stone steps appears below the landing.	literal
+playwordplay-011		At low tide the sea shows us the stairs it takes to bed.	joke
+playwordplay-012		The chef printed the menu on rice paper. I had the small print.	joke
+playwordplay-012		Dinner includes a souvenir menu. It's printed on edible rice paper.	literal
+playwordplay-013		Each ballet costume needs a pair of white socks. Please count them before you pack the trunks.	literal
+playwordplay-013		White socks auditioning for the ballet should come in pairs and be prepared to split.	joke
+playwordplay-014		After a short drum solo the woodpecker passed the hat. An acorn fell in.	joke
+playwordplay-014		A woodpecker visited the trail sign. Six fresh holes surround the arrow.	literal
+playwordplay-015		Wrap the pastry and chill it for twenty minutes. Cool the rolling pin too.	literal
+playwordplay-015		The pastry chef pressed charges. The rolling pin gave a flat denial.	joke
+playwordplay-016		The station clock put its hands together as the last train arrived. Nobody else clapped.	joke
+playwordplay-016		The station clock was reset on Monday. By Friday it was four minutes fast.	literal
+playwordplay-017		Our neighbour grows oyster mushrooms in a bucket of damp straw under the stairs.	literal
+playwordplay-017		The oyster mushrooms under our stairs have requested a tiny high tide at six this evening.	joke
+playwordplay-018		In my lemonade a small ice cube is rehearsing its disappearing act.	joke
+playwordplay-018		A pinch of salt in the ice bucket helps chill the lemonade faster.	literal
+playwordplay-019		The dog knows which drawer holds the spare lead.	literal
+playwordplay-019		My dog regards the lead drawer as a walk-in wardrobe.	joke
+playwordplay-020		The lift got promoted. It now goes all the way to the roof.	joke
+playwordplay-020		Only the glass lift serves the roof terrace. It starts running at nine each morning.	literal
+playwordplay-021		A few of the plum stones have split inside the fruit this year.	literal
+playwordplay-021		A plum offered me a stone. I explained we'd only just met.	joke
+playwordplay-022		The top drawer has refused to open since Tuesday. A negotiator is sliding clean socks through the gap.	joke
+playwordplay-022		The top drawer sticks in damp weather. A little wax on the runners usually frees it.	literal
+playwordplay-023		One long whistle signals the end of swimming practice.	literal
+playwordplay-023		After swimming practice six dolphins offered the coach some whistling tips.	joke
+playwordplay-024		A snail underlined my name in silver. I think that means I'm important.	joke
+playwordplay-024		A snail left a silvery trail right across the address on the envelope.	literal
+playwordplay-025		Front rows reserved for the orchestra. Please sit at the sides.	literal
+playwordplay-025		Seats near the orchestra are going fast. One trombone just took three.	joke
+playwordplay-026		The yellow paint has been seeing a little blue. They're expecting mint.	joke
+playwordplay-026		I mixed yellow paint with a dot of blue to make pale green.	literal
+playwordplay-027		Our café table wobbled on the uneven flagstones. The waiter slipped a folded drinks mat under one leg.	literal
+playwordplay-027		This café table is learning to tap dance. Please keep your elbows off its career.	joke
+playwordplay-028		For the museum's smallest fossil, a grand tour of Europe was arranged in a waistcoat pocket.	joke
+playwordplay-028		Our local museum keeps its smallest fossils in sliding trays lined with grey felt.	literal
+playwordplay-029		One pink carnation lasted eighteen days. I changed the water twice a week.	literal
+playwordplay-029		One pink carnation has outlasted the entire bouquet. This morning it started interviewing replacements.	joke
+playwordplay-030		Skate hire closes at eight sharp. Blunt returns also accepted.	joke
+playwordplay-030		Skate returns at the hatch. Please bring both skates.	literal
+playwordplay-031		Of six nest boxes, five stood empty while three hens shared the sixth.	literal
+playwordplay-031		The hens are sharing one nest box to save up for a conservatory.	joke
+playwordplay-032		My jam jar has lost its label and is considering a career as a vase.	joke
+playwordplay-032		A little cooking oil softens the glue on old jam jars. Give it ten minutes before scrubbing.	literal
+playwordplay-033		The bow needs fresh rosin before the recital. There's a spare block inside the blue violin case.	literal
+playwordplay-033		At the end of the recital the violin took a bow and went home with two.	joke
+playwordplay-034		I keep my savings in an atlas. It pays very little interest but the capital moves around.	joke
+playwordplay-034		A folded banknote fell from the atlas. It was tucked between the maps of Peru and Chile.	literal
+playwordplay-035		Two doors on this tent. There's a mesh pocket for a torch.	literal
+playwordplay-035		Tent for sale. Sleeps four and occasionally walks a few feet downwind.	joke
+playwordplay-036		Tomato seedlings spend their first week with both hands up and never get picked.	joke
+playwordplay-036		The tomato seedlings on the kitchen windowsill have opened their first pair of leaves.	literal
+playwordplay-037		The piano tuner set aside two hours for the upright in the hall. It only needed one.	literal
+playwordplay-037		Our piano tuner makes house calls. The piano finds it difficult to get down the stairs.	joke
+playwordplay-038		Bicycles board the ferry two by two. The unicycles have asked for a moment alone.	joke
+playwordplay-038		The harbour ferry takes twelve bicycles on the lower deck. Tandems need two of the spaces.	literal
+playwordplay-039		Sprinkle a few sesame seeds on the rolls just before they go into the oven.	literal
+playwordplay-039		The sesame seeds have voted to move to the underside of the bun for shade.	joke
+playwordplay-040		The bat opened an umbrella and discovered a distant cousin with a wooden leg.	joke
+playwordplay-040		A neighbour found a small bat asleep inside a furled garden parasol.	literal
+playwordplay-041		Tonight's talk on cloud identification has moved indoors because of heavy rain.	literal
+playwordplay-041		Today's cloud identification class will meet under the big example.	joke
+playwordplay-042		My sandals have decided to spend the summer seeing other feet.	joke
+playwordplay-042		The left sandal has a shorter strap than the right.	literal
+playwordplay-043		The mint has spread under the path. It's coming up in the lawn now.	literal
+playwordplay-043		Mint has crossed the garden path. By morning it expects to control the south lawn.	joke
+playwordplay-044		A bicycle bell on a unicycle rings once out of respect.	joke
+playwordplay-044		My bicycle bell rings whenever I press the lever or release it.	literal
+playwordplay-045		Wrap the vases in tissue paper. Fill any gaps in the box with shredded newspaper.	literal
+playwordplay-045		I unpacked a vase wrapped in shredded crosswords. It took me hours to put the clues together.	joke
+playwordplay-046		A cushion of moss has appeared between two paving stones. The garden is furnishing itself.	joke
+playwordplay-046		Our class found seven kinds of moss. Three grew between the same paving stones.	literal
+playwordplay-047		A moth flew across the projector beam during the outdoor film. Its shadow covered most of the screen.	literal
+playwordplay-047		A moth crossed the projector beam and landed its first leading role as a giant.	joke
+playwordplay-048		At the sandcastle estate office, leases are measured in tides.	joke
+playwordplay-048		Wet sand keeps the shape of a bucket better than dry sand.	literal
+playwordplay-049		The watering can holds six litres when filled to the base of the spout.	literal
+playwordplay-049		The watering can applied to join the fire brigade with a glowing reference from a grateful geranium.	joke
+playwordplay-050		The pepper mill promises a few fresh twists on the classics.	joke
+playwordplay-050		I tipped the last peppercorns out to clean the pepper mill.	literal
+playwordplay-051		Tenor auditions tonight. Doors open at six.	literal
+playwordplay-051		Tenors wanted. Please sing your postcode.	joke
+playwordplay-052		The moon peered through our skylight last night. I showed it the rest of the house on my phone.	joke
+playwordplay-052		For ten minutes I could see the moon through the skylight. Then it passed behind the chimney.	literal
+playwordplay-053		The beekeeper painted a different pattern beside each hive entrance to help the bees find their way home.	literal
+playwordplay-053		Numbering the hives helped, but the postman still had to choose between four hundred little buzzers at each door.	joke
+playwordplay-054		I pulled up a carrot wearing a teacup as a bracelet. Afternoon tea in the vegetable patch is getting quite formal.	joke
+playwordplay-054		A carrot grew through the handle of a buried teacup. We had to dig them up together to keep the carrot whole.	literal
+playwordplay-055		The village bookshop has six different paper bags. Each one carries the opening paragraph of a novel set in the area.	literal
+playwordplay-055		My bookshop bag tore on the bus. Three novels fell out and a short story slipped between the seats.	joke
+playwordplay-056		The coconut doormat remembers when it had a sea view.	joke
+playwordplay-056		Our new doormat is made from the fibre of coconut husks.	literal
+playwordplay-057		Salt crystals formed along the rim of the blue bowl as the water evaporated.	literal
+playwordplay-057		The salt crystals on the rim have ringside seats for the evaporation.	joke
+playwordplay-058		Now employed as a doorstop, the tennis ball is still hoping for a return to the courts.	joke
+playwordplay-058		A tennis ball wedged under the gate keeps it open while we unload the van on delivery days.	literal
+playwordplay-059		The wheelbarrow fits through the side gate with less than an inch to spare on either side.	literal
+playwordplay-059		The wheelbarrow approaches our narrow gate with the confidence of a cat and none of the necessary flexibility.	joke
+playwordplay-060		I gave the kitchen timer a minute to think. It came back with a firm ding.	joke
+playwordplay-060		I took the kitchen timer apart over a tray. A small spring came loose under the dial.	literal
+playwordplay-061		Puppet theatre needs two volunteers. The matinee starts early.	literal
+playwordplay-061		Sock puppet theatre seeks understudy. Must fit a size eight.	joke
+playwordplay-062		I caught my address looking out for me through the little window in an envelope.	joke
+playwordplay-062		These blue envelopes have a window just wide enough for a two-line address.	literal
+playwordplay-063		The shoemaker keeps wooden models of feet in several sizes on a high shelf.	literal
+playwordplay-063		Above the cobbler's bench, six wooden left feet are practising a very difficult dance.	joke
+playwordplay-064		At noon the stained glass paints a rug on the floor. We roll it up at dusk.	joke
+playwordplay-064		A pane of stained glass throws a red rectangle on the floor at noon. It reaches the stairs by two.	literal
+playwordplay-065		Pour the pancake batter into the centre of the pan for a rounder shape.	literal
+playwordplay-065		My first pancake came out shaped like a map of somewhere with excellent bays.	joke
+playwordplay-066		The old bus shelter at the allotments has been waiting six years for a runner bean.	joke
+playwordplay-066		A retired bus shelter now stands beside the allotments and stores spare canes and string.	literal
+playwordplay-067		To reverse the ceiling fan, switch it off. Then slide the small lever.	literal
+playwordplay-067		The ceiling fan has reversed its decision. All the air is going back.	joke
+playwordplay-068		Eight ducks took to the ice while the ninth laced up its skates.	joke
+playwordplay-068		The ducks moved in a tight group across the frozen pond.	literal
+playwordplay-069		Please wind the long extension lead loosely around the drum in the shed.	literal
+playwordplay-069		My extension lead reached the shed and immediately asked what I'd sent it for.	joke
+playwordplay-070		Ants have opened a rooftop restaurant. The first crisp is due to arrive on Thursday.	joke
+playwordplay-070		Ants found a crisp on the kitchen floor. They're carrying it up the wall now.	literal
+playwordplay-071		The bus driver keeps an umbrella in the rack above the front seats.	literal
+playwordplay-071		This bus has priority seating for open umbrellas. It's on the roof.	joke
+playwordplay-072		A moth visited every flower on my shirt. I'm going to have to get that pattern refilled.	joke
+playwordplay-072		A moth rested on the flower pattern of my shirt for most of the walk home.	literal
+playwordplay-073		The door has a brass knocker. It's shaped like a pear, right down to the stalk.	literal
+playwordplay-073		Knock twice with the brass pear. If nobody answers, try again when it's ripe.	joke
+playwordplay-074		A pea got on the market scales and asked the stallholder to hold its coat.	joke
+playwordplay-074		The stallholder checks the market scales every morning with a set of iron weights in a wooden box.	literal
+playwordplay-075		I could see four of Jupiter's moons through the telescope. Three were lined up on the same side.	literal
+playwordplay-075		Jupiter brought four moons to the telescope tonight. The others couldn't get the time off.	joke
+playwordplay-076		Since moving into an empty matchbox, my sewing needles have formed a fencing club.	joke
+playwordplay-076		An empty matchbox makes a useful container for spare sewing needles.	literal
+playwordplay-077		The first frost left a white outline around every fallen leaf on the pavement.	literal
+playwordplay-077		Frost traced the outline of every leaf until the sun came along with a very broad eraser.	joke
+playwordplay-078		At the chess club above the greengrocer's, a pineapple came upstairs and declared itself queen.	joke
+playwordplay-078		The chess club meets every second Wednesday in the room above the greengrocer's.	literal
+playwordplay-079		Wait for the waffle iron's green light. Lift the lid by the handle.	literal
+playwordplay-079		A waffle iron is a printing press for breakfast. Today's edition has excellent syrup coverage.	joke
+playwordplay-080		Moving the cupboard revealed a rectangle of younger wallpaper. The rest of the room wants its secret.	joke
+playwordplay-080		The wallpaper behind the cupboard is much darker. The rest has faded to pale blue in the afternoon sun.	literal
+playwordplay-081		Our florist delivers wedding bouquets by tricycle when the market stalls block the road to the church.	literal
+playwordplay-081		The florist delivers by tricycle so the bouquets can practise going down the aisle between parked cars.	joke
+playwordplay-082		My new grapefruit spoon has started teething on the oranges.	joke
+playwordplay-082		A grapefruit spoon has small teeth along its edge.	literal
+playwordplay-083		The drama group needs a large cardboard moon for the final scene of the play.	literal
+playwordplay-083		Having missed its cue, our cardboard moon rose apologetically halfway through the curtain call.	joke
+playwordplay-084		My kite wears a strip of pillowcase in case it finds a nice cloud for a nap.	joke
+playwordplay-084		The tail of the red kite is made of strips of an old pillowcase knotted together at intervals.	literal
+playwordplay-085		I put six willow cuttings in a jar of water. Four had roots by the following Saturday.	literal
+playwordplay-085		A willow twig put down roots in my water glass. I suppose it's the landlord now.	joke
+playwordplay-086		Station café special: express porridge with a connecting service to the toast rack.	joke
+playwordplay-086		The station café serves porridge in paper cups from six until the morning rush ends.	literal
+playwordplay-087		A dog crossed the wet clay before the paving bricks were fired. Four still have little paw prints.	literal
+playwordplay-087		An apprentice dog signed three bricks in wet clay. The rest of the pavement is attributed to its workshop.	joke
+playwordplay-088		Round jigsaw for sale. All four corners included in a separate bag.	joke
+playwordplay-088		Circular jigsaw puzzle available. All one hundred pieces are still here.	literal
+playwordplay-089		The bell above the shop door rings both ways. It's louder going out.	literal
+playwordplay-089		The shop bell knows one name and calls every customer by it. Good morning, Ding.	joke
+playwordplay-090		The fish magnet on my fridge keeps nudging sardines off the shopping list.	joke
+playwordplay-090		The grocery list is on the fridge under a magnet shaped like a fish.	literal
+playwordplay-091		The greenhouse glass mists up on cool mornings. It clears once the sun comes over the hedge.	literal
+playwordplay-091		The greenhouse has fogged up again. A cucumber has drawn a surprisingly good likeness of me.	joke
+playwordplay-092		The pie has a beautiful iron gate pattern on top. The peas have hired a doorman.	joke
+playwordplay-092		I pressed a potato masher into the pie crust. It left neat rows of diamonds.	literal
+playwordplay-093		Binoculars for hire at reception. Please return them before dusk.	literal
+playwordplay-093		Lost: one pair of binoculars. Last seen much closer than this.	joke
+playwordplay-094		The pitch pipe was late for choir practice. Luckily the kettle knew the opening note.	joke
+playwordplay-094		The choir keeps a pitch pipe in the piano stool. There's a spare in the conductor's bag.	literal
+playwordplay-095		Fold the napkins diagonally. Tuck a sprig of rosemary inside each folded corner.	literal
+playwordplay-095		Our napkins are folded into swans. Please feed them only the smallest crumbs.	joke
+playwordplay-096		Only the grafted branch of our pear tree insists that all its fruit bear a hyphenated surname.	joke
+playwordplay-096		This pear tree produces two varieties because one branch was grafted from another tree.	literal
+playwordplay-097		The lost property office still has a pair of stilts. Both have yellow tape wound round the footrests.	literal
+playwordplay-097		Lost property has acquired a pair of stilts. Their owner should be considerably easier to overlook now.	joke
+playwordplay-098		I unclipped the cake tin. The cheesecake stood perfectly still for its first moment of freedom.	joke
+playwordplay-098		The cake tin has a removable base and a metal clip on one side.	literal
+playwordplay-099		Our street has a cupboard for swapping packets of seeds. Mark the year of harvest on each envelope.	literal
+playwordplay-099		At the seed swap I traded a handful of beans for a very small orchard.	joke
+playwordplay-100		Our night bus tiptoes down the lane and whispers the names of all the stops.	joke
+playwordplay-100		A night bus stops at the end of the lane just after midnight, even on Sundays.	literal
+playwordplay-101		The aquarium's small octopus can open a screw-top jar to reach a piece of crab.	literal
+playwordplay-101		The octopus opened the jar with one arm and reached in for seven biscuits with the others.	joke
+playwordplay-102		Spare pillows at this hotel are on standby. Please allow ten minutes for them to wake up.	joke
+playwordplay-102		Spare pillows are on the top shelf of each hotel wardrobe. The ones in the green cases are firmer.	literal
+playwordplay-103		A friend made a lampshade from two pages of old sheet music.	literal
+playwordplay-103		The dimmer switch on my sheet music lampshade goes all the way down to pianissimo.	joke
+playwordplay-104		Now the lemon tree has wheels, we have to put the brake on when the sun moves.	joke
+playwordplay-104		We put the potted lemon tree on a trolley so we could wheel it indoors on frosty nights.	literal
+playwordplay-105		The egg and spoon race starts at two. Bring your own spoon.	literal
+playwordplay-105		Egg and spoon competitors, please report to the start. Eggs, please remain seated.	joke
+playwordplay-106		My kettle has a little window. Halfway to boiling, the bubbles start waving.	joke
+playwordplay-106		The new kettle has a window showing how much water is inside.	literal
+playwordplay-107		The café freezes leftover coffee. We use the cubes in iced drinks.	literal
+playwordplay-107		We froze coffee in an ice tray. Even the cubes were up before six.	joke
+playwordplay-108		The first railway tunnel gave me back my echo. The second asked if I had the receipt.	joke
+playwordplay-108		There are two short tunnels on the old railway path. Switch on your bike lights before you reach the bend.	literal
+playwordplay-109		Please bring a pencil and a small mirror to the portrait class.	literal
+playwordplay-109		My mirror got top marks in portrait class without ever looking at its paper.	joke
+playwordplay-110		The marmalade has a date on the lid. Toast is picking it up at eight.	joke
+playwordplay-110		Each jar of homemade marmalade has the date handwritten on a round paper label.	literal
+playwordplay-111		The baker combed ridges into the buttercream. A warm knife made the sides of the cake smooth.	literal
+playwordplay-111		The cake asked for a little off the top. The baker gave it a buttercream fringe.	joke
+playwordplay-112		The lighthouse blinked first. Out at sea, a buoy claimed the trophy.	joke
+playwordplay-112		The lighthouse flashes twice every fifteen seconds between sunset and dawn.	literal
+playchat-001	you beat me at darts with your coat still on	i kept my elbow tucked in this time and that helped	literal
+playchat-001	you beat me at darts with your coat still on	the coat gets half my winnings and a seat at dinner	joke
+playchat-002	i got a spare on my very first turn	i want a rematch once the pins get over meeting you	joke
+playchat-002	i got a spare on my very first turn	you hit that last pin right in the middle	literal
+playchat-003	my little sister beat us both at chess	she spotted that fork about three moves before i did	literal
+playchat-003	my little sister beat us both at chess	she can keep the crown but i want weekends with the horse	joke
+playchat-004	we finally got all six of us in a picture	nobody move till we get a painter over here	joke
+playchat-004	we finally got all six of us in a picture	i can print a copy for everyone and frame one for the hall	literal
+playchat-005	you always pick the green piece when we play	green stands out against the board so i can follow it	literal
+playchat-005	you always pick the green piece when we play	we grew up together and i promised to take it places	joke
+playchat-006	my serve clipped the net four times today	try introducing the ball to somebody on the other side	joke
+playchat-006	my serve clipped the net four times today	your toss looked a little lower than usual	literal
+playchat-007	i came in last and still got a medal	you finished the whole course on a sore ankle	literal
+playchat-007	i came in last and still got a medal	we ran the film backwards and you won by a mile	joke
+playchat-008	i set a new personal best at the climbing gym	reach down and give us a weather report from up there	joke
+playchat-008	i set a new personal best at the climbing gym	we could train for that outdoor route by the lake this spring	literal
+playchat-009	you guessed the song from one drumbeat	my brother used to practice that intro every night	literal
+playchat-009	you guessed the song from one drumbeat	the drummer sends me a little wink through the headphones	joke
+playchat-010	i found an old scorecard where i beat you by twelve	i can offer you three peaches for its quiet disappearance	joke
+playchat-010	i found an old scorecard where i beat you by twelve	that was the day you sank two shots from the sand	literal
+playchat-011	we finished a whole puzzle without losing a piece	keeping the loose pieces on those trays worked really well	literal
+playchat-011	we finished a whole puzzle without losing a piece	the search party under the sofa can come home now	joke
+playchat-012	my lucky hat is still unbeaten at trivia	next week the hat gets a chair and you sit on its lap	joke
+playchat-012	my lucky hat is still unbeaten at trivia	you knew every answer in the geography round	literal
+playchat-013	i can juggle three oranges for about a minute	we could put together a whole routine for the block party	literal
+playchat-013	i can juggle three oranges for about a minute	my fruit bowl has an opening for you next thursday	joke
+playchat-014	i tripped over my own feet at the finish line	left foot owes right foot a handwritten apology	joke
+playchat-014	i tripped over my own feet at the finish line	i saw you get right back up and finish strong	literal
+playchat-015	i put way too much cinnamon in the oatmeal	stirring in another batch of plain oats should balance it out	literal
+playchat-015	i put way too much cinnamon in the oatmeal	stick a wick in the middle and we can light it at dinner	joke
+playchat-016	my bread came out looking like a rabbit	leave a carrot on the counter and see which way it hops	joke
+playchat-016	my bread came out looking like a rabbit	those two cuts on top opened up a lot in the oven	literal
+playchat-017	i finally learned how to make fresh pasta	we could cook for the whole family next sunday	literal
+playchat-017	i finally learned how to make fresh pasta	i call dibs on a pair of spaghetti shoelaces	joke
+playchat-018	we grew a single strawberry this year	i get the sunny half and you get the half with the handle	joke
+playchat-018	we grew a single strawberry this year	those plants usually put out more fruit in their second summer	literal
+playchat-019	i made enough soup for about twenty people	we can take a big pot to the neighborhood supper tonight	literal
+playchat-019	i made enough soup for about twenty people	float a slice of toast in there and i can paddle us across	joke
+playchat-020	your pancakes came out perfectly round today	i traced around a very patient grapefruit	joke
+playchat-020	your pancakes came out perfectly round today	i used a squeeze bottle to get the edges even	literal
+playchat-021	i got the sourdough starter from my aunt	hers made the best crust on that loaf you brought over	literal
+playchat-021	i got the sourdough starter from my aunt	are we cousins with the bread now	joke
+playchat-022	i ate all the crispy potatoes while i was cooking	my lawyer says we can settle for two hash browns	joke
+playchat-022	i ate all the crispy potatoes while i was cooking	i always go for the crunchy ones straight out of the pan too	literal
+playchat-023	my tea went cold during that phone call	it would taste good over ice with a squeeze of lemon	literal
+playchat-023	my tea went cold during that phone call	i can knit it a little sweater before your next call	joke
+playchat-024	i tried pickling watermelon rind over the weekend	did you give it a cucumber disguise to get it in the jar	joke
+playchat-024	i tried pickling watermelon rind over the weekend	that would go nicely with the smoked fish we made	literal
+playchat-025	my first pie leaked all over the oven	a tray on the rack below will catch the filling next time	literal
+playchat-025	my first pie leaked all over the oven	i know a plumber who works for a slice	joke
+playchat-026	the corner brownie is still my favorite	you can have my corner if i get your birthday until noon	joke
+playchat-026	the corner brownie is still my favorite	i like that chewy bit along the edge too	literal
+playchat-027	i flipped an omelet without a spatula this morning	you got the timing right when you pulled the pan back	literal
+playchat-027	i flipped an omelet without a spatula this morning	one more like that and we can take down the ceiling net	joke
+playchat-028	my mint has taken over the whole garden	we should open talks with the mint before it reaches the neighbors	joke
+playchat-028	my mint has taken over the whole garden	i can help dig it out and move it into pots	literal
+playchat-029	i rode my bike all the way to the lighthouse	we could do the full coastal trail together in june	literal
+playchat-029	i rode my bike all the way to the lighthouse	next time bring the lighthouse back so i can see it too	joke
+playchat-030	my tent stayed up through all that wind	at breakfast we owe each peg a tiny medal	joke
+playchat-030	my tent stayed up through all that wind	those extra ropes you tied to the trees held really well	literal
+playchat-031	i found a perfectly heart shaped rock on the beach	it would look lovely on the shelf beside your shells	literal
+playchat-031	i found a perfectly heart shaped rock on the beach	you have to write the beach a love letter back now	joke
+playchat-032	i caught a fish smaller than my thumb	i can get you a trophy that fits in your wallet	joke
+playchat-032	i caught a fish smaller than my thumb	little ones like to hide in the shade under that dock	literal
+playchat-033	we walked in a circle for an hour	i think we missed the turn by the fallen pine	literal
+playchat-033	we walked in a circle for an hour	another lap and we get to name the circle	joke
+playchat-034	my boots still have sand in them from the trip	stick an umbrella in each one and charge for shade	joke
+playchat-034	my boots still have sand in them from the trip	taking out the insoles should make it easier to shake loose	literal
+playchat-035	that hill looked a lot shorter from the bottom	we climbed nearly the whole thing without stopping	literal
+playchat-035	that hill looked a lot shorter from the bottom	i saw it stand on tiptoe when we got close	joke
+playchat-036	i slept through the sunrise on our last day	i saved you a bit of pink in my flask	joke
+playchat-036	i slept through the sunrise on our last day	the fog was so thick we could barely see the water	literal
+playchat-037	i took a canoe out alone for the first time	we could plan a weekend paddle and camp on the far shore	literal
+playchat-037	i took a canoe out alone for the first time	i owe the ducks an apology for hiring them as lifeguards	joke
+playchat-038	my footprints were the first ones in the snow	now you get to pick which way winter goes	joke
+playchat-038	my footprints were the first ones in the snow	you must have been out before the morning dog walkers	literal
+playchat-039	we found a waterfall just off the old road	i would love to hike the whole valley and map the smaller falls	literal
+playchat-039	we found a waterfall just off the old road	let me know if you find the handle that turns it off	joke
+playchat-040	i counted eight shooting stars last night	you can have my wishes for a cut of whatever lands	joke
+playchat-040	i counted eight shooting stars last night	you picked a great night to stay out in that field	literal
+playchat-041	i went barefoot for most of the walk home	the grass along that path feels great after a long hike	literal
+playchat-041	i went barefoot for most of the walk home	your shoes owe you bus fare for carrying them	joke
+playchat-042	my backpack weighed more on the way down	next trip the mountain gets to check your pockets	joke
+playchat-042	my backpack weighed more on the way down	all those rocks you collected added up pretty quickly	literal
+playchat-043	i sewed my first button on today	i can show you how to make a whole shirt over the holidays	literal
+playchat-043	i sewed my first button on today	give it a quick tour of the other four buttons	joke
+playchat-044	the scarf i knitted reaches the ground	you take one end and we can commute together all winter	joke
+playchat-044	the scarf i knitted reaches the ground	you could loop it twice and tuck the ends into your coat	literal
+playchat-045	i drew you in the margin of my notebook	you got the little bend in my nose just right	literal
+playchat-045	i drew you in the margin of my notebook	how much is the rent for that corner of the page	joke
+playchat-046	i played a whole tune on the harmonica	i can arrange a tour of the three porches on my street	joke
+playchat-046	i played a whole tune on the harmonica	we could work up a set for the summer fair	literal
+playchat-047	i got blue paint on both elbows	that stuff should wash off while it is still wet	literal
+playchat-047	i got blue paint on both elbows	lean on my fence for a while and we can finish it by lunch	joke
+playchat-048	my clay mug came out a little crooked	pour the tea in sideways so it sits level	joke
+playchat-048	my clay mug came out a little crooked	the handle still feels really good in my hand	literal
+playchat-049	i wrote a song about the bus ride home	that bit about the empty seat really stuck with me	literal
+playchat-049	i wrote a song about the bus ride home	the driver gets a verse and the bell gets a solo	joke
+playchat-050	i cut my own bangs last night	your eyebrows finally got their own balcony	joke
+playchat-050	i cut my own bangs last night	the shorter fringe really brings out your eyes	literal
+playchat-051	i turned an old curtain into a skirt	that heavy fabric gives it a nice swing when you walk	literal
+playchat-051	i turned an old curtain into a skirt	you have to take a bow every time you leave a room	joke
+playchat-052	my first roll of film came back mostly blurry	next time i can ask the whole town to hold still	joke
+playchat-052	my first roll of film came back mostly blurry	a faster shutter should help with those moving shots	literal
+playchat-053	i taught myself one chord on the guitar	i can teach you two more and we can play a whole song tonight	literal
+playchat-053	i taught myself one chord on the guitar	i get a share of the royalties if you use it twice	joke
+playchat-054	i folded a paper crane out of an old receipt	you can send it back for groceries once it learns the route	joke
+playchat-054	i folded a paper crane out of an old receipt	i like how the little numbers run along its wing	literal
+playchat-055	i finished that huge quilt last night	all those patches from old shirts work so well together	literal
+playchat-055	i finished that huge quilt last night	we should get a map before we try crossing it	joke
+playchat-056	we recorded our first song in the laundry room	the dryer just sent me a bill for studio time	joke
+playchat-056	we recorded our first song in the laundry room	the towels made the vocals sound really clear	literal
+playchat-057	the cat sits in my chair the second i get up	that spot gets the best patch of afternoon sun	literal
+playchat-057	the cat sits in my chair the second i get up	under the new lease you get the chair on alternate tuesdays	joke
+playchat-058	my dog brought me a stick taller than i am	he wants you to take up pole vaulting	joke
+playchat-058	my dog brought me a stick taller than i am	he must have dragged it through that gap in the fence	literal
+playchat-059	a pigeon walked beside me all the way to work	people drop a lot of crumbs along that route	literal
+playchat-059	a pigeon walked beside me all the way to work	you have to walk it to work tomorrow	joke
+playchat-060	the ducks all turned around when i sneezed	you just asked them to meet you here at six	joke
+playchat-060	the ducks all turned around when i sneezed	sound carries pretty far across that pond	literal
+playchat-061	my rabbit figured out how to open the gate	we can build a covered run with a proper latch this weekend	literal
+playchat-061	my rabbit figured out how to open the gate	i can offer her two carrots to keep our escape route quiet	joke
+playchat-062	a squirrel buried a nut in my flowerpot	you need to send it a little bank statement every month	joke
+playchat-062	a squirrel buried a nut in my flowerpot	that soft soil must be easy to dig in	literal
+playchat-063	the dog next door howls whenever i sing	he hits nearly the same note as you do	literal
+playchat-063	the dog next door howls whenever i sing	i heard he wants separate dressing rooms for the tour	joke
+playchat-064	the goldfish all follow my finger	trace a shortcut to the sea and see who packs first	joke
+playchat-064	the goldfish all follow my finger	they probably think you have food when you get that close	literal
+playchat-065	i woke up with the cat on my head	she always goes for the warmest spot on the pillow	literal
+playchat-065	i woke up with the cat on my head	you can wear her to the races if you pay in tuna	joke
+playchat-066	the hens laid five eggs before breakfast	i say we give them friday off and cover the shift ourselves	joke
+playchat-066	the hens laid five eggs before breakfast	those longer days seem to be helping them lay more	literal
+playchat-067	i learned to tell the garden birds apart by sound	we could record a guide to all the calls in the valley	literal
+playchat-067	i learned to tell the garden birds apart by sound	good because i need somebody to explain what that robin called me	joke
+playchat-068	a snail spent all morning crossing my book	save its place with a lettuce leaf when you get up	joke
+playchat-068	a snail spent all morning crossing my book	the damp cover must have been cool in the shade	literal
+playchat-069	my puppy fell asleep halfway up the stairs	that long walk up the hill really wore him out	literal
+playchat-069	my puppy fell asleep halfway up the stairs	i can put a little inn on the landing for the return trip	joke
+playchat-070	a bee followed me around the whole picnic	you must have been on its list of flowers to visit	joke
+playchat-070	a bee followed me around the whole picnic	that bright yellow shirt might have caught its attention	literal
+playchat-071	i got to the party before the host did	the bus got you there a lot faster than we expected	literal
+playchat-071	i got to the party before the host did	you get to interview the host before you let them in	joke
+playchat-072	our group chat picked a date on the first try	keep that date in a jar so we can use it again	joke
+playchat-072	our group chat picked a date on the first try	i can book the cabin and sort out rides for everyone tonight	literal
+playchat-073	i remembered every name at dinner	those name cards helped me a lot during the first course	literal
+playchat-073	i remembered every name at dinner	can i rent your memory for my family reunion	joke
+playchat-074	we wore the same shirt to lunch again	tell them one of us is the other one from tomorrow	joke
+playchat-074	we wore the same shirt to lunch again	i bought mine at that little stall by the station too	literal
+playchat-075	i was the only one who brought a folding chair	you looked pretty comfortable through that long outdoor concert	literal
+playchat-075	i was the only one who brought a folding chair	the rest of us will take turns being your footstool	joke
+playchat-076	i got three birthday cakes this year	pick one age to keep and pass the other two around	joke
+playchat-076	i got three birthday cakes this year	we could take slices around to everyone who missed the party	literal
+playchat-077	my cousin put me in charge of the wedding playlist	you put together a great mix for our last big party	literal
+playchat-077	my cousin put me in charge of the wedding playlist	i can broker a truce between the disco crowd and the banjo crowd	joke
+playchat-078	i won a basket of onions at the fair	how about a small kingdom in exchange for that big red one	joke
+playchat-078	i won a basket of onions at the fair	those sweet ones would make a great relish for winter	literal
+playchat-079	we ended up talking till the cafe closed	i liked hearing how you got into making furniture	literal
+playchat-079	we ended up talking till the cafe closed	next time i can bring a pocketful of extra minutes for the clock	joke
+playchat-080	i got the last seat by the window	now you have to wave at every cow on the way	joke
+playchat-080	i got the last seat by the window	you had a great view of the river from there	literal
+playchat-081	i danced with everybody at the picnic	i loved that little turn you taught the kids	literal
+playchat-081	i danced with everybody at the picnic	you missed the scarecrow and he wore his best jacket	joke
+playchat-082	they asked me to judge the neighborhood bake off	you get to bang a little rolling pin when you want order	joke
+playchat-082	they asked me to judge the neighborhood bake off	you know more about pastry than anyone on this block	literal
+playchat-083	i kept the party a secret for a whole day	you did well to get through dinner with all those questions	literal
+playchat-083	i kept the party a secret for a whole day	next time we put your secret in a box with a timer	joke
+playchat-084	we fit nine people into the photo booth	i think my elbow got engaged to somebody in there	joke
+playchat-084	we fit nine people into the photo booth	i love how you can see every face in the last shot	literal
+playchat-085	the laundry came out with one extra sock	it probably got caught inside a sheet in the last wash	literal
+playchat-085	the laundry came out with one extra sock	we should put up little found posters at ankle height	joke
+playchat-086	my front door squeaks in two different notes	i can teach the back door to come in on the chorus	joke
+playchat-086	my front door squeaks in two different notes	a drop of oil on each hinge should quiet it down	literal
+playchat-087	i found a spoon in my coat pocket	you had that coat on when we ate pudding in the park	literal
+playchat-087	i found a spoon in my coat pocket	check for a tiny waiter before you hang it up	joke
+playchat-088	the kitchen clock runs ten minutes fast	we can sell the extra ten to people running late	joke
+playchat-088	the kitchen clock runs ten minutes fast	i can reset it when i take it down to dust the shelf	literal
+playchat-089	i turned my desk around to face the window	that should keep the afternoon glare off your screen	literal
+playchat-089	i turned my desk around to face the window	tell the trees their performance reviews start on monday	joke
+playchat-090	i always wake up just before my alarm	try ringing the alarm first and see how it likes it	joke
+playchat-090	i always wake up just before my alarm	your body seems pretty used to that early shift now	literal
+playchat-091	i can carry every grocery bag in one trip	those wide handles make a big difference on the stairs	literal
+playchat-091	i can carry every grocery bag in one trip	next week we add a river crossing and a loose melon	joke
+playchat-092	the elevator stopped at every floor this morning	it likes a chance to say good morning to each hallway	joke
+playchat-092	the elevator stopped at every floor this morning	everybody seems to leave for work around the same time	literal
+playchat-093	i found my old keys in a box of buttons	that must be the sewing tin you packed before the move	literal
+playchat-093	i found my old keys in a box of buttons	one of those buttons opens a very small front door	joke
+playchat-094	i got a chair for free on my walk home	next time walk slower and a sofa might catch up	joke
+playchat-094	i got a chair for free on my walk home	i can help you sand it down and redo the whole seat	literal
+playchat-095	the ceiling fan blew my notes all over the room	a heavy clip would hold that stack together	literal
+playchat-095	the ceiling fan blew my notes all over the room	i can hire a tiny air traffic crew for your desk	joke
+playchat-096	my new rug is a little too long for the room	roll up a bit of wall and tuck it underneath	joke
+playchat-096	my new rug is a little too long for the room	we could trim one end and bind the edge by hand	literal
+playchat-097	i keep getting the squeaky cart at the market	the ones by the side entrance usually roll more smoothly	literal
+playchat-097	i keep getting the squeaky cart at the market	you have to whistle along when you turn down the bread aisle	joke
+playchat-098	i got the fitted sheet folded on my first try	the other sheets want a demonstration before they agree to anything	joke
+playchat-098	i got the fitted sheet folded on my first try	tucking those corners together really does make it easier	literal
+playchat-099	i ran my first mile without stopping	we could train together for the river race this fall	literal
+playchat-099	i ran my first mile without stopping	your feet get breakfast in bed tomorrow	joke
+playchat-100	i sold one jar of honey at the market	put me down for a teaspoon of the profits	joke
+playchat-100	i sold one jar of honey at the market	i can help you set up a stall for the whole summer	literal
+playchat-101	i took my first lesson on a sailboat	next year we could rent a boat and sail around the islands	literal
+playchat-101	i took my first lesson on a sailboat	leave me a little patch of wind for my kite	joke
+playchat-102	i tried making a basket out of willow	my sandwich has been looking for a summer home	joke
+playchat-102	i tried making a basket out of willow	my aunt teaches a weekend class where you make a whole picnic set	literal
+playchat-103	i grew my first tomato from seed	we can build a greenhouse and grow a whole row next season	literal
+playchat-103	i grew my first tomato from seed	are we supposed to throw the plant a baby shower	joke
+playchat-104	i wrote a page of my mystery story	i want the part of the suspicious coat on the hook	joke
+playchat-104	i wrote a page of my mystery story	i would love to read the whole draft and help you edit it	literal
+playchat-105	i spent the afternoon looking at old maps	we could retrace that old rail route by bike this spring	literal
+playchat-105	i spent the afternoon looking at old maps	how much would you take for that little island in the corner	joke
+playchat-106	i made a birdhouse out of scrap wood	save me the attic till i get my feathers in	joke
+playchat-106	i made a birdhouse out of scrap wood	there is enough wood left to build a whole row for the community garden	literal
+playchat-107	i can swim a full length of the pool now	by august you could be doing the lake swim with us	literal
+playchat-107	i can swim a full length of the pool now	you get to name one wave and visit it on weekends	joke
+playchat-108	i learned the first few steps of the waltz	i can lend you a third foot for the tricky part	joke
+playchat-108	i learned the first few steps of the waltz	there is a dance in town next month and i would love to go with you	literal
+playchat-109	we got a telescope at the yard sale	we could take it up the ridge and stay out for the meteor shower	literal
+playchat-109	we got a telescope at the yard sale	i can ask the moon to sit a little closer tonight	joke
+playchat-110	i made a little stop motion film with clay	my thumb is available for a small speaking role	joke
+playchat-110	i made a little stop motion film with clay	my brother does sound and i could set up a screening at the hall	literal
+playchat-111	i finished the first square of my new garden path	we can lay the rest together and build some steps down to the gate	literal
+playchat-111	i finished the first square of my new garden path	i can arrange a very short parade for the opening	joke
+playchat-112	i finally saved enough for a train ticket to the coast	i told the tide to wait for your train before it comes in	joke
+playchat-112	i finally saved enough for a train ticket to the coast	we could spend the whole week exploring the fishing villages	literal
+playshift-001	My club sandwich keeps sliding apart. What do you do?	I usually push a toothpick through the middle.	literal
+playshift-001	Can we do anything to stop the continents drifting apart?	I usually push a toothpick through the middle.	joke
+playshift-002	Where did that rainbow go?	I folded it up and put it in the shed.	joke
+playshift-002	Where's the striped deck chair?	I folded it up and put it in the shed.	literal
+playshift-003	How did you get the exact outline of that oak leaf?	I laid it on the paper and traced around it.	literal
+playshift-003	How did you make such an accurate map of the lake?	I laid it on the paper and traced around it.	joke
+playshift-004	Have you chosen names for the two moons you discovered?	Could we wait until we know which one's friendlier?	joke
+playshift-004	Shall we name the two new lambs today?	Could we wait until we know which one's friendlier?	literal
+playshift-005	That flowerpot has a drainage hole. Won't it stain the desk?	I'll just put a saucer under it.	literal
+playshift-005	What if that cloud rains on our picnic?	I'll just put a saucer under it.	joke
+playshift-006	Which part of the comet interests you most?	I'm especially fond of the meat in the tail.	joke
+playshift-006	Which part of the lobster do you prefer?	I'm especially fond of the meat in the tail.	literal
+playshift-007	What would you check before buying a secondhand bicycle?	I'd make sure both brakes work.	literal
+playshift-007	What would you check before buying a house on such a steep hill?	I'd make sure both brakes work.	joke
+playshift-008	Why does the river wind around so much here?	I wrapped it around a pencil overnight.	joke
+playshift-008	How did you get the ribbon to curl like that?	I wrapped it around a pencil overnight.	literal
+playshift-009	Do your eyes still water when you chop onions?	Not since I started wearing swimming goggles.	literal
+playshift-009	Does that violin solo still make you cry?	Not since I started wearing swimming goggles.	joke
+playshift-010	How would you keep the boats from bumping together in this crowded harbor?	I'd wrap each one in tissue paper and give it a separate little box.	joke
+playshift-010	How would you pack these glass ornaments for shipping?	I'd wrap each one in tissue paper and give it a separate little box.	literal
+playshift-011	Does your old electric alarm wake you on Sundays?	Only when I forget to unplug it.	literal
+playshift-011	Does thunder ever wake you at night?	Only when I forget to unplug it.	joke
+playshift-012	There's snow all over the football field.	Grab two corners and we'll shake it out.	joke
+playshift-012	There are crumbs all over this tablecloth.	Grab two corners and we'll shake it out.	literal
+playshift-013	What did the tailor add to make your coat warmer?	Two layers of flannel and a good brass zipper.	literal
+playshift-013	What keeps a penguin warm in icy water?	Two layers of flannel and a good brass zipper.	joke
+playshift-014	How do you divide the annual budget among the twelve months?	I roll it into a long cylinder and cut twelve equal slices.	joke
+playshift-014	How do you divide the dough for a dozen rolls?	I roll it into a long cylinder and cut twelve equal slices.	literal
+playshift-015	Why did the little mechanical ballerina stop turning?	I think it needs winding again.	literal
+playshift-015	Why did the robin in that oak stop singing halfway through a note?	I think it needs winding again.	joke
+playshift-016	How did you get the bus to stop between stops?	I held out half an apple on my open palm.	joke
+playshift-016	How did you get the pony to come right up to you?	I held out half an apple on my open palm.	literal
+playshift-017	What's inside the magician's tall hat?	A white rabbit with one brown ear.	literal
+playshift-017	What do you suppose is inside a black hole?	A white rabbit with one brown ear.	joke
+playshift-018	Will our new apartment always feel this cramped?	It ought to stretch a bit once you've worn it a few times.	joke
+playshift-018	Will this wool cap always feel so tight?	It ought to stretch a bit once you've worn it a few times.	literal
+playshift-019	Why is only half the living room green?	I used the last of the paint halfway across.	literal
+playshift-019	Why is one side of that mountain so much greener than the other?	I used the last of the paint halfway across.	joke
+playshift-020	What did you lay on the library floor to muffle footsteps?	A good six inches of wood shavings.	joke
+playshift-020	What did you use for bedding in the gerbil enclosure?	A good six inches of wood shavings.	literal
+playshift-021	Where do you store the rainwater for the island garden?	We keep it in a tank behind the lighthouse.	literal
+playshift-021	Where does the sea go at low tide?	We keep it in a tank behind the lighthouse.	joke
+playshift-022	What's delaying completion of the new suspension bridge?	We think the last piece is under the sofa.	joke
+playshift-022	Haven't you finished that jigsaw puzzle yet?	We think the last piece is under the sofa.	literal
+playshift-023	Can you shorten this skirt before Saturday?	Certainly. I'll take two inches off the hem.	literal
+playshift-023	Could you shorten your wedding speech a little?	Certainly. I'll take two inches off the hem.	joke
+playshift-024	Could we move the rehearsal to Thursday?	Sure, if you can lift the other end.	joke
+playshift-024	Could we move the piano closer to the stage?	Sure, if you can lift the other end.	literal
+playshift-025	Why is there a row of tiny holes across my ticket?	So you can tear it neatly in two.	literal
+playshift-025	Why does this road have a dashed line down the middle?	So you can tear it neatly in two.	joke
+playshift-026	What material would you recommend for the new airport runway?	Something fluffy that feels nice on bare feet.	joke
+playshift-026	What would you suggest for the nursery floor?	Something fluffy that feels nice on bare feet.	literal
+playshift-027	Where did you find that tiny shell?	It was stuck to the bottom of my sandal.	literal
+playshift-027	Where did you get your musical talent?	It was stuck to the bottom of my sandal.	joke
+playshift-028	How will you know when your novel is finished?	I'll stick a skewer in the center and see if it comes out clean.	joke
+playshift-028	How will you check that the cake has baked all the way through?	I'll stick a skewer in the center and see if it comes out clean.	literal
+playshift-029	Both puppies seem a little wary of me.	Let them sniff the back of your hand first.	literal
+playshift-029	The automatic doors won't open for me.	Let them sniff the back of your hand first.	joke
+playshift-030	The air is awfully thin at this altitude.	I could thicken it with a spoonful of cornstarch.	joke
+playshift-030	This gravy is awfully thin.	I could thicken it with a spoonful of cornstarch.	literal
+playshift-031	Will you join me in the three-legged race?	Sure. Which ankle should I tie to yours?	literal
+playshift-031	Will you be my partner in the doubles tennis tournament?	Sure. Which ankle should I tie to yours?	joke
+playshift-032	Saturday's nearly over already!	Quick, tie it to the dock!	joke
+playshift-032	Our canoe is drifting away!	Quick, tie it to the dock!	literal
+playshift-033	Describe your duties as the guests arrive at the theater.	I show each one to a seat and hand out programs.	literal
+playshift-033	Tell us what you do as the bees return to the hive.	I show each one to a seat and hand out programs.	joke
+playshift-034	The crew just finished laying the new asphalt.	Let it cool on a wire rack for twenty minutes.	joke
+playshift-034	The loaf just came out of the oven.	Let it cool on a wire rack for twenty minutes.	literal
+playshift-035	Our air mattress gets flatter every night.	Feel around the valve for escaping air.	literal
+playshift-035	Every night there's a little less of the moon.	Feel around the valve for escaping air.	joke
+playshift-036	What footwear would you recommend for crossing the polar ice cap?	A pair of rubber flip-flops should do.	joke
+playshift-036	What should I wear on my feet in the communal showers?	A pair of rubber flip-flops should do.	literal
+playshift-037	We're testing a new hot chocolate recipe. What would you add?	A little more foam and a dusting of cinnamon.	literal
+playshift-037	What would you add to the fountain in the town square?	A little more foam and a dusting of cinnamon.	joke
+playshift-038	The volcano has been dormant for nearly three centuries.	In that case, let's not ring the doorbell.	joke
+playshift-038	The baby has finally fallen asleep.	In that case, let's not ring the doorbell.	literal
+playshift-039	The shadow in my pencil sketch is much too dark.	You can lighten it with a soft eraser.	literal
+playshift-039	The tower casts a shadow across my garden all afternoon.	You can lighten it with a soft eraser.	joke
+playshift-040	We need a separate entrance for the entire orchestra.	A swinging flap about six inches high should do.	joke
+playshift-040	We need a separate entrance for the cat.	A swinging flap about six inches high should do.	literal
+playshift-041	All these dinner plates have to fit on one shelf.	Stack them in sixes with a napkin between each one.	literal
+playshift-041	We've got sixty cars and only ten parking spaces.	Stack them in sixes with a napkin between each one.	joke
+playshift-042	How do you keep the village pond from freezing in winter?	Every so often I pop it in the microwave.	joke
+playshift-042	How do you keep your tea warm all afternoon?	Every so often I pop it in the microwave.	literal
+playshift-043	Our model rocket is ready for launch.	Did anybody remember to tuck a parachute under the nose cone?	literal
+playshift-043	We're ready to launch the new literary magazine.	Did anybody remember to tuck a parachute under the nose cone?	joke
+playshift-044	The planet is tilted on its axis.	Try putting some air in the left front tire.	joke
+playshift-044	The delivery van leans a little to one side.	Try putting some air in the left front tire.	literal
+playshift-045	What gives your hair that lovely wave?	I leave it in curlers overnight.	literal
+playshift-045	Why is the ocean so wavy today?	I leave it in curlers overnight.	joke
+playshift-046	What happened to the steam locomotive they used to display at the station?	Slugs ate most of it.	joke
+playshift-046	Where's the lettuce you were growing for our salad?	Slugs ate most of it.	literal
+playshift-047	I wish I could hear the kitten coming.	I could tie a little bell to its collar.	literal
+playshift-047	I'd like some warning before winter arrives.	I could tie a little bell to its collar.	joke
+playshift-048	What keeps the atmosphere from floating off into space?	A brass paperweight shaped like a frog.	joke
+playshift-048	What keeps your papers from blowing off the picnic table?	A brass paperweight shaped like a frog.	literal
+playshift-049	My lips are cracked from the cold.	Try a little beeswax lip balm.	literal
+playshift-049	A long crack has appeared in the glacier.	Try a little beeswax lip balm.	joke
+playshift-050	The underground station needs a second exit.	Hand me those nail scissors and I'll cut one here.	joke
+playshift-050	Our cardboard puppet theater needs another door.	Hand me those nail scissors and I'll cut one here.	literal
+playshift-051	My new jersey is already fading.	Try washing it inside out next time.	literal
+playshift-051	This sunset is fading awfully fast.	Try washing it inside out next time.	joke
+playshift-052	Your tax refund has been approved. How would you like to receive it?	In eight equal slices with extra cheese, please.	joke
+playshift-052	How would you like your large pizza, sir?	In eight equal slices with extra cheese, please.	literal
+playshift-053	How did you determine the age of the pine tree?	We counted the rings on the stump.	literal
+playshift-053	Please explain how you established the age of the universe.	We counted the rings on the stump.	joke
+playshift-054	You'll be the first to land on that distant planet. Any requests?	Could someone leave the porch light on?	joke
+playshift-054	You're arriving at the cottage after dark. Anything you need?	Could someone leave the porch light on?	literal
+playshift-055	Which instrument did you use to weigh the flour?	The kitchen scale with the little red needle.	literal
+playshift-055	Which instrument did you use to measure the mass of the ocean?	The kitchen scale with the little red needle.	joke
+playshift-056	Where does the water in the tallest waterfall on the continent come from?	There's a narrow plastic tube behind the fridge.	joke
+playshift-056	Where does your ice maker get its water?	There's a narrow plastic tube behind the fridge.	literal
+playshift-057	How do you organize the keys to all those storage units?	I've got them on a ring clipped to my belt.	literal
+playshift-057	How are the eighty-eight keys on your piano arranged?	I've got them on a ring clipped to my belt.	joke
+playshift-058	May I offer you my congratulations?	With two ice cubes, please.	joke
+playshift-058	May I offer you a glass of water?	With two ice cubes, please.	literal
+playshift-059	What if a string breaks during the tennis match?	I've got a spare racket in my bag.	literal
+playshift-059	Suppose a string breaks during your harp recital.	I've got a spare racket in my bag.	joke
+playshift-060	Congratulations, you've won the gold medal!	Thanks! I'll spread some on my toast tomorrow.	joke
+playshift-060	Here's some honey from our own hives.	Thanks! I'll spread some on my toast tomorrow.	literal
+playshift-061	Any tips for settling a toddler at bedtime?	A short story and a kiss on the forehead usually work.	literal
+playshift-061	Any tips for quieting a squeaky garden gate?	A short story and a kiss on the forehead usually work.	joke
+playshift-062	They've asked us to give a joint lecture on horses.	Which one of us wears the tail?	joke
+playshift-062	They've asked us to play the two halves of a horse in the pageant.	Which one of us wears the tail?	literal
+playshift-063	What do you use to lift a prickly cactus out of its pot?	Thick gloves and a pair of long tongs.	literal
+playshift-063	What do you use to overcome stage fright?	Thick gloves and a pair of long tongs.	joke
+playshift-064	How will you arrive at the royal banquet?	In a wheelbarrow lined with straw.	joke
+playshift-064	How was the prize pumpkin brought into the tent?	In a wheelbarrow lined with straw.	literal
+playshift-065	Will a sack of oats keep both ponies fed for the trip?	Depends how much grass they eat on the way.	literal
+playshift-065	Will a single charge get both electric bikes to the coast?	Depends how much grass they eat on the way.	joke
+playshift-066	Who's going to pilot the new passenger ferry?	Our oldest goose. She knows the route.	joke
+playshift-066	Which bird leads the flock south every autumn?	Our oldest goose. She knows the route.	literal
+playshift-067	What should we print on the borrowing slip inside each book?	Please return this item to the library by Friday.	literal
+playshift-067	What message shall we engrave on our first interstellar probe?	Please return this item to the library by Friday.	joke
+playshift-068	Please list your qualifications for this diplomatic appointment.	Six hard-boiled eggs and a folding chair.	joke
+playshift-068	What did you bring for today's picnic?	Six hard-boiled eggs and a folding chair.	literal
+playshift-069	Can anyone use the indoor swimming pool?	Yes, but you must shower first and wear a bathing cap.	literal
+playshift-069	Is the rare books room open to visitors?	Yes, but you must shower first and wear a bathing cap.	joke
+playshift-070	Could you spare a minute of your time?	Of course. Have you got a clean jar?	joke
+playshift-070	Could I have a sample of the peach preserves?	Of course. Have you got a clean jar?	literal
+playshift-071	I can't get this suitcase closed.	I'll sit on it while you pull the zipper.	literal
+playshift-071	The debate is still going on. How do you propose we close it?	I'll sit on it while you pull the zipper.	joke
+playshift-072	What treatment would you recommend for our wooden garden shed?	A seaweed wrap and a cucumber facial.	joke
+playshift-072	Which treatments did you book at the spa?	A seaweed wrap and a cucumber facial.	literal
+playshift-073	What trick are you practicing for the talent show?	I'm learning to balance a teaspoon on my nose.	literal
+playshift-073	How are you preparing for your interview with the bank manager?	I'm learning to balance a teaspoon on my nose.	joke
+playshift-074	What was your method for measuring the speed of blue whales?	I timed two of them crawling across a lettuce leaf.	joke
+playshift-074	Tell us how you studied the movements of garden snails.	I timed two of them crawling across a lettuce leaf.	literal
+playshift-075	What sort of finish does this wooden chair need?	How about three coats of glossy red varnish?	literal
+playshift-075	I'm looking for a dramatic finish for my symphony.	How about three coats of glossy red varnish?	joke
+playshift-076	What should we put in the time capsule for people to discover in fifty years?	An egg salad sandwich with the crusts cut off.	joke
+playshift-076	What shall I pack for your lunch?	An egg salad sandwich with the crusts cut off.	literal
+playshift-077	How do you carry your harmonica to class?	It slips into my shirt pocket next to my pen.	literal
+playshift-077	Where do you stow your double bass on a crowded train?	It slips into my shirt pocket next to my pen.	joke
+playshift-078	Our rooster wakes the entire neighborhood at five every morning.	Would you mind setting it for half past seven?	joke
+playshift-078	I've brought the travel alarm you wanted.	Would you mind setting it for half past seven?	literal
+playshift-079	How do you keep your balance on skis?	By bending my knees and keeping my weight forward.	literal
+playshift-079	How do you plan to balance the city budget?	By bending my knees and keeping my weight forward.	joke
+playshift-080	You'll have to dismount and walk your bicycle through the market.	Is it all right if I carry it in my handbag instead?	joke
+playshift-080	Your little dog will need a leash in this park.	Is it all right if I carry it in my handbag instead?	literal
+playshift-081	Are we inviting all our classmates to dinner?	Just the ones who invited us to their parties last year.	literal
+playshift-081	Do we include all the decimal places in the report?	Just the ones who invited us to their parties last year.	joke
+playshift-082	How much help will the bride need with that long train?	A pair of diesel engines should manage it.	joke
+playshift-082	What will it take to pull those loaded freight cars up the pass?	A pair of diesel engines should manage it.	literal
+playshift-083	How would you like your apple pudding?	Warm, with plenty of custard.	literal
+playshift-083	How would you like your bath?	Warm, with plenty of custard.	joke
+playshift-084	How should we display the collection of marble busts?	Let's stick them to the fridge with little fruit magnets.	joke
+playshift-084	What shall we do with these crayon drawings?	Let's stick them to the fridge with little fruit magnets.	literal
+playshift-085	There's a finch chirping just outside the window.	Put out a few sunflower seeds and see if it comes closer.	literal
+playshift-085	That oven timer is chirping again.	Put out a few sunflower seeds and see if it comes closer.	joke
+playshift-086	They want an aerial photograph of the entire city.	Would it help if I stood on a chair?	joke
+playshift-086	We need a photo from just above the top of this bookcase.	Would it help if I stood on a chair?	literal
+playshift-087	There's a little splinter in my thumb.	Let me get my tweezers.	literal
+playshift-087	We need to remove a fallen oak from the canal.	Let me get my tweezers.	joke
+playshift-088	Something about the first draft of our club constitution bothers me.	Would a rolled towel under the door help?	joke
+playshift-088	The draft coming into this room bothers me.	Would a rolled towel under the door help?	literal
+playshift-089	Look, the chameleon just turned green!	It must be trying to blend in with the leaves.	literal
+playshift-089	Look, the traffic light just turned green!	It must be trying to blend in with the leaves.	joke
+playshift-090	You'll need proper footwear for your ballet audition.	I'll wear my rubber boots with the little frogs on them.	joke
+playshift-090	It's going to be muddy at the pumpkin patch tomorrow.	I'll wear my rubber boots with the little frogs on them.	literal
+playshift-091	The front tire on my bike is flat.	Here, I'll give it a few strokes with the bicycle pump.	literal
+playshift-091	The last of the ginger ale has gone flat.	Here, I'll give it a few strokes with the bicycle pump.	joke
+playshift-092	What did you use to draw the floor plans for the new courthouse?	I drew them in chocolate syrup on a pancake.	joke
+playshift-092	How did you make all those little stars for the birthday breakfast?	I drew them in chocolate syrup on a pancake.	literal
+playshift-093	The search dog found the missing glove!	Good! Give it a biscuit and scratch behind its ears.	literal
+playshift-093	Our new search engine finally found the document!	Good! Give it a biscuit and scratch behind its ears.	joke
+playshift-094	The words in this paragraph are practically touching.	Bring a crowbar and we'll pry them apart.	joke
+playshift-094	The paving stones are too close together.	Bring a crowbar and we'll pry them apart.	literal
+playshift-095	Some of the white icing has come off the cake.	I can cover the bare patches with shredded coconut.	literal
+playshift-095	The snow is starting to melt on the ski slope.	I can cover the bare patches with shredded coconut.	joke
+playshift-096	We've picked up a repeating radio signal from another galaxy.	Ask them to call back after supper.	joke
+playshift-096	There's a long-distance caller waiting for you.	Ask them to call back after supper.	literal
+playshift-097	Here are the fresh bath towels for the honeymoon suite.	Shall I fold each one into a swan?	literal
+playshift-097	Here are the new mattresses for the hotel.	Shall I fold each one into a swan?	joke
+playshift-098	What equipment should we install at each office desk?	A hay rack and a water bottle.	joke
+playshift-098	What fittings do you want on each rabbit hutch?	A hay rack and a water bottle.	literal
+playshift-099	My doll needs something warm to wear this winter.	I'll knit it a little woolly hat.	literal
+playshift-099	The thermometer on the porch says it's freezing.	I'll knit it a little woolly hat.	joke
+playshift-100	That final note wobbles when I sing it.	Slide a folded napkin under the shortest leg.	joke
+playshift-100	That stool wobbles when I sit on it.	Slide a folded napkin under the shortest leg.	literal
+playshift-101	The shelter has six kittens. I can't decide which to adopt.	Sit on the floor and see which one curls up in your lap.	literal
+playshift-101	The showroom has six grand pianos. I can't decide which to buy.	Sit on the floor and see which one curls up in your lap.	joke
+playshift-102	The storks look ready for their long flight south.	Wait, I haven't put stamps on them yet!	joke
+playshift-102	These letters are ready for the morning mail.	Wait, I haven't put stamps on them yet!	literal
+playshift-103	Do you have a routine before serving in tennis?	I bounce the ball three times and check my grip.	literal
+playshift-103	Do you do anything special before serving dessert?	I bounce the ball three times and check my grip.	joke
+playshift-104	How can we get this hot air balloon off the ground?	Mix in some yeast and leave it somewhere warm.	joke
+playshift-104	I can't get this bread dough to rise.	Mix in some yeast and leave it somewhere warm.	literal
+playshift-105	Do you remember our old school song?	I can hum the tune if that helps.	literal
+playshift-105	Do you remember the new parking regulations?	I can hum the tune if that helps.	joke
+playshift-106	What if two runners cross the finish line at exactly the same time?	We ask them to spell rhinoceros.	joke
+playshift-106	What if two contestants tie in the spelling bee?	We ask them to spell rhinoceros.	literal
+playshift-107	The kite still won't fly. Can you help me launch it?	I'll run with the string. You let go when I shout.	literal
+playshift-107	The airliner needs a bit more speed before takeoff.	I'll run with the string. You let go when I shout.	joke
+playshift-108	How did you fit all that music onto a card the size of my thumbnail?	I rolled it up tight and squeezed the air out with my knees.	joke
+playshift-108	How did you fit that thick sleeping bag into such a small sack?	I rolled it up tight and squeezed the air out with my knees.	literal
+playshift-109	We're not sure where this inner tube is leaking.	Submerge it in a bucket and watch for bubbles.	literal
+playshift-109	The engineers suspect a leak in the tunnel under the bay.	Submerge it in a bucket and watch for bubbles.	joke
+playshift-110	How long should the intermission between acts be?	Exactly four feet. I measured twice.	joke
+playshift-110	How long should the new curtain rod be?	Exactly four feet. I measured twice.	literal
+playshift-111	How did you make that pattern of dents in the flatbread?	I pressed both thumbs into the dough over and over.	literal
+playshift-111	I'm curious how you put all those dimples on a regulation golf ball.	I pressed both thumbs into the dough over and over.	joke
+playshift-112	How did you clear all that sand off the promenade after the storm?	I licked my fingertip and picked up one grain at a time.	joke
+playshift-112	There isn't a single grain of sugar left on your saucer.	I licked my fingertip and picked up one grain at a time.	literal
