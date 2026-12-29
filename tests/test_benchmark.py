@@ -14,7 +14,7 @@ from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import Turn
 from training.evaluate import compare, measure, summarize, utility
-from training.replay import CALLS, DIALOGUE
+from training.replay import BENCH, CALLS, DIALOGUE, frozen
 from training.represent import FORMS, inputs
 
 
@@ -37,6 +37,24 @@ class BenchmarkTests(unittest.TestCase):
             with self.subTest(flags=flags):
                 data = subprocess.check_output([sys.executable, "-m", "training.calls", "--questions", *flags])
                 self.assertIn(hashlib.sha256(data).hexdigest(), record)
+
+    def test_call_scores_replay_from_saved_probabilities_and_blind_answers(self):
+        # A CPU-only checkout can verify the comparisons without generating new responses.
+        sha, _ = frozen()[42]
+        for split in CALLS:
+            name = Path(split).name
+            expected = json.loads((BENCH / f"{name}.json").read_text())
+            primary = expected["models"]["socialite/full"]
+            p = primary["playful_probability"]
+            local = {"sha256": sha, "decisions": np.array(p) > 0.5, "playful_probability": p}
+            responses = sorted((BENCH / "answers" / name).glob("*.txt"))
+            replay = score(split, ordered(split), {"socialite/full": local}, responses)
+            self.assertEqual(replay["cases"], expected["cases"])
+            self.assertEqual(replay["question"], expected["question"])
+            self.assertEqual({path.stem for path in responses}, {k for k in expected["models"] if "/" not in k})
+            self.assertAlmostEqual(replay["models"]["socialite/full"].pop("brier"), primary.pop("brier"))
+            for key, result in replay["models"].items():
+                self.assertEqual(result, expected["models"][key], (name, key))
 
     def test_binary_call_comparison_weights_classes_equally_and_requires_every_answer(self):
         gold = np.array([True, False, False, False])
