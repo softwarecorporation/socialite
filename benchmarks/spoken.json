@@ -1,0 +1,423 @@
+{
+  "split": "spoken",
+  "split_sha256": "3d40e1af77383a83d27fc21fa2a5b228f15a05e527e35ac8ec9fb5bc45d9b5cd",
+  "reader": {
+    "rows": 188,
+    "correct": 106,
+    "wrong": 55,
+    "unknown": 27,
+    "false_literal": 14,
+    "switch_pairs": 94,
+    "switch_both": 29,
+    "reply_pairs": 0,
+    "reply_both": 0,
+    "ambiguous_unknown": 39,
+    "sha256": "bc6b69133e3ea243ed06656a48cbec798516366eb0f2cae583bb3f1a8684b71c",
+    "head_top1": 111,
+    "head_log_loss": 1.1236145496368408,
+    "head_at_least_90": {
+      "rows": 53,
+      "correct": 42,
+      "wrong": 11,
+      "unknown": 0,
+      "false_literal": 1
+    },
+    "tone_sarcasm": {
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0
+    },
+    "served_sarcasm": {
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0
+    },
+    "without_context": {
+      "rows": 188,
+      "correct": 46,
+      "wrong": 64,
+      "unknown": 78,
+      "false_literal": 40
+    },
+    "context_effect": {
+      "gained": 73,
+      "lost": 13,
+      "difference_pp": 31.91,
+      "paired_95_pp": [
+        23.4,
+        40.43
+      ],
+      "false_literal_change": -26,
+      "false_literal_95_counts": [
+        -35.0,
+        -17.0
+      ],
+      "switch_both_change": 29,
+      "switch_both_95_counts": [
+        20.0,
+        38.0
+      ]
+    },
+    "switch_rows": {
+      "rows": 188,
+      "correct": 106,
+      "wrong": 55,
+      "unknown": 27,
+      "false_literal": 14
+    },
+    "masked_reply_switch_both": 25,
+    "solved_only_with_reply": 18,
+    "unrelated_context_label_matches": 69,
+    "unrelated_context_switch_both": 11,
+    "by_source": {
+      "commitment": {
+        "rows": 94,
+        "correct": 50,
+        "wrong": 26,
+        "unknown": 18,
+        "false_literal": 6,
+        "scenarios": 47,
+        "complete": 13
+      },
+      "deferral": {
+        "rows": 94,
+        "correct": 56,
+        "wrong": 29,
+        "unknown": 9,
+        "false_literal": 8,
+        "scenarios": 47,
+        "complete": 16
+      }
+    },
+    "notes": {
+      "rows": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unknown": 0,
+      "false_literal": 0
+    },
+    "dialogue": {
+      "rows": 188,
+      "correct": 106,
+      "wrong": 55,
+      "unknown": 27,
+      "false_literal": 14
+    },
+    "dialogue_without_context": {
+      "rows": 188,
+      "correct": 46,
+      "wrong": 64,
+      "unknown": 78,
+      "false_literal": 40
+    },
+    "by_label": {
+      "literal": {
+        "rows": 94,
+        "correct": 47,
+        "wrong": 35,
+        "unknown": 12,
+        "false_literal": 0
+      },
+      "sarcasm": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "joke": {
+        "rows": 47,
+        "correct": 30,
+        "wrong": 7,
+        "unknown": 10,
+        "false_literal": 6
+      },
+      "figurative": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "indirect": {
+        "rows": 47,
+        "correct": 29,
+        "wrong": 13,
+        "unknown": 5,
+        "false_literal": 8
+      },
+      "hypothetical": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "reported": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "emotion": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "uncertain": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "retraction": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "past": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      }
+    },
+    "macro_recall": 0.5851063829787234,
+    "consensus": {
+      "annotated_rows": 188,
+      "unanimous_scenarios": 88,
+      "complete": 27,
+      "rows": 176,
+      "correct": 100,
+      "wrong": 53,
+      "unknown": 23,
+      "false_literal": 14
+    }
+  },
+  "reference": {
+    "rows": 188,
+    "correct": 117,
+    "wrong": 50,
+    "unknown": 21,
+    "false_literal": 14,
+    "switch_pairs": 94,
+    "switch_both": 39,
+    "reply_pairs": 0,
+    "reply_both": 0,
+    "ambiguous_unknown": 29,
+    "sha256": "4c65b0de9c49193fec1948a1ae3495414a61775a1bb42288d92d0d4232246e48",
+    "head_top1": 127,
+    "head_log_loss": 0.9313977956771851,
+    "head_at_least_90": {
+      "rows": 72,
+      "correct": 65,
+      "wrong": 7,
+      "unknown": 0,
+      "false_literal": 1
+    },
+    "tone_sarcasm": {
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0
+    },
+    "served_sarcasm": {
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 1
+    },
+    "without_context": {
+      "rows": 188,
+      "correct": 59,
+      "wrong": 71,
+      "unknown": 58,
+      "false_literal": 48
+    },
+    "context_effect": {
+      "gained": 71,
+      "lost": 13,
+      "difference_pp": 30.85,
+      "paired_95_pp": [
+        23.4,
+        38.83
+      ],
+      "false_literal_change": -34,
+      "false_literal_95_counts": [
+        -44.0,
+        -24.0
+      ],
+      "switch_both_change": 39,
+      "switch_both_95_counts": [
+        30.0,
+        48.0
+      ]
+    },
+    "switch_rows": {
+      "rows": 188,
+      "correct": 117,
+      "wrong": 50,
+      "unknown": 21,
+      "false_literal": 14
+    },
+    "masked_reply_switch_both": 14,
+    "solved_only_with_reply": 27,
+    "unrelated_context_label_matches": 72,
+    "unrelated_context_switch_both": 9,
+    "by_source": {
+      "commitment": {
+        "rows": 94,
+        "correct": 51,
+        "wrong": 29,
+        "unknown": 14,
+        "false_literal": 8,
+        "scenarios": 47,
+        "complete": 17
+      },
+      "deferral": {
+        "rows": 94,
+        "correct": 66,
+        "wrong": 21,
+        "unknown": 7,
+        "false_literal": 6,
+        "scenarios": 47,
+        "complete": 22
+      }
+    },
+    "notes": {
+      "rows": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unknown": 0,
+      "false_literal": 0
+    },
+    "dialogue": {
+      "rows": 188,
+      "correct": 117,
+      "wrong": 50,
+      "unknown": 21,
+      "false_literal": 14
+    },
+    "dialogue_without_context": {
+      "rows": 188,
+      "correct": 59,
+      "wrong": 71,
+      "unknown": 58,
+      "false_literal": 48
+    },
+    "by_label": {
+      "literal": {
+        "rows": 94,
+        "correct": 55,
+        "wrong": 28,
+        "unknown": 11,
+        "false_literal": 0
+      },
+      "sarcasm": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "joke": {
+        "rows": 47,
+        "correct": 28,
+        "wrong": 12,
+        "unknown": 7,
+        "false_literal": 8
+      },
+      "figurative": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "indirect": {
+        "rows": 47,
+        "correct": 34,
+        "wrong": 10,
+        "unknown": 3,
+        "false_literal": 6
+      },
+      "hypothetical": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "reported": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "emotion": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "uncertain": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "retraction": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      },
+      "past": {
+        "rows": 0,
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "false_literal": 0
+      }
+    },
+    "macro_recall": 0.6347517730496454,
+    "consensus": {
+      "annotated_rows": 188,
+      "unanimous_scenarios": 88,
+      "complete": 38,
+      "rows": 176,
+      "correct": 111,
+      "wrong": 44,
+      "unknown": 21,
+      "false_literal": 14
+    }
+  },
+  "comparison": {
+    "gained": 7,
+    "lost": 18,
+    "difference_pp": -5.85,
+    "paired_95_pp": [
+      -11.17,
+      -0.53
+    ],
+    "false_literal_change": 0,
+    "false_literal_95_counts": [
+      -5.0,
+      5.0
+    ],
+    "switch_both_change": -10,
+    "switch_both_95_counts": [
+      -18.0,
+      -3.0
+    ]
+  }
+}

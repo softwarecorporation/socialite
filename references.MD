@@ -1,0 +1,81 @@
+# What went into Socialite
+
+The published reader uses Pipecat’s Tone rc2 weights and an intent branch trained on 8,225 [fictional English examples](data/README.md). It also saw 2,045 ambiguous replies with the preceding turn removed. Those replies reuse training text. No source below provides an eleven-way ground truth for real conversations.
+
+We tested Qwen’s predictions and two sets of published training comparisons before choosing the model. Here’s what changed on the 480 development examples. The numbers are mean [selection scores](training/protocol.md) across seeds 42, 43 and 44, not percentages.
+
+| Training objective and extra material | Without Qwen | With Qwen |
+| --- | ---: | ---: |
+| Penalize the harder reading in a pair | 417.0 | 407.5 |
+| Same objective, plus 444 playful contrasts | **417.5** | Not tested |
+| Rank each label across a pair | 411.8 | 405.0 |
+| Same ranking, plus 568 pairs of notes | 404.2 | 400.3 |
+| Same ranking, plus 16,490 Tone and Fig-QA comparisons | 409.0 | 407.7 |
+
+We [selected the recipe](benchmarks/selection.json) with the highest mean. Its half-point lead was small. The same recipe without the extra playful examples won on seed 42. We kept the preselected seed 42 for the published weights and used no test scores to make that choice.
+
+The published branch uses neither Qwen targets nor the extra Tone and Fig-QA comparisons. The original Tone weights are common to every run.
+
+## Pipecat supplies the encoder and five predictions
+
+The [Tone rc2 release](https://github.com/pipecat-ai/pipecat-tone/tree/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/releases/reader/rc2) uses a six-layer MiniLM encoder. The [implementation](https://github.com/pipecat-ai/pipecat-tone/blob/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/src/lab/reader/model.py) averages token states for emotion, intensity, and backchannels. Move and sarcasm also use four learned attention queries. The encoder reads the reply first, then the preceding turn. Socialite retains those five outputs. Its added branch copies and fine-tunes upper layers and learns which tokens to read in each turn.
+
+Pipecat's [student training record](https://huggingface.co/pipecat-ai/tone-models/blob/903e845254ec6705a94e94e6c4df1755cccd2894/data/reader/models/tonetext/tonetext-r3c-student-minilm-l6-seed2/result.json) lists 24,200,471 parameters, 1,111,319 training lines, and five Ettin-1B teachers. The [loader](https://github.com/pipecat-ai/pipecat-tone/blob/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/src/lab/reader/data.py) combines committee judgments with teacher distributions where a judgment is missing. It protects the preceding turn from dropout when the sarcasm depends on that turn. Socialite uses the released weights. It did not reconstruct or train on all 1.1 million lines.
+
+The optional `--contrasts tone` experiment uses 8,732 pairs from the [published synthetic labels](https://huggingface.co/pipecat-ai/tone-models/tree/903e845254ec6705a94e94e6c4df1755cccd2894/data/reader/runs/tonetext/labels). The committee must agree unanimously on opposite labels. In 575 pairs the reply stays the same. The other 8,157 share a preceding line. Only the training partition contributes pairs. We exclude pairs that reuse either turn from Tone’s development or test sets. The loss asks the irony score to rise on one side. A negative sarcasm label alone doesn't say whether someone is joking, quoting, or speaking directly.
+
+The [source checks](benchmarks/sources.json) found no numerical change in Tone's five outputs on the batches we tested. The final label can still differ: the intent branch can call a reply sarcastic even when Tone doesn't. On the 862 disjoint `flips` examples this caught four more sarcastic replies and added 21 false positives. The published reader trades precision for recall on that test.
+
+[Daily's BSD-2-Clause terms](licenses/Tone.txt) cover Tone's model and its own data. The [MiniLM checkpoint](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) uses [Apache-2.0](licenses/Apache-2.0.txt). Pipecat's third-party corpora retain their respective terms. This repository does not redistribute those corpora.
+
+## Qwen supplies competing readings in a separate experiment
+
+[Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077) is an [Apache-2.0](licenses/Apache-2.0.txt) causal decoder with 28 blocks, 16 attention heads and eight key/value heads. The [Qwen3 report](https://arxiv.org/html/2505.09388v1) describes about 36 trillion pretraining tokens for the family. The small models first learned from larger models' responses, then matched teacher logits on sequences the small models generated. We used the published decoder. We did not obtain its original training corpus or reproduce that training procedure.
+
+[The teacher script](training/teacher.py) asks Qwen to choose one of eleven names, with a conversation and a note per class as demonstrations. The server runs locally, with reasoning disabled. It returns a distribution over the distinct first tokens of the names. This comparison measures that prompt and constraint, not Qwen's best free-form reasoning. The `--qwen` experiment softens the distribution with temperature eight and gives it 12% of the label weight. The other 88% comes from the original annotation with label smoothing. Qwen is never needed to run Socialite.
+
+We chose the prompt on training data. An earlier version asked for letters. It chose “I” on 3,237 of the 3,991 initial examples. On a balanced sample of 110 training turns the letter prompt matched 13 labels and the final prompt matched 50. These are prompt development results, not a test of either reader. We used [llama.cpp build 10150](https://github.com/ggml-org/llama.cpp/tree/dee2a846b) to run the teacher.
+
+The final prompt agreed with the writer on 3,020 of the 7,337 training examples common to all finalists. It got both readings of 193 of the 1,933 identical-reply pairs right. These counts include the 22 demonstrations. We kept the authors’ labels, then tested whether the teacher’s alternative readings helped on development. The [selection record](benchmarks/selection.json) pairs each `+ teacher` run with the same recipe without teacher scores.
+
+On the [1,104 held-out examples](benchmarks/test.json), the forced-choice comparison gave Socialite's intent branch 775 correct answers and Qwen 493. Applying the same Tone sarcasm threshold to each raised those counts to 778 and 519. These numbers exclude abstention as an option. Socialite's normal decision rule allowed it to abstain 110 times and scored 733 correct answers.
+
+## Fig-QA distinguishes a metaphor from its paraphrase
+
+The optional `--contrasts figures` experiment uses 7,758 distinct comparisons from the `train_xl` split of [Liu et al., *Testing the Ability of Language Models to Interpret Figurative Language*](https://arxiv.org/abs/2204.12632). [Fig-QA](https://github.com/nightingal3/Fig-QA/tree/fb638f847fb6ef0f336c6f6fd71a3a5311d0b48b) uses the [MIT license](licenses/Fig-QA.txt). We exclude a question group if its text or either ending overlaps Fig-QA development or test material. The model learns to rank the metaphor above the annotated paraphrase for figurative language. It never answers Fig-QA's multiple-choice question. The [source check](training/source_checks.py) also compares the metaphor with the wrong ending. If both scores are high, the reader may recognize a writing style without understanding the metaphor.
+
+For either source, the trainer shuffles the comparisons and visits one fifth per epoch. Each full five-epoch cycle covers the complete pool once. The fit report records the number of distinct pairs seen by the selected checkpoint.
+
+## Ideas we used without taking the data
+
+[HIPO](https://aclanthology.org/2026.aacl-long.191/) separates what a sentence says from what its speaker wants. That distinction led us to pair direct answers with replies that imply a request or refusal. [PragReST](https://arxiv.org/html/2606.18624v2) tests interpretations by changing a premise. We wrote conversations in which one change to the setup flips the meaning of an identical reply, plus controls where the change should make no difference. We did not find a licensed HIPO training set to reuse. The [PragReST release](https://github.com/jihyung803/PragReST/tree/af69c6e021c52965ce895a97655dfaa76a749500) includes its generation code but omits the generated training corpus.
+
+We kept the following sources out of the training pool:
+
+* [PILAPS](https://github.com/JianiCao/PILAPS/tree/896376b64d6ef91ffe13deeb96eca621d3b4b0be) separates its code from its data. The [paper](https://arxiv.org/html/2611.25459v1) restricts original evaluation items to noncommercial use. Other items keep their upstream terms.
+* [Titcomb's sarcasm classifier](https://huggingface.co/sennatitcomb/sarcasm-detector-json-joshi-gutenberg-final/blob/deec358dc08e067319a17380a401ab4d2898367e/README.md) has a model license. We could not establish provenance and separate training rights for [the dialogues](https://huggingface.co/datasets/sennatitcomb/sarcasm-sincere-sentences/tree/a4b96df4868b3025a61a9de48cf4da2ef2eba8ce).
+* [IndirectRequests](https://huggingface.co/datasets/msamogh/indirect-requests/tree/9a06e685c89286eb2bb8026411d150532f86ccb3) annotates an implied value, such as a cuisine preference. A speaker can imply a cuisine while directly asking for a restaurant. Those annotations cannot decide our `indirect` versus `literal` distinction.
+
+## Human study materials are evaluation only
+
+[The transfer script](training/transfer.py) downloads the cited versions, verifies file digests, extracts English text, and pairs conditions. It omits subsequent reactions and speaker attributions that would give away the answer. The table records how we adapted the stimuli. No study author rated Socialite. The materials use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where indicated.
+
+| Source | Comparison |
+| --- | --- |
+| Boux, Margiotoudi, Dreyer, Tomasello & Pulvermüller, [iCO-Eval2](https://osf.io/b9yeu/) | 33 negative replies from set 2, after a question they answer indirectly and one they answer directly. |
+| Beck & Weber, [Context and Literality in Idiom Processing](https://doi.org/10.1007/s10936-020-09719-2) | 20 congruent idiomatic and literal sentence pairs. Exclude items 18 and 19 as in the study. Report high-literality items separately. |
+| Jankowiak, [Normative Data for Novel Nominal Metaphors, Novel Similes, Literal, and Anomalous Utterances in Polish and English](https://doi.org/10.1007/s10936-020-09695-7) | 120 English metaphor and literal pairs. Also restrict to the 19 pairs that match on starting with “This” or “These.” |
+| Țurcan & Filik, [An Eye-Tracking Investigation of Written Sarcasm Comprehension](https://doi.org/10.1037/xlm0000285), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 30 pairs across ten scenario families in appendices A and E. Keep the setup and identical remark only. |
+| Thompson, Mackenzie, Leuthold & Filik, [Emotional responses to irony and emoticons in written language](https://doi.org/10.1111/psyp.12642) | Five criticisms and five compliments. Use the full-stop versions in each condition. |
+| Filik, Ingram, Moxey & Leuthold, [Irony as a Test of the Presupposition-Denial Account](https://doi.org/10.1007/s10936-021-09795-y) | Nine identical remarks using “many” with two different setups. |
+| Pfeifer, Mehl & Lai, [That was clever of you!](https://doi.org/10.58734/plc-2024-0014), [materials and ratings](https://osf.io/wxa7s/) | 14 pairs across eight context dyads in the “other” condition. Require the same remark once per condition, with mean irony below two and above two respectively on the 0–4 scale. |
+| Kugler & Kuhbandner, [That’s not funny!](https://doi.org/10.3389/fpsyg.2015.01296) | Supplementary Table 1: the authors’ English translations of 48 humorous captions. Compare each with the description and separately with the rationalizing comment about the same picture. Use text only. The two comparisons reuse the same jokes. |
+| Koudenburg, Greijdanus & Angelini, [The Individual and Social Benefits of Confronting Sexism With Humor](https://doi.org/10.1002/ejsp.70129), [preregistrations](https://doi.org/10.17605/osf.io/h2gts), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Four situations from three studies. Keep the triggering remark or situation and compare the humorous and direct responses. Remove stage directions, laughter and speaker names. Study 2 used Italian videos; we use the English scripts. |
+
+The 63 irony pairs reuse situations, and three papers share an author. Most labels describe experimental conditions rather than consensus on individual remarks. For humor, report the exact `joke` reading and a separate, broader `joke` or `sarcasm` count. The captions lack their visual context, and a serious reply can still express emotion. These controlled comparisons do not estimate accuracy on spontaneous dialogue.
+
+## What runs on the benchmark page
+
+[Crepuscularity 0.16.5](https://github.com/softwarecorporation/crepuscularity/releases/tag/v0.16.5) compiles the chart and the paired examples for [Moonshine](https://github.com/softwarecorporation/moonshine). [Moonshine DOM 0.4.49](https://www.npmjs.com/package/@tschk/moonshine-dom/v/0.4.49) renders the first view at build time. Its signals update the comparison, filters, and pager in the browser. Both projects use the ISC license. The deployed bundle includes [Moonshine's notice](https://github.com/softwarecorporation/moonshine/blob/main/LICENSE).
+
+The page uses the Latin variable fonts from [Inter 6.0.1](https://www.npmjs.com/package/@fontsource-variable/inter/v/6.0.1) and [Source Serif 4 6.0.2](https://www.npmjs.com/package/@fontsource-variable/source-serif-4/v/6.0.2). Their [Inter](site/fonts/inter-LICENSE.txt) and [Source Serif](site/fonts/source-serif-4-LICENSE.txt) Open Font License notices accompany the files. [Bun](https://bun.com/) builds the static site. [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) serves those files. Neither the model nor a text submission endpoint runs on the site.

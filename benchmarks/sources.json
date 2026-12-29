@@ -1,0 +1,54 @@
+{
+  "sha256": "bc6b69133e3ea243ed06656a48cbec798516366eb0f2cae583bb3f1a8684b71c",
+  "max_absolute_difference": {
+    "emotion": 0.0,
+    "emotion_intensity": 0.0,
+    "backchannel": 0.0,
+    "move": 0.0,
+    "sarcasm": 0.0
+  },
+  "flips": {
+    "total": 870,
+    "disjoint": 862,
+    "sarcastic": 366,
+    "tone": {
+      "true_positive": 349,
+      "false_positive": 33
+    },
+    "served": {
+      "true_positive": 353,
+      "false_positive": 54
+    }
+  },
+  "support": {
+    "total": 3752,
+    "disjoint": 3752,
+    "sarcastic": 1435,
+    "tone": {
+      "true_positive": 1389,
+      "false_positive": 73
+    },
+    "served": {
+      "true_positive": 1395,
+      "false_positive": 81
+    }
+  },
+  "voice": {
+    "total": 897,
+    "disjoint": 897,
+    "sarcastic": 100,
+    "tone": {
+      "true_positive": 88,
+      "false_positive": 7
+    },
+    "served": {
+      "true_positive": 89,
+      "false_positive": 14
+    }
+  },
+  "fig_qa_dev": {
+    "triples": 1094,
+    "above_intended": 867,
+    "above_distractor": 838
+  }
+}
