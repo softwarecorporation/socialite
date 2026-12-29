@@ -12,7 +12,7 @@ import numpy as np
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
-from training.data import Turn
+from training.data import REPLICATION, Turn
 from training.evaluate import compare, measure, summarize, utility
 from training.replay import BENCH, CALLS, DIALOGUE, frozen
 from training.represent import FORMS, inputs
@@ -25,16 +25,18 @@ class BenchmarkTests(unittest.TestCase):
             rows, prompts, _ = inputs(split, "4B", form)
             self.assertEqual(len(prompts), len(rows))
             self.assertIn(rows[0].text, prompts[0])
-            for withheld in (*CALLS, *DIALOGUE):
+            for withheld in (*CALLS, *DIALOGUE, *REPLICATION):
                 with self.subTest(form=form, split=withheld), self.assertRaises(ValueError):
                     inputs(withheld, "4B", form)
 
     def test_replayed_question_order_matches_the_blind_sessions(self):
         # The answers contain numbers, not transcripts. Reordering the input would
         # silently score a different conversation against each saved answer.
-        record = Path("benchmarks/contrast/answers/README.md").read_text(encoding="utf-8")
-        for flags in ([], ["--split", "history", "--half", "1"], ["--split", "history", "--half", "2"]):
+        for flags in ([], ["--split", "history", "--half", "1"], ["--split", "history", "--half", "2"],
+                      ["--split", "replication/calls"]):
             with self.subTest(flags=flags):
+                dataset = "replication" if "replication/calls" in flags else "contrast"
+                record = Path(f"benchmarks/{dataset}/answers/README.md").read_text(encoding="utf-8")
                 data = subprocess.check_output([sys.executable, "-m", "training.calls", "--questions", *flags])
                 self.assertIn(hashlib.sha256(data).hexdigest(), record)
 
