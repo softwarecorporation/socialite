@@ -10,11 +10,28 @@ import numpy as np
 
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
+from training.calls import answers, binary, metrics
 from training.data import Turn
 from training.evaluate import compare, summarize, utility
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_binary_call_comparison_weights_classes_equally_and_requires_every_answer(self):
+        gold = np.array([True, False, False, False])
+        # Neither joke nor sarcasm wins on its own in the first example.
+        probabilities = np.zeros((4, len(INTENTS)))
+        probabilities[:, :3] = [[0.45, 0.23, 0.32], [0.6, 0.3, 0.1], [0.4, 0.55, 0.05], [0.9, 0.05, 0.05]]
+        calls = binary(probabilities)
+        np.testing.assert_array_equal(calls, [True, False, True, False])
+        reference = answers("003 S\n004 S\n001 J\n002 S\n", 4)
+        result = metrics(gold, calls, reference)
+        self.assertAlmostEqual(result["balanced"], 5 / 6)
+        self.assertEqual((result["gained"], result["lost"], result["difference_pp"]), (0, 1, -16.67))
+        self.assertEqual(metrics(gold, ~gold, reference)["paired_95_pp"], [-100, -100])
+        for bad in ("001 S", "001 J\n001 S", "001 S\n002 ?", "002 J\n003 S"):
+            with self.assertRaises(ValueError):
+                answers(bad, 2)
+
     def test_published_weights_follow_the_frozen_development_choice(self):
         manifest = json.loads(Path("benchmarks/selection.json").read_text())
         self.assertEqual(manifest["protocol_sha256"], digest(Path("training/protocol.md")))
