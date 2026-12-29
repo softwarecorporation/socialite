@@ -109,6 +109,12 @@ def score(split, rows, results, responses):
         if path.stem in results:
             raise ValueError(f"Duplicate model: {path.stem}")
         results[path.stem] = {"sha256": digest(path), "decisions": answers(path.read_text(), len(rows))}
+    if "judge/native" in results:
+        native, fitted = results["judge/native"], results["judge/fitted"]
+        margins = np.asarray(native["j_minus_s"])
+        if not np.isfinite(margins).all() or not np.array_equal(margins > 0, native["decisions"]):
+            raise ValueError("Qwen's next-letter scores disagree with its decisions")
+        fitted["fitted_minus_native"] = metrics(gold, fitted["decisions"], native["decisions"], pairs)
     for name, run in results.items():
         calls = run["decisions"]
         if pairs is not None and name.endswith(("/last", "/alone")) and (calls[pairs[:, 0]] != calls[pairs[:, 1]]).any():

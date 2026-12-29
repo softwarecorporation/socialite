@@ -116,6 +116,16 @@ def package(directory, out, selection, spec):
         np.savez(path, **weights)
         record["fits"].append(dict(run, call=development("call", scores, temp), reader_sha256=digest(path)))
         print(seed, record["fits"][-1]["reader_sha256"], flush=True)
+
+    # Keep one fixed screen fit to compare with Qwen's native J/S decision.
+    # It does not participate in choosing the release or in live inference.
+    judge = dict(form="judge", layers=[32], loss=selection["recipe"]["call"]["loss"])
+    train, rows = matrix(directory, "9B", judge["form"], judge["layers"], TRAIN["call"])
+    dev, validation = matrix(directory, "9B", judge["form"], judge["layers"], DEV["call"])
+    params, temp, scores = fit("call", train, rows, dev, validation, 42, **judge["loss"])
+    path = out / "judge-42.npz"
+    np.savez(path, **params)
+    record["judge"] = dict(spec=judge, seed=42, development=development("call", scores, temp), sha256=digest(path))
     return record
 
 

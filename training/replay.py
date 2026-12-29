@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from socialite.assets import CACHE, verify
-from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities
+from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities, render
 from training import calls, evaluate, transfer
 from training.data import REPLICATION, load
 from training.represent import input_digests, replication_digests
@@ -71,6 +71,37 @@ def responses(split):
     return sorted(directory.glob("*.txt"))
 
 
+def matched_judge(encoder, turns):
+    """Read the same final token twice: Qwen's own next letter and a fixed classifier."""
+    import mlx.core as mx
+
+    judge = json.loads((FOLLOWUP / "selection.json").read_text())["judge"]
+    path = FOLLOWUP / "seeds/judge-42.npz"
+    verify(path, judge["sha256"])
+    if judge["spec"]["form"] != "judge" or judge["spec"]["layers"] != [len(encoder.text.layers)]:
+        raise ValueError("The matched classifier must use the final block of the J/S prompt")
+    with np.load(path, allow_pickle=False) as data:
+        weights = dict(data)
+    (j,), (s,) = [encoder.tokenizer.encode(c, add_special_tokens=False).ids for c in "JS"]
+    margins, states = [], []
+    for text, previous in turns:
+        prompt = render(text, previous, "judge")
+        ids = encoder.tokenizer.encode(prompt, add_special_tokens=False).ids
+        if len(ids) > 512:
+            raise ValueError("The J/S prompt exceeds 512 tokens")
+        last = encoder.text(mx.array([ids]))[:, -1:, :]
+        # Apply the native vocabulary projection before normalizing the classifier input.
+        logits = encoder.language.lm_head(last)[0, 0].astype(mx.float32)
+        margins.append((logits[j] - logits[s]).item())
+        h = last[:, 0].astype(mx.float32)
+        states.append(np.asarray(h / mx.linalg.norm(h, axis=-1, keepdims=True)))
+    scores = probabilities(np.concatenate(states), weights, "call")[:, 1]
+    return {
+        "judge/native": {"revision": REVISIONS["9B"], "j_minus_s": margins, "decisions": np.array(margins) > 0},
+        "judge/fitted": {"sha256": judge["sha256"], "playful_probability": scores.tolist(), "decisions": scores > 0.5},
+    }
+
+
 def conversations(reader, split, rows, models, controls, first=None):
     classify = predict(reader, "call")
     results = {}
@@ -93,6 +124,7 @@ def conversations(reader, split, rows, models, controls, first=None):
         sha, weights = first
         selected, scores, _ = predict(reader, "call")(full, weights)
         results["first-9b/full"] = {"sha256": sha, "decisions": selected, "playful_probability": scores[:, 1].tolist()}
+        results.update(matched_judge(reader.encoder, full))
     return calls.score(split, rows, {**results, **controls}, responses(split))
 
 
