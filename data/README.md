@@ -16,6 +16,7 @@ Keep each `(file, group)` together. A switch is two different setups for exactly
 | `alternatives.tsv` | 1,104 | 276 | 276 | Both a literal and an alternative reply to each setup |
 | `standalone.tsv` | 1,136 | 568 | 0 | Two notes on the same topic with different intents |
 | `dry.tsv` | 1,196 | 598 | 238 | Understatement, playful promises, irony, and implied requests |
+| `play.tsv` | 888 | 444 | 112 | Playful replies, wordplay, and deadpan jokes paired with sincere readings |
 | `dev.tsv` | 480 | 360 | 60 | Model selection and temperature fitting |
 | `test.tsv` | 1,104 | 712 | 192 | Primary comparison |
 | `stress.tsv` | 384 | 120 | 192 | 72 crossed scenarios and 48 offers |
