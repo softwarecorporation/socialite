@@ -15,10 +15,11 @@ from socialite.assets import CACHE, digest, fetch
 
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
 CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
-                     "contrast/frames", "contrast/crosscalls")
+                     "contrast/frames", "contrast/crosscalls", "contrast/conversations")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
               "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
-              "contrast/history_dev", "contrast/history")
+              "contrast/history_dev", "contrast/history", "contrast/grid_dev", "contrast/call_grid_dev",
+              "contrast/confirmation_dev")
 
 
 @dataclass(frozen=True)
@@ -65,7 +66,9 @@ def check(include_references=False):
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
     history = {"contrast/distance", "contrast/history_dev", "contrast/history"}
-    calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls", "contrast/crosscalls", *history}
+    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev"}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls"}
+    calls = {"contrast/sessions", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -75,7 +78,7 @@ def check(include_references=False):
         "spoken": {"literal", "joke", "indirect"},
         "casual": {"literal", "joke", "sarcasm", "indirect"},
         "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
-        **{name: {"literal", "joke", "sarcasm"} for name in calls},
+        **{name: {"literal", "joke", "sarcasm"} for name in (*calls, "contrast/grid_dev")},
     }
     for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION):
         rows = load(split)
@@ -94,7 +97,12 @@ def check(include_references=False):
             raise ValueError("Expected 141 playful and 133 serious calls")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
-            if split in history or split == "contrast/crosscalls":
+            if split in singles and len(unit) != 1:
+                raise ValueError(f"Expected a single target per call: {a.group}")
+            if split == "contrast/grid_dev" and (len(unit) != 4 or any(not rows[i].previous for i in unit)
+                                                  or not any(rows[i].intent == "literal" for i in unit)):
+                raise ValueError(f"Invalid short exchange grid: {a.group}")
+            if split in history or split in crossed_calls:
                 if len(unit) != (2 if split in history else 4):
                     raise ValueError(f"Unexpected number of call readings: {a.group}")
                 other = rows[unit[1]]
@@ -102,10 +110,11 @@ def check(include_references=False):
                         or a.previous.split(" | ")[-4:] != other.previous.split(" | ")[-4:]
                         or (a.intent == "literal") == (other.intent == "literal")):
                     raise ValueError(f"Invalid history contrast: {a.group}")
-            if split in ("contrast/shifts", "contrast/voices", "contrast/frames"):
-                if len(unit) != 2 or a.text != b.text or a.previous == b.previous or a.intent == b.intent:
+            confirmation = split == "contrast/confirmation_dev"
+            if split in ("contrast/shifts", "contrast/voices", "contrast/frames") or (confirmation and a.previous):
+                if len(unit) != 2 or a.text != b.text or not b.previous or a.previous == b.previous or a.intent == b.intent:
                     raise ValueError(f"Invalid change of meaning: {a.group}")
-            elif split in ("standalone", "dictated"):
+            elif split in ("standalone", "dictated") or confirmation:
                 if len(unit) != 2 or a.previous or b.previous or a.text == b.text or a.intent == b.intent:
                     raise ValueError(f"Invalid note contrast: {a.group}")
             elif split == "alternatives":

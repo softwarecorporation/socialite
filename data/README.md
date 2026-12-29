@@ -38,14 +38,24 @@ The [follow-up protocol](../training/contrast.md) treats the original tests as r
 | `distance.tsv` | 298 | 149 | 149 | Training calls with identical endings |
 | `frames.tsv` | 526 | 263 | 263 | Training pairs that change the speaker, time, or purpose of the reply |
 | `crosscalls.tsv` | 380 | 95 | 190 | Two replies crossed with two call histories that share at least the last four turns |
+| `conversations.tsv` | 358 | 358 | 0 | Training calls with twelve turns and a single target |
 | `panel_dev.tsv` | 240 | 120 | 60 | Eleven-label development set |
 | `call_dev.tsv` | 128 | 128 | 0 | Binary development set, 64 calls per class |
 | `history_dev.tsv` | 80 | 40 | 40 | Binary development calls with identical endings |
+| `grid_dev.tsv` | 160 | 40 | 80 | Development: swap two short replies between two setups |
+| `call_grid_dev.tsv` | 160 | 40 | 80 | Development: swap two replies between two calls with identical endings |
+| `confirmation_dev.tsv` | 240 | 120 | 80 | Separate check on spoken notes and changes of meaning |
 | `panel.tsv` | 992 | 558 | 256 | Eleven-label test from five writers |
 | `calls.tsv` | 274 | 274 | 0 | Binary test from six writers |
 | `history.tsv` | 160 | 80 | 80 | Binary test from two writers with identical endings |
 
 In `crosscalls`, the same history supports one serious reply and one joke or sarcastic reply. An earlier fact reverses both readings. For example, a plan to fetch tweezers makes sense for one job and sounds absurd for another. Neither a reply alone nor a history alone can distinguish all four cases.
+
+Six writers supplied 360 `conversations`. We dropped two whose final lines also appeared in earlier splits. The writers included sincere replies after banter and jokes amid practical instructions. A reader that judges only the mood of the exchange can miss both.
+
+Four new writing sessions supplied the two development grids. In the short exchanges, 20 scenarios contrast jokes with literal replies and 20 contrast verbal irony with literal replies. The corresponding counts for calls are 22 and 18. The grids help distinguish a model that recognizes a funny situation from one that checks whether the reply fits it. We use them for development only.
+
+Three other writers supplied `confirmation_dev`: 40 pairs of punctuated dialogues, 40 without punctuation and 40 pairs of standalone notes. Half of the dialogue pairs switch between two nonliteral meanings. These examples check whether calibration carries over to new writers. They never supply training labels.
 
 `panel` includes 110 notes and 110 individual exchanges, 160 simple switches, 65 pairs that keep their meaning, 65 pairs with a shared setup, and 48 four-way scenarios. In each four-way scenario, two replies cross two setups. Each reply changes meaning. Getting all four right requires information from both sides.
 
