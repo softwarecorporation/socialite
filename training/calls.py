@@ -57,16 +57,26 @@ def binary(probabilities):
     return playful > probabilities[:, INTENTS.index("literal")]
 
 
+def conditions(rows):
+    yield "full", [(r.text, r.previous) for r in rows]
+    yield "last", [(r.text, r.previous.rsplit(" | B: ", 1)[-1]) for r in rows]
+    yield "alone", [(r.text, "") for r in rows]
+
+
 def metrics(gold, calls, reference=None, pairs=None):
-    if calls.shape != gold.shape or not gold.any() or gold.all():
+    if gold.ndim != 1 or gold.dtype != bool or not gold.any() or gold.all():
         raise ValueError("Both classes and one decision per call are required")
+    for run in (calls, reference):
+        if run is not None and (run.shape != gold.shape or run.dtype != bool):
+            raise ValueError("Expected one binary decision per call")
     correct = gold == calls
     jokes = int(correct[gold].sum())
     serious = int(correct[~gold].sum())
     score = (jokes / int(gold.sum()) + serious / int((~gold).sum())) / 2
     result = {"jokes_caught": jokes, "serious_correct": serious, "balanced": score}
     if pairs is not None:
-        if not np.array_equal(np.sort(pairs.ravel()), np.arange(len(gold))) or not (gold[pairs].sum(1) == 1).all():
+        if (pairs.shape != (len(gold) // 2, 2) or not np.array_equal(np.sort(pairs.ravel()), np.arange(len(gold)))
+                or not (gold[pairs].sum(1) == 1).all()):
             raise ValueError("Each pair must contain one playful and one serious reading")
         result.update(pairs=len(pairs), both_correct=int(correct[pairs].all(1).sum()))
     if reference is not None:
@@ -87,7 +97,8 @@ def metrics(gold, calls, reference=None, pairs=None):
 
 def score(split, rows, results, responses):
     gold = np.array([r.intent != "literal" for r in rows])
-    selected = next(iter(results.values()))["decisions"]
+    primary = next(iter(results))
+    selected = results[primary]["decisions"]
     pairs = None
     if split in ("contrast/history", "contrast/history_dev"):
         positions = {}
@@ -98,14 +109,31 @@ def score(split, rows, results, responses):
         if path.stem in results:
             raise ValueError(f"Duplicate model: {path.stem}")
         results[path.stem] = {"sha256": digest(path), "decisions": answers(path.read_text(), len(rows))}
-    for run in results.values():
+    for name, run in results.items():
         calls = run["decisions"]
+        if pairs is not None and name.endswith(("/last", "/alone")) and (calls[pairs[:, 0]] != calls[pairs[:, 1]]).any():
+            raise ValueError(f"{name} gave different answers to the same ending")
         run.update(metrics(gold, calls, pairs=pairs), decisions="".join(np.where(calls, "J", "S")))
-        if calls is not selected:
+        if name != primary:
             run["reader_minus_model"] = metrics(gold, selected, calls, pairs)
     return {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),
             "question": QUESTION, "jokes": int(gold.sum()), "serious": int((~gold).sum()),
-            "order": [r.group for r in rows], "models": results}
+            "cases": [vars(r) for r in rows], "primary": primary, "models": results}
+
+
+def compact(rows, paths):
+    tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
+    results = {}
+    for path in paths:
+        model = session(path)
+        sha256 = digest(path)
+        for mode, turns in conditions(rows):
+            _, probs, _ = predict(model, tokenizer, turns)
+            name = f"{path.stem}/{mode}"
+            if name in results:
+                raise ValueError("Use different filenames for each model")
+            results[name] = {"sha256": sha256, "decisions": binary(probs)}
+    return results
 
 
 def main():
@@ -126,19 +154,7 @@ def main():
         start = size if args.half == 2 else 0
         print(QUESTION, "\n", questions(rows[start:start + size], start + 1), sep="\n", end="")
         return
-    tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
-    results = {}
-    for path in (args.reader, *args.reference):
-        model = session(path)
-        for mode in ("full", "last", "alone"):
-            turns = [(r.text, {"full": r.previous, "last": r.previous.rsplit(" | B: ", 1)[-1], "alone": ""}[mode])
-                     for r in rows]
-            _, probs, _ = predict(model, tokenizer, turns)
-            calls = binary(probs)
-            name = f"{path.stem}/{mode}"
-            if name in results:
-                raise ValueError("Use different filenames for each model")
-            results[name] = {"sha256": digest(path), "decisions": calls}
+    results = compact(rows, (args.reader, *args.reference))
     print(json.dumps(score(split, rows, results, args.responses), indent=2))
 
 

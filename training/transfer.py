@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
 from xml.etree import ElementTree
 from zipfile import ZipFile
@@ -146,9 +147,13 @@ def materials():
 def evaluate(path):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     reader = session(path)
-    report = {"sha256": digest(path)}
+    return measure(partial(predict, reader, tokenizer), digest(path))
+
+
+def measure(classify, sha256):
+    report = {"sha256": sha256}
     for name, intent, pairs in materials():
-        labels, scores, raw = predict(reader, tokenizer, [turn for pair in pairs for turn in pair])
+        labels, scores, raw = classify([turn for pair in pairs for turn in pair])
         column = INTENTS.index(intent)
         difference = scores[::2, column] - scores[1::2, column]
         nonliteral = labels[::2] == column
@@ -162,7 +167,11 @@ def evaluate(path):
         if intent == "sarcasm":
             # Tone only distinguishes sarcasm from its absence. Score both readers
             # on that binary task, separately from the stricter two-label test.
-            for key, calls in (("tone", sarcasm_scores(raw) >= SARCASM_THRESHOLD), ("served", labels == column)):
+            detectors = {}
+            if raw is not None:
+                detectors["tone"] = sarcasm_scores(raw) >= SARCASM_THRESHOLD
+            detectors["served"] = labels == column
+            for key, calls in detectors.items():
                 report[name][key] = {"true_positive": int(calls[::2].sum()), "false_positive": int(calls[1::2].sum()),
                                      "only_ironic_side_flagged": int((calls[::2] & ~calls[1::2]).sum())}
         if intent == "joke":

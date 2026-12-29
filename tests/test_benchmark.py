@@ -10,9 +10,9 @@ import numpy as np
 
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training.calls import answers, binary, metrics, ordered
+from training.calls import answers, binary, conditions, metrics, ordered
 from training.data import Turn
-from training.evaluate import compare, summarize, utility
+from training.evaluate import compare, measure, summarize, utility
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -28,6 +28,9 @@ class BenchmarkTests(unittest.TestCase):
         self.assertAlmostEqual(result["balanced"], 5 / 6)
         self.assertEqual((result["gained"], result["lost"], result["difference_pp"]), (0, 1, -16.67))
         self.assertEqual(metrics(gold, ~gold, reference)["paired_95_pp"], [-100, -100])
+        # A length-one array broadcasts silently and can look like a complete run.
+        with self.assertRaises(ValueError):
+            metrics(gold, calls, reference[:1])
         for bad in ("001 S", "001 J\n001 S", "001 S\n002 ?", "002 J\n003 S"):
             with self.assertRaises(ValueError):
                 answers(bad, 2)
@@ -37,6 +40,12 @@ class BenchmarkTests(unittest.TestCase):
         half = len(rows) // 2
         self.assertEqual(len({r.text for r in rows[:half]}), 80)
         self.assertEqual({r.text for r in rows[:half]}, {r.text for r in rows[half:]})
+        views = dict(conditions(rows))
+        self.assertEqual(len(set(views["full"])), 160)
+        self.assertEqual(len(set(views["last"])), 80)
+        for line, (target, last) in zip(rows, views["last"], strict=True):
+            self.assertEqual((target, last), (line.text, line.previous.split(" | ")[11][3:]))
+        self.assertEqual(views["alone"], [(r.text, "") for r in rows])
         gold = np.array([True, False, False, True])
         pairs = np.array([[0, 2], [1, 3]])
         # Two wins and two losses, but the systems tie on each whole scenario.
@@ -44,6 +53,17 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["paired_95_pp"], [0, 0])
         self.assertEqual(result["both_correct"], 0)
         self.assertEqual(metrics(gold, gold, pairs=pairs)["both_correct"], 2)
+
+    def test_calibration_includes_undecided_examples_and_keeps_their_raw_choices(self):
+        rows = [Turn("note-1", "", "Great, another flat tire.", "sarcasm"),
+                Turn("note-2", "", "That's my bus.", "literal"),
+                Turn("note-3", "", "Just kidding.", "joke")]
+        probabilities = np.zeros((3, len(INTENTS)))
+        probabilities[:, :3] = [[0.8, 0.1, 0.1], [0.85, 0.1, 0.05], [0.3, 0.3, 0.4]]
+        result, _, _ = measure(rows, lambda turns: (np.array([0, 0, -1]), probabilities, None), "sample")
+        self.assertEqual((result["correct"], result["head_top1"], result["head_false_literal"]), (1, 2, 1))
+        # In the 80% bin one of two is correct, in the 40% bin one of one.
+        self.assertAlmostEqual(result["head_ece_10"], (0.65 + 0.6) / 3)
 
     def test_published_weights_follow_the_frozen_development_choice(self):
         manifest = json.loads(Path("benchmarks/selection.json").read_text())

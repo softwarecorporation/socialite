@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -88,24 +89,39 @@ def compare(rows, new, old):
 def evaluate(path, rows, teacher=None):
     model = session(path)
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
-    predicted, probs, raw = predict(model, tokenizer, [(r.text, r.previous) for r in rows])
-    without, _, _ = predict(model, tokenizer, [(r.text, "") for r in rows])
+    return measure(rows, partial(predict, model, tokenizer), digest(path), teacher)
+
+
+def measure(rows, classify, sha256, teacher=None):
+    predicted, probs, raw = classify([(r.text, r.previous) for r in rows])
+    without, _, _ = classify([(r.text, "") for r in rows])
     labels = np.array([r.label for r in rows])
     pairs = switches(rows)
     stats = summarize(rows, predicted, without[pairs[:, 0]])
-    stats["sha256"] = digest(path)
-    stats["head_top1"] = int((probs.argmax(1) == labels).sum())
+    stats["sha256"] = sha256
+    top = probs.argmax(1)
+    stats["head_top1"] = int((top == labels).sum())
+    stats["head_switch_both"] = int((top == labels)[pairs].all(1).sum())
+    stats["head_false_literal"] = int(((top == 0) & (labels != 0)).sum())
     stats["head_log_loss"] = float(-np.log(probs[np.arange(len(rows)), labels]).mean())
-    confident = probs.max(1) >= 0.9
-    stats["head_at_least_90"] = counts(labels[confident], probs.argmax(1)[confident])
+    confidence = probs.max(1)
+    confident = confidence >= 0.9
+    stats["head_at_least_90"] = counts(labels[confident], top[confident])
+    # Include abstentions when checking calibration of the head, before overrides.
+    bins = np.minimum((confidence * 10).astype(int), 9)
+    gaps = np.bincount(bins, weights=(top == labels) - confidence.astype(float))
+    stats["head_ece_10"] = float(np.abs(gaps).sum() / len(labels))
     is_sarcasm = labels == INTENTS.index("sarcasm")
-    override = sarcasm_scores(raw) >= SARCASM_THRESHOLD
-    for name, calls in (("tone_sarcasm", override),
-                        ("served_sarcasm", predicted == INTENTS.index("sarcasm"))):
+    detectors = {}
+    if raw is not None:
+        detectors["tone_sarcasm"] = sarcasm_scores(raw) >= SARCASM_THRESHOLD
+    detectors["served_sarcasm"] = predicted == INTENTS.index("sarcasm")
+    for name, calls in detectors.items():
         stats[name] = {"positives": int(is_sarcasm.sum()), "true_positive": int((is_sarcasm & calls).sum()),
                        "false_positive": int((~is_sarcasm & calls).sum())}
     if teacher is not None:
         # Compare forced choices separately from the reader's selective answers.
+        override = detectors["tone_sarcasm"]
         for name, scores in (("qwen", teacher), ("head", probs)):
             top = scores.argmax(1)
             for key, forced in ((name, top), (f"{name}_with_tone", np.where(override, INTENTS.index("sarcasm"), top))):
@@ -115,8 +131,10 @@ def evaluate(path, rows, teacher=None):
     stats["context_effect"] = compare(rows, predicted, without)
     stats["switch_rows"] = counts(labels[pairs.ravel()], predicted[pairs.ravel()])
     if len(pairs):
+        if np.any(without[pairs[:, 0]] != without[pairs[:, 1]]):
+            raise ValueError("Identical replies produced different choices without context")
         # Some setups alone can suggest the intended label, even with no reply.
-        masked, _, _ = predict(model, tokenizer, [("[MASK]", rows[i].previous) for i in pairs.ravel()])
+        masked, _, _ = classify([("[MASK]", rows[i].previous) for i in pairs.ravel()])
         masked_both = (masked == labels[pairs.ravel()]).reshape(-1, 2).all(1)
         stats["masked_reply_switch_both"] = int(masked_both.sum())
         stats["solved_only_with_reply"] = int(((predicted == labels)[pairs].all(1) & ~masked_both).sum())
@@ -130,7 +148,7 @@ def evaluate(path, rows, teacher=None):
                 break
         else:
             raise ValueError("Cannot shuffle setups between independent scenarios")
-        swapped, _, _ = predict(model, tokenizer, [(rows[i].text, rows[j].previous) for i, j in zip(indices, shifted)])
+        swapped, _, _ = classify([(rows[i].text, rows[j].previous) for i, j in zip(indices, shifted)])
         stats["unrelated_context_label_matches"] = int((swapped == labels[indices]).sum())
         stats["unrelated_context_switch_both"] = int((swapped == labels[indices]).reshape(-1, 2).all(1).sum())
     invariant = [g for g in groups(rows) if len(g) == 2 and labels[g[0]] == labels[g[1]]]
@@ -191,6 +209,30 @@ def consensus(split, rows, predicted):
             **counts(gold[selected], predicted[selected])}
 
 
+def report(split, rows, run, reference=None, readings=None, original=None):
+    stats, predicted, without = run
+    result = {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")), "reader": stats}
+    if split in ("spoken", "stress", "test", "casual"):
+        stats["consensus"] = consensus(split, rows, predicted)
+    for name, key, control in (("reference", "comparison", reference), ("original", "vs_original", original)):
+        if control is None:
+            continue
+        baseline, old, _ = control
+        if "consensus" in stats:
+            baseline["consensus"] = consensus(split, rows, old)
+        result[name] = baseline
+        result[key] = compare(rows, predicted, old)
+    if readings:
+        baseline, old, _ = reference
+        names = (*INTENTS, "unknown")  # -1 is the abstention index
+        cases = [dict(vars(row), prediction=names[p], alone=names[a], reference=names[b])
+                 for row, p, a, b in zip(rows, predicted, without, old, strict=True)]
+        detail = {"split_sha256": result["split_sha256"], "reader_sha256": stats["sha256"],
+                  "reference_sha256": baseline["sha256"], "cases": cases}
+        readings.write_text(json.dumps(detail, ensure_ascii=False) + "\n", encoding="utf-8")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=EVALUATION, default="test")
@@ -206,22 +248,9 @@ def main():
     if args.qwen:
         from training.teacher import load_scores
         teacher = load_scores(args.split)
-    stats, predicted, without = evaluate(args.reader, rows, teacher)
-    result = {"split": args.split, "split_sha256": digest(Path(f"data/{args.split}.tsv")), "reader": stats}
-    if args.split in ("spoken", "stress", "test", "casual"):
-        stats["consensus"] = consensus(args.split, rows, predicted)
-    if args.reference:
-        reference, old, _ = evaluate(args.reference, rows)
-        if "consensus" in stats:
-            reference["consensus"] = consensus(args.split, rows, old)
-        result.update(reference=reference, comparison=compare(rows, predicted, old))
-        if args.readings:
-            names = (*INTENTS, "unknown")  # -1 is the abstention index
-            cases = [dict(vars(row), prediction=names[p], alone=names[a], reference=names[b])
-                     for row, p, a, b in zip(rows, predicted, without, old, strict=True)]
-            report = {"split_sha256": result["split_sha256"], "reader_sha256": stats["sha256"],
-                      "reference_sha256": reference["sha256"], "cases": cases}
-            args.readings.write_text(json.dumps(report, ensure_ascii=False) + "\n", encoding="utf-8")
+    run = evaluate(args.reader, rows, teacher)
+    reference = evaluate(args.reference, rows) if args.reference else None
+    result = report(args.split, rows, run, reference, args.readings)
     print(json.dumps(result, indent=2))
 
 
