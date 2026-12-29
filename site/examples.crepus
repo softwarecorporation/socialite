@@ -1,0 +1,56 @@
+div filters
+  label by-meaning
+    "Filter by"
+    picker #meaning aria-label="Filter by intended meaning" bind=meaning @change=filter
+      option value="all" "All meanings"
+      option value="joke" "Joke"
+      option value="sarcasm" "Sarcasm"
+      option value="indirect" "Indirect"
+      option value="figurative" "Figurative"
+      option value="reported" "Reported"
+      option value="hypothetical" "Hypothetical"
+      option value="past" "Past"
+      option value="retraction" "Retraction"
+      option value="uncertain" "Uncertain"
+      option value="emotion" "Emotion"
+  checkbox #misses bind=misses @change=misses
+    "Socialite missed"
+  checkbox #different bind=different @change=different
+    "Models disagree"
+div #example
+  if available
+    div #reply
+      "“{text}”"
+    div #alone
+      "Socialite on the reply alone: {alone}"
+    div conversations
+      for reading in readings
+        div exchange
+          div setup
+            "{reading.previous}"
+          div verdict
+            span intended
+              "Writer: {reading.intended}"
+            if reading.correct
+              span correct
+                "Socialite: {reading.choice} ✓"
+            else
+              span missed
+                "Socialite: {reading.choice} ✕"
+            if reading.controlCorrect
+              span correct
+                "Simpler model: {reading.control} ✓"
+            else
+              span missed
+                "Simpler model: {reading.control} ✕"
+  else
+    div empty
+      "No pairs match those filters. Try another meaning or show all results."
+if multiple
+  div pager
+    button #prev aria-label="Previous pair" @click=prev
+      "←"
+    span #position
+      "{position}"
+    button #next aria-label="Next pair" @click=next
+      "→"

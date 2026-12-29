@@ -1,0 +1,51 @@
+div controls
+  toggle #compare compare bind=compare @change=compare
+    "Compare with"
+  picker #baseline aria-label="Comparison reader" bind=baseline @change=baseline
+    option value="alone" "Reply alone"
+    option value="control" "Simpler model"
+div chart
+  div chart-head
+    div
+      div #chart-title
+        "How often Socialite got the meaning right"
+      div instruction
+        if simpler
+          "Both models see the same exchange. The simpler one averages all the words together."
+        else
+          "Select a bar to see the number of correct readings."
+    div legend
+      span primary
+        "Socialite {total}"
+      span secondary
+        if simpler
+          "Simpler model {control}"
+        else
+          "Reply alone {alone}"
+  div plot
+    div scale
+      span "100%"
+      span "75"
+      span "50"
+      span "25"
+      span "0"
+    div #bars
+      for bar in bars
+        div column
+          div measures
+            div primary
+              "{bar.fullLabel}"
+            if simpler
+              div secondary control
+                "{bar.controlLabel}"
+            else
+              div secondary
+                "{bar.aloneLabel}"
+          if interactive
+            button category
+              "{bar.name}"
+          else
+            span category
+              "{bar.name}"
+  div #detail
+    "{detail}"

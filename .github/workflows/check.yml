@@ -1,0 +1,40 @@
+name: Check the offline reader
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m socialite prepare
+      - run: python -m training.data
+      - run: python -m unittest discover -s tests -v
+
+  benchmarks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.0'
+      - run: bun install --frozen-lockfile
+      - name: Verify Crepuscularity and build the benchmark page
+        run: |
+          curl -fsSL --retry 3 https://github.com/softwarecorporation/crepuscularity/releases/download/v0.16.5/crepus-x86_64-linux -o crepus
+          echo 'c04560674e122ebe78bd85ed917bbfc1fc263ec0394672b8474c63fbdf6cf4d8  crepus' | sha256sum -c -
+          chmod +x crepus
+          CREPUS="$PWD/crepus" bun run check
