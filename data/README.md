@@ -59,11 +59,15 @@ Three other writers supplied `confirmation_dev`: 40 pairs of punctuated dialogue
 
 `panel` includes 110 notes and 110 individual exchanges, 160 simple switches, 65 pairs that keep their meaning, 65 pairs with a shared setup, and 48 four-way scenarios. In each four-way scenario, two replies cross two setups. Each reply changes meaning. Getting all four right requires information from both sides.
 
+Three sessions using `openai/gpt-6.1-sol` wrote the `shop`, `dispatch` and `station` groups in `panel`. Two using `openai/gpt-6.3-astra` wrote `coast` and `circuit`. Each writing session counts as one writer, even when another session used the same model.
+
 In the call tests, A and B alternate for twelve turns. The separator is ` | `. The target always belongs to A. No later reaction is available. The question offers two choices: playful (`joke` or `sarcasm`) and serious (`literal`). Each target appears once in `calls`. In `history`, the target and at least the last four turns stay the same while an earlier fact changes the intended reading. Each of two blind sessions gets one member of every pair. The released prompt omits writer names, answers, group identifiers, and class totals. These are scripts, not recordings or transcriptions.
 
 ## A second set of calls tests changes to the binary reader
 
 After scoring the first set, six new writing sessions produced [274 calls](replication/calls.tsv) with the same class counts: 141 playful, 133 serious. Two other sessions produced [80 pairs](replication/history.tsv) with identical endings. Two writers replaced one overlapping target apiece before any reader saw the calls. We kept all 434 examples. The 274 calls go to each available model. The pairs are a separate local check.
+
+Both rounds used `openai/gpt-6.3-astra` for all eight writing sessions per round. The writers supplied the intended readings. The [first](../benchmarks/contrast/answers) and [second](../benchmarks/replication/answers) comparisons include other GPT models. Family resemblance could help them recognize the authors' writing. None of the readers received the authors' labels.
 
 The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
 
