@@ -18,6 +18,24 @@ On 480 development rows the selection score awards one point per correct reading
 
 Shortlist configurations on seed 42. Compare finalists across seeds 42, 43 and 44 by mean development score, breaking ties toward the smaller graph. Package seed 42, never the best test seed. Freeze the winning configuration, controls and graph hashes before scoring the test file.
 
+## Finalists and controls
+
+All nine finalists start with `train`, `supplement`, `crossed` and `alternatives`. They fine-tune four layers, use four attention queries, and give stripped replies weight 0.25. Compare these recipes:
+
+| Pair objective | Extra examples | Teacher targets |
+| --- | --- | --- |
+| Penalize the harder side | None | Off and on |
+| Penalize the harder side | `play` | Off |
+| Rank the exchanges | None | Off and on |
+| Rank the exchanges | `standalone` | Off and on |
+| Rank the exchanges | Tone and Fig-QA comparisons | Off and on |
+
+The larger `dry` trials, frozen encoder, shallower branches and other pilot fits informed this shortlist. They do not compete for selection. The development set has been used repeatedly, so only the held-out results can support a claim about a gain.
+
+For the comparison model, keep the selected recipe and replace the four queries with a mean over non-padding tokens. This also changes the width of the classifier input. Train both recipes with two more seeds, 45 and 46, to check stability. Neither extra seed can affect selection. Use all five matched seeds for this check, and keep the seed-42 comparison primary even if another seed does better.
+
+Report the teacher's forced choice with and without the same sarcasm override as the intent head. Evaluate the other challenges and published research materials separately. Do not use those scores to choose a recipe, prompt, threshold or checkpoint.
+
 ## Report the whole outcome
 
 Count an abstention as a miss for accuracy. Also report incorrect answers, abstentions, nonliteral turns read as literal, and the number of pairs solved on **both** sides. Distinguish 192 changed-meaning pairs from 100 same-question contrasts, 100 unchanged-meaning pairs with distracting context, and 320 mixed singletons including 160 notes. For context removal, keep the original labels on complete examples and count what changes when only the reply is supplied. A stripped ambiguous reply need not have an identifiable answer.
