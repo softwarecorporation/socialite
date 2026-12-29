@@ -1,9 +1,11 @@
 # Who read the calls?
 
-Seven model routes returned a complete set of decisions for both [call tests](../../../training/contrast.md). Each line records one case number and the answer, `J` for playful or `S` for serious. We saved these answers before selecting a new local reader. They are for evaluation only.
+Nine model routes returned a complete set of decisions for both [call tests](../../../training/contrast.md). Each line records one case number and the answer, `J` for playful or `S` for serious. We saved these answers before selecting a new local reader. They are for evaluation only.
 
 | File stem | Requested model ID | How it read the cases |
 | --- | --- | --- |
+| `gemini-4-hydrogen` | `google-vertex/gemini-4-hydrogen` | Amp |
+| `gemini-4-neon` | `google-vertex/gemini-4-neon` | Amp |
 | `glm-5.3` | `zhipuai/glm-5.3` | Amp |
 | `gpt-6-luna` | `openai/gpt-6-luna` | Amp |
 | `gpt-6.2-astra` | `openai/gpt-6.2-astra` | Amp |
@@ -12,7 +14,9 @@ Seven model routes returned a complete set of decisions for both [call tests](..
 | `mimo-v2.6-pro` | `xiaomi-token-plan-sgp/mimo-v2.6-pro` | OMP |
 | `opus-5.5` | `anthropic/claude-opus-5-5` | Amp |
 
-The IDs identify the requested routes. We cannot independently verify a provider's internal checkpoint. DeepSeek V4.1 Flash, Gemini 4 Hydrogen, Gemini 4 Neon, Grok 4.7 and Muse Wonder did not return complete runs. We omit them from the scores. We did not replace them with other versions.
+The IDs identify the requested routes. We cannot independently verify a provider's internal checkpoint. DeepSeek V4.1 Flash, Grok 4.7 and Muse Wonder did not return complete runs. We omit them from the scores. We did not replace them with other versions.
+
+Both Gemini routes became available after the first seven runs. Their separate sessions returned the same decisions as GPT-6.2 Astra on all 434 calls. GLM, Kimi and MiMo also matched those decisions on the 160 paired calls. We report each run and keep ties. Agreement between systems does not add new test examples.
 
 ## What each session saw
 
