@@ -65,7 +65,7 @@ def predict(reader, task):
 
 
 def responses(split):
-    if split == "replication/history":
+    if split in REPLICATION and split != "replication/calls":
         return []
     directory = FOLLOWUP / "answers" if split in REPLICATION else BENCH / "answers" / Path(split).name
     return sorted(directory.glob("*.txt"))

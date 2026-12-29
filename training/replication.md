@@ -10,6 +10,14 @@ The first round is now a regression test. We reserved [274 new calls and 80 new 
 
 Compare the final classifier to the first 9B decision, both earlier CPU readers and each complete external run on the **same 274 new calls**. Require 274 decisions per model. Use the [original scoring rules](contrast.md), including separate joke and serious recall, their mean, and 10,000 paired resamples within class. Preserve both directions of disagreement. Report ties and missing runs. The 80 new pairs test only local models. Resample each pair as one unit. A reader that sees just the shared ending must solve zero pairs.
 
+## Check that both the conversation and the reply matter
+
+A reader can solve a pair by noticing a change in the conversation without reading the reply. Before screening the seven formats, we added a separate [local test](../data/replication/crossed.tsv) with two replies to each pair of conversations. Each reply is serious in one conversation and playful in the other. Each conversation supports one serious and one playful reply.
+
+Report correct calls out of 192, complete pairs out of 96 and complete scenarios out of 48. Keep each scenario together in all 10,000 resamples. Count how often the reader makes the same decision four times. A reader that ignores either the history or the target must score 50% on individual calls and solve zero complete scenarios. Keep this diagnostic separate from training, selection and the two rankings.
+
+For an additional control, take the last token of the `judge` prompt at block 32. Compare Qwen's native choice between J and S with a classifier trained on that same representation. Use the first reader's loss, seed 42 and the same calibration as the other screen fits. Resolve ties as serious. Report this comparison regardless of which format wins. It cannot change the selection.
+
 ## Choose on development and training calls only
 
 Use the 1,425 existing labeled calls and the same three balanced development sets. Compare different ways to present the exchange and different blocks of the **same** decoder. Check against a second fit that leaves out all 358 single calls from the six `conversations` writers. This check measures whether a fit on the other 1,067 training calls can transfer to those writers. None of these numbers is an independent test result.

@@ -103,7 +103,23 @@ class BenchmarkTests(unittest.TestCase):
         result = metrics(gold, np.ones(4, bool), np.zeros(4, bool), pairs)
         self.assertEqual(result["paired_95_pp"], [0, 0])
         self.assertEqual(result["both_correct"], 0)
-        self.assertEqual(metrics(gold, gold, pairs=pairs)["both_correct"], 2)
+        self.assertEqual(metrics(gold, gold, units=pairs)["both_correct"], 2)
+
+    def test_crossed_calls_keep_both_switches_in_one_resample(self):
+        gold = np.array([True, False, False, True, False, True, True, False])
+        grids = np.arange(8).reshape(2, 4)
+        # Each reader solves a different reply in both scenarios. Sampling by reply
+        # would suggest an advantage for one reader where both scenarios were ties.
+        first = np.array([True, False, True, False, False, True, False, True])
+        result = metrics(gold, first, ~first, grids)
+        self.assertEqual(result["paired_95_pp"], [0, 0])
+        self.assertEqual((result["both_correct"], result["crossed_all_four"]), (2, 0))
+        first[:4] = gold[:4]
+        first[4:] = False
+        result = metrics(gold, first, units=grids)
+        self.assertEqual((result["both_correct"], result["crossed_all_four"], result["constant_grids"]), (2, 1, 1))
+        with self.assertRaises(ValueError):
+            metrics(gold, first, units=grids[:, [0, 1, 3, 2]])
 
     def test_calibration_includes_undecided_examples_and_keeps_their_raw_choices(self):
         rows = [Turn("note-1", "", "Great, another flat tire.", "sarcasm"),

@@ -16,7 +16,7 @@ from socialite.assets import CACHE, digest, fetch
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
 CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
                      "contrast/frames", "contrast/crosscalls", "contrast/conversations")
-REPLICATION = ("replication/calls", "replication/history")
+REPLICATION = ("replication/calls", "replication/history", "replication/crossed")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
               "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
               "contrast/history_dev", "contrast/history", "contrast/grid_dev", "contrast/call_grid_dev",
@@ -67,7 +67,7 @@ def check(include_references=False):
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
     history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history"}
-    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev"}
+    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed"}
     singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls"}
     calls = {"contrast/sessions", *singles, *crossed_calls, *history}
     subsets = {
@@ -98,6 +98,8 @@ def check(include_references=False):
             raise ValueError("Expected 141 playful and 133 serious calls")
         if split.endswith("/history") and len(units) != 80:
             raise ValueError("Expected 80 pairs of calls")
+        if split == "replication/crossed" and (len(units) != 48 or sum(r.intent == "joke" for r in rows) != 48):
+            raise ValueError("Expected 24 joke and 24 sarcasm scenarios")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
             if split in singles and len(unit) != 1:

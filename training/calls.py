@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 
 from socialite import INTENTS, session
 from socialite.assets import CACHE, digest
-from training.data import groups, load
+from training.data import REPLICATION, groups, load
 from training.evaluate import predict
 
 QUESTION = """Did speaker A mean the last line as said? Read each conversation independently.
@@ -22,6 +22,8 @@ For each case, return its three-digit number, a space and one letter, J or S. Gi
 
 def ordered(split):
     rows = load(split)
+    if split == "replication/crossed":
+        return rows  # Each group has two replies in the same two histories.
     if Path(split).name in ("history", "history_dev"):
         # Each blind session gets just one of the two possible histories per reply.
         halves = [[], []]
@@ -63,7 +65,7 @@ def conditions(rows):
     yield "alone", [(r.text, "") for r in rows]
 
 
-def metrics(gold, calls, reference=None, pairs=None):
+def metrics(gold, calls, reference=None, units=None):
     if gold.ndim != 1 or gold.dtype != bool or not gold.any() or gold.all():
         raise ValueError("Both classes and one decision per call are required")
     for run in (calls, reference):
@@ -74,17 +76,25 @@ def metrics(gold, calls, reference=None, pairs=None):
     serious = int(correct[~gold].sum())
     score = (jokes / int(gold.sum()) + serious / int((~gold).sum())) / 2
     result = {"jokes_caught": jokes, "serious_correct": serious, "balanced": score}
-    if pairs is not None:
-        if (pairs.shape != (len(gold) // 2, 2) or not np.array_equal(np.sort(pairs.ravel()), np.arange(len(gold)))
-                or not (gold[pairs].sum(1) == 1).all()):
+    if units is not None:
+        if (units.ndim != 2 or units.shape[1] not in (2, 4)
+                or not np.array_equal(np.sort(units.ravel()), np.arange(len(gold)))):
+            raise ValueError("Every call must belong to exactly one pair or four-way scenario")
+        pairs = units.reshape(-1, 2)
+        if not (gold[pairs].sum(1) == 1).all():
             raise ValueError("Each pair must contain one playful and one serious reading")
         result.update(pairs=len(pairs), both_correct=int(correct[pairs].all(1).sum()))
+        if units.shape[1] == 4:
+            if (gold[units[:, 0]] == gold[units[:, 2]]).any():
+                raise ValueError("The two replies must have opposite readings in each history")
+            result.update(crossed_scenarios=len(units), crossed_all_four=int(correct[units].all(1).sum()),
+                          constant_grids=int((calls[units] == calls[units[:, :1]]).all(1).sum()))
     if reference is not None:
         delta = correct.astype(int) - (gold == reference).astype(int)
         rng = np.random.default_rng(907)
-        if pairs is not None:
-            # Resampling single calls would break the link between the two readings.
-            draws = 100 * rng.choice(delta[pairs].mean(1), size=(10_000, len(pairs))).mean(1)
+        if units is not None:
+            # Both replies in a four-way scenario depend on the same two histories.
+            draws = 100 * rng.choice(delta[units].mean(1), size=(10_000, len(units))).mean(1)
         else:
             draws = np.zeros(10_000)
             for subset in (delta[gold], delta[~gold]):
@@ -99,12 +109,12 @@ def score(split, rows, results, responses):
     gold = np.array([r.intent != "literal" for r in rows])
     primary = next(iter(results))
     selected = results[primary]["decisions"]
-    pairs = None
-    if Path(split).name in ("history", "history_dev"):
+    units = None
+    if Path(split).name in ("history", "history_dev") or split == "replication/crossed":
         positions = {}
         for i, row in enumerate(rows):
             positions.setdefault(row.group, []).append(i)
-        pairs = np.array(list(positions.values()))
+        units = np.array(list(positions.values()))
     for path in responses:
         if path.stem in results:
             raise ValueError(f"Duplicate model: {path.stem}")
@@ -114,12 +124,14 @@ def score(split, rows, results, responses):
         margins = np.asarray(native["j_minus_s"])
         if not np.isfinite(margins).all() or not np.array_equal(margins > 0, native["decisions"]):
             raise ValueError("Qwen's next-letter scores disagree with its decisions")
-        fitted["fitted_minus_native"] = metrics(gold, fitted["decisions"], native["decisions"], pairs)
+        fitted["fitted_minus_native"] = metrics(gold, fitted["decisions"], native["decisions"], units)
     for name, run in results.items():
         calls = run["decisions"]
-        if pairs is not None and name.endswith(("/last", "/alone")) and (calls[pairs[:, 0]] != calls[pairs[:, 1]]).any():
-            raise ValueError(f"{name} gave different answers to the same ending")
-        run.update(metrics(gold, calls, pairs=pairs), decisions="".join(np.where(calls, "J", "S")))
+        run.update(metrics(gold, calls, units=units), decisions="".join(np.where(calls, "J", "S")))
+        if units is not None and name.endswith(("/last", "/alone")):
+            pairs = units.reshape(-1, 2)
+            if (calls[pairs[:, 0]] != calls[pairs[:, 1]]).any():
+                raise ValueError(f"{name} gave different answers to the same ending")
         # Only the dedicated classifier returns probabilities over these two choices.
         if "playful_probability" in run:
             p = np.asarray(run["playful_probability"])
@@ -129,7 +141,7 @@ def score(split, rows, results, responses):
             run.update(brier=float(np.square(p - gold).mean()), at_least_90=int(confident.sum()),
                        correct_at_least_90=int((confident & (calls == gold)).sum()))
         if name != primary:
-            run["reader_minus_model"] = metrics(gold, selected, calls, pairs)
+            run["reader_minus_model"] = metrics(gold, selected, calls, units)
     return {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),
             "question": QUESTION, "jokes": int(gold.sum()), "serious": int((~gold).sum()),
             "cases": [vars(r) for r in rows], "primary": primary, "models": results}
@@ -152,8 +164,7 @@ def compact(rows, paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("calls", "call_dev", "history", "history_dev",
-                                           "replication/calls", "replication/history"), default="calls")
+    parser.add_argument("--split", choices=("calls", "call_dev", "history", "history_dev", *REPLICATION), default="calls")
     parser.add_argument("--questions", action="store_true", help="Print unlabelled examples in the comparison order")
     parser.add_argument("--half", type=int, choices=(1, 2), help="Print one blind session of the history test")
     parser.add_argument("--reader", type=Path, default=CACHE / "reader.onnx")

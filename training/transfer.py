@@ -170,10 +170,10 @@ def measure(classify, sha256, call=None):
             # Only these studies supply the two alternatives offered by the call test.
             gold = np.tile([True, False], len(pairs))
             indices = np.arange(len(turns)).reshape(-1, 2)
-            report[name]["forced_intent"] = metrics(gold, binary(scores), pairs=indices)
+            report[name]["forced_intent"] = metrics(gold, binary(scores), units=indices)
             if call is not None:
                 choices, _, _ = call(turns)
-                report[name]["forced_call"] = metrics(gold, choices, pairs=indices)
+                report[name]["forced_call"] = metrics(gold, choices, units=indices)
         if intent == "sarcasm":
             # Tone only distinguishes sarcasm from its absence. Score both readers
             # on that binary task, separately from the stricter two-label test.

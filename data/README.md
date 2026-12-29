@@ -71,6 +71,12 @@ Both rounds used `openai/gpt-6.3-astra` for all eight writing sessions per round
 
 The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
 
+## Swapping the reply rules out a shortcut
+
+In [48 additional scenarios](replication/crossed.tsv), each of two replies follows each of two histories. The final four turns are identical. For example, one atlas lies flat and another snaps shut. Switch which atlas does what, then change which one the speaker praises. A reader needs both the earlier facts and the final line to get all four answers right.
+
+Four independent sessions wrote 12 scenarios each. `loom` and `peel` used `openai/gpt-6.3-astra`. `reed` and `flint` used `openai/gpt-6.1-sol`. The first two groups of scenarios in file order (`loom` and `reed`) contrast sarcasm with sincerity. The rest contrast jokes with serious proposals. All 192 calls count, including ambiguous ones. This is a separate local test. Its 96 pairs do not contribute to either round's rankings or model selection.
+
 ## The labels describe a reading, not an action
 
 | Intent | Intended use |
