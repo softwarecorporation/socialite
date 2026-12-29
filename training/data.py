@@ -14,9 +14,10 @@ from socialite import INTENTS, encode
 from socialite.assets import CACHE, digest, fetch
 
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
-CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices")
+CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
-              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls", "contrast/history")
+              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
+              "contrast/history_dev", "contrast/history")
 
 
 @dataclass(frozen=True)
@@ -62,7 +63,7 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
-    history = {"contrast/history"}
+    history = {"contrast/distance", "contrast/history_dev", "contrast/history"}
     calls = {"contrast/sessions", "contrast/call_dev", "contrast/calls", *history}
     subsets = {
         "alternatives": meanings,
