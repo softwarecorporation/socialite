@@ -1,0 +1,2967 @@
+{
+  "sizes": {
+    "4B": {
+      "mean": 0.6331515706872075,
+      "intent": [
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5397318505426504,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 417,
+                "head_top1": 430,
+                "log_loss": 0.3423173909440493,
+                "switch_pairs": 60,
+                "switch_both": 46,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 24,
+                "false_literal": 16
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 181,
+                "head_top1": 190,
+                "log_loss": 0.591541177192827,
+                "switch_pairs": 60,
+                "switch_both": 28,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 27,
+                "false_literal": 6
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 80,
+                "head_top1": 99,
+                "log_loss": 1.1823748241105259,
+                "switch_pairs": 80,
+                "switch_both": 17,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 42,
+                "false_literal": 4
+              }
+            }
+          ],
+          "mean": 0.5397318505426504
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5384063235371858,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 425,
+                "head_top1": 434,
+                "log_loss": 0.2936699393746795,
+                "switch_pairs": 60,
+                "switch_both": 47,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 26,
+                "false_literal": 14
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 169,
+                "head_top1": 179,
+                "log_loss": 0.7630731510999884,
+                "switch_pairs": 60,
+                "switch_both": 24,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 22,
+                "false_literal": 11
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 92,
+                "head_top1": 101,
+                "log_loss": 1.1316390170186406,
+                "switch_pairs": 80,
+                "switch_both": 24,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "unknown": 33,
+                "false_literal": 9
+              }
+            }
+          ],
+          "mean": 0.5384063235371858
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5328591914215424,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 419,
+                "head_top1": 432,
+                "log_loss": 0.3472905573531117,
+                "switch_pairs": 60,
+                "switch_both": 45,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 23,
+                "false_literal": 10
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 175,
+                "head_top1": 185,
+                "log_loss": 0.6247654492888832,
+                "switch_pairs": 60,
+                "switch_both": 28,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 29,
+                "false_literal": 10
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 83,
+                "head_top1": 94,
+                "log_loss": 1.1742803793885963,
+                "switch_pairs": 80,
+                "switch_both": 19,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 33,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.5328591914215424
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5282136780132743,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 422,
+                "head_top1": 439,
+                "log_loss": 0.31475100258020644,
+                "switch_pairs": 60,
+                "switch_both": 47,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 28,
+                "false_literal": 12
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 165,
+                "head_top1": 174,
+                "log_loss": 0.8014911121289912,
+                "switch_pairs": 60,
+                "switch_both": 23,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 26,
+                "false_literal": 12
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 89,
+                "head_top1": 102,
+                "log_loss": 1.134975708026789,
+                "switch_pairs": 80,
+                "switch_both": 23,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 36,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.5282136780132743
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5266741747341154,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 416,
+                "head_top1": 432,
+                "log_loss": 0.310513777811111,
+                "switch_pairs": 60,
+                "switch_both": 44,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 31,
+                "false_literal": 12
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 164,
+                "head_top1": 173,
+                "log_loss": 0.7599431339903734,
+                "switch_pairs": 60,
+                "switch_both": 24,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 29,
+                "false_literal": 13
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 91,
+                "head_top1": 103,
+                "log_loss": 1.1458718918299908,
+                "switch_pairs": 80,
+                "switch_both": 25,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 4,
+                "unknown": 32,
+                "false_literal": 9
+              }
+            }
+          ],
+          "mean": 0.5266741747341154
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5257092624943562,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 420,
+                "head_top1": 434,
+                "log_loss": 0.3087021194400059,
+                "switch_pairs": 60,
+                "switch_both": 44,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 30,
+                "false_literal": 11
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 167,
+                "head_top1": 177,
+                "log_loss": 0.7320651466198629,
+                "switch_pairs": 60,
+                "switch_both": 25,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 31,
+                "false_literal": 8
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 87,
+                "head_top1": 101,
+                "log_loss": 1.1731492550274316,
+                "switch_pairs": 80,
+                "switch_both": 22,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "unknown": 32,
+                "false_literal": 9
+              }
+            }
+          ],
+          "mean": 0.5257092624943562
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.523590039086649,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 420,
+                "head_top1": 434,
+                "log_loss": 0.2954249011650084,
+                "switch_pairs": 60,
+                "switch_both": 44,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 29,
+                "false_literal": 12
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 165,
+                "head_top1": 178,
+                "log_loss": 0.7534101721769937,
+                "switch_pairs": 60,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 30,
+                "false_literal": 12
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 91,
+                "head_top1": 101,
+                "log_loss": 1.1687798344254567,
+                "switch_pairs": 80,
+                "switch_both": 22,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 1,
+                "unknown": 31,
+                "false_literal": 10
+              }
+            }
+          ],
+          "mean": 0.523590039086649
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5145379539192616,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 420,
+                "head_top1": 431,
+                "log_loss": 0.3396107995736864,
+                "switch_pairs": 60,
+                "switch_both": 45,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 22,
+                "false_literal": 12
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 171,
+                "head_top1": 185,
+                "log_loss": 0.655150343082336,
+                "switch_pairs": 60,
+                "switch_both": 24,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 33,
+                "false_literal": 9
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 79,
+                "head_top1": 95,
+                "log_loss": 1.1635309309772048,
+                "switch_pairs": 80,
+                "switch_both": 16,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 44,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.5145379539192616
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5055487082384782,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 412,
+                "head_top1": 425,
+                "log_loss": 0.37528721219780325,
+                "switch_pairs": 60,
+                "switch_both": 43,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 28,
+                "false_literal": 12
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 172,
+                "head_top1": 183,
+                "log_loss": 0.6829743980495941,
+                "switch_pairs": 60,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 28,
+                "false_literal": 11
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 79,
+                "head_top1": 97,
+                "log_loss": 1.1837131856877492,
+                "switch_pairs": 80,
+                "switch_both": 19,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "unknown": 36,
+                "false_literal": 11
+              }
+            }
+          ],
+          "mean": 0.5055487082384782
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.49446966401694237,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 404,
+                "head_top1": 430,
+                "log_loss": 0.3915936121376054,
+                "switch_pairs": 60,
+                "switch_both": 43,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 41,
+                "false_literal": 11
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 169,
+                "head_top1": 182,
+                "log_loss": 0.6914299670529437,
+                "switch_pairs": 60,
+                "switch_both": 25,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 31,
+                "false_literal": 8
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 79,
+                "head_top1": 94,
+                "log_loss": 1.1825082067137085,
+                "switch_pairs": 80,
+                "switch_both": 18,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 0,
+                "unknown": 31,
+                "false_literal": 12
+              }
+            }
+          ],
+          "mean": 0.49446966401694237
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.4558850482148738,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 377,
+                "head_top1": 402,
+                "log_loss": 0.5018050439792546,
+                "switch_pairs": 60,
+                "switch_both": 42,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 55,
+                "false_literal": 25
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 166,
+                "head_top1": 171,
+                "log_loss": 0.7848328712237663,
+                "switch_pairs": 60,
+                "switch_both": 29,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 35,
+                "false_literal": 10
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 69,
+                "head_top1": 86,
+                "log_loss": 1.3902015817943245,
+                "switch_pairs": 80,
+                "switch_both": 12,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "unknown": 52,
+                "false_literal": 7
+              }
+            }
+          ],
+          "mean": 0.4558850482148738
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.4496039334247473,
+              "temperature": 1.1885021924972534,
+              "dev": {
+                "rows": 480,
+                "correct": 395,
+                "head_top1": 422,
+                "log_loss": 0.399704074054719,
+                "switch_pairs": 60,
+                "switch_both": 40,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 41,
+                "false_literal": 17
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 151,
+                "head_top1": 169,
+                "log_loss": 0.9101227839202638,
+                "switch_pairs": 60,
+                "switch_both": 20,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 38,
+                "false_literal": 16
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 79,
+                "head_top1": 93,
+                "log_loss": 1.2704961379113882,
+                "switch_pairs": 80,
+                "switch_both": 16,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 1,
+                "unknown": 42,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.4496039334247473
+        }
+      ],
+      "call": [
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7265712908317647,
+              "temperature": 2.900681257247925,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 117,
+                "head_top1": 117,
+                "log_loss": 0.29182912897338636,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 53,
+                "serious_correct": 64
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 61,
+                "head_top1": 61,
+                "log_loss": 0.5084903538489643,
+                "switch_pairs": 40,
+                "switch_both": 21,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 28,
+                "serious_correct": 33
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 109,
+                "head_top1": 109,
+                "log_loss": 0.6243288839070594,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "jokes_caught": 53,
+                "serious_correct": 56
+              }
+            }
+          ],
+          "mean": 0.7265712908317647
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7242883185625645,
+              "temperature": 2.818382978439331,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.3650992968816102,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 49,
+                "serious_correct": 61
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 65,
+                "head_top1": 65,
+                "log_loss": 0.3982907419509982,
+                "switch_pairs": 40,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 33
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 113,
+                "head_top1": 113,
+                "log_loss": 0.6338272186648111,
+                "switch_pairs": 80,
+                "switch_both": 35,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 8,
+                "jokes_caught": 57,
+                "serious_correct": 56
+              }
+            }
+          ],
+          "mean": 0.7242883185625645
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7229316006333891,
+              "temperature": 2.5852348804473877,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 117,
+                "head_top1": 117,
+                "log_loss": 0.3151235803931355,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 54,
+                "serious_correct": 63
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 61,
+                "head_top1": 61,
+                "log_loss": 0.5549587564660496,
+                "switch_pairs": 40,
+                "switch_both": 21,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 30,
+                "serious_correct": 31
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.5939036378052467,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 5,
+                "jokes_caught": 56,
+                "serious_correct": 54
+              }
+            }
+          ],
+          "mean": 0.7229316006333891
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7173373722809048,
+              "temperature": 2.5852348804473877,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 115,
+                "head_top1": 115,
+                "log_loss": 0.32870986332913615,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 51,
+                "serious_correct": 64
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 63,
+                "head_top1": 63,
+                "log_loss": 0.5455930500572933,
+                "switch_pairs": 40,
+                "switch_both": 23,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 30,
+                "serious_correct": 33
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 106,
+                "head_top1": 106,
+                "log_loss": 0.5759521953773767,
+                "switch_pairs": 80,
+                "switch_both": 28,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 4,
+                "jokes_caught": 55,
+                "serious_correct": 51
+              }
+            }
+          ],
+          "mean": 0.7173373722809048
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7152677904288622,
+              "temperature": 2.5852348804473877,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.3368493956604203,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 48,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 64,
+                "head_top1": 64,
+                "log_loss": 0.39984352003960644,
+                "switch_pairs": 40,
+                "switch_both": 25,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 32
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 108,
+                "head_top1": 108,
+                "log_loss": 0.6400954671454822,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 8,
+                "jokes_caught": 55,
+                "serious_correct": 53
+              }
+            }
+          ],
+          "mean": 0.7152677904288622
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7077627982853526,
+              "temperature": 3.1622776985168457,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 114,
+                "head_top1": 114,
+                "log_loss": 0.35894859061467455,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 52,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 61,
+                "head_top1": 61,
+                "log_loss": 0.4176279876209364,
+                "switch_pairs": 40,
+                "switch_both": 21,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 31,
+                "serious_correct": 30
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 104,
+                "head_top1": 104,
+                "log_loss": 0.637911490350286,
+                "switch_pairs": 80,
+                "switch_both": 28,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 6,
+                "jokes_caught": 52,
+                "serious_correct": 52
+              }
+            }
+          ],
+          "mean": 0.7077627982853526
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6923577715557531,
+              "temperature": 2.818382978439331,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 108,
+                "head_top1": 108,
+                "log_loss": 0.33797455530811193,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 46,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 62,
+                "head_top1": 62,
+                "log_loss": 0.44231467064961355,
+                "switch_pairs": 40,
+                "switch_both": 22,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 30,
+                "serious_correct": 32
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 106,
+                "head_top1": 106,
+                "log_loss": 0.6378999118121518,
+                "switch_pairs": 80,
+                "switch_both": 29,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "jokes_caught": 54,
+                "serious_correct": 52
+              }
+            }
+          ],
+          "mean": 0.6923577715557531
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6898370560288122,
+              "temperature": 3.1622776985168457,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.3494303478589045,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 50,
+                "serious_correct": 60
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 61,
+                "head_top1": 61,
+                "log_loss": 0.45183362190853804,
+                "switch_pairs": 40,
+                "switch_both": 22,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 33,
+                "serious_correct": 28
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 101,
+                "head_top1": 101,
+                "log_loss": 0.6490037890800683,
+                "switch_pairs": 80,
+                "switch_both": 26,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 6,
+                "jokes_caught": 51,
+                "serious_correct": 50
+              }
+            }
+          ],
+          "mean": 0.6898370560288122
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6786493434486331,
+              "temperature": 3.1622776985168457,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 109,
+                "head_top1": 109,
+                "log_loss": 0.3691610910673079,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 47,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 59,
+                "head_top1": 59,
+                "log_loss": 0.516441517782549,
+                "switch_pairs": 40,
+                "switch_both": 20,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 27,
+                "serious_correct": 32
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.6246736532048203,
+                "switch_pairs": 80,
+                "switch_both": 33,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "jokes_caught": 49,
+                "serious_correct": 61
+              }
+            }
+          ],
+          "mean": 0.6786493434486331
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6705703392334283,
+              "temperature": 3.4474661350250244,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 109,
+                "head_top1": 109,
+                "log_loss": 0.4044992830913194,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 50,
+                "serious_correct": 59
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 59,
+                "head_top1": 59,
+                "log_loss": 0.5323703311548952,
+                "switch_pairs": 40,
+                "switch_both": 19,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 27,
+                "serious_correct": 32
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 104,
+                "head_top1": 104,
+                "log_loss": 0.6340668164166523,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "jokes_caught": 53,
+                "serious_correct": 51
+              }
+            }
+          ],
+          "mean": 0.6705703392334283
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6597196493702051,
+              "temperature": 3.254617929458618,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 108,
+                "head_top1": 108,
+                "log_loss": 0.4004256967209462,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 51,
+                "serious_correct": 57
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 56,
+                "head_top1": 56,
+                "log_loss": 0.5391619452973225,
+                "switch_pairs": 40,
+                "switch_both": 16,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 30,
+                "serious_correct": 26
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 106,
+                "head_top1": 106,
+                "log_loss": 0.6591263831735288,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 5,
+                "jokes_caught": 53,
+                "serious_correct": 53
+              }
+            }
+          ],
+          "mean": 0.6597196493702051
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6446482647946868,
+              "temperature": 3.0725574493408203,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 113,
+                "head_top1": 113,
+                "log_loss": 0.3380865355101792,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 54,
+                "serious_correct": 59
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 53,
+                "head_top1": 53,
+                "log_loss": 0.5714150059795771,
+                "switch_pairs": 40,
+                "switch_both": 15,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 24,
+                "serious_correct": 29
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 91,
+                "head_top1": 91,
+                "log_loss": 0.7045678667227675,
+                "switch_pairs": 80,
+                "switch_both": 15,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 0,
+                "jokes_caught": 43,
+                "serious_correct": 48
+              }
+            }
+          ],
+          "mean": 0.6446482647946868
+        }
+      ]
+    },
+    "9B": {
+      "mean": 0.6942341784278707,
+      "intent": [
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6205922006238976,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 437,
+                "head_top1": 445,
+                "log_loss": 0.23599625641161862,
+                "switch_pairs": 60,
+                "switch_both": 45,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 16,
+                "false_literal": 7
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 187,
+                "head_top1": 193,
+                "log_loss": 0.5475308934364816,
+                "switch_pairs": 60,
+                "switch_both": 30,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 18,
+                "false_literal": 5
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 102,
+                "head_top1": 109,
+                "log_loss": 1.0189904887431747,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "unknown": 21,
+                "false_literal": 5
+              }
+            }
+          ],
+          "mean": 0.6205922006238976
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6112306808755689,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 436,
+                "head_top1": 445,
+                "log_loss": 0.22435966795237963,
+                "switch_pairs": 60,
+                "switch_both": 45,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 15,
+                "false_literal": 9
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 185,
+                "head_top1": 195,
+                "log_loss": 0.5609663717203421,
+                "switch_pairs": 60,
+                "switch_both": 28,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 20,
+                "false_literal": 5
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 103,
+                "head_top1": 107,
+                "log_loss": 0.9717933209266786,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "unknown": 16,
+                "false_literal": 9
+              }
+            }
+          ],
+          "mean": 0.6112306808755689
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6103683688004576,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 453,
+                "head_top1": 459,
+                "log_loss": 0.19013269286079523,
+                "switch_pairs": 60,
+                "switch_both": 52,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 10,
+                "false_literal": 6
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 176,
+                "head_top1": 183,
+                "log_loss": 0.7199437478295379,
+                "switch_pairs": 60,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 23,
+                "false_literal": 11
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 100,
+                "head_top1": 104,
+                "log_loss": 1.035846963289074,
+                "switch_pairs": 80,
+                "switch_both": 31,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 8,
+                "unknown": 18,
+                "false_literal": 6
+              }
+            }
+          ],
+          "mean": 0.6103683688004576
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6075946238552309,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 438,
+                "head_top1": 443,
+                "log_loss": 0.23209735018147187,
+                "switch_pairs": 60,
+                "switch_both": 48,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 16,
+                "false_literal": 10
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 187,
+                "head_top1": 192,
+                "log_loss": 0.6041729309513293,
+                "switch_pairs": 60,
+                "switch_both": 28,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 17,
+                "false_literal": 7
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 100,
+                "head_top1": 110,
+                "log_loss": 0.9553049787151455,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "unknown": 20,
+                "false_literal": 10
+              }
+            }
+          ],
+          "mean": 0.6075946238552309
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5996862333333147,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 454,
+                "head_top1": 461,
+                "log_loss": 0.19667113150677498,
+                "switch_pairs": 60,
+                "switch_both": 52,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 9,
+                "false_literal": 7
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 168,
+                "head_top1": 182,
+                "log_loss": 0.7601008012208107,
+                "switch_pairs": 60,
+                "switch_both": 22,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 27,
+                "false_literal": 10
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 101,
+                "head_top1": 106,
+                "log_loss": 1.0115142339399161,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "unknown": 23,
+                "false_literal": 5
+              }
+            }
+          ],
+          "mean": 0.5996862333333147
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5989616433226862,
+              "temperature": 1.258925437927246,
+              "dev": {
+                "rows": 480,
+                "correct": 439,
+                "head_top1": 448,
+                "log_loss": 0.22025883217189007,
+                "switch_pairs": 60,
+                "switch_both": 47,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 15,
+                "false_literal": 7
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 183,
+                "head_top1": 189,
+                "log_loss": 0.563140662390191,
+                "switch_pairs": 60,
+                "switch_both": 27,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 17,
+                "false_literal": 7
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 99,
+                "head_top1": 104,
+                "log_loss": 0.9674932225837072,
+                "switch_pairs": 80,
+                "switch_both": 29,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 4,
+                "unknown": 25,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.5989616433226862
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5975869004332736,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 452,
+                "head_top1": 461,
+                "log_loss": 0.1820626971677229,
+                "switch_pairs": 60,
+                "switch_both": 53,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 13,
+                "false_literal": 9
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 175,
+                "head_top1": 183,
+                "log_loss": 0.6983396259682906,
+                "switch_pairs": 60,
+                "switch_both": 27,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 23,
+                "false_literal": 14
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 95,
+                "head_top1": 104,
+                "log_loss": 1.0240204907000108,
+                "switch_pairs": 80,
+                "switch_both": 29,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 6,
+                "unknown": 25,
+                "false_literal": 5
+              }
+            }
+          ],
+          "mean": 0.5975869004332736
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5974892193208977,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 454,
+                "head_top1": 459,
+                "log_loss": 0.18734600616389432,
+                "switch_pairs": 60,
+                "switch_both": 53,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 7,
+                "false_literal": 8
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 177,
+                "head_top1": 183,
+                "log_loss": 0.7116884435925795,
+                "switch_pairs": 60,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 19,
+                "false_literal": 13
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 96,
+                "head_top1": 105,
+                "log_loss": 1.0681173474697983,
+                "switch_pairs": 80,
+                "switch_both": 29,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 6,
+                "unknown": 24,
+                "false_literal": 7
+              }
+            }
+          ],
+          "mean": 0.5974892193208977
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5973064783902468,
+              "temperature": 1.2956867218017578,
+              "dev": {
+                "rows": 480,
+                "correct": 441,
+                "head_top1": 452,
+                "log_loss": 0.19467271968146538,
+                "switch_pairs": 60,
+                "switch_both": 47,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 17,
+                "false_literal": 6
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 183,
+                "head_top1": 193,
+                "log_loss": 0.5531360543316443,
+                "switch_pairs": 60,
+                "switch_both": 31,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 25,
+                "false_literal": 6
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 95,
+                "head_top1": 105,
+                "log_loss": 0.9983996984257878,
+                "switch_pairs": 80,
+                "switch_both": 24,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 28,
+                "false_literal": 6
+              }
+            }
+          ],
+          "mean": 0.5973064783902468
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5952431668968863,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 452,
+                "head_top1": 461,
+                "log_loss": 0.1962672494313798,
+                "switch_pairs": 60,
+                "switch_both": 53,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 14,
+                "false_literal": 6
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 173,
+                "head_top1": 181,
+                "log_loss": 0.6948024139803758,
+                "switch_pairs": 60,
+                "switch_both": 28,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 23,
+                "false_literal": 15
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 96,
+                "head_top1": 103,
+                "log_loss": 1.047987826228363,
+                "switch_pairs": 80,
+                "switch_both": 30,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 6,
+                "unknown": 22,
+                "false_literal": 8
+              }
+            }
+          ],
+          "mean": 0.5952431668968863
+        },
+        {
+          "spec": {
+            "form": "labels",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.5362997033179339,
+              "temperature": 1.2956867218017578,
+              "dev": {
+                "rows": 480,
+                "correct": 408,
+                "head_top1": 428,
+                "log_loss": 0.3432586836368177,
+                "switch_pairs": 60,
+                "switch_both": 48,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 35,
+                "false_literal": 20
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 177,
+                "head_top1": 188,
+                "log_loss": 0.6516195848407287,
+                "switch_pairs": 60,
+                "switch_both": 33,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 26,
+                "false_literal": 8
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 83,
+                "head_top1": 88,
+                "log_loss": 1.4216350822154302,
+                "switch_pairs": 80,
+                "switch_both": 21,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 3,
+                "unknown": 31,
+                "false_literal": 7
+              }
+            }
+          ],
+          "mean": 0.5362997033179339
+        },
+        {
+          "spec": {
+            "form": "frame",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 2000,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.42725416209346795,
+              "temperature": 1.2232071161270142,
+              "dev": {
+                "rows": 480,
+                "correct": 401,
+                "head_top1": 432,
+                "log_loss": 0.3729226296168854,
+                "switch_pairs": 60,
+                "switch_both": 40,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 44,
+                "false_literal": 14
+              },
+              "contrast/panel_dev": {
+                "rows": 240,
+                "correct": 148,
+                "head_top1": 164,
+                "log_loss": 0.9029359860259232,
+                "switch_pairs": 60,
+                "switch_both": 19,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "unknown": 39,
+                "false_literal": 16
+              },
+              "contrast/grid_dev": {
+                "rows": 160,
+                "correct": 70,
+                "head_top1": 89,
+                "log_loss": 1.3185374234844691,
+                "switch_pairs": 80,
+                "switch_both": 10,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 1,
+                "unknown": 45,
+                "false_literal": 10
+              }
+            }
+          ],
+          "mean": 0.42725416209346795
+        }
+      ],
+      "call": [
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7678761562318437,
+              "temperature": 2.985382556915283,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 116,
+                "head_top1": 116,
+                "log_loss": 0.2851237021267564,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 53,
+                "serious_correct": 63
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 68,
+                "head_top1": 68,
+                "log_loss": 0.308726967841878,
+                "switch_pairs": 40,
+                "switch_both": 29,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 34,
+                "serious_correct": 34
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 112,
+                "head_top1": 112,
+                "log_loss": 0.5911030807576159,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 10,
+                "jokes_caught": 59,
+                "serious_correct": 53
+              }
+            }
+          ],
+          "mean": 0.7678761562318437
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7668916749495889,
+              "temperature": 3.0725574493408203,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 113,
+                "head_top1": 113,
+                "log_loss": 0.3284952738483087,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 50,
+                "serious_correct": 63
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 70,
+                "head_top1": 70,
+                "log_loss": 0.29054554773740227,
+                "switch_pairs": 40,
+                "switch_both": 30,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 33,
+                "serious_correct": 37
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 115,
+                "head_top1": 115,
+                "log_loss": 0.5927921804307322,
+                "switch_pairs": 80,
+                "switch_both": 35,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 11,
+                "jokes_caught": 60,
+                "serious_correct": 55
+              }
+            }
+          ],
+          "mean": 0.7668916749495889
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7640219212650075,
+              "temperature": 3.254617929458618,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 112,
+                "head_top1": 112,
+                "log_loss": 0.3167145246379583,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 50,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 70,
+                "head_top1": 70,
+                "log_loss": 0.29617402461308917,
+                "switch_pairs": 40,
+                "switch_both": 30,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 34,
+                "serious_correct": 36
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 119,
+                "head_top1": 119,
+                "log_loss": 0.5824846001486529,
+                "switch_pairs": 80,
+                "switch_both": 40,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 9,
+                "jokes_caught": 61,
+                "serious_correct": 58
+              }
+            }
+          ],
+          "mean": 0.7640219212650075
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7601391844381699,
+              "temperature": 3.0725574493408203,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 116,
+                "head_top1": 116,
+                "log_loss": 0.30510979516324854,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 53,
+                "serious_correct": 63
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 66,
+                "head_top1": 66,
+                "log_loss": 0.3096329690061446,
+                "switch_pairs": 40,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 34
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 113,
+                "head_top1": 113,
+                "log_loss": 0.59843985830381,
+                "switch_pairs": 80,
+                "switch_both": 34,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 11,
+                "jokes_caught": 58,
+                "serious_correct": 55
+              }
+            }
+          ],
+          "mean": 0.7601391844381699
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7578819335373098,
+              "temperature": 3.254617929458618,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 112,
+                "head_top1": 112,
+                "log_loss": 0.28365116262835294,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 48,
+                "serious_correct": 64
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 70,
+                "head_top1": 70,
+                "log_loss": 0.2761846432825284,
+                "switch_pairs": 40,
+                "switch_both": 30,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 34,
+                "serious_correct": 36
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 114,
+                "head_top1": 114,
+                "log_loss": 0.5873868525967285,
+                "switch_pairs": 80,
+                "switch_both": 35,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 8,
+                "jokes_caught": 57,
+                "serious_correct": 57
+              }
+            }
+          ],
+          "mean": 0.7578819335373098
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              20
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7557817474433477,
+              "temperature": 2.900681257247925,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 112,
+                "head_top1": 112,
+                "log_loss": 0.28588691640326414,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 55,
+                "serious_correct": 57
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 67,
+                "head_top1": 67,
+                "log_loss": 0.4494688129293145,
+                "switch_pairs": 40,
+                "switch_both": 27,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 35
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 118,
+                "head_top1": 118,
+                "log_loss": 0.558374372933514,
+                "switch_pairs": 80,
+                "switch_both": 45,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 13,
+                "jokes_caught": 58,
+                "serious_correct": 60
+              }
+            }
+          ],
+          "mean": 0.7557817474433477
+        },
+        {
+          "spec": {
+            "form": "match",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7395522343863913,
+              "temperature": 2.985382556915283,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 115,
+                "head_top1": 115,
+                "log_loss": 0.27264646106023593,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 53,
+                "serious_correct": 62
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 64,
+                "head_top1": 64,
+                "log_loss": 0.3850434528834505,
+                "switch_pairs": 40,
+                "switch_both": 24,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 31,
+                "serious_correct": 33
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 113,
+                "head_top1": 113,
+                "log_loss": 0.5977207106006646,
+                "switch_pairs": 80,
+                "switch_both": 34,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "jokes_caught": 58,
+                "serious_correct": 55
+              }
+            }
+          ],
+          "mean": 0.7395522343863913
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              30
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7180002813659636,
+              "temperature": 3.4474661350250244,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 109,
+                "head_top1": 109,
+                "log_loss": 0.33107539526288077,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 48,
+                "serious_correct": 61
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 66,
+                "head_top1": 66,
+                "log_loss": 0.4592137298850812,
+                "switch_pairs": 40,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 31,
+                "serious_correct": 35
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 108,
+                "head_top1": 108,
+                "log_loss": 0.5709496202134889,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 8,
+                "jokes_caught": 54,
+                "serious_correct": 54
+              }
+            }
+          ],
+          "mean": 0.7180002813659636
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              24
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.7124663627996971,
+              "temperature": 2.818382978439331,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 107,
+                "head_top1": 107,
+                "log_loss": 0.3385829747966018,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 49,
+                "serious_correct": 58
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 63,
+                "head_top1": 63,
+                "log_loss": 0.4559365521165997,
+                "switch_pairs": 40,
+                "switch_both": 24,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 31,
+                "serious_correct": 32
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 114,
+                "head_top1": 114,
+                "log_loss": 0.5505759610989123,
+                "switch_pairs": 80,
+                "switch_both": 38,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 11,
+                "jokes_caught": 59,
+                "serious_correct": 55
+              }
+            }
+          ],
+          "mean": 0.7124663627996971
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              27
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6985917877787183,
+              "temperature": 3.254617929458618,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.34832182731934214,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 51,
+                "serious_correct": 59
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 61,
+                "head_top1": 61,
+                "log_loss": 0.48650418931976935,
+                "switch_pairs": 40,
+                "switch_both": 21,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 29
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 108,
+                "head_top1": 108,
+                "log_loss": 0.5715024722121529,
+                "switch_pairs": 80,
+                "switch_both": 33,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 7,
+                "jokes_caught": 60,
+                "serious_correct": 48
+              }
+            }
+          ],
+          "mean": 0.6985917877787183
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              32
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6947172256863214,
+              "temperature": 3.5481338500976562,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 104,
+                "head_top1": 104,
+                "log_loss": 0.3654943221769693,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 44,
+                "serious_correct": 60
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 66,
+                "head_top1": 66,
+                "log_loss": 0.4443537579609841,
+                "switch_pairs": 40,
+                "switch_both": 26,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 32,
+                "serious_correct": 34
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 110,
+                "head_top1": 110,
+                "log_loss": 0.5639628924091867,
+                "switch_pairs": 80,
+                "switch_both": 32,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 5,
+                "jokes_caught": 54,
+                "serious_correct": 56
+              }
+            }
+          ],
+          "mean": 0.6947172256863214
+        },
+        {
+          "spec": {
+            "form": "judge",
+            "layers": [
+              16
+            ],
+            "loss": {
+              "regularization": 0.02,
+              "balance": 0.45,
+              "dropout": 0,
+              "joint": 0,
+              "cross": 0
+            }
+          },
+          "training_rows": 1425,
+          "fits": [
+            {
+              "seed": 42,
+              "score": 0.6599379560879078,
+              "temperature": 3.758373975753784,
+              "contrast/call_dev": {
+                "rows": 128,
+                "correct": 107,
+                "head_top1": 107,
+                "log_loss": 0.3713380369349235,
+                "switch_pairs": 0,
+                "switch_both": 0,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 50,
+                "serious_correct": 57
+              },
+              "contrast/history_dev": {
+                "rows": 80,
+                "correct": 60,
+                "head_top1": 60,
+                "log_loss": 0.5127732605189032,
+                "switch_pairs": 40,
+                "switch_both": 20,
+                "crossed_scenarios": 0,
+                "crossed_all_four": 0,
+                "jokes_caught": 29,
+                "serious_correct": 31
+              },
+              "contrast/call_grid_dev": {
+                "rows": 160,
+                "correct": 99,
+                "head_top1": 99,
+                "log_loss": 0.6683704590298586,
+                "switch_pairs": 80,
+                "switch_both": 24,
+                "crossed_scenarios": 40,
+                "crossed_all_four": 2,
+                "jokes_caught": 39,
+                "serious_correct": 60
+              }
+            }
+          ],
+          "mean": 0.6599379560879078
+        }
+      ]
+    }
+  },
+  "selected": {
+    "size": "9B",
+    "intent": {
+      "form": "labels",
+      "layers": [
+        27,
+        30
+      ]
+    },
+    "call": {
+      "form": "match",
+      "layers": [
+        32,
+        27
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "benchmarks/contrast/answers/calls/gemini-4-hydrogen.txt": "bcb5235e429b7f7f4a69f96706e57515fdbcdd11241f92b53050fa78c84de835",
+    "benchmarks/contrast/answers/calls/gemini-4-neon.txt": "bcb5235e429b7f7f4a69f96706e57515fdbcdd11241f92b53050fa78c84de835",
+    "benchmarks/contrast/answers/calls/glm-5.3.txt": "5675f337eba49aebdae6a4996ed122ae0f200b00695b14a3a341cd01ac941c57",
+    "benchmarks/contrast/answers/calls/gpt-6-luna.txt": "6dd1af87507316a59b345fcaf0f9f42d55d93f0cd73a3b915a87d15bc6561e16",
+    "benchmarks/contrast/answers/calls/gpt-6.2-astra.txt": "bcb5235e429b7f7f4a69f96706e57515fdbcdd11241f92b53050fa78c84de835",
+    "benchmarks/contrast/answers/calls/haiku-5.5.txt": "cf048b6b1c9d6b8f3bc8a2962c559c14a8877aa9376ee83a50a36d544e4b26f5",
+    "benchmarks/contrast/answers/calls/kimi-k3.1-pro.txt": "9b6ce3d23d7a1b0e5c9ea599ff079fcf026c91c4cc02296dd139442dd7186826",
+    "benchmarks/contrast/answers/calls/mimo-v2.6-pro.txt": "a06a55dea3bbeafe141c9d13fedb3235d27567165c1a46a838a54edc111b571a",
+    "benchmarks/contrast/answers/calls/opus-5.5.txt": "a8c82b8068f5c6e18581baaf2ffe0647d2311738302d7c4357957a5849d099ce",
+    "benchmarks/contrast/answers/history/gemini-4-hydrogen.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/gemini-4-neon.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/glm-5.3.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/gpt-6-luna.txt": "5a940f3f1966b9ff668af0784bf4f12d42e9579775308b3182871e2d30a6eebc",
+    "benchmarks/contrast/answers/history/gpt-6.2-astra.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/haiku-5.5.txt": "663617675690b5107daab20bd9c608cf24edb680d8a4ac957e3db24590a540fe",
+    "benchmarks/contrast/answers/history/kimi-k3.1-pro.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/mimo-v2.6-pro.txt": "79063bccecff20f1a745ff3c1689e92de451b879b75697ae7e9a77550db37fdb",
+    "benchmarks/contrast/answers/history/opus-5.5.txt": "493b7d1af08fa6beff51c3badb1a369a76e4fa8fa3118abf930f9cbce3cec9f1",
+    "benchmarks/selection.json": "b94d6d224d3638d2eccb51aa50be92016af44bdfb5f281c42004e68209d15575",
+    "data/alternatives.tsv": "6027f1e22c695c47ae20ece4a313d55ce2ff109e8e4623e0990bf46b39161db1",
+    "data/annotations.tsv": "34e7ec5ee880b05d8fc24c7e0f03c11b25d2e30f9077ebccc9dc276c4387ce63",
+    "data/casual.tsv": "efaf19522dacb21b1c8ef4407a09f02a11d456fb6cd3f2ecc18387a0925c751c",
+    "data/contrast/call_dev.tsv": "14cfdfb0a1056c288e7470752546146a50dd3967489cd7067dd1831e57c9195b",
+    "data/contrast/call_grid_dev.tsv": "bc31fc48cd34477973eb7465f4fc8888fd38c23a7183f767863f9de43138cb81",
+    "data/contrast/calls.tsv": "8b983ccc4aff405dbca611607f6a4bfc9aab61eeb70f95b9c79ae22cd7db817a",
+    "data/contrast/confirmation_dev.tsv": "b003ac32ee7ddbe20e06af0685212d4804fd3c1124543a157bea220a0a55dba9",
+    "data/contrast/conversations.tsv": "831aa60560c9e86f85c54471bccb05496ad82682e6a79abd942b313bf6340b8b",
+    "data/contrast/crosscalls.tsv": "3da8d53a778d3f1e91797e06250ece9c8f1fe4e481373df33e3dda2bb87bba29",
+    "data/contrast/distance.tsv": "d59da8b69e99e65771750428a73bf825de3ead0efd6cff15a9bdb9d3e047bd86",
+    "data/contrast/frames.tsv": "39365e6bbe40a94ed14b87bbe1ed3a421db83421e9e1d91e52f4bb73dbe45115",
+    "data/contrast/grid_dev.tsv": "120c4f76cd5c3712c27690c295db72c8362cbbbccf8db90e144861b527392ef2",
+    "data/contrast/history.tsv": "20b70a5bb3a40db64352adcac0b616e89ad58b6fc89a55e978025b81616e2d90",
+    "data/contrast/history_dev.tsv": "d86fe4e6548ef1e7eb2812a5c4eb80c4e3f84b05088a77572a7b04f2329a8bff",
+    "data/contrast/panel.tsv": "b48379149e37f3c191ad45178aa372d874c32dc9303e8e552c984683616712df",
+    "data/contrast/panel_dev.tsv": "490e865f547c9a08a90b72d63f6aa93f5dc77a236439780ffdf50c85662c6cd1",
+    "data/contrast/sessions.tsv": "893d74081fa989ac6ef5b73344ee7d78567e1dbf327c816e27c8d121c1469074",
+    "data/contrast/shifts.tsv": "4b272b5bacca64fea79513e861a8eff5c8d709a6f8928ffa7f1b3ace59f3c239",
+    "data/contrast/voices.tsv": "37ff2bdbb5707737451db1db0e3b9e014234f171b132b1c09c414ff313822403",
+    "data/crossed.tsv": "e1541214dcdd1e58c6a2d95b9d0060959ef282e92c43a07a97b06aed5fdddfc3",
+    "data/dev.tsv": "501e70d1412b10e3de7ceaa9014fa2e894a0a8e14bf0b15c19d1cb02ea019dcd",
+    "data/dictated.tsv": "9ae47de1e03cf461a6a8a267d0f4b1f01cddf79d7b98dd96cdd74baa4ac5c9a8",
+    "data/dry.tsv": "b523e6ed90d436b9488d8e8486346c23c8ee8be5785ae22ef6593ecf0d9c1dff",
+    "data/play.tsv": "805133eae8fe4a57a29432d4555e7e6502583b2188bca771c2e7ba0cd4fd529d",
+    "data/spoken.tsv": "3d40e1af77383a83d27fc21fa2a5b228f15a05e527e35ac8ec9fb5bc45d9b5cd",
+    "data/standalone.tsv": "ed0a019e3080f13d1e1a61d7cef441b1dcdee1572bdc395f34417efbd2e43d20",
+    "data/stress.tsv": "32024de2f2f9a561bb6e8ada6b5214acb5a963f883ac100c89d797ef9cf770e4",
+    "data/supplement.tsv": "10cf795320ce58a5a27e9f2f827af5d09ad1b49d7aac4f59f6693e30d59bfc17",
+    "data/test.tsv": "1c291c7cb6b1a3687991305da7afd9237e2a4be8651661dd0f825743b7974fff",
+    "data/train.tsv": "e6af07a200e54e951a9b14c80a49a8b33b8dd3a9aae672f352039c9f9c2d525c",
+    "training/contrast.md": "4bd22bd915b85883affe74578ead9c0ed4d37b2bba28cc0f772d7dc94e53c360"
+  }
+}
