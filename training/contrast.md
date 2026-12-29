@@ -23,6 +23,22 @@ Choose the architecture, training recipe, checkpoint and decision rules on devel
 
 For the binary comparison, shuffle the calls once. Give other models identical, anonymous inputs without group IDs, answers or class counts. Ask for predictions only. Record the exact question, execution method, version, response coverage and individual decisions. Reject incomplete runs from the ranking. Do not train on any model's answers to the test. Do not combine published results on different material with results from these calls.
 
+## Choose one decoder before opening the test results
+
+Fit two linear classifiers on one frozen Qwen3.5 text decoder. `read` estimates eleven intents and returns `unknown` if the largest probability is below 0.50. `call` makes the forced choice between playful and serious. Each uses one forward pass and no generated text. Neither classifier receives the other’s predictions.
+
+1. Screen the 4B and 9B decoders. For each task and size, try two [input formats](../socialite/context.py) and read the final token after block 16, 20, 24, 27, 30 or 32. Fit each choice separately with seed 42 and no dropout. Use a fixed 2,000-row sample of whole training scenarios for intent and all 1,425 training calls for the binary choice. Give each task’s best development score equal weight. Prefer 4B unless 9B improves the average by more than 0.01.
+2. Keep the winning format for each task on that decoder. Compare its best two blocks individually and concatenated. Use all 13,938 labeled training rows for intent and the same 1,425-call subset for the binary choice. Rank these trials and the following variants by the mean over seeds 42, 43 and 44. Keep the first trial in a tie.
+3. With the winning blocks, vary one setting at a time. Try stronger regularization, uniform example weights, a penalty on the harder of the two readings of the same reply, and a penalty on their combined margin. For intent, also add a relative ranking loss to the best recipe so far, using 575 matching-reply pairs from Tone and 575 metaphor comparisons from Fig-QA. These comparisons never assign an eleven-way label. Keep the best of all trials per task.
+4. Fit controls on the same representations. Give the intent classifier just the original 8,225 labeled rows. Omit the 358 new single-target calls from the binary fit. These controls measure the contribution of those training examples on development. They cannot replace the selected classifiers. The two released ONNX models remain the test baselines.
+
+The [trainer](readout.py) standardizes each coordinate on training rows. It fits the classifiers with L-BFGS and calibrates each on the combined development rows for its task. It chooses a temperature from 161 log-spaced values between 0.1 and 10 by minimum log loss. The [selector](select.py) uses the following scores only for development. They are not percentages.
+
+* For intent, take the mean accuracy minus the mean rate of false literal answers across `dev`, `panel_dev` and `grid_dev`. Both rates count all rows in a split. Add 0.4 times the mean fraction of complete switches and 0.1 times the fraction of complete four-way scenarios on `grid_dev`. Subtract 0.1 times mean log loss and divide by 1.5.
+* For calls, start with accuracy on `call_dev`. Add 0.35 times the sum of accuracies on `history_dev` and `call_grid_dev`. Add 0.15 times the sum of the fraction of complete history pairs and the fraction of complete grids. Subtract 0.15 times mean log loss and divide by two. All three splits have equal numbers of playful and serious answers.
+
+The development scores reuse calibration data and can overstate generalization. Keep the 240 turns in `confirmation_dev` separate until after selection. Report those answers as a check on calibration across writers. Do not select on any answer from `panel`, `calls`, `history`, the original regression sets or the human studies.
+
 ## What would count as better?
 
 Compare both original models on the same examples. Require a positive 95% paired interval for the eleven-label accuracy change and more complete context switches against each. Also check the original 1,104 examples, error types, calibration, coverage, and variation across fits. Report any cost in false literal answers even if accuracy rises. Keep results on human research materials separate from scripted conversations.
