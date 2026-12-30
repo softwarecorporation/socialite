@@ -24,11 +24,13 @@ Keep each `(file, group)` together. A switch is two different setups for exactly
 | `dictated.tsv` | 160 | 80 | 0 | Standalone notes with sincere controls |
 | `casual.tsv` | 238 | 119 | 59 | Unpunctuated dialogue, with 60 unchanged controls |
 
-`python -m training.data --references` prints the counts and file digests. It checks the shapes of the groups and looks for repeated utterances, including matches between a question and a reply. It compares both normalized alphanumeric text and the reader's token IDs. Evaluation collisions went back to the writers before scoring. We dropped overlapping training groups in full. The check also covers the optional training comparisons and external evaluation materials. It cannot detect every paraphrase or rule out exposure during pretraining.
+`python -m training.data --references` prints the counts and file digests. It checks whole setups and target replies for duplicates, including a setup that matches another reply. It compares normalized alphanumeric text and the original ONNX reader’s token IDs. Evaluation collisions went back to the writers before scoring. We dropped overlapping training groups in full. The check covers the optional training comparisons and external evaluation materials. It cannot detect every paraphrase or rule out exposure during pretraining.
 
 ## Fresh comparisons after the first release
 
-The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions`, two from `voices`, three from `shifts`, one from `distance`, 13 from `frames`, and one four-row group from `crosscalls`. The checks compare an entire call history as one setup. They do not exclude individual turns such as “Yes.” from other calls.
+The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions`, two from `voices`, three from `shifts`, one from `distance`, 13 from `frames`, and one four-row group from `crosscalls`.
+
+Individual lines inside a setup can recur. We split each call on ` | `, removed speaker tags and compared normalized lines against the 13,938 training rows. One of the 671 distinct replies in `panel`, “Six will do.”, appears inside a training conversation about cones on a pitch. The test pair concerns bread orders. All three readers got both answers right. We kept the pair. No target from either round of call tests appeared in a training turn. Short exchanges such as “Wait.” followed by “What?” recurred, but no three consecutive turns matched.
 
 | File in `contrast/` | Rows | Groups | Switches | Role |
 | --- | ---: | ---: | ---: | --- |
@@ -69,7 +71,9 @@ After scoring the first set, six new writing sessions produced [274 calls](repli
 
 Both rounds used `openai/gpt-6.3-astra` for all eight writing sessions per round. The writers supplied the intended readings. The [first](../benchmarks/contrast/answers) and [second](../benchmarks/replication/answers) comparisons include other GPT models. Family resemblance could help them recognize the authors' writing. None of the readers received the authors' labels.
 
-The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
+The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). The mix within the playful class changed from 75 jokes and 66 sarcastic remarks to 71 jokes and 70 sarcastic remarks. Compare classifiers on the same 274 calls rather than subtracting one round’s score from the other.
+
+No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
 
 ## Swapping the reply rules out a shortcut
 

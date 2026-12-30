@@ -1,6 +1,18 @@
 # What went into Socialite
 
-The context reader and the two original ONNX readers use different pretrained models. The [training sets](data/README.md) contain fictional English exchanges and notes. The [call comparison](benchmarks/contrast/answers) uses nine other models’ decisions for evaluation only. No source below provides an eleven-way ground truth for real conversations.
+The context reader and the two original ONNX readers use different pretrained models. The [training sets](data/README.md) contain fictional English exchanges and notes. No source below provides an eleven-way ground truth for real conversations.
+
+## Which models read the same calls?
+
+We collected [nine sets of answers in the first round](benchmarks/contrast/answers) and [seven on the new calls](benchmarks/replication/answers). The records list the requested model IDs, instructions, input checksums and missing runs. All the outside models saw the same twelve turns and final remark for each call. Their answers are for evaluation only. We trained on the writers’ labels for separate scripts.
+
+The [writers](data/README.md#a-second-set-of-calls-tests-changes-to-the-binary-reader) and readers ran in separate sessions. The question files omitted the answers. We instructed Amp readers to use only the question file and check the format of their own responses. Those instructions did not enforce filesystem isolation. MiMo received the questions on standard input with tools disabled. The recorded checksums verify the inputs and answers, not the providers' internal model versions.
+
+The comparison asks two questions: how many playful remarks did a reader catch, and how many serious remarks did it take seriously? We give those rates equal weight. Play includes jokes, teasing, sarcasm, pretend plans and playful exaggeration. A polite refusal can be indirect without being playful. We test indirect replies separately.
+
+Each round has 141 playful and 133 serious remarks. Matching the class counts of a private benchmark does not reproduce its difficulty. We did not have the full recordings or answer key. Here, a scriptwriter chose the meaning in advance. No later reaction confirms it. Compare scores only within the same round.
+
+The two rates have 95% Wilson intervals that treat each call as one independent observation. Six sessions using the same model wrote each round, so the intervals can understate uncertainty. For differences between models, the [scorer](training/calls.py) resamples the same calls for both readers and keeps related calls together.
 
 ## Qwen3.5 supplies the context reader’s text representations
 
@@ -8,7 +20,11 @@ We compared [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806e
 
 The local weights are the MLX community’s four-bit conversions of [4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/32f3e8ecf65426fc3306969496342d504bfa13f3) and [9B](https://huggingface.co/mlx-community/Qwen3.5-9B-MLX-4bit/tree/938d8919941c6e7efd3c7150eff7fe9d12afa631). Both releases use [Apache-2.0](licenses/Apache-2.0.txt). [The loader](socialite/context.py) pins the revisions and verifies each downloaded file. [MLX](https://github.com/ml-explore/mlx) and [MLX LM](https://github.com/ml-explore/mlx-lm) use the MIT license. This repository does not redistribute either decoder.
 
-We selected the 9B decoder and kept its weights fixed. Two [classifiers](training/readout.py) read its final non-padding token. The eleven-intent classifier uses blocks 27 and 30 and 13,938 labeled examples. The playful-or-serious classifier uses block 32 and 1,425 of those same examples. Neither task generates a response or stores the speaker’s words.
+We selected the 9B decoder and kept its weights fixed. Two [classifiers](training/readout.py) read its final non-padding token. The eleven-intent classifier uses blocks 27 and 30 and 13,938 labeled examples. The first playful-or-serious classifier used block 32 and 1,425 of those same examples.
+
+The [follow-up experiment](training/replication.md) held the intent weights fixed. We compared seven ways to present the same 1,425 calls, including one that asks the decoder to describe the situation before judging the reply. We wrote the demonstrations in the `examples` prompt separately. Neither the demonstrations nor the local descriptions came from test answers. None of the readers stores the speaker’s words.
+
+The [primary classifier](benchmarks/replication/selection.json) reads block 27 twice, once with two examples of changing context and once with a request to check the facts. One classifier reads the two sets of features together. The [separate experiment with a note](training/grounding.md) lets the same decoder write a short description of how the reply fits the conversation. The model discards the text after each reading. We froze both sets of weights before scoring the second round.
 
 The selected intent classifier also learned from 575 Tone pairs with the same reply and 575 Fig-QA comparisons chosen by a fixed hash order. These examples teach the model which side is more sarcastic or more figurative, without assigning a label to the other side. The [development score](training/contrast.md) went from 0.72872 to 0.72985 with that extra training signal. Both variants solved the same number of complete switches on `panel_dev` across three runs. The [small difference](benchmarks/contrast/tune.json) does not establish an advantage on new examples.
 
@@ -52,7 +68,7 @@ We chose the prompt on training data. An earlier version asked for letters. It c
 
 The final prompt agreed with the writer on 3,020 of the 7,337 training examples common to all finalists. It got both readings of 193 of the 1,933 identical-reply pairs right. These counts include the 22 demonstrations. We kept the authors’ labels, then tested whether the teacher’s alternative readings helped on development. The [selection record](benchmarks/selection.json) pairs each `+ teacher` run with the same recipe without teacher scores.
 
-On the [1,104 held-out examples](benchmarks/test.json), the forced-choice comparison gave Socialite's intent branch 775 correct answers and Qwen 493. Applying the same Tone sarcasm threshold to each raised those counts to 778 and 519. These numbers exclude abstention as an option. Socialite's normal decision rule allowed it to abstain 110 times and scored 733 correct answers.
+On the [1,104 held-out examples](benchmarks/test.json), the forced-choice comparison gave Socialite v1’s intent branch 775 correct answers and Qwen 493. Applying the same Tone sarcasm threshold to each raised those counts to 778 and 519. These numbers exclude abstention as an option. Socialite v1’s normal decision rule allowed it to abstain 110 times and scored 733 correct answers.
 
 ## Fig-QA distinguishes a metaphor from its paraphrase
 
@@ -87,6 +103,17 @@ We kept the following sources out of the training pool:
 | Koudenburg, Greijdanus & Angelini, [The Individual and Social Benefits of Confronting Sexism With Humor](https://doi.org/10.1002/ejsp.70129), [preregistrations](https://doi.org/10.17605/osf.io/h2gts), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Four situations from three studies. Keep the triggering remark or situation and compare the humorous and direct responses. Remove stage directions, laughter and speaker names. Study 2 used Italian videos; we use the English scripts. |
 
 The 63 irony pairs reuse situations, and three papers share an author. Most labels describe experimental conditions rather than consensus on individual remarks. For humor, report the exact `joke` reading and a separate, broader `joke` or `sarcasm` count. The captions lack their visual context, and a serious reply can still express emotion. These controlled comparisons do not estimate accuracy on spontaneous dialogue.
+
+We asked both 9B call classifiers to choose between playful and serious. Each cell below counts pairs where the reader got **both** answers right. The last column uses the unchanged eleven-way classifier. It compares the combined probability of joke and sarcasm with the probability of a literal reading.
+
+| Study material | [First 9B reader](benchmarks/contrast/transfer.json) | [Socialite](benchmarks/replication/transfer.json) | Intent scores |
+| --- | ---: | ---: | ---: |
+| Ironic and sincere remarks | 23/63 | 41/63 | 52/63 |
+| Humorous captions and picture descriptions | 22/48 | 27/48 | 30/48 |
+| Same captions and rationalizing comments | 23/48 | 29/48 | 29/48 |
+| Humorous and direct responses | 2/4 | 3/4 | 2/4 |
+
+The two caption rows share all 48 jokes. Count them separately. The [replay instructions](training/README.md#check-the-external-materials) explain how to recover the counts from the original materials.
 
 ## What runs on the benchmark page
 
