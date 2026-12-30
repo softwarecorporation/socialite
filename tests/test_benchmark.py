@@ -14,11 +14,24 @@ from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import REPLICATION, Turn
 from training.evaluate import compare, measure, summarize, utility
+from training.flips import contrasts
 from training.replay import BENCH, CALLS, DIALOGUE, FOLLOWUP, GROUNDED, frozen, responses
 from training.represent import FORMS, inputs
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_praise_needs_both_readings_not_just_a_higher_score(self):
+        primary = np.array([[.9, .2], [.5, .4], [.15, .98], [.6, .5], [.6, .6]])
+        other = np.array([[.8, .6], [.8, .5], [.55, .2], [.7, .5], [.5, .4]])
+        r = contrasts({"socialite": primary, "other": other}, list("aabcc"), list("abcde"))
+        self.assertEqual(r["readers"]["socialite"], dict(opposite_correct=3, meant_correct=3,
+                                                       both_correct=2, ranked=3, ties=1))
+        delta = r["readers"]["other"]["socialite_minus_model"]
+        self.assertEqual((delta["gained"], delta["lost"], delta["difference_pp"]), (1, 2, -20))
+        # The gain and one loss belong to the same family and cancel in every family draw.
+        self.assertEqual(delta["family_95_pp"], [-100, 0])
+        self.assertGreater(delta["reply_95_pp"][1], 0)
+
     def test_fitting_excludes_replay_sets_even_when_the_task_matches(self):
         for form, task in FORMS.items():
             split = "contrast/history_dev" if task == "call" else "contrast/panel_dev"
