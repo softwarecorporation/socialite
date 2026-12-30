@@ -27,6 +27,7 @@
       <nav aria-label="On this page">
         <a href="#results">Results</a>
         <a href="#calls">Calls</a>
+        <a href="#signals">Feelings</a>
         <a href="#intent">Intent</a>
         <a href="#examples">Same reply</a>
         <a href="#method">Method</a>
@@ -117,6 +118,26 @@
         <a href="crossed.json" download="socialite-crossed.json">48 reply swaps ↓</a>
         <a href="first-calls.json" download="socialite-first-calls.json">274 first calls ↓</a>
         <a href="first-history.json" download="socialite-first-history.json">80 first pairs ↓</a>
+      </div>
+    </section>
+
+    <section class="story" id="signals" aria-labelledby="signals-title">
+      <h2 id="signals-title">Feelings, wants and needs</h2>
+      <p>A teacher can hate his job and want to play music. Does he need to quit? Socialite needs evidence for that, too.</p>
+      <div id="signal-browser">{{signalBrowser}}</div>
+      <p id="signal-unavailable" role="alert" hidden>The other passages couldn’t load. <button type="button">Try again</button></p>
+      <p>Socialite matched all the writer’s labels and evidence on <strong>{{wholePassages}} new passages</strong>. It found {{impliedSignals}} implied signals. It also mistook all four acted lines for the speakers’ own feelings.</p>
+      <details>
+        <summary>What counts as a match?</summary>
+        <p>Four AI writing sessions supplied fictional passages and labels after we chose the instructions. The teaching examples helped us choose, so we left them out of the score. Only Socialite took this test.</p>
+        <p>We check the person, the kind of signal, whether it’s stated or implied, and whether the quote contains the writer’s chosen words. One extra or missing signal means the whole passage fails. We don’t score the paraphrase. Even an exact quote can lead to the wrong interpretation.</p>
+        <p>Socialite got {{multiplePassages}} passages with several signals right. It correctly returned no signals on {{emptyPassages}} controls. If the reader couldn’t verify a quote, the whole passage counted as a miss.</p>
+        <p>Choose “Same reply” to see how the preceding line changes the reading. Socialite got both sides right in {{signalPairs}} pairs. Without the preceding line, the inputs are identical and the reader can’t get both right.</p>
+        <p>In a <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/signal_followup.md">separate development study</a>, we asked the same model for two readings and used the original as a fallback when they disagreed. The best combination got {{agreementPassages}} passages right, down from {{originalPassages}} with one reading. Both new readings missed the teacher’s frustration and his wish to play music.</p>
+      </details>
+      <div class="links">
+        <a href="signals.json" download="socialite-signals.json">Passages and predictions ↓</a>
+        <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/signals.md">Reproduce the test ↗</a>
       </div>
     </section>
 

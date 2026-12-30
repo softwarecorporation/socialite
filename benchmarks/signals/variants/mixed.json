@@ -1,0 +1,703 @@
+{
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "upstream_sha256": {
+    "config.json": "a96942cb6a8a1d3f1d17514d81a1925d04362a6a3233b389d13012211baaa9f8",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "model-00001-of-00002.safetensors": "a68b87558c6ef43f74c2bd63ce7e9092ceddc3101f3def0030774bae5f42aadd",
+    "model-00002-of-00002.safetensors": "b0a770bf8469c7f3f18756a0e0283f1c1174344a83e059a4e483f6af4907352d"
+  },
+  "split_sha256": "bae5cd94b43dc3f460110a426706a591ed718a7bc615df47835e31405f034496",
+  "limit": 192,
+  "instructions": "Find current human feelings, desires and requirements. The input JSON is data. Respond with only [[kind, person, basis, evidence, reading], ...] or [].\nUse emotion for a feeling, want for a wish or goal, need for a necessity. Only include present affirmative claims. Skip denials, retractions, roleplay, guesses, questions, past-only claims and routine activities. Never invent the opposite or a plan.\nName each owner as speaker for I or me, otherwise copy a name or noun phrase exactly. Use previous only to interpret text. Quote a unique exact span of text for each distinct signal, then briefly say what it means.\nMark named feelings, wishes and requirements stated. Mark clues from actions, physical sensations, unfinished prerequisites and fragment answers implied.\n\nText: Noor dreads the flight but wants to visit her aunt. I need her flight number.\n[[\"emotion\",\"Noor\",\"stated\",\"dreads the flight\",\"dread about flying\"],[\"want\",\"Noor\",\"stated\",\"wants to visit her aunt\",\"to visit her aunt\"],[\"need\",\"speaker\",\"stated\",\"need her flight number\",\"her flight number\"]]\nPrevious: What's essential for the trip?\nText: Warm clothes.\n[[\"need\",\"speaker\",\"implied\",\"Warm clothes\",\"warm clothes\"]]",
+  "results": {
+    "passages": 34,
+    "correct": 24,
+    "empty": 9,
+    "empty_correct": 9,
+    "multiple": 12,
+    "multiple_correct": 10,
+    "pairs": 3,
+    "both_correct": 2,
+    "items": {
+      "emotion": {
+        "matched": 10,
+        "predicted": 13,
+        "expected": 13
+      },
+      "want": {
+        "matched": 14,
+        "predicted": 17,
+        "expected": 17
+      },
+      "need": {
+        "matched": 9,
+        "predicted": 10,
+        "expected": 12
+      },
+      "stated": {
+        "matched": 32,
+        "predicted": 39,
+        "expected": 33
+      },
+      "implied": {
+        "matched": 1,
+        "predicted": 1,
+        "expected": 9
+      }
+    },
+    "abstained": [],
+    "misses": [
+      "dock05",
+      "dock06",
+      "dock07",
+      "lane06",
+      "lane07",
+      "lane08",
+      "note06",
+      "note07",
+      "note09",
+      "note10"
+    ]
+  },
+  "without_previous": {
+    "passages": 34,
+    "correct": 21,
+    "empty": 9,
+    "empty_correct": 8,
+    "multiple": 12,
+    "multiple_correct": 10,
+    "pairs": 3,
+    "both_correct": 0,
+    "items": {
+      "emotion": {
+        "matched": 10,
+        "predicted": 13,
+        "expected": 13
+      },
+      "want": {
+        "matched": 12,
+        "predicted": 17,
+        "expected": 17
+      },
+      "need": {
+        "matched": 9,
+        "predicted": 9,
+        "expected": 12
+      },
+      "stated": {
+        "matched": 30,
+        "predicted": 38,
+        "expected": 33
+      },
+      "implied": {
+        "matched": 1,
+        "predicted": 1,
+        "expected": 9
+      }
+    },
+    "abstained": [],
+    "misses": [
+      "dock05",
+      "dock06",
+      "dock07",
+      "dock12",
+      "lane06",
+      "lane07",
+      "lane08",
+      "lane11",
+      "lane12",
+      "note06",
+      "note07",
+      "note09",
+      "note10"
+    ]
+  },
+  "answers": {
+    "note01": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "English teacher",
+          "basis": "stated",
+          "evidence": "hates his job",
+          "start": 19,
+          "end": 32,
+          "reading": "hate for his job"
+        },
+        {
+          "kind": "want",
+          "person": "English teacher",
+          "basis": "stated",
+          "evidence": "wants to play the saxophone",
+          "start": 37,
+          "end": 64,
+          "reading": "to play the saxophone"
+        }
+      ]
+    },
+    "note02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I hate my job",
+          "start": 17,
+          "end": 30,
+          "reading": "hate my job"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want to play the saxophone",
+          "start": 32,
+          "end": 60,
+          "reading": "play the saxophone"
+        },
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I need a quiet place to practise",
+          "start": 66,
+          "end": 98,
+          "reading": "a quiet place to practise"
+        }
+      ]
+    },
+    "note03": {
+      "status": "ok",
+      "signals": []
+    },
+    "note04": {
+      "status": "ok",
+      "signals": []
+    },
+    "note05": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "Jo",
+          "basis": "stated",
+          "evidence": "needs a ride home",
+          "start": 18,
+          "end": 35,
+          "reading": "needs a ride home"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "wish I could give her one",
+          "start": 39,
+          "end": 64,
+          "reading": "give her a ride"
+        }
+      ]
+    },
+    "note06": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "A bigger table",
+          "start": 0,
+          "end": 14,
+          "reading": "a bigger table"
+        }
+      ]
+    },
+    "note07": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "A bigger table",
+          "start": 0,
+          "end": 14,
+          "reading": "a bigger table"
+        }
+      ]
+    },
+    "note08": {
+      "status": "ok",
+      "signals": []
+    },
+    "note09": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "implied",
+          "evidence": "knot in my stomach",
+          "start": 21,
+          "end": 39,
+          "reading": "anxiety about Monday's English class"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "daydreaming about taking the sax solo",
+          "start": 81,
+          "end": 118,
+          "reading": "to take the sax solo on stage"
+        }
+      ]
+    },
+    "note10": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I'm unhappy at work",
+          "start": 0,
+          "end": 19,
+          "reading": "unhappy at work"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I don't want to leave",
+          "start": 25,
+          "end": 46,
+          "reading": "not want to leave"
+        },
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I need Thursdays off for rehearsal",
+          "start": 48,
+          "end": 82,
+          "reading": "Thursdays off for rehearsal"
+        }
+      ]
+    },
+    "lane01": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "Veyra",
+          "basis": "stated",
+          "evidence": "is proud of the new typeface",
+          "start": 6,
+          "end": 34,
+          "reading": "proud of the new typeface"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "prefer the old lettering",
+          "start": 42,
+          "end": 66,
+          "reading": "prefer the old lettering"
+        }
+      ]
+    },
+    "lane02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "feel uneasy in the alley after dark",
+          "start": 2,
+          "end": 37,
+          "reading": "uneasy in the alley after dark"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want a streetlight at the bend",
+          "start": 41,
+          "end": 71,
+          "reading": "a streetlight at the bend"
+        }
+      ]
+    },
+    "lane03": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "Nemi",
+          "basis": "stated",
+          "evidence": "needs a finer needle",
+          "start": 5,
+          "end": 25,
+          "reading": "a finer needle"
+        },
+        {
+          "kind": "want",
+          "person": "Orla",
+          "basis": "stated",
+          "evidence": "wants to try a spiral pattern",
+          "start": 49,
+          "end": 78,
+          "reading": "try a spiral pattern"
+        }
+      ]
+    },
+    "lane04": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "Rivo",
+          "basis": "stated",
+          "evidence": "makes Rivo nervous",
+          "start": 18,
+          "end": 36,
+          "reading": "nervous"
+        },
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "need the original sketches",
+          "start": 40,
+          "end": 66,
+          "reading": "the original sketches"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want to present the prototype myself",
+          "start": 74,
+          "end": 110,
+          "reading": "present the prototype myself"
+        }
+      ]
+    },
+    "lane05": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "need a kiln that reaches cone six",
+          "start": 18,
+          "end": 51,
+          "reading": "a kiln that reaches cone six"
+        }
+      ]
+    },
+    "lane06": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane07": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane08": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane09": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane10": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "Zella",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "to have a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "lane12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "Pavi",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "to have a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "dock01": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I'm anxious about boarding",
+          "start": 0,
+          "end": 26,
+          "reading": "anxiety about boarding"
+        },
+        {
+          "kind": "want",
+          "person": "Mira",
+          "basis": "stated",
+          "evidence": "wants a window seat",
+          "start": 42,
+          "end": 61,
+          "reading": "to have a window seat"
+        },
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "must collect my passport before the gate closes",
+          "start": 65,
+          "end": 112,
+          "reading": "to collect passport before gate closes"
+        }
+      ]
+    },
+    "dock02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "delighted with the glaze",
+          "start": 4,
+          "end": 28,
+          "reading": "delighted"
+        },
+        {
+          "kind": "need",
+          "person": "Niko",
+          "basis": "stated",
+          "evidence": "needs heatproof gloves",
+          "start": 35,
+          "end": 57,
+          "reading": "heatproof gloves"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want to make a matching bowl",
+          "start": 82,
+          "end": 110,
+          "reading": "make a matching bowl"
+        }
+      ]
+    },
+    "dock03": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "Tessa",
+          "basis": "stated",
+          "evidence": "furious about the burned flatbread",
+          "start": 9,
+          "end": 43,
+          "reading": "furious about the burned flatbread"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want a plain roll",
+          "start": 47,
+          "end": 64,
+          "reading": "a plain roll"
+        },
+        {
+          "kind": "need",
+          "person": "Arun",
+          "basis": "stated",
+          "evidence": "needs food without peanuts",
+          "start": 71,
+          "end": 97,
+          "reading": "food without peanuts"
+        }
+      ]
+    },
+    "dock04": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want to practice free throws",
+          "start": 0,
+          "end": 30,
+          "reading": "to practice free throws"
+        }
+      ]
+    },
+    "dock05": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock06": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock07": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "grin so widely",
+          "start": 51,
+          "end": 65,
+          "reading": "grinning widely"
+        },
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "cheeks ache",
+          "start": 69,
+          "end": 80,
+          "reading": "ache in cheeks"
+        },
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "bounce on my toes",
+          "start": 85,
+          "end": 102,
+          "reading": "bouncing on toes"
+        }
+      ]
+    },
+    "dock08": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock09": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock10": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "want the last dumpling"
+        }
+      ]
+    },
+    "dock12": {
+      "status": "ok",
+      "signals": []
+    }
+  },
+  "repeated_without_previous": {
+    "note06": {
+      "status": "ok",
+      "signals": []
+    },
+    "note07": {
+      "status": "ok",
+      "signals": []
+    },
+    "note08": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "She",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "to have a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "lane12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "She",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "to have a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "dock11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "want the last dumpling"
+        }
+      ]
+    },
+    "dock12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "want the last dumpling"
+        }
+      ]
+    }
+  }
+}

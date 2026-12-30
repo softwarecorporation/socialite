@@ -7,9 +7,27 @@
 | What time are you travelling tomorrow? | `literal` |
 | Are you staying for another round? | `indirect` |
 
-Socialite reads English conversations and notes on your machine. It runs on one Qwen3.5 model with **9B parameters** and **4-bit weights**. After a **[5.97 GB download](#read-an-exchange-locally)**, both tasks work offline. `read` estimates eleven possible meanings and can abstain. `call` makes a forced choice between playful and serious.
+Socialite reads English conversations and notes on your machine. It runs on one Qwen3.5 model with **9B parameters** and **4-bit weights**. After a **[5.97 GB download](#read-an-exchange-locally)**, all three tasks work offline. `read` picks one of eleven meanings or abstains. `call` chooses between playful and serious. `signals` finds several feelings, wants and needs in the same passage.
 
 [Compare the models](https://socialite.tsc.hk/) · [Read the calls](https://socialite.tsc.hk/#calls) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+
+## What does the teacher want?
+
+[![Socialite reads “An English teacher hates his job and wants to play the saxophone” as one emotion and one wish](benchmarks/signals/teacher.png)](https://socialite.tsc.hk/#signals)
+
+The teacher can dislike his job and want to play music without needing to quit. `signals` returns separate readings for each person. A requirement needs evidence of its own, such as “I need a quiet place to practise.”
+
+After [setup](#read-an-exchange-locally), try the example locally:
+
+```sh
+python -m socialite.context signals 'An English teacher hates his job and wants to play the saxophone.'
+```
+
+The reader quotes each signal in the original text. `stated` means the words express it directly. `implied` means Socialite inferred it from the situation. For example, it read “a knot in my stomach” before Monday’s class as anxiety and daydreaming about a sax solo as a wish to perform.
+
+On [80 new fictional passages](data/signals/test.tsv), Socialite matched every label and cue on **49**, including **19 of 25** with several signals. It solved both versions of just **1 of 12** context pairs. It mistook all four acted lines for the speakers’ own feelings. Check the quotes before trusting an interpretation. [Browse the mistakes](https://socialite.tsc.hk/#signals) or [repeat the test](training/signals.md).
+
+In a [separate development study](training/signal_followup.md), two readings agreed on every passage by returning nothing every time. Even the best agreement rule missed the teacher’s feeling and wish. We kept the single reading.
 
 ## Was the last remark playful or serious?
 
@@ -127,7 +145,15 @@ reply = "I have an early train."
 print(reader.read(reply, "What time are you travelling tomorrow?")["intent"])  # literal
 print(reader.read(reply, "Are you staying for another round?")["intent"])  # indirect
 print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
+
+text = "I teach English. I hate my job, I want to play the saxophone, and I need a quiet place to practise."
+result = reader.signals(text)
+for item in result["signals"]:
+    print(item["person"], item["kind"], item["basis"], item["reading"])
+    assert text[item["start"]:item["end"]] == item["evidence"]
 ```
+
+`signals(text, previous="")` uses the previous turn only to interpret the current text. It calls the writer `speaker` and quotes other people’s names or descriptions. A valid empty result has `status: ok`. If the model stops mid-answer or a quote is missing or ambiguous, the reader returns `status: abstained` and no partial claims. A quote proves the words appeared, not that the interpretation is true. The reader saves nothing.
 
 `call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history and rejects prompts longer than 512 tokens, including the instructions.
 
@@ -202,4 +228,4 @@ bun run check
 bun run dev
 ```
 
-Crepuscularity compiles the transcripts, chart and example browser for Moonshine. Both scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. The arrow keys move between bars and between pairs when those controls have focus.
+Crepuscularity compiles the transcripts, chart and example browsers for Moonshine. Both scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. Under **Feelings**, choose **Misses only** to compare Socialite’s quotes with the writer’s clues. The arrow keys move between bars, pairs and passages when those controls have focus.
