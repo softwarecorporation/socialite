@@ -12,7 +12,7 @@ from tokenizers import Tokenizer
 
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
-from training import readings
+from training import readings, sessions
 from training.contrasts import references
 from training.data import CONTRAST_TRAINING, TRAINING, groups, load, mirror_sources, switches
 from training.replay import FOLLOWUP, write
@@ -47,7 +47,7 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
-    if study in ("fusion", "readings"):
+    if study in ("fusion", "readings", "sessions"):
         return
     if study in ("endings", "strength", "mirrors"):
         source = "endings" if study == "strength" else study
@@ -91,6 +91,9 @@ def settings(study):
     if study == "readings":
         for kind in readings.RECIPES:
             yield {"reading": kind}
+    elif study == "sessions":
+        for kind in sessions.CONDITIONS:
+            yield {"offsets": kind}
     elif study == "fusion":
         for share in ("direct", "plain", 0.125, 0.25, 0.5, 0.75, 0.875, "caption"):
             yield {"caption_share": share}
@@ -170,10 +173,13 @@ def compare(study):
         mirrors = load("matched/mirrors")
         originals = mirror_sources(rows, mirrors)
     data = {k: torch.from_numpy(v) for k, v in features(study).items()}
+    predictions = {}
     if study == "readings":
         proposals = readings.states()
         serious, playful = (proposals[name] for name in readings.VIEWS)
-        predictions = {}
+    if study == "sessions":
+        heldout, predictions["folds"] = sessions.heldout(train, rows, dev, validation, SPEC["loss"])
+        offsets = {n: sessions.bases(train[:n], rows[:n]) for n in (len(rows), cut)}
     if study == "fusion":
         captions = []
         for splits, expected in ((TRAIN["call"], rows), (DEV["call"], validation), (["matched/dev"], extra)):
@@ -224,6 +230,8 @@ def compare(study):
                 inputs = torch.cat([inputs] + [data["endings"]] * copies)
                 labels += endings * copies
             penalty = shared_cue_penalty(inputs, labels, data, **recipe) if recipe.get("kind") else None
+            if study == "sessions":
+                penalty = sessions.penalty(offsets[n][recipe["offsets"]])
             return fit("call", inputs, labels, calibration, validation, seed, relative=ranking, penalty=penalty, **loss)
 
         fits = []
@@ -240,8 +248,8 @@ def compare(study):
                 scores = probabilities(screen.numpy(), params, "call")
                 panel = summarize("call", extra, scores)
                 score = 0.6 * base + 0.4 * (panel["correct"] / len(extra) - 0.1 * panel["log_loss"])
-            if study == "readings":
-                kind = recipe["reading"]
+            if study in ("readings", "sessions"):
+                kind = recipe["reading"] if study == "readings" else recipe["offsets"]
                 for split, values in (("dev", probs), ("omitted", omitted_scores), ("screen", scores)):
                     predictions[f"{kind}-{seed}-{split}"] = values
                 if kind in ("shared", "change"):
@@ -254,13 +262,16 @@ def compare(study):
                              serious=panel["serious_correct"], screen=panel["correct"] if extra else None))
         trials.append(dict(recipe=recipe, mean=mean(f["score"] for f in fits), fits=fits))
         print(recipe, trials[-1]["mean"], flush=True)
-        if study == "readings" and recipe["reading"] == "direct":
+        if predictions and len(trials) == 1:
             control = json.loads(Path("benchmarks/matched/fusion.json").read_text())["trials"][0]
             if fits != control["fits"]:
                 raise ValueError("The direct control did not reproduce the published fits")
 
     baseline = trials[0]
-    best = max(trials[1:] if study == "readings" else trials, key=lambda t: t["mean"])
+    if study == "sessions":
+        _, shuffled, best = trials  # Only the actual sessions can qualify for a new test.
+    else:
+        best = max(trials[1:] if study == "readings" else trials, key=lambda t: t["mean"])
     matched = list(zip(best["fits"], baseline["fits"], strict=True))
 
     def gain(name):
@@ -274,16 +285,21 @@ def compare(study):
     else:
         checks.update(history=gain("pairs") + gain("swaps") >= (3 if study == "endings" else 6),
                       screen=gain("screen") >= (6 if study == "endings" else 0), serious=gain("serious") >= -3)
-    if study == "readings":
+    if predictions:
         checks.update(sarcasm=gain("sarcasm") >= 0, singles=gain("singles") >= -3)
-        np.savez(OUT / "readings.npz", **predictions)
+        np.savez(OUT / f"{study}.npz", **predictions)
+    if study == "sessions":
+        checks.update(heldout["checks"], shuffled=best["mean"] > shuffled["mean"])
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
+                    omitted_writers=heldout)
     return dict(best=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors", "readings"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors",
+                                          "readings", "sessions"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":

@@ -1,0 +1,332 @@
+{
+  "candidate": {
+    "offsets": "sessions"
+  },
+  "advance": false,
+  "checks": {
+    "score": false,
+    "seeds": false,
+    "history": false,
+    "screen": false,
+    "serious": true,
+    "sarcasm": true,
+    "singles": false,
+    "writer_score": false,
+    "writer_singles": true,
+    "offset": false,
+    "shuffled": false
+  },
+  "trials": [
+    {
+      "recipe": {
+        "offsets": "direct"
+      },
+      "mean": 0.8633800398633004,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8637821015499572,
+          "original": 0.8325293574927064,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 74,
+          "screen": 149
+        },
+        {
+          "seed": 43,
+          "score": 0.8623748374549149,
+          "original": 0.8300547748805138,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 149
+        },
+        {
+          "seed": 44,
+          "score": 0.8639831805850291,
+          "original": 0.8368141279272037,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 72,
+          "screen": 148
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "offsets": "shuffled"
+      },
+      "mean": 0.8615731871008225,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8629975757543271,
+          "original": 0.8351691223318514,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 148
+        },
+        {
+          "seed": 43,
+          "score": 0.8608753913006923,
+          "original": 0.8314877020491176,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 9,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 148
+        },
+        {
+          "seed": 44,
+          "score": 0.860846594247448,
+          "original": 0.8313608112488625,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 9,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 148
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "offsets": "sessions"
+      },
+      "mean": 0.8583542766697763,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8599653524908464,
+          "original": 0.8261409154335653,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 149
+        },
+        {
+          "seed": 43,
+          "score": 0.8557551482665164,
+          "original": 0.8273095604508275,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 72,
+          "screen": 147
+        },
+        {
+          "seed": 44,
+          "score": 0.859342329251966,
+          "original": 0.8290391838718979,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 72,
+          "screen": 148
+        }
+      ]
+    }
+  ],
+  "omitted_writers": {
+    "trials": {
+      "direct": {
+        "pairs": {
+          "audio": [
+            18,
+            40
+          ],
+          "barn": [
+            25,
+            33
+          ],
+          "beacon": [
+            31,
+            64
+          ],
+          "ferns": [
+            30,
+            49
+          ],
+          "lotus": [
+            44,
+            64
+          ],
+          "mural": [
+            28,
+            62
+          ],
+          "plaza": [
+            32,
+            50
+          ],
+          "sling": [
+            29,
+            50
+          ]
+        },
+        "swaps": {
+          "beacon": [
+            5,
+            32
+          ],
+          "lotus": [
+            15,
+            32
+          ],
+          "mural": [
+            3,
+            31
+          ]
+        },
+        "score": 0.4117524838472779,
+        "singles": 426,
+        "common_order": 384,
+        "offset_errors": 147
+      },
+      "shuffled": {
+        "pairs": {
+          "audio": [
+            18,
+            40
+          ],
+          "barn": [
+            24,
+            33
+          ],
+          "beacon": [
+            31,
+            64
+          ],
+          "ferns": [
+            31,
+            49
+          ],
+          "lotus": [
+            43,
+            64
+          ],
+          "mural": [
+            29,
+            62
+          ],
+          "plaza": [
+            32,
+            50
+          ],
+          "sling": [
+            29,
+            50
+          ]
+        },
+        "swaps": {
+          "beacon": [
+            7,
+            32
+          ],
+          "lotus": [
+            15,
+            32
+          ],
+          "mural": [
+            4,
+            31
+          ]
+        },
+        "score": 0.4269585674262374,
+        "singles": 429,
+        "common_order": 384,
+        "offset_errors": 147
+      },
+      "sessions": {
+        "pairs": {
+          "audio": [
+            19,
+            40
+          ],
+          "barn": [
+            24,
+            33
+          ],
+          "beacon": [
+            29,
+            64
+          ],
+          "ferns": [
+            32,
+            49
+          ],
+          "lotus": [
+            44,
+            64
+          ],
+          "mural": [
+            28,
+            62
+          ],
+          "plaza": [
+            31,
+            50
+          ],
+          "sling": [
+            28,
+            50
+          ]
+        },
+        "swaps": {
+          "beacon": [
+            5,
+            32
+          ],
+          "lotus": [
+            15,
+            32
+          ],
+          "mural": [
+            3,
+            31
+          ]
+        },
+        "score": 0.4095189398615018,
+        "singles": 424,
+        "common_order": 384,
+        "offset_errors": 149
+      }
+    },
+    "checks": {
+      "writer_score": false,
+      "writer_singles": true,
+      "offset": false
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "rank": 5,
+        "overlap": 0.18406380712985992
+      },
+      {
+        "fold": 1,
+        "rank": 5,
+        "overlap": 0.11683754622936249
+      },
+      {
+        "fold": 2,
+        "rank": 6,
+        "overlap": 0.11090420931577682
+      }
+    ]
+  }
+}

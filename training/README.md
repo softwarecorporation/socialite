@@ -366,6 +366,18 @@ We [changed one word](readings.md) in the proposed interpretation of each call: 
 
 The scores average three seeds. Counts add the three predictions on each development example. The last column counts the sarcastic subset of the separate calls. Each seed also has a second fit that omits six writing sessions, for 36 fits in total. The original six fits reproduced the [published control](../benchmarks/matched/fusion.json) exactly. No alternative qualified for an independent test.
 
+### Did the writer shift the decision?
+
+All three [writing-session classifiers](sessions.md) gave the playful version a higher probability in the same 384 pairs. The original still called both versions serious or both playful in 147 of those pairs. Penalizing features that differed between writing sessions left **149** such errors. The shuffled control left 147. The penalty did not solve this problem. These results cannot rule out other effects of writing style.
+
+| [Training penalty](../benchmarks/matched/sessions.json) | Singles / 453 | Complete pairs / 412 | Complete swaps / 95 | Matched score |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 426 | 237 | 23 | 0.86338 |
+| Shuffled sessions | 429 | 237 | 26 | 0.86157 |
+| Actual sessions | 424 | 235 | 23 | 0.85835 |
+
+Counts come from nine fits, each of which omitted five writing sessions. A swap contributes two pairs. The last column comes from 18 separate fits on the [matched development screen](matched.md#score-each-change-against-the-same-control). We kept the original classifier. To repeat the comparison with the original states and the separate screen already extracted, run `"$P" -m training.matched compare sessions`.
+
 ### Does the fact check help more when the other prompt disagrees?
 
 We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.
