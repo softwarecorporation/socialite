@@ -37,7 +37,8 @@
   <main>
     <section class="intro" id="results" aria-labelledby="title">
       <h1 id="title">Was that a joke?</h1>
-      <p class="lead">We gave Socialite, a local model, and other readers twelve lines of conversation. Was the next remark playful or serious? Each round used 274 calls written by AI.</p>
+      <p class="lead">We gave each model twelve lines of conversation. Was the next remark playful or serious? Each round used 274 calls written by AI.</p>
+      <p class="model-size">Socialite runs locally with <strong>{{size}} parameters</strong> and 4-bit weights. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#read-an-exchange-locally">5.97 GB download ↗</a></p>
       <noscript>Enable JavaScript to filter the examples, or <a href="calls.json">read the predictions</a>.</noscript>
       <p id="unavailable" role="alert" hidden>The interactive controls couldn’t load. <a href="calls.json">Open the data</a> or <a href="./">try again</a>.</p>
       <fieldset class="rounds" aria-label="Comparison round">
@@ -206,15 +207,16 @@
         <p>Simply calling more things jokes would cost it serious answers. A passenger’s name sounded funny, but the person booking the ticket <a href="?test=calls&amp;call=5&amp;against=haiku-5.5#call-controls">really did need the spelling</a>. Every outside reader got that one too.</p>
         <p>Even picking a cutoff after seeing the answers would raise Socialite’s score only to 85.10%. The lowest outside score was 93.40%. We kept every reader’s original decision. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-whether-a-different-cutoff-could-close-the-gap">Check the counts ↗</a></p>
       </details>
-      <details>
-        <summary>How does Socialite decide?</summary>
-        <p>One local Qwen3.5-{{size}} model reads the words. Two classifiers use what it learned. One chooses between playful and serious. The other estimates eleven possible meanings. The two older readers use a much smaller model.</p>
-        <p>Choose “Intent scores” in the call browser to try a different rule. Add the scores for joke and sarcasm and compare the sum with the literal score. This scored {{forcedIntent}} on the 274 new calls, versus {{callAverage}} for the two-way classifier. We used that same addition rule for Socialite v1 and the simpler reader.</p>
+      <details id="model">
+        <summary>How big is Socialite?</summary>
+        <p>Socialite uses one local Qwen3.5-{{size}} text model with 8.95 billion parameters. Two classifiers share it. One chooses between playful and serious. The other estimates eleven possible meanings. Together they add 428 KB.</p>
+        <p>The one-time download is 5.97 GB (5.56 GiB) for the 4-bit model, tokenizer and settings. The files include vision weights that Socialite skips. This measures the files, not the memory needed to run them. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-the-model-size">Check the sizes ↗</a></p>
       </details>
       <details>
         <summary>What does training add to Qwen?</summary>
         <p>We asked Qwen to answer J for playful or S for serious. We read the same final token two ways. On the 274 new calls, picking the more likely letter scored {{native}}. A classifier trained on our 1,425 calls scored {{fitted}}. The 95% interval for the difference was {{judgeInterval}} percentage points.</p>
         <p>Qwen’s next letter solved {{nativePairs}} of the 80 new pairs. The trained classifier solved {{fittedPairs}}. You can inspect both under “Socialite checks” in the <a href="#calls">call browser</a>. This comparison holds the prompt fixed. It doesn’t test Qwen with other prompts or time to reason before answering.</p>
+        <p>Choose “Intent scores” in the call browser to try a different rule. Add the scores for joke and sarcasm and compare the sum with the literal score. This scored {{forcedIntent}} on the 274 new calls, versus {{callAverage}} for the two-way classifier. We used that same addition rule for Socialite v1 and the simpler reader.</p>
       </details>
       <details>
         <summary>What counts as a correct reading?</summary>

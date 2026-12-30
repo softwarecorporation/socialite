@@ -135,6 +135,43 @@ On the new calls the trained classifier scored 77.69%, compared with 55.96% for 
 
 `head_ece_10` groups the highest probability into ten equal-width bins. It averages the absolute difference between accuracy and confidence in each bin, weighted by the number of examples. It includes the choices the reader withheld. `confirmation_dev.json` repeats this check on examples from three other writers who did not supply the calibration data.
 
+### Check the model size
+
+After `socialite.context prepare`, count only the four files that the [loader](../socialite/context.py) downloads. Read each weight file’s header without loading the tensors. The 4-bit conversion packs eight weights into each unsigned 32-bit word. Its scales and offsets describe those weights, so we exclude them from the parameter count and include them in the byte count.
+
+```sh
+"$M" - <<'PY'
+import json, math
+import numpy as np
+from socialite.context import CACHE, FILES, WEIGHTS
+
+with np.load(WEIGHTS) as head:
+    files = [CACHE / 'context' / name for name in FILES[str(head['size'])]]
+    fitted = sum(head[k].size for k in head.files if k.endswith(('_weight', '_bias')))
+print('Download bytes:', sum(p.stat().st_size for p in files))
+print('Classifier file bytes:', WEIGHTS.stat().st_size, 'parameters:', fitted)
+bits = json.loads((CACHE / 'context' / 'config.json').read_text())['quantization']['bits']
+text = vision = 0
+for path in files:
+    if path.suffix != '.safetensors':
+        continue
+    with path.open('rb') as f:
+        header = json.loads(f.read(int.from_bytes(f.read(8), 'little')))
+    for name, tensor in header.items():
+        if name == '__metadata__' or name.endswith(('.scales', '.biases')):
+            continue
+        count = math.prod(tensor['shape']) * (32 // bits if tensor['dtype'] == 'U32' else 1)
+        if name.startswith('language_model.'):
+            text += count
+        else:
+            assert name.startswith('vision_tower.')
+            vision += count
+print('Bits:', bits, 'text parameters:', text, 'vision parameters:', vision)
+PY
+```
+
+The download totals 5,970,213,746 bytes. Qwen’s text model has 8,953,803,264 parameters including the output projection. The same files contain 456,010,480 vision parameters that Socialite never uses. The default call classifier stops at text block 27 and the intent classifier at block 30. Neither needs the output projection. The classifiers together have 106,509 coefficients and biases in a 428,458-byte file. Counting the text model once describes the shared checkpoint, not the work or peak memory of one inference.
+
 ### How often did a confident reading go wrong?
 
 These are the eleven-way classifier’s results, before any abstention. A confident reading means the model gave one intent at least 90% probability. The last column counts mistakes within that group where it chose `literal`.
@@ -237,6 +274,10 @@ The first loop reuses matching states in `.cache/states`. The `caption` experime
 Compare `.cache/refined/screen.json` and `tune.json` with [the screening and tuning records](../benchmarks/replication). Compare `.cache/refined/fit.json` with the [second selection](../benchmarks/replication/selection.json). The five intent weights must match the corresponding first-round weights exactly. The primary fit is `socialite/context.npz`. The other four fits are in [the second seed directory](../benchmarks/replication/seeds).
 
 The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, with the first 9B classifier’s loss. Check that `judge.development` matches that screen entry and `judge.sha256` matches `judge-42.npz`. We fixed this diagnostic before scoring the new calls. Neither its predictions nor Qwen’s next letters influence the model choice.
+
+### Can the reader tell which reply fits?
+
+The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges and 192 new conversations with two endings. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
 
 ### Did separate labels help with sarcasm?
 

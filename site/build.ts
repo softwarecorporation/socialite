@@ -269,6 +269,8 @@ async function scoreboard(round: "replication" | "contrast") {
   assert.equal(omissions.length, 6);
   const outside = singles.ranks.filter(row => !row.key.includes("/"));
   assert.equal(outside.length, singles.fresh ? 7 : 9);
+  const leads = outside.map(row => (row.average - singles.primary.average) * 100);
+  assert(leads.every(lead => lead > 0), "Revisit the description of the outside leads");
   let outsideRight = 0, outsideWrong = 0;
   for (const [i, target] of singles.gold.entries()) {
     if (outside.some(row => row.answers[i] === singles.primary.answers[i])) continue;
@@ -278,8 +280,8 @@ async function scoreboard(round: "replication" | "contrast") {
   const html = fill(template, new Map([
     ["round", round], ["title", singles.fresh ? "New calls" : "First calls"],
     ["low", callScore(Math.min(...omissions))], ["high", callScore(Math.max(...omissions))],
-    ["outside", String(outside.length)], ["lowest", callScore(outside[outside.length - 1].average)],
-    ["highest", callScore(outside[0].average)],
+    ["outside", String(outside.length)], ["minLead", Math.min(...leads).toFixed(2)],
+    ["maxLead", Math.max(...leads).toFixed(2)],
     ["missed", String(singles.cases.length - singles.primary.caught - singles.primary.direct)],
     ["outsideRight", String(outsideRight)], ["outsideWrong", String(outsideWrong)],
     ["roundNote", singles.fresh ? "We set these calls aside before changing the reader. Only the local readers took the new pairs test."
@@ -331,7 +333,7 @@ const { gained, lost, paired_95_pp } = reader.context_effect;
 const revision = existsSync(".git") ? (await $`git rev-parse HEAD`.text()).trim() : "main";
 const fields = new Map<string, string>([
   ["revision", revision],
-  ["size", selection.recipe.size],
+  ["size", current.recipe.size],
   ["freshBoard", freshBoard], ["previousBoard", previous.html],
   ["callAverage", callScore(singles.primary.average)], ["bothCalls", String(pairs.primary.both)],
   ["shiftRows", shifts.join("")],

@@ -7,13 +7,13 @@
 | What time are you travelling tomorrow? | `literal` |
 | Are you staying for another round? | `indirect` |
 
-Socialite reads English conversations and notes on your machine. One four-bit Qwen3.5-9B model answers two different questions. `read` estimates eleven possible meanings and can abstain. `call` makes a forced choice between playful and serious. Both work offline after setup.
+Socialite reads English conversations and notes on your machine. It runs on one Qwen3.5 model with **9B parameters** and **4-bit weights**. After a **[5.97 GB download](#read-an-exchange-locally)**, both tasks work offline. `read` estimates eleven possible meanings and can abstain. `call` makes a forced choice between playful and serious.
 
 [Compare the models](https://socialite.tsc.hk/) · [Read the calls](https://socialite.tsc.hk/#calls) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
 
 ## Was the last remark playful or serious?
 
-On [274 new calls](benchmarks/replication/calls.json), Socialite caught **106 of 141 playful remarks** and took **119 of 133 serious ones** seriously. Its balanced accuracy was **82.33%**, above both older CPU readers and below all seven outside models that finished the test.
+On [274 new calls](benchmarks/replication/calls.json), Socialite caught **106 of 141 playful remarks** and recognized **119 of 133 serious ones**. Its balanced accuracy was **82.33%**, above both older CPU readers. It trailed the seven outside models by **11.08 to 17.32 percentage points**, from Claude Haiku 5.5 to GPT-6.2 Astra. We calculate gaps before rounding the scores.
 
 We gave each reader twelve lines of dialogue and one final remark. They saw no later reactions. The score averages the two success rates, giving them equal weight. A reader that always guesses “serious” scores 50%. We test indirect replies like the one about the train separately.
 
@@ -88,7 +88,7 @@ On those same 63 irony pairs, [asking only whether the remark was playful or ser
 
 ## Read an exchange locally
 
-On Apple silicon, run these commands from the repository root with Python 3.12. The first setup downloads and verifies about 5.6 GiB of model files. The classifier weights are in this checkout.
+On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. The two classifiers share the same 8.95-billion-parameter text model. Their 428 KB of weights and settings come with this checkout. [Check the sizes yourself](training/README.md#check-the-model-size). Download size excludes Python dependencies and does not measure memory use.
 
 ```sh
 python3.12 -m venv .cache/mlx

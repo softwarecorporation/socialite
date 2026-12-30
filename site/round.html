@@ -1,6 +1,6 @@
 <div id="{{round}}" class="round">
   <div class="leaderboard">
-    <p class="tally">Socialite scored <strong>{{average}}</strong>. It caught {{caught}} of 141 playful remarks and recognized {{direct}} of 133 serious ones. The {{outside}} outside models scored {{lowest}} to {{highest}}.</p>
+    <p class="tally">Socialite scored <strong>{{average}}</strong>. It caught {{caught}} of 141 playful remarks and recognized {{direct}} of 133 serious ones. Using unrounded scores, the {{outside}} outside models led by {{minLead}} to {{maxLead}} percentage points.</p>
     <table aria-label="{{title}}: accuracy on calls and pairs" aria-describedby="{{round}}-scoring">
       <thead><tr>
         <th scope="col">Model</th>
@@ -16,7 +16,7 @@
   </div>
   <details class="differences">
     <summary>How close are the scores?</summary>
-    <p>Positive numbers favor the selected reader. If the 95% interval underneath includes zero, these examples don’t establish a clear lead. The second column of scores compares the individual answers in the 80 pairs.</p>
+    <p>Positive numbers favor the selected reader. We subtract before rounding. If the 95% interval underneath includes zero, these examples don’t establish a clear lead. The second column of scores compares the individual answers in the 80 pairs.</p>
     <fieldset class="rounds" aria-label="Reader to compare">
       <label><input type="radio" name="{{round}}-reader" value="primary" checked>Socialite</label>
       <label><input type="radio" name="{{round}}-reader" value="note">Socialite + note</label>
