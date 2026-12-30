@@ -318,7 +318,7 @@ The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, 
 
 ### Can the reader tell which reply fits?
 
-The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges and 192 new conversations with two endings. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
+The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges, 192 conversations with two endings and 198 new settings for existing replies. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
 
 ### Did separate labels help with sarcasm?
 

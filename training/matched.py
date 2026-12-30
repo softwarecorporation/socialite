@@ -13,7 +13,7 @@ from tokenizers import Tokenizer
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
 from training.contrasts import references
-from training.data import CONTRAST_TRAINING, TRAINING, groups, load, switches
+from training.data import CONTRAST_TRAINING, TRAINING, groups, load, mirror_sources, switches
 from training.replay import FOLLOWUP, write
 from training.represent import DEV, STATES, TRAIN, extract, read_states
 
@@ -48,8 +48,9 @@ def examples(study):
     yield "full", [(r.text, r.previous) for r in extra]
     if study == "fusion":
         return
-    if study in ("endings", "strength"):
-        yield "endings", [(r.text, r.previous) for r in load("matched/endings")]
+    if study in ("endings", "strength", "mirrors"):
+        source = "endings" if study == "strength" else study
+        yield source, [(r.text, r.previous) for r in load(f"matched/{source}")]
     else:
         rows = [r for split in (*TRAIN["call"], *DEV["call"]) for r in load(split)] + extra
         yield "target", [(r.text, "") for r in rows]
@@ -161,6 +162,9 @@ def compare(study):
         raise ValueError("Unexpected omitted writers")
     extra = [] if study == "pairs" else load("matched/dev")
     endings = load("matched/endings") if study in ("endings", "strength") else []
+    if study == "mirrors":
+        mirrors = load("matched/mirrors")
+        originals = mirror_sources(rows, mirrors)
     data = {k: torch.from_numpy(v) for k, v in features(study).items()}
     if study == "fusion":
         captions = []
@@ -188,15 +192,28 @@ def compare(study):
         copies = recipe.get("copies", 0)
         if "regularization" in recipe:
             loss["regularization"] = recipe["regularization"]
-        if copies and loss["ranking"]:
+        if endings and loss["ranking"]:
             # Twice the centered playful logit is the log odds. Each sincere reply comes first.
             relative["endings"] = 2 * (data["endings"][1::2] - data["endings"][::2])
 
         def run(n, seed):
-            inputs = torch.cat([x[:n]] + [data["endings"]] * copies) if copies else x[:n]
-            penalty = shared_cue_penalty(inputs, rows[:n], data, **recipe) if recipe.get("kind") else None
-            return fit("call", inputs, rows[:n] + endings * copies, calibration, validation, seed,
-                       relative=relative, penalty=penalty, **loss)
+            inputs, labels, ranking = x[:n], rows[:n], relative
+            if copies and study == "mirrors":
+                # Withhold the new history whenever the original writer is held out.
+                keep = [j for j, i in enumerate(originals) if i < n]
+                first = [originals[j] for j in keep]
+                old, new = x[first], data["mirrors"][keep]
+                before, after = [rows[i] for i in first], [mirrors[j] for j in keep]
+                inputs = torch.cat([inputs, new] + [old, new] * (copies - 1))
+                labels += after + (before + after) * (copies - 1)
+                if loss["ranking"]:
+                    sign = torch.tensor([1 if r.intent == "literal" else -1 for r in before])[:, None]
+                    ranking = {"mirrors": 2 * (new - old) * sign}
+            elif copies:
+                inputs = torch.cat([inputs] + [data["endings"]] * copies)
+                labels += endings * copies
+            penalty = shared_cue_penalty(inputs, labels, data, **recipe) if recipe.get("kind") else None
+            return fit("call", inputs, labels, calibration, validation, seed, relative=ranking, penalty=penalty, **loss)
 
         fits = []
         for seed in (42, 43, 44):
@@ -241,7 +258,7 @@ def compare(study):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":

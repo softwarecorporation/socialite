@@ -91,6 +91,14 @@ Six separate sessions each wrote 32 training scenarios. `cairn`, `latch` and `li
 
 Four other sessions each wrote 40 [development calls](matched/dev.tsv) with unique endings. `banjo` and `cotton` used `openai/gpt-6.3-astra`. `ridge` and `ticket` used `openai/gpt-6.1-sol`. Each contributed 20 serious replies, ten jokes and ten sarcastic remarks. A writer replaced one repeated target before scoring. We kept all 160 calls. These calls help select a recipe. They never enter model fitting or temperature calibration and cannot measure performance on unseen conversations.
 
+## A second conversation for the same reply
+
+The [198 alternative histories](matched/mirrors.tsv) deliberately reuse replies from `contrast/sessions` and `contrast/conversations`. We used only training scenarios with one row, including all 99 sarcastic ones. In file order, we matched each sarcastic reply to the closest unused sincere reply by character count from the same writer. File order broke ties.
+
+Seven new sessions saw the reply, group ID, requested reading and turn count. They never saw the original conversation. GPT-6.3 Astra wrote `tour`, `spoke`, `sketch` and `compass`. GPT-6.1 Sol wrote `yard`, `hammock` and `queue`. We changed six turns to remove repeated text and two to clarify the intended reading. We kept every reply and label.
+
+All 99 sarcastic lines got sincere settings. Of the 99 originally sincere lines, 88 became jokes and 11 became sarcastic. Each alternative keeps the number of turns in the original. Both versions belong to the same training group. Withholding the six `conversations` writers also removes all 164 of their alternatives.
+
 ## A separate test for the combined classifier
 
 Ten new sessions wrote the [528 calls](fusion) for the [combined reader study](../training/fusion.md). Each session worked from a brief and supplied the intended answers. No session received earlier scripts, model answers or scores. We used all submissions. We checked turn structure, length, normalized text, both tokenizations and repeated sequences of three turns against older scripts. These checks cannot rule out similar situations or a shared writing style. The labels did not receive independent human review.
