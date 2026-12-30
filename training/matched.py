@@ -12,7 +12,7 @@ from tokenizers import Tokenizer
 
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
-from training import readings, routing, sessions
+from training import axes, readings, routing, sessions
 from training.contrasts import references
 from training.data import CONTRAST_TRAINING, TRAINING, groups, load, mirror_sources, switches
 from training.replay import FOLLOWUP, write
@@ -47,7 +47,7 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
-    if study in ("fusion", "readings", "sessions", "routing"):
+    if study in ("fusion", "readings", "sessions", "routing", "axes"):
         return
     if study in ("endings", "strength", "mirrors"):
         source = "endings" if study == "strength" else study
@@ -97,6 +97,9 @@ def settings(study):
     elif study == "routing":
         for kind in routing.CONDITIONS:
             yield {"retrieval": kind}
+    elif study == "axes":
+        for kind in axes.CONDITIONS:
+            yield {"directions": kind}
     elif study == "fusion":
         for share in ("direct", "plain", 0.125, 0.25, 0.5, 0.75, 0.875, "caption"):
             yield {"caption_share": share}
@@ -215,6 +218,11 @@ def compare(study):
             parts = supplement.split((len(rows), len(validation), len(extra)))
             x, calibration, screen = (torch.cat((original, part), dim=1)
                                       for original, part in zip((train, dev, screen), parts, strict=True))
+        elif study == "axes" and recipe["directions"] != "direct":
+            # Only the 95 grids shared by both fits can determine the projection.
+            projection = axes.project(train[:cut].numpy(), rows[:cut], shuffled=recipe["directions"] == "shuffled")
+            x, calibration, screen = (torch.from_numpy(axes.expand(block.numpy(), projection))
+                                      for block in (train, dev, screen))
         relative = {s: data[s][::2] - data[s][1::2] for s in recipe.get("sources", [])}
         copies = recipe.get("copies", 0)
         if "regularization" in recipe:
@@ -248,7 +256,7 @@ def compare(study):
         for seed in (42, 43, 44):
             params, temp, probs = run(len(rows), seed)
             dev_stats = development("call", probs, temp)
-            reduced, _, _ = run(cut, seed)
+            reduced, _, reduced_dev = run(cut, seed)
             scores = omitted_scores = probabilities(x[cut:].numpy(), reduced, "call")
             unseen = summarize("call", omitted, scores)
             balance = (unseen["jokes_caught"] / 178 + unseen["serious_correct"] / 180) / 2
@@ -258,7 +266,7 @@ def compare(study):
                 scores = probabilities(screen.numpy(), params, "call")
                 panel = summarize("call", extra, scores)
                 score = 0.6 * base + 0.4 * (panel["correct"] / len(extra) - 0.1 * panel["log_loss"])
-            if study in ("readings", "sessions", "routing"):
+            if study in ("readings", "sessions", "routing", "axes"):
                 kind, = recipe.values()
                 for split, values in (("dev", probs), ("omitted", omitted_scores), ("screen", scores)):
                     predictions[f"{kind}-{seed}-{split}"] = values
@@ -267,6 +275,9 @@ def compare(study):
                         readings.check_projection(kind, serious[start:], playful[start:], fit_params)
                 if kind == "routed":
                     routing.intervene(predictions, seed, params, routes, dev, validation)
+                if study == "axes":
+                    predictions[f"{kind}-{seed}-reduced-dev"] = reduced_dev
+                    predictions[f"{kind}-{seed}-reduced-screen"] = probabilities(screen.numpy(), reduced, "call")
             caught = sum(int(p[1] > p[0]) for p, r in zip(scores, extra or omitted, strict=True) if r.intent == "sarcasm")
             single, pair, grid = (dev_stats[k] for k in DEV["call"])
             fits.append(dict(seed=seed, score=score, original=base, singles=single["correct"],
@@ -280,7 +291,7 @@ def compare(study):
                 raise ValueError("The direct control did not reproduce the published fits")
 
     baseline = trials[0]
-    if study in ("sessions", "routing"):
+    if study in ("sessions", "routing", "axes"):
         _, shuffled, best = trials  # The middle fit is a negative control, never a candidate.
     else:
         best = max(trials[1:] if study == "readings" else trials, key=lambda t: t["mean"])
@@ -308,6 +319,9 @@ def compare(study):
         effects = routing.interventions(predictions, trials, checks)
         return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
                     interventions=effects)
+    if study == "axes":
+        sizes = axes.compare(predictions, trials, checks)
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials, sizes=sizes)
     return dict(best=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials)
 
 
@@ -315,7 +329,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
     parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors",
-                                          "readings", "sessions", "routing"))
+                                          "readings", "sessions", "routing", "axes"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":

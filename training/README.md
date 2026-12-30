@@ -392,6 +392,18 @@ Counts add three runs of the same development examples. In a separate check, dis
 
 To repeat all 18 fits, first extract the [original two prompt states](matched.md#repeat-the-experiments). Run `"$M" -m training.matched extract routing`, then `"$P" -m training.matched compare routing`. The extraction saves batches of 64 individual calls. It checks each saved batch against the prompt digest before reusing it.
 
+### Did separating changes in the reply and the history help?
+
+We used [95 training scenarios](axes.md) to measure how the decoder reacts to changing the final remark or changing the preceding conversation. We gave the classifier products of those two measurements. The classifier solved three more swaps across three runs, but a control that randomly exchanged the roles of the two measurements solved five more. The original reader got eight more serious calls right on the separate screen than the new classifier did.
+
+| [Features](../benchmarks/matched/axes.json) | Selection score | Complete swaps / 120 | Swaps with six writers omitted / 120 | Serious calls / 240 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.86338 | 30 | 27 | 219 |
+| Products with shuffled roles | 0.85884 | 35 | 31 | 213 |
+| Products with separate roles | 0.85694 | 33 | 33 | 211 |
+
+Only the middle count column uses reduced training data. With fewer writers the separate roles helped on swaps, but log loss increased on both development sets at both training sizes. We kept the original classifier and left the new test calls unscored. To repeat all 18 fits with the [original states and separate screen](matched.md#repeat-the-experiments), run `"$P" -m training.matched compare axes`.
+
 ### Does the fact check help more when the other prompt disagrees?
 
 We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.

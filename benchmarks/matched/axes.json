@@ -1,0 +1,269 @@
+{
+  "candidate": {
+    "directions": "separate"
+  },
+  "advance": false,
+  "checks": {
+    "score": false,
+    "seeds": false,
+    "history": false,
+    "screen": false,
+    "serious": false,
+    "sarcasm": true,
+    "singles": true,
+    "shuffled": false,
+    "full_swaps": false,
+    "full_dev_loss": false,
+    "full_screen_loss": false,
+    "reduced_swaps": true,
+    "reduced_dev_loss": false,
+    "reduced_screen_loss": false
+  },
+  "trials": [
+    {
+      "recipe": {
+        "directions": "direct"
+      },
+      "mean": 0.8633800398633004,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8637821015499572,
+          "original": 0.8325293574927064,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 74,
+          "screen": 149
+        },
+        {
+          "seed": 43,
+          "score": 0.8623748374549149,
+          "original": 0.8300547748805138,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 73,
+          "screen": 149
+        },
+        {
+          "seed": 44,
+          "score": 0.8639831805850291,
+          "original": 0.8368141279272037,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 38,
+          "serious": 72,
+          "screen": 148
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "directions": "shuffled"
+      },
+      "mean": 0.858842117413114,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8571389327433613,
+          "original": 0.8347554104889896,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 38,
+          "serious": 70,
+          "screen": 146
+        },
+        {
+          "seed": 43,
+          "score": 0.860586323845995,
+          "original": 0.8362918664040357,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 13,
+          "sarcasm": 37,
+          "serious": 72,
+          "screen": 147
+        },
+        {
+          "seed": 44,
+          "score": 0.8588010956499856,
+          "original": 0.8374181973082975,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 37,
+          "serious": 71,
+          "screen": 146
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "directions": "separate"
+      },
+      "mean": 0.8569366748500877,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8576329085730116,
+          "original": 0.8353878125118985,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 38,
+          "serious": 70,
+          "screen": 146
+        },
+        {
+          "seed": 43,
+          "score": 0.8576886884810266,
+          "original": 0.8356047704092717,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 38,
+          "serious": 71,
+          "screen": 146
+        },
+        {
+          "seed": 44,
+          "score": 0.8554884274962249,
+          "original": 0.8318445512946503,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 38,
+          "serious": 70,
+          "screen": 146
+        }
+      ]
+    }
+  ],
+  "sizes": {
+    "direct-full": [
+      {
+        "seed": 42,
+        "swaps": 10,
+        "dev_loss": 0.376775608791322,
+        "screen_loss": 0.20588782364166702
+      },
+      {
+        "seed": 43,
+        "swaps": 10,
+        "dev_loss": 0.37298877955410464,
+        "screen_loss": 0.20395068683483425
+      },
+      {
+        "seed": 44,
+        "swaps": 10,
+        "dev_loss": 0.37500504660173956,
+        "screen_loss": 0.20263240428232762
+      }
+    ],
+    "direct-reduced": [
+      {
+        "seed": 42,
+        "swaps": 9,
+        "dev_loss": 0.3781109471737949,
+        "screen_loss": 0.2482251067462375
+      },
+      {
+        "seed": 43,
+        "swaps": 9,
+        "dev_loss": 0.3749575232552296,
+        "screen_loss": 0.24483832166646838
+      },
+      {
+        "seed": 44,
+        "swaps": 9,
+        "dev_loss": 0.3773219353951204,
+        "screen_loss": 0.24418123938786343
+      }
+    ],
+    "shuffled-full": [
+      {
+        "seed": 42,
+        "swaps": 11,
+        "dev_loss": 0.38360806078836857,
+        "screen_loss": 0.2178578387508133
+      },
+      {
+        "seed": 43,
+        "swaps": 13,
+        "dev_loss": 0.3842780016766224,
+        "screen_loss": 0.2172198999106591
+      },
+      {
+        "seed": 44,
+        "swaps": 11,
+        "dev_loss": 0.3846233077900566,
+        "screen_loss": 0.2162455683748216
+      }
+    ],
+    "shuffled-reduced": [
+      {
+        "seed": 42,
+        "swaps": 10,
+        "dev_loss": 0.3802852916142556,
+        "screen_loss": 0.24976650122133792
+      },
+      {
+        "seed": 43,
+        "swaps": 11,
+        "dev_loss": 0.37969863705399715,
+        "screen_loss": 0.2508589954752217
+      },
+      {
+        "seed": 44,
+        "swaps": 10,
+        "dev_loss": 0.3824422994983437,
+        "screen_loss": 0.25251855911892856
+      }
+    ],
+    "separate-full": [
+      {
+        "seed": 42,
+        "swaps": 11,
+        "dev_loss": 0.3859564268326561,
+        "screen_loss": 0.2149944733531895
+      },
+      {
+        "seed": 43,
+        "swaps": 11,
+        "dev_loss": 0.3857591113430566,
+        "screen_loss": 0.21685434411341142
+      },
+      {
+        "seed": 44,
+        "swaps": 11,
+        "dev_loss": 0.38531374882253366,
+        "screen_loss": 0.21545758201413245
+      }
+    ],
+    "separate-reduced": [
+      {
+        "seed": 42,
+        "swaps": 11,
+        "dev_loss": 0.3855065218822591,
+        "screen_loss": 0.24927977452798875
+      },
+      {
+        "seed": 43,
+        "swaps": 12,
+        "dev_loss": 0.3847729984166077,
+        "screen_loss": 0.25415249485302216
+      },
+      {
+        "seed": 44,
+        "swaps": 10,
+        "dev_loss": 0.3859499084892866,
+        "screen_loss": 0.25189966390416707
+      }
+    ]
+  }
+}
