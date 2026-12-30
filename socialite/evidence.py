@@ -31,6 +31,13 @@ def margins(encoder, weights, text, previous, signals):
     return result
 
 
+def protect(items, values, guard):
+    """Only raise the burden for turning an inference into a statement."""
+    empty, *direct = values
+    return [empty, *(v - guard if item["basis"] == "implied" else v
+                     for item, v in zip(items, direct, strict=True))]
+
+
 def apply(answer, values, policy):
     if not answer["signals"]:
         return answer

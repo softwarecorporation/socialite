@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import attribution, components, quotes, signal_comparison
+from training import attribution, components, projection, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -77,6 +77,22 @@ class BenchmarkTests(unittest.TestCase):
             scores = components.revise(rows, answers, saved["margins"], policy)
             self.assertEqual(scores, saved["results"][policy])
         self.assertEqual(answers, json.loads(original.read_bytes())["answers"])
+
+    def test_projected_quotes_replay_the_development_selection(self):
+        records = Path("benchmarks/affect")
+        original = records / "attribution/dev/original.json"
+        study = json.loads((records / "projection.json").read_bytes())
+        fit = json.loads((records / "components/fit.json").read_bytes())
+        self.assertEqual(study["reader_sha256"], fit["reader_sha256"])
+        guard = projection.protection(fit)
+        self.assertEqual(guard, study["guard"])
+        scores = projection.evaluate(projection.DEV, original, study["dev"], guard)
+        self.assertEqual(scores, study["results"])
+        controls = projection.evaluate(attribution.ORIGINAL, components.CONTROL, study["control"], guard)
+        baseline = scores["original-none"]
+        checks = {name: controls[name] for name, score in scores.items() if attribution.improves(baseline, score)}
+        self.assertEqual(checks, study["checks"])
+        self.assertEqual(attribution.choose(baseline, scores, checks), study["selected"])
 
     def test_quote_review_replays_from_all_three_choice_orders(self):
         saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())
