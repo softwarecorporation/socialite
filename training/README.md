@@ -1,16 +1,87 @@
 # Reproduce the comparison
 
-Run these commands from the repository root with Python 3.12. The [new protocol](contrast.md) separates model selection from the fresh tests. The [original protocol](protocol.md) covers the two ONNX readers. See the [data guide](../data/README.md) for the groups and [references.MD](../references.MD) for licenses and changes to the original tasks.
+Run these commands from the repository root with Python 3.12. We tested [two ONNX readers](protocol.md), then [one decoder with two classifiers](contrast.md). In the [second round](replication.md) we changed only how the decoder judges calls. The [data guide](../data/README.md) lists the groups. See [references and licenses](../references.MD) for what we used and how we changed the original tasks.
 
 ## Check the external comparisons on a CPU
 
-You can verify the table without downloading the decoder or calling a model provider. The test checks the frozen inputs and weights, orders the original scripts, and scores the [anonymous responses](../benchmarks/contrast/answers) against the same labels. It recovers Socialite's choices from the saved probabilities. This checks the arithmetic and the pairing of calls with answers. To regenerate those probabilities, run the full replay below.
+You can verify both tables without downloading the decoder or calling a model provider. The test checks the frozen inputs and weights, orders the scripts, and scores the anonymous responses from [round one](../benchmarks/contrast/answers) and [round two](../benchmarks/replication/answers). It recovers Socialite's choices from the saved probabilities. This checks the arithmetic and the pairing of calls with answers. To regenerate those probabilities, run the full replay below.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -k test_call_scores_replay -v
 ```
+
+### Check whether a different cutoff could close the gap
+
+The first 9B reader scored 84.43% on the [first 274 calls](../benchmarks/contrast/calls.json). Could it catch more jokes by requiring less evidence of play? To find the best possible score from a single cutoff, try every distinct probability, plus a cutoff below them all:
+
+```python
+import json
+from pathlib import Path
+
+first = json.loads(Path("benchmarks/contrast/calls.json").read_text())
+scores = first["models"]["socialite/full"]["playful_probability"]
+calls = list(zip(scores, first["cases"], strict=True))
+playful = [p for p, row in calls if row["intent"] != "literal"]
+serious = [p for p, row in calls if row["intent"] == "literal"]
+
+def average(cutoff):
+    caught = sum(p > cutoff for p in playful) / len(playful)
+    direct = sum(p <= cutoff for p in serious) / len(serious)
+    return (caught + direct) / 2
+
+cutoffs = [-1, *scores]
+print(f"{average(0.5):.2%}", f"{max(map(average, cutoffs)):.2%}")
+for name, run in first["models"].items():
+    if "/" in name:
+        continue  # Skip local readers and controls.
+    best = max(sum(p > t for p in playful) for t in cutoffs
+               if sum(p <= t for p in serious) >= run["serious_correct"])
+    print(name, run["serious_correct"], run["jokes_caught"], best)
+```
+
+The highest score was 87.10%: 129 of 141 playful remarks and 110 of 133 serious ones. Even that falls short of the lowest outside score, 94.09%. This upper bound uses the answers. We kept the 0.5 cutoff for every reported comparison.
+
+The last three columns give the outside reader’s serious and playful counts, then the most playful remarks the first 9B reader could catch while matching or beating that serious count. [GPT-6 Luna and Claude Haiku 5.5](https://socialite.tsc.hk/?test=first-calls&sort=caught#results) each got 122 serious and 136 playful remarks right. With at least 122 serious remarks correct, the first 9B reader could catch at most 109 playful ones. A different cutoff cannot fix the order in which the model scored those calls.
+
+Repeat with `benchmarks/replication/calls.json` to check the new classifier on the new calls. At 0.5 it scored 82.33%. With hindsight it could reach 85.10% (117 playful, 116 serious). Claude Haiku 5.5, the lowest-scoring outside reader on this set, recognized 123 serious remarks and caught 133 playful ones. Holding at least 123 serious answers correct, Socialite could catch at most 98 playful remarks.
+
+The [new results](../benchmarks/replication/calls.json) also let you check what the two prompts changed. Compare `socialite/full` and `first-9b/full` by `cases[i].intent`. “Corrected” and “introduced” count errors, not score points.
+
+| Writer’s label | Both right | Corrected | Introduced | Both wrong |
+| --- | ---: | ---: | ---: | ---: |
+| Serious | 112 | 7 | 7 | 7 |
+| Joke | 49 | 9 | 7 | 6 |
+| Sarcasm | 41 | 7 | 8 | 14 |
+
+The first and second 9B classifiers got 119 serious remarks right each, but they disagreed on 14 of them. The change caught two more jokes and one fewer sarcastic remark. Across all calls the paired gain was 0.35 percentage points (95% interval: −4.38 to +5.21). Removing one writing session at a time gave differences from −0.83 to +2.15 points. Neither comparison shows a consistent lead.
+
+### Check whether the probability moved in the right direction
+
+In the [first 80 pairs](../benchmarks/contrast/history.json), the first 9B reader always assigned a higher probability of play to the playful version. It still gave the same answer to both versions 18 times. Comparing the two probabilities after the fact gives the reader information it never has in a single conversation.
+
+```python
+from collections import defaultdict
+import json
+from pathlib import Path
+
+for folder in ("contrast", "replication"):
+    history = json.loads(Path(f"benchmarks/{folder}/history.json").read_text())
+    for name, run in history["models"].items():
+        if name not in {"socialite/full", "first-9b/full", "grounded/full"}:
+            continue
+        pairs = defaultdict(dict)
+        for row, p in zip(history["cases"], run["playful_probability"], strict=True):
+            pairs[row["group"]][row["intent"] != "literal"] = p
+        intervals = [(pair[False], pair[True]) for pair in pairs.values()]
+        higher = sum(s < j for s, j in intervals)
+        solved = sum(s <= 0.5 < j for s, j in intervals)
+        best = max(sum(s <= t < j for s, j in intervals) for t in run["playful_probability"])
+        print(folder, name, higher, solved, best)
+```
+
+The three counts are correct order, both answers right, and the most pairs any one cutoff could solve with hindsight. For the first 9B reader on the original pairs, they are 80, 62 and 64. A joke about [binoculars](https://socialite.tsc.hk/?test=first-history&call=93&against=first-9b%2Ffull#call-controls) scored 12.3% playful. A sincere comment about a [fragile package](https://socialite.tsc.hk/?test=first-history&call=132&against=first-9b%2Ffull#call-controls) scored 93.0% playful. No shared cutoff can classify both correctly. Neither the ordering nor the hindsight cutoff determines the published ranking.
 
 ## Replay the call and intent comparisons
 
@@ -33,17 +104,65 @@ PY
 "$P" -m training.data --references
 "$P" -m unittest discover -s tests -v
 "$M" -m training.replay
+"$M" -m training.replay --replication
 ```
 
 The first run downloads the pinned model files and research materials. The replay checks the data, weights, and recorded answers before inference. It scores each distinct input alone and reuses its decoder state across the five fits. The repeat fits measure sensitivity to training noise. The reader never averages their predictions.
 
-Compare `.cache/replay` with [the published results](../benchmarks/contrast). To replay only the binary tests, use `"$M" -m training.replay --only contrast/calls contrast/history`. Each letter in `models.<name>.decisions` corresponds to one entry in `cases`. `J` means playful. `S` means serious. The [external runs](../benchmarks/contrast/answers) are fixed responses. Replay scores those responses locally without contacting any provider.
+Compare `.cache/replay` with [the first results](../benchmarks/contrast) and `.cache/replication` with [the follow-up](../benchmarks/replication). The `regression` subdirectory holds the new classifier's answers to the old scripts. Those calls were no longer blind. To replay only the new calls, pairs and reply swaps, run:
+
+```sh
+"$M" -m training.replay --replication --only replication/calls replication/history replication/crossed
+```
+
+Each letter in `models.<name>.decisions` corresponds to one entry in `cases`. `J` means playful. `S` means serious. The second replay compares `socialite/full`, the earlier `first-9b/full` and the experimental `grounded/full` on the same inputs. Only the local models took the second history test and the reply swaps. Replay scores the saved external responses locally without contacting a provider.
+
+For each competitor, `reader_minus_model` gives the primary reader’s advantage in percentage points. `grounded_minus_model` gives the same comparison for the experiment with a note. Positive numbers favor the local reader. `gained` counts calls only that reader got right. `lost` counts calls only the competitor got right. These counts do not weight the two classes equally, so their difference alone does not reproduce the score.
+
+In `crossed.json` each scenario has four calls. `both_correct` counts replies the model read correctly in both conversations. `crossed_all_four` counts scenarios where it succeeded on both replies. `constant_grids` counts scenarios where it gave the same answer four times. The paired intervals resample whole scenarios.
+
+Socialite answered 132 of 192 [reply swaps](../benchmarks/replication/crossed.json) correctly. It solved all four calls in 10 scenarios and three in 16. In 17 scenarios it gave the same answer four times. In the other five it changed its answer with the reply but never with the situation. The first 9B reader solved seven whole scenarios. The version with a note solved 14.
+
+To check the effect of the cutoff, group the probabilities by `cases[i].group`. Compare the lowest playful probability on the two playful lines with the highest on the two serious lines. Socialite put both playful lines above both serious ones in 29 scenarios, as did the version with a note. That comparison needs all four calls and the writer’s labels. The reader sees one call and uses the same cutoff every time.
 
 The dedicated binary classifier also reports `playful_probability` in case order. `brier` is the mean squared difference from the answer, with playful coded as 1 and serious as 0. Lower is better. Always giving a 50% probability scores 0.25. `correct_at_least_90` counts correct choices among the `at_least_90` calls where either answer had probability 0.90 or higher. The other systems supplied choices, not comparable probabilities.
+
+`judge/native` and `judge/fitted` isolate the decision rule. They use a single forward pass with the same [J/S prompt](../socialite/context.py) and final block. The first takes Qwen’s next-token logit for `J` minus its logit for `S` before any feature normalization. A positive difference means playful. The second normalizes that same state and applies a classifier trained on all 1,425 calls. Both choose serious on ties. The report includes every difference (`j_minus_s`) and the paired score comparison (`fitted_minus_native`). This tests immediate, constrained next-letter prediction, not other prompting or reasoning strategies.
+
+On the new calls the trained classifier scored 77.69%, compared with 55.96% for the next letter. It corrected 76 answers and introduced 14 errors. The paired difference was 21.73 points (95% interval: 16.62 to 26.72). Neither reader in this control uses the two prompts that produced the primary score of 82.33%.
 
 `panel.json` reports the eleven-way test. `comparison` measures the difference against the simpler reader. `vs_original` measures it against Socialite v1. `context_effect` removes the previous line from Socialite itself. Each interval resamples complete scenarios. `readings.json` contains the individual choices. The [call protocol](contrast.md) explains why forcing the same classifier to choose between two alternatives is a different test.
 
 `head_ece_10` groups the highest probability into ten equal-width bins. It averages the absolute difference between accuracy and confidence in each bin, weighted by the number of examples. It includes the choices the reader withheld. `confirmation_dev.json` repeats this check on examples from three other writers who did not supply the calibration data.
+
+### How often did a confident reading go wrong?
+
+These are the eleven-way classifier’s results, before any abstention. A confident reading means the model gave one intent at least 90% probability. The last column counts mistakes within that group where it chose `literal`.
+
+| Examples | Calibration gap | Confident | Confident and right | Confident false literals |
+| --- | ---: | ---: | ---: | ---: |
+| [New replies and notes](../benchmarks/contrast/panel.json) | 4.0 points | 661/992 | 635/661 | 5 |
+| [Three other writers](../benchmarks/contrast/confirmation_dev.json) | 3.4 points | 169/240 | 163/169 | 1 |
+| [Casual exchanges](../benchmarks/contrast/casual.json) | 10.5 points | 157/238 | 141/157 | 12 |
+| [Earlier stress test](../benchmarks/contrast/stress.json) | 12.1 points | 222/384 | 194/222 | 9 |
+
+The confidence threshold stayed the same. In the casual exchanges, 12 of 16 confident mistakes were literal readings. In the new replies and notes, 5 of 26 were. Neither share estimates the risk on someone’s own conversations.
+
+## What helped on development examples?
+
+In the [initial screen](../benchmarks/contrast/screen.json), the best 4B fit got 117 of 128 calls right, one more than the best 9B fit. The difference went the other way when an earlier detail changed the meaning of an identical reply. The 9B fit solved 29 of 40 pairs, versus 21 for 4B. The [selection rule](contrast.md) weighs both tasks and their context checks. It gave 9B a score of 0.6942 and 4B a score of 0.6332. These scores are not accuracy percentages. We did not run 4B on the final tests.
+
+We also [repeated the first 9B fits](../benchmarks/contrast/tune.json) with fewer training examples, keeping each classifier’s settings fixed. The table gives the range across the same three seeds on each side. Each row requires every reading in a pair or four-way scenario to be right, except the single calls.
+
+| Development check | Fewer examples | Full training set |
+| --- | ---: | ---: |
+| Intent: same reply, different meaning (60 pairs) | 28–30 | 42–44 |
+| Intent: two setups and two replies (40 scenarios) | 14 | 10–12 |
+| Call: single remark (128 calls) | 115–116 | 120–122 |
+| Call: identical ending (40 pairs) | 31–33 | 29–32 |
+| Call: two situations and two replies (40 scenarios) | 9–10 | 8–10 |
+
+The extra intent examples (13,938 instead of 8,225) helped on simple switches but hurt on the four-way test. Adding 358 calls to the original 1,067 helped on single remarks without improving complete pairs. These examples helped us choose the model. Only a separate test can tell us whether the gains carried over.
 
 ## Repeat the decoder selection and training
 
@@ -80,7 +199,7 @@ PY
 "$P" -m training.readout --recipe .cache/selection/recipe.json
 ```
 
-To **refit only the published recipe**, use the two prepared environments and install `training/requirements.txt` in the CPU environment. Run this block instead of the two loops, screening and tuning. It uses the decoder from `socialite.context prepare`.
+To **refit only the first 9B recipe**, use the two prepared environments and install `training/requirements.txt` in the CPU environment. Run this block instead of the two loops, screening and tuning. It uses the decoder from `socialite.context prepare`.
 
 ```sh
 "$P" - <<'PY'
@@ -98,7 +217,61 @@ PY
 "$P" -m training.readout --recipe .cache/recipe.json
 ```
 
-Compare `.cache/fitted/fit.json` with [the selection record](../benchmarks/contrast/selection.json). Check the decoder revision, input digests, feature digests, development counts and weight digests, in that order. `context-42.npz` is the primary fit. Changing hardware, kernels, precision or batch shape can change floating-point results. `training.replay` uses the frozen weights in the checkout, never a newer fit from `.cache`.
+Compare `.cache/fitted/fit.json` with [the first selection record](../benchmarks/contrast/selection.json). Check the decoder revision, input digests, feature digests, development counts and weight digests, in that order. `context-42.npz` is the primary fit. Changing hardware, kernels, precision or batch shape can change floating-point results. `training.replay` uses the frozen weights in the checkout, never a newer fit from `.cache`.
+
+## Refit the call classifier
+
+Start with the two environments above, `training/requirements.txt` in the CPU environment and the prepared 9B decoder. This step reads the five [original intent fits](../benchmarks/contrast/seeds) from the checkout. You can skip the original training run.
+
+```sh
+for form in match judge literal listener examples evidence caption; do
+  "$M" -m training.represent --size 9B --form "$form" --layers 16 20 24 27 30 32
+done
+for stage in screen tune fit; do
+  "$P" -m training.refine "$stage"
+done
+```
+
+The first loop reuses matching states in `.cache/states`. The `caption` experiment generates up to 48 tokens locally for each training and development input. It keeps the decoder states and discards the text. For each candidate, the second loop trains on all 1,425 calls and repeats the fit without the 358 calls from six writers. See the [selection rules](replication.md) for how the omitted calls and the three development sets affect the choice.
+
+Compare `.cache/refined/screen.json` and `tune.json` with [the screening and tuning records](../benchmarks/replication). Compare `.cache/refined/fit.json` with the [second selection](../benchmarks/replication/selection.json). The five intent weights must match the corresponding first-round weights exactly. The primary fit is `socialite/context.npz`. The other four fits are in [the second seed directory](../benchmarks/replication/seeds).
+
+The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, with the first 9B classifier’s loss. Check that `judge.development` matches that screen entry and `judge.sha256` matches `judge-42.npz`. We fixed this diagnostic before scoring the new calls. Neither its predictions nor Qwen’s next letters influence the model choice.
+
+### Did separate labels help with sarcasm?
+
+After scoring round two, we tried training the call classifier to distinguish serious remarks, jokes and sarcasm. We rejected the change. It raised the development score, but **every three-label fit at the winning setting caught fewer sarcastic lines** than the corresponding binary fit. We did not run it on either test set.
+
+To repeat this development check, keep the two selected prompts, block 27 and the training procedure in [fit](readout.py). Compare the binary target with three logits in the order `literal`, `sarcasm`, `joke`. Keep the example weights based on the two original classes. Use the three labels for both cross-entropy terms. For each calibration temperature, divide the logits by that temperature before combining the two playful logits with `logsumexp`. Choose the temperature with the lowest binary log loss on the same 368 development calls.
+
+Repeat the [full fit and omitted-writer check](refine.py) on seeds 42, 43 and 44. The scores below are means over the seeds. Counts add the three predictions per omitted call, so the denominators are three times 82 sarcastic lines, 96 jokes and 180 serious lines. Each cell lists the binary fit first, then the three-label fit.
+
+| Regularization | Development score | Sarcasm caught, of 246 | Jokes caught, of 288 | Serious correct, of 540 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.02 | 0.81370 / 0.82929 | 234 / 235 | 268 / 273 | 452 / 454 |
+| 0.06 | 0.82181 / 0.82897 | 235 / 231 | 270 / 271 | 450 / 463 |
+| 0.20 | 0.82582 / 0.83758 | 237 / 231 | 267 / 267 | 452 / 466 |
+| 0.60 | 0.83313 / 0.84262 | 238 / 234 | 267 / 267 | 457 / 472 |
+| 1.80 | 0.82860 / 0.83975 | 233 / 234 | 264 / 264 | 465 / 473 |
+
+Both fits ranked highest at 0.60. We required a gain of at least 0.005 in the development score, higher sarcasm recall and at most a one-point drop in serious recall. The three-label fit caught 78 of 82 sarcastic lines on each seed, compared with 80, 79 and 79. The six writers supplied training data for the full fit. These counts come from the separate fits that left those writers out.
+
+## Reproduce the separate experiment with a note
+
+Keep the `caption`, `examples` and `evidence` states from the preceding loop. The [second selection rule](grounding.md) compares the strongest caption with nine other recipes. The longer `consequence` input generates up to 96 tokens before the classifier reads the result. It runs one conversation at a time because a batch can break a tie between next tokens differently.
+
+```sh
+"$M" -m training.represent --size 9B --form consequence --layers 16 20 24 27 30 32
+"$P" -m training.refine ground
+```
+
+Compare `.cache/grounded/ground.json` with [the full selection record](../benchmarks/replication/grounded/selection.json). Check each `context-<seed>.npz` file against the corresponding [frozen weights](../benchmarks/replication/grounded/seeds). The primary reader stays the same regardless of the result.
+
+The shorter caption won this separate comparison. Its development score was 0.85144. The best alternative combined the longer note with a factual check and scored 0.83577. That alternative got 124 of 128 single calls right on seed 42, two more than the caption. It solved only 10 of 40 four-way scenarios, versus 15 for the caption. We kept the full selection rule and used blocks 20 and 24 of the caption for all five fits. These are development results.
+
+To time both versions on your machine, run `"$M" -m training.timing`. It loads the decoder once, warms up both classifiers and alternates which reader goes first. Each of five timed passes runs `ContextReader.call` on the same twelve calls in file order, starting at number 1 and taking every 23rd call. The timer includes prompt construction, tokenization, local generation when needed, and scoring. The script checks every decision and probability against the replay outside the timed section. Compare `.cache/replication/timing.json` with the [published timings](../benchmarks/replication/timing.json). Times vary with the machine and other work running on it.
+
+On one Apple M5 Pro, the median of the five per-call averages was 727 ms for Socialite (range 695–810 ms) and 1,524 ms with a note (1,485–1,546 ms). Every answer and probability matched the replay within the script’s tolerance. In a separate profile on the same twelve calls, the primary reader made 24 forward passes. The other reader wrote 306 tokens across twelve notes. Generating those notes took 14.3 of 18.6 seconds, including the initial prompt. We excluded that profiling run from the timings.
 
 ## Score the original ONNX readers
 
@@ -138,9 +311,9 @@ The four additional tests ask different questions. In `stress`, check `crossed_a
 
 ## Check how much the training run mattered
 
-Each row compares two fits with the same seed on the same 1,104 examples. The last column counts pairs where the model got both meanings of an identical reply right, out of 192. Seed 42 supplies the published models. The other runs check how much the results vary.
+Each row compares two ONNX fits with the same seed on the same 1,104 examples. The last column counts pairs where the model got both meanings of an identical reply right, out of 192. Seed 42 supplies the published models. The other runs check how much the results vary.
 
-| Seed | Socialite | Reply alone | Simpler model | Pairs right, Socialite vs. simpler |
+| Seed | Socialite v1 | Reply alone | Simpler model | Pairs right, v1 vs. simpler |
 | --- | ---: | ---: | ---: | ---: |
 | [42](../benchmarks/test.json) | 733 | 541 | 763 | 65 vs. 80 |
 | [43](../benchmarks/seeds/43.json) | 753 | 539 | 758 | 78 vs. 82 |
@@ -148,7 +321,7 @@ Each row compares two fits with the same seed on the same 1,104 examples. The la
 | [45](../benchmarks/seeds/45.json) | 754 | 517 | 767 | 80 vs. 84 |
 | [46](../benchmarks/seeds/46.json) | 773 | 526 | 762 | 87 vs. 79 |
 
-Context helped on every run. Socialite beat the simpler model on two runs and trailed it on three. The median difference was five fewer correct answers, four fewer complete pairs and two more false literal readings. Repeating training does not give us five independent test sets.
+Context helped on every run. Socialite v1 beat the simpler model on two runs and trailed it on three. The median difference was five fewer correct answers, four fewer complete pairs and two more false literal readings. Repeating training does not give us five independent test sets.
 
 ## Check the external materials
 
@@ -161,7 +334,9 @@ python -m training.transfer --reader .cache/mean.onnx > .cache/transfer-mean.jso
 python -m training.source_checks > .cache/sources.json
 ```
 
-Compare [Socialite](../benchmarks/transfer.json) and the [simpler reader](../benchmarks/transfer-mean.json) on the same pairs. The website adds the six irony conditions across four studies. It uses `caption_description` for jokes and picture descriptions. Don't pool the two caption comparisons or add any restricted subset back into its parent set.
+Compare [Socialite v1](../benchmarks/transfer.json) and the [simpler reader](../benchmarks/transfer-mean.json) with [the 9B reader](../benchmarks/contrast/transfer.json) on the same pairs. The website adds the six irony conditions across four studies. It uses `caption_description` for jokes and picture descriptions. Don't pool the two caption comparisons or add any restricted subset back into its parent set.
+
+For the two-way comparison, sum `jokes_caught`, `serious_correct` and `both_correct` across `turcan_A`, `turcan_E`, `ironic_criticism`, `ironic_praise`, `many` and `rated_irony`. Compare `forced_call` in the first 9B run with `forced_call` in the [second run](../benchmarks/replication/transfer.json). The first caught 61 ironic remarks, recognized 25 sincere ones and solved 23 pairs. The second counts were 60, 44 and 41. The `forced_intent` rule, which compares the sum of joke and sarcasm probabilities with the literal probability, got 61, 54 and 52 in both runs. These short study items are separate from the twelve-turn calls.
 
 `ranked` counts pairs where the relevant intent score rose. `both` requires an exact label on each side under the actual decision rule. An increase from 0.01 to 0.02 can earn the first point without earning the second. For irony, `only_ironic_side_flagged` counts a positive sarcasm call and no such call on the control. The latter could still be an abstention.
 

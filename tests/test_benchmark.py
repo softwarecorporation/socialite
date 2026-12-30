@@ -14,7 +14,7 @@ from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import REPLICATION, Turn
 from training.evaluate import compare, measure, summarize, utility
-from training.replay import BENCH, CALLS, DIALOGUE, frozen
+from training.replay import BENCH, CALLS, DIALOGUE, FOLLOWUP, GROUNDED, frozen, responses
 from training.represent import FORMS, inputs
 
 
@@ -42,21 +42,65 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_call_scores_replay_from_saved_probabilities_and_blind_answers(self):
         # A CPU-only checkout can verify the comparisons without generating new responses.
-        sha, _ = frozen()[42]
-        for split in CALLS:
-            name = Path(split).name
-            expected = json.loads((BENCH / f"{name}.json").read_text())
-            primary = expected["models"]["socialite/full"]
-            p = primary["playful_probability"]
-            local = {"sha256": sha, "decisions": np.array(p) > 0.5, "playful_probability": p}
-            responses = sorted((BENCH / "answers" / name).glob("*.txt"))
-            replay = score(split, ordered(split), {"socialite/full": local}, responses)
-            self.assertEqual(replay["cases"], expected["cases"])
-            self.assertEqual(replay["question"], expected["question"])
-            self.assertEqual({path.stem for path in responses}, {k for k in expected["models"] if "/" not in k})
-            self.assertAlmostEqual(replay["models"]["socialite/full"].pop("brier"), primary.pop("brier"))
-            for key, result in replay["models"].items():
-                self.assertEqual(result, expected["models"][key], (name, key))
+        first, current, grounded = frozen(), frozen(FOLLOWUP), frozen(GROUNDED)
+        release = json.loads(Path("benchmarks/selection.json").read_text())
+        controls = {"reader": release["finalists"][release["selected"]]["fits"][0]["reader_sha256"],
+                    "mean": release["reference"][0]["reader_sha256"]}
+        selection = json.loads((FOLLOWUP / "selection.json").read_text())
+        judge = selection["judge"]
+        screened = json.loads((FOLLOWUP / "screen.json").read_text())["trials"]
+        control = next(t for t in screened if t["spec"] == judge["spec"])
+        self.assertEqual(judge["development"], control["fits"][0]["development"])
+        self.assertEqual(judge["sha256"], digest(FOLLOWUP / "seeds/judge-42.npz"))
+        for fits in (current, grounded):
+            for seed, (_, weights) in fits.items():
+                for name in ("intent_form", "intent_layers", "intent_weight", "intent_bias"):
+                    np.testing.assert_array_equal(weights[name], first[seed][1][name])
+        for folder, splits, fits in ((BENCH, CALLS, first), (FOLLOWUP, REPLICATION, current),
+                                     (FOLLOWUP / "regression", CALLS, current)):
+            hashes = {"socialite/last": fits[42][0], "socialite/alone": fits[42][0]}
+            choices = {f"{key}/{mode}": sha for key, sha in controls.items() for mode in ("full", "last", "alone")}
+            choices["socialite/intent"] = fits[42][0]
+            readers = {"socialite": fits}
+            if folder != BENCH:
+                readers["grounded"] = grounded
+                hashes.update({"first-9b/full": first[42][0], "judge/fitted": judge["sha256"]})
+            for name, seeds in readers.items():
+                for seed, (sha, _) in seeds.items():
+                    variant = "full" if seed == 42 else f"seed-{seed}"
+                    hashes[f"{name}/{variant}"] = sha
+            for split in splits:
+                path = folder / f"{Path(split).name}.json"
+                expected = json.loads(path.read_text())
+                saved = expected["models"]
+                self.assertEqual({key for key, run in saved.items() if "playful_probability" in run}, hashes.keys())
+                if folder != BENCH:
+                    self.assertEqual(saved["judge/native"]["revision"], selection["revision"])
+                if folder == FOLLOWUP / "regression":
+                    original = json.loads((BENCH / path.name).read_text())["models"]
+                    for key in choices:
+                        self.assertEqual(saved[key]["decisions"], original[key]["decisions"], key)
+                    self.assertEqual(saved["first-9b/full"]["playful_probability"], original["socialite/full"]["playful_probability"])
+                local = {}
+                for key, run in saved.items():
+                    if "/" not in key:
+                        continue
+                    if key == "judge/native":
+                        margins = run["j_minus_s"]
+                        local[key] = {"revision": selection["revision"], "j_minus_s": margins,
+                                      "decisions": np.array(margins) > 0}
+                    elif "playful_probability" in run:
+                        p = run["playful_probability"]
+                        local[key] = {"sha256": hashes[key], "decisions": np.array(p) > 0.5, "playful_probability": p}
+                    else:
+                        local[key] = {"sha256": choices[key], "decisions": np.array(list(run["decisions"])) == "J"}
+                files = responses(split)
+                self.assertEqual(len(files), 9 if split in CALLS else 7 if split == "replication/calls" else 0)
+                replay = score(split, ordered(split), local, files)
+                for key, run in replay["models"].items():
+                    if "brier" in run:
+                        self.assertAlmostEqual(run.pop("brier"), saved[key].pop("brier"))
+                self.assertEqual(replay, expected, str(path))
 
     def test_binary_call_comparison_weights_classes_equally_and_requires_every_answer(self):
         gold = np.array([True, False, False, False])
@@ -82,9 +126,16 @@ class BenchmarkTests(unittest.TestCase):
                 Turn("b", "", "We're going to need a bigger sky.", "joke"),
                 Turn("c", "", "It's on the counter.", "literal")]
         run = {"decisions": np.array([False, False, True]), "playful_probability": [0.1, 0.5, 0.96]}
-        result = score("contrast/call_dev", rows, {"local": run}, [])["models"]["local"]
+        readers = {"socialite/full": run, "grounded/full": {"decisions": np.array([False, True, True])},
+                   "always-serious": {"decisions": np.zeros(3, dtype=bool)}}
+        models = score("contrast/call_dev", rows, readers, [])["models"]
+        result = models["socialite/full"]
         self.assertEqual((result["at_least_90"], result["correct_at_least_90"]), (2, 1))
         self.assertAlmostEqual(result["brier"], (0.1**2 + 0.5**2 + 0.96**2) / 3)
+        # Both alternatives get two calls right, but the only joke carries half the weight.
+        self.assertEqual(models["always-serious"]["reader_minus_model"]["difference_pp"], -25)
+        self.assertEqual(models["always-serious"]["grounded_minus_model"]["difference_pp"], 25)
+        self.assertEqual(result["grounded_minus_model"]["difference_pp"], 50)
 
     def test_history_sessions_hide_the_other_reading_and_resample_whole_pairs(self):
         rows = ordered("contrast/history")
