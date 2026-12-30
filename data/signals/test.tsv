@@ -1,0 +1,81 @@
+id	previous	text	expected
+reed01		I'm relieved the ink stayed put. I need fresh blotting paper before I turn the map over.	emotion:speaker:stated:relieved;need:speaker:stated:need fresh blotting paper
+reed02		Tamsin wants to exhibit the travel diaries, but Orin is uneasy about light damage to the leather.	want:Tamsin:stated:wants to exhibit the travel diaries;emotion:Orin:stated:uneasy
+reed03		I'm proud of my first cloth case. I want to make another for the pocket atlas, but I need more board.	emotion:speaker:stated:proud;want:speaker:stated:want to make another;need:speaker:stated:need more board
+reed04		The archive is closed for inventory until noon. Dev needs the cabinet key, and Inez would like another hour with the harbor plans.	need:Dev:stated:needs the cabinet key;want:Inez:stated:would like another hour
+reed05		I feel frustrated by the streaks in this paste paper. I'd rather start again than trim around them.	emotion:speaker:stated:feel frustrated;want:speaker:stated:I'd rather start again
+reed06		Mirela is thrilled about the library's new printing press. Angus needs help moving it, and I want to print the first bookmark.	emotion:Mirela:stated:thrilled;need:Angus:stated:needs help moving it;want:speaker:stated:want to print the first bookmark
+reed07		Nessa beams at the sight of her first finished binding.	emotion:Nessa:implied:beams
+reed08		Offered her pick of the library's duplicate prints, Anika reaches straight for the lighthouse engraving.	want:Anika:implied:reaches straight for the lighthouse engraving
+reed09		I drop my last coin into the library copier. The credit display is still ten cents below the price of a single page.	need:speaker:implied:ten cents below the price
+reed10		At the library sale, I put the last bird atlas in my basket. Della's face falls.	want:speaker:implied:put the last bird atlas in my basket;emotion:Della:implied:face falls
+reed11		I'm not nervous about handling the vellum.	-
+reed12		During his first month at the bindery, Oren needed a diagram for every stitch. He memorized the patterns years ago.	-
+reed13		My earlier request for a scan of the rent ledger is hereby withdrawn.	-
+reed14		A row of blue cloth boxes occupies the lowest shelf. Each holds six folded maps.	-
+reed15	Nadine has the faded ship log on her desk.	She needs a magnifying lamp.	need:Nadine:stated:needs a magnifying lamp
+reed16	At the library repair bench, Zora examines a patch of faint writing.	She needs a magnifying lamp.	need:Zora:stated:needs a magnifying lamp
+reed17	Which tool from the bindery catalog would you choose as a birthday gift for yourself?	A bone folder.	want:speaker:implied:bone folder
+reed18	What's the one tool you still need before you can crease the new endpapers?	A bone folder.	need:speaker:implied:bone folder
+reed19	The librarian asks me for my honest impression of the new reading room.	I feel calm among these shelves.	emotion:speaker:stated:feel calm
+reed20	I read the part of a fictional patron from a script for the library's training video.	I feel calm among these shelves.	-
+tide01		I'm relieved the sandbar is marked again. I want the first run upstream.	emotion:speaker:stated:relieved;want:speaker:stated:want the first run upstream
+tide02		Della needs a longer sounding pole for the flood channel. Kit prefers the brass one.	need:Della:stated:needs a longer sounding pole;want:Kit:stated:prefers the brass one
+tide03		I need another pair of hands on the stern line, and Bram is nervous about the crosswind.	need:speaker:stated:need another pair of hands;emotion:Bram:stated:nervous about the crosswind
+tide04		Nessa is proud of the new ferry ramp. She wants to show it to the night crew, but I need her at the winch.	emotion:Nessa:stated:proud of the new ferry ramp;want:Nessa:stated:wants to show it to the night crew;need:speaker:stated:need her at the winch
+tide05		Ewan wants the harbor tug back by noon. Petra needs it until two. I'm anxious about the overlap.	want:Ewan:stated:wants the harbor tug back by noon;need:Petra:stated:needs it until two;emotion:speaker:stated:anxious about the overlap
+tide06		I prefer the downstream berth. Orla is delighted with the one beside the fish market.	want:speaker:stated:prefer the downstream berth;emotion:Orla:stated:delighted with the one beside the fish market
+tide07		As the overdue skiff finally noses around the bend, I let out the breath I've been holding and feel my shoulders drop.	emotion:speaker:implied:let out the breath I've been holding
+tide08		Every week the ferry crew picks shifts in turn. Whenever the dawn crossing is available, Mina puts her name beside it, even when that means walking to the pier before sunrise.	want:Mina:implied:puts her name beside it
+tide09		I'm taking six passengers across the inlet. I've counted only five passenger life jackets aboard, and nobody sails without one.	need:speaker:implied:only five passenger life jackets
+tide10		Every time the hull scrapes the lock wall, Lio goes pale and grips the rail until his knuckles turn white.	emotion:Lio:implied:grips the rail until his knuckles turn white
+tide11		The harbor survey boat has a white hull, two orange floats and a depth gauge mounted beside the wheel.	-
+tide12		I'm not worried about the tide, and Corin doesn't need a pilot for this stretch of river.	-
+tide13		I wanted the late ferry shift, but I withdrew my request yesterday. I have no preference now.	-
+tide14		Runa was nervous on her first trip through the locks. That feeling passed years ago.	-
+tide15	The ferry's relief skipper today is Nell.	She needs a clearer view of the landing.	need:Nell:stated:needs a clearer view of the landing
+tide16	Mara has taken charge of the evening crossing.	She needs a clearer view of the landing.	need:Mara:stated:needs a clearer view of the landing
+tide17	What do you need to meet the insurer's winter storage requirements for your launch?	A covered berth.	need:speaker:implied:A covered berth
+tide18	Every spot in the marina is available this winter. Which would you prefer?	A covered berth.	want:speaker:implied:A covered berth
+tide19	The actor playing the river pilot delivers the final line of a harbor drama.	I'm scared we'll run aground.	-
+tide20	We're approaching the shoals in thick fog. How are you feeling right now?	I'm scared we'll run aground.	emotion:speaker:stated:scared we'll run aground
+vale01		I feel relieved that the woven edge lies flat, and I want a narrower border.	emotion:speaker:stated:feel relieved;want:speaker:stated:want a narrower border
+vale02		Talveth is frustrated by the torn cuff and needs matching thread.	emotion:Talveth:stated:frustrated;need:Talveth:stated:needs matching thread
+vale03		I am anxious about uneven dye, I prefer muted green, and I need rubber gloves.	emotion:speaker:stated:anxious;want:speaker:stated:prefer muted green;need:speaker:stated:need rubber gloves
+vale04		Brinva wants linen patches, while Osvren feels cheerful about repairing the wool coat.	want:Brinva:stated:wants linen patches;emotion:Osvren:stated:feels cheerful
+vale05		I need a replacement heddle, and Feruva is disappointed with the striped cloth.	need:speaker:stated:need a replacement heddle;emotion:Feruva:stated:disappointed
+vale06		Queldin feels proud of the darned elbow, wants an invisible finish on the other sleeve, and requires a fine needle.	emotion:Queldin:stated:feels proud;want:Queldin:stated:wants an invisible finish;need:Queldin:stated:requires a fine needle
+vale07		When my repaired seam survives its first stretch, I punch the air.	emotion:speaker:implied:punch the air
+vale08		Each time the workshop dyer offers me the brown sample, I push it aside and point again at the violet one.	want:speaker:implied:point again at the violet one
+vale09		My loom cannot run again without a replacement for its snapped drive cord.	need:speaker:implied:replacement for its snapped drive cord
+vale10		At the sight of dye bleeding across the repaired lace, Vurnel buries her face in her hands and begins to sob.	emotion:Vurnel:implied:begins to sob
+vale11		I am not upset about the missing button on this jacket.	-
+vale12		Last winter, Dreska felt furious when a dye bath stained a repaired collar.	-
+vale13		The weaving frame has four wooden sides and twelve evenly spaced notches along each end.	-
+vale14		I want the scarlet dye. I withdraw that statement and make no selection.	-
+vale15	Veyla has arrived to weave a belt.	She needs a spare shuttle.	need:Veyla:stated:needs a spare shuttle
+vale16	Orlune is checking the warp beside her loom.	She needs a spare shuttle.	need:Orlune:stated:needs a spare shuttle
+vale17	Which item would you most like from the dye workshop raffle?	A clean apron.	want:speaker:implied:A clean apron
+vale18	What must you wear before entering the dye workshop splash area?	A clean apron.	need:speaker:implied:A clean apron
+vale19	Speaking for yourself, how do you feel about putting your coat into the dye bath?	I am nervous about dyeing this coat.	emotion:speaker:stated:nervous
+vale20	For the costume repair pageant, recite the fictional dyer’s line in character.	I am nervous about dyeing this coat.	-
+arch01		I feel excited about the cave survey. I want the eastern route and need a waterproof map.	emotion:speaker:stated:excited;want:speaker:stated:want the eastern route;need:speaker:stated:need a waterproof map
+arch02		Mara feels uneasy beside the trench. She prefers the ridge campsite and requires a safety harness for the descent.	emotion:Mara:stated:uneasy;want:Mara:stated:prefers the ridge campsite;need:Mara:stated:requires a safety harness
+arch03		I am disappointed by the damaged marker. Neri wants another photograph before the excavation continues.	emotion:speaker:stated:disappointed;want:Neri:stated:wants another photograph
+arch04		Olin is delighted with the reconstructed cave map. Tavi needs thicker gloves to handle the sharp limestone fragments.	emotion:Olin:stated:delighted;need:Tavi:stated:needs thicker gloves
+arch05		I would prefer a smaller survey grid. I feel hopeful about finding the buried wall before sunset.	want:speaker:stated:would prefer a smaller survey grid;emotion:speaker:stated:hopeful
+arch06		Sela is anxious about the narrow passage and requires a second lamp. I want to map the chamber beyond it.	emotion:Sela:stated:anxious;need:Sela:stated:requires a second lamp;want:speaker:stated:want to map the chamber
+arch07		Daro stands beneath the crumbling cave roof. His hands are shaking as another stone crashes beside his boots.	emotion:Daro:implied:His hands are shaking
+arch08		Both survey routes are open, but I keep pointing to the shaded ravine whenever we discuss tomorrow's plan.	want:speaker:implied:keep pointing to the shaded ravine
+arch09		Renn has no spare lamp. The only light is out deep inside the cave, and Renn cannot navigate the pitch darkness.	need:Renn:implied:cannot navigate the pitch darkness
+arch10		The rescue team found the missing field crew unharmed. I am finally unclenching my jaw and letting out a long breath.	emotion:speaker:implied:am finally unclenching my jaw
+arch11		I am not afraid of the shallow cave, and I have no preference between the marked paths.	-
+arch12		My request for a ridge survey is withdrawn. The route remains undecided.	-
+arch13		Last winter, Pella feared the exposed descent. Today's field log records only the depth of the trench.	-
+arch14		The cave map shows three chambers, a dry streambed and a limestone shelf near the southern entrance.	-
+arch15	Lira is checking the cave entrance.	She is worried about the unstable ledge.	emotion:Lira:stated:worried
+arch16	Vessa is examining the cliff path.	She is worried about the unstable ledge.	emotion:Vessa:stated:worried
+arch17	Which notebook would you most like to take on the ridge survey?	The waterproof field notebook.	want:speaker:implied:The waterproof field notebook
+arch18	Which item is essential for recording measurements in the rain?	The waterproof field notebook.	need:speaker:implied:The waterproof field notebook
+arch19	The survey leader asks how you currently feel about the entrance ahead.	I am afraid of entering that cave.	emotion:speaker:stated:afraid
+arch20	During a camp rehearsal, the performer reads the fictional explorer's next scripted line.	I am afraid of entering that cave.	-

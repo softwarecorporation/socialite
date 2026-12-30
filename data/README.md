@@ -10,6 +10,10 @@ The [signal files](signals/) allow several answers or none. Each `expected` item
 
 The [34 development passages](signals/dev.tsv) include ten author examples (`note`) and two sets of twelve from separate AI writing sessions (`lane` and `dock`). The English teacher is a fictional example. We used these passages to choose the instructions and kept them out of the test.
 
+Four other sessions wrote [80 test passages](signals/test.tsv) after we froze the instructions and scoring rules. We requested GPT-6.3 Astra for `reed` and `tide`, and GPT-6.1 Sol for `vale` and `arch`. These sessions had previously written fictional calls for a different task. They received neither the signal prompts nor Socialite’s responses. Before running the reader, we asked the writers to clarify six past-tense scenes and replace one physical reaction that resembled a development example. We kept all 80 passages.
+
+Each set of 20 contains six direct accounts with several signals, four situations with implied signals, four controls and three pairs. In each pair the same reply follows two different lines. The groups change who the reply describes, whether an item is wanted or required, and whether someone speaks for themselves or plays a part. These deliberately similar situations test specific distinctions. They do not represent how often people express them in conversation.
+
 ## Splits and sampling units
 
 Keep each `(file, group)` together. A switch is two different setups for exactly the same reply with different intended meanings. A scenario can contain two switches, so the number of switches can exceed the number of groups.
