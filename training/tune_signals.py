@@ -1,0 +1,145 @@
+"""Train a small signal-specific update without changing the intent or call readers."""
+
+import argparse
+import csv
+import math
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from socialite import signals
+from socialite.assets import CACHE, digest
+from socialite.context import Encoder, REVISIONS
+from training.replay import write
+
+DATA = Path("data/affect")
+OUTPUT = CACHE / "affect"
+RECIPES = ("attention", "paired", "wide")
+BATCH = 8
+EPOCHS = 4
+
+
+def supervision(tokenizer):
+    """Keep the first differing answer token for genuine same-text counterfactuals."""
+    rows = {}
+    groups = defaultdict(list)
+    with (DATA / "train.tsv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+            key, text, previous, answer = (row[k] for k in ("id", "text", "previous", "answer"))
+            if key in rows or signals.parse(answer, text, previous)["status"] != "ok":
+                raise ValueError(f"Invalid supervision: {key}")
+            prompt = tokenizer.encode(signals.prompt(text, previous), add_special_tokens=False).ids
+            target = tokenizer.encode(answer, add_special_tokens=False).ids + [tokenizer.token_to_id("<|im_end|>")]
+            if len(prompt) > 512 or len(target) > signals.LIMIT:
+                raise ValueError(f"Would truncate {key}")
+            rows[key] = (prompt + target[:-1], target)
+            groups[text].append(key)
+    rivals = {}
+    for group in groups.values():
+        if len(group) == 1:
+            continue
+        a, b = group
+        left, right = rows[a][1], rows[b][1]
+        pivot = next(i for i, (u, v) in enumerate(zip(left, right)) if u != v)
+        rivals[a], rivals[b] = (pivot, right[pivot]), (pivot, left[pivot])
+    return rows, rivals
+
+
+def prefix(encoder, rows):
+    """Teacher-force once through blocks 1–31. Keep only the input to block 32 in memory."""
+    import mlx.core as mx
+
+    states = {}
+    for key, (tokens, _) in rows.items():
+        x = encoder.text.embed_tokens(mx.array([tokens]))
+        for block in encoder.text.layers[:-1]:
+            x = block(x, mask=None if block.is_linear else "causal")
+        x = mx.stop_gradient(x)
+        mx.eval(x)
+        states[key] = x
+        if len(states) % 40 == 0:
+            print("Encoded", len(states), "training examples", flush=True)
+    return states
+
+
+def objective(view, state, target, rival):
+    import mlx.core as mx
+    from mlx import nn
+
+    x = view.text.layers[-1](state, mask="causal")
+    logits = view.language.lm_head(view.text.norm(x[0, -len(target):])).astype(mx.float32)
+    loss = nn.losses.cross_entropy(logits, mx.array(target), reduction="mean")
+    if rival is not None:
+        pivot, other = rival
+        margin = logits[pivot, target[pivot]] - logits[pivot, other]
+        loss = loss + 0.08 * mx.logaddexp(0.0, 1.0 - margin)
+    return loss
+
+
+def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
+    import mlx.core as mx
+    import mlx.nn as nn
+    import mlx.optimizers as optim
+    from mlx.utils import tree_flatten, tree_map
+    from socialite.signal_adapter import adapt
+
+    mx.random.seed(seed)
+    rng = np.random.default_rng(seed)
+    view, adapter = adapt(encoder, wide=recipe == "wide")
+    params = dict(tree_flatten(adapter.trainable_parameters()))
+    if not params or not all(k.endswith((".lora_a", ".lora_b")) for k in params):
+        raise ValueError("Unexpected trainable parameters")
+    params_count = sum(w.size for w in params.values())
+    print(recipe, seed, params_count, "trainable parameters", flush=True)
+    optimizer = optim.AdamW(learning_rate=0.0008 if recipe != "wide" else 0.0004, weight_decay=0.01)
+    gradient = nn.value_and_grad(adapter, objective)
+    details = dict(recipe=recipe, seed=seed, trainable=params_count, revision=REVISIONS["9B"],
+                   train_sha256=digest(DATA / "train.tsv"), epochs=[])
+    directory = OUTPUT / f"{recipe}-{seed}"
+    directory.mkdir(parents=True, exist_ok=True)
+    for epoch in range(1, epochs + 1):
+        order = rng.permutation(list(rows)).tolist()
+        losses, norms = [], []
+        for start in range(0, len(order), BATCH):
+            batch = order[start:start + BATCH]
+            total = None
+            for key in batch:
+                target = rows[key][1]
+                rival = rivals.get(key) if recipe != "attention" else None
+                loss, grad = gradient(view, states[key], target, rival)
+                total = grad if total is None else tree_map(lambda a, b: a + b, total, grad)
+                mx.eval(loss, total)
+                losses.append(loss.item())
+            grad, norm = optim.clip_grad_norm(tree_map(lambda g: g / len(batch), total), 1.0)
+            optimizer.update(adapter, grad)
+            mx.eval(adapter.trainable_parameters(), optimizer.state, norm)
+            norms.append(norm.item())
+            if not math.isfinite(norms[-1]) or not np.isfinite(losses[-len(batch):]).all():
+                raise ValueError(f"Nonfinite update in epoch {epoch}, row {start}")
+        if not any(norms):
+            raise ValueError("The adapter did not receive gradients")
+        path = directory / f"{epoch}.safetensors"
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            stage = Path(tmp) / path.name
+            mx.save_safetensors(str(stage), dict(tree_flatten(adapter.trainable_parameters())))
+            stage.replace(path)
+        result = dict(epoch=epoch, sha256=digest(path), mean_loss=float(np.mean(losses)), max_norm=max(norms))
+        details["epochs"].append(result)
+        print(recipe, seed, result, flush=True)
+        write(directory / "training.json", details)
+    return view
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("recipes", choices=RECIPES, nargs="+")
+    parser.add_argument("--directory", type=Path, default=CACHE / "context")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    encoder = Encoder(args.directory, "9B")
+    rows, rivals = supervision(encoder.tokenizer)
+    states = prefix(encoder, rows)
+    for recipe in args.recipes:
+        fit(encoder, rows, rivals, states, recipe, args.seed)
