@@ -63,6 +63,8 @@ The previous line helped on five passages and hurt on one. Without it, Socialite
 
 We checked the interpretations against the passages separately. Even a passing answer can lose meaning: in `tide01`, “the first run upstream” became “to run upstream first”, losing the ferry context. Treat each reading as a suggestion to check against the original. Do not turn it into a personal fact without confirmation.
 
+We also tried [asking the same model twice and checking for agreement](signal_followup.md). That approach missed both of the English teacher’s signals on development. No alternative qualified for a new test.
+
 ## Repeat locally
 
 After [preparing the 9B model](../README.md#read-an-exchange-locally), run:
