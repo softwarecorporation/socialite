@@ -42,7 +42,11 @@ After the first three experiments failed, we tested three penalties during train
 
 Use the original training statistics for scaling. Compute each penalty before dropout and calibration. Exclude the omitted writers even when counting distinct cues in a reduced fit. After the control, try weights 0.003, 0.03 and 0.3 for each penalty in order. Use the same requirements as for subtraction. The extra inputs never run at inference.
 
-## None of the four changes earned a new test
+### Constrain how much the classifier can learn from each feature
+
+The [earlier search](../benchmarks/replication/tune.json) stopped at a regularization coefficient of 0.6. It was the highest value we tried for the two-view reader and gave the highest score. We extended the range to 2, 6, 20 and 60. Test all five settings first on the original data, then with one copy of both new endings and no ranking term. Use the same requirements as for subtraction. Repeat both 0.6 settings as controls.
+
+## None of the five changes earned a new test
 
 The closest candidate added one example of each new ending. On average it got two more of the 160 separate calls right, but solved fewer complete scenarios. We kept the published reader. These are exploratory comparisons on reused development data. The counts sum three fits on the same examples, so a difference of three means one more correct answer per fit on average.
 
@@ -52,10 +56,11 @@ The closest candidate added one example of each new ending. On average it got tw
 | [Subtract 0.25 of the reply](../benchmarks/matched/subtract.json) | +0.001514 | −1 | +4 | +1 | Below 0.005 and fewer than six extra complete groups. |
 | [One copy of both endings](../benchmarks/matched/endings.json) | +0.005073 | −7 | +3 | +6 | Lost four complete groups overall. |
 | [Shared cues, 0.003](../benchmarks/matched/bias.json) | +0.001550 | 0 | 0 | +2 | Below 0.005. No gain on complete groups. |
+| [Both endings, 0.6](../benchmarks/matched/strength.json) | +0.005073 | −7 | +3 | +6 | The same control won again. Stronger regularization did not fix the loss of complete groups. |
 
 ## Reserve new tests for a change that passes
 
-If several changes pass, prefer one with unchanged inference cost. Between the two training-only changes, prefer the higher mean on the previous score. Break remaining ties by cost, then experiment order. A failed change gets no test score.
+If several changes pass, prefer one with unchanged inference cost. Between training-only changes, prefer the higher mean on the previous score. Break remaining ties by cost, then experiment order. A failed change gets no test score.
 
 Freeze the winning recipe and seeds 42 through 46 before evaluating new scripts from separate writing sessions. Use seed 42 as primary. Report the two class rates, their mean, complete pairs, complete swaps and both directions of disagreement. Draw 10,000 paired bootstrap samples within class for single calls and resample intact scenarios for the other tasks. An interval spanning zero leaves the direction uncertain. Keep comparisons with existing outside answers separate from new evidence.
 
@@ -67,7 +72,7 @@ Prepare the [two environments and source files](README.md#replay-the-call-and-in
 for form in examples evidence; do
   "$M" -m training.represent --size 9B --form "$form" --layers 27
 done
-for study in pairs subtract endings bias; do
+for study in pairs subtract endings bias strength; do
   "$M" -m training.matched extract "$study"
   "$P" -m training.matched compare "$study"
 done

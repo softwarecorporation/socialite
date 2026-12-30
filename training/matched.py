@@ -45,7 +45,7 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
-    if study == "endings":
+    if study in ("endings", "strength"):
         yield "endings", [(r.text, r.previous) for r in load("matched/endings")]
     else:
         rows = [r for split in (*TRAIN["call"], *DEV["call"]) for r in load(split)] + extra
@@ -95,6 +95,9 @@ def settings(study):
         yield {"kind": None, "amount": 0}
         for kind, amount in itertools.product(("midpoint", "all", "shared"), (0.003, 0.03, 0.3)):
             yield {"kind": kind, "amount": amount}
+    elif study == "strength":
+        for copies, regularization in itertools.product((0, 1), (0.6, 2, 6, 20, 60)):
+            yield {"copies": copies, "regularization": regularization}
     else:
         yield {"copies": 0, "ranking": 0}
         for weight, copies in itertools.product((0, 0.3), (1, 2, 4)):
@@ -151,7 +154,7 @@ def compare(study):
     if rows[cut:] != omitted or (cut, len(omitted)) != (1067, 358):
         raise ValueError("Unexpected omitted writers")
     extra = [] if study == "pairs" else load("matched/dev")
-    endings = load("matched/endings") if study == "endings" else []
+    endings = load("matched/endings") if study in ("endings", "strength") else []
     data = {k: torch.from_numpy(v) for k, v in features(study).items()}
     trials = []
     for recipe in settings(study):
@@ -162,7 +165,10 @@ def compare(study):
             x, calibration, screen = adjusted.split((len(rows), len(validation), len(extra)))
         relative = {s: data[s][::2] - data[s][1::2] for s in recipe.get("sources", [])}
         copies = recipe.get("copies", 0)
-        if copies and recipe["ranking"]:
+        loss = dict(SPEC["loss"], ranking=recipe.get("ranking", 0))
+        if "regularization" in recipe:
+            loss["regularization"] = recipe["regularization"]
+        if copies and loss["ranking"]:
             # Twice the centered playful logit is the log odds. Each sincere reply comes first.
             relative["endings"] = 2 * (data["endings"][1::2] - data["endings"][::2])
 
@@ -170,7 +176,7 @@ def compare(study):
             inputs = torch.cat([x[:n]] + [data["endings"]] * copies) if copies else x[:n]
             penalty = shared_cue_penalty(inputs, rows[:n], data, **recipe) if recipe.get("kind") else None
             return fit("call", inputs, rows[:n] + endings * copies, calibration, validation, seed,
-                       relative=relative, ranking=recipe.get("ranking", 0), penalty=penalty, **SPEC["loss"])
+                       relative=relative, penalty=penalty, **loss)
 
         fits = []
         for seed in (42, 43, 44):
@@ -215,7 +221,7 @@ def compare(study):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":
