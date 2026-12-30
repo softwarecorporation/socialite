@@ -5,11 +5,12 @@ import { cp, mkdir } from "node:fs/promises";
 import { renderToString } from "@tschk/moonshine-dom/ssr";
 import { calls, conversation, firstCall } from "./calls";
 import { chart, detail, example, initial, rate, results } from "./readings";
+import { passages, passageView } from "./signals";
 
 const crepus = process.env.CREPUS ?? "crepus";
 const version = (await $`${crepus} --version`.text()).trim();
 assert.equal(version, "crepus 0.16.5", "Set CREPUS to the 0.16.5 binary");
-for (const view of ["chart", "examples", "call"]) {
+for (const view of ["chart", "examples", "call", "passages"]) {
   for (const target of ["moonshine-ssr", "moonshine-dom"]) {
     await $`${crepus} web build --site site --entry ${view}.crepus --emit ${target} --out-dir .cache/${view}`;
   }
@@ -17,6 +18,7 @@ for (const view of ["chart", "examples", "call"]) {
 const { default: Chart } = await import("../.cache/chart/CrepusEmit.moonshine-ssr");
 const { default: Examples } = await import("../.cache/examples/CrepusEmit.moonshine-ssr");
 const { default: Call } = await import("../.cache/call/CrepusEmit.moonshine-ssr");
+const { default: Passages } = await import("../.cache/passages/CrepusEmit.moonshine-ssr");
 
 const out = "dist";
 const folder = "benchmarks/contrast";
@@ -329,6 +331,33 @@ const localTests = await Promise.all(reserved.map(async ([name, total, width]) =
 const localRows = [["Socialite", "socialite/full"], ["Note alone", "grounded/full"], ["Combined", "combined/full"]]
   .map(([label, key]) => `<tr><th scope="row">${label}</th>`
     + localTests.map(({ total, models }) => `<td>${models[key].complete}/${total}</td>`).join("") + "</tr>");
+
+const [demonstrations, heldOut] = await Promise.all(["dev", "test"].map(async split => {
+  const record = await Bun.file(`benchmarks/signals/${split}.json`).json();
+  const data = await Bun.file(`data/signals/${split}.tsv`).text();
+  assert.equal(record.split_sha256, new Bun.CryptoHasher("sha256").update(data).digest("hex"));
+  assert.equal(record.revision, current.revision);
+  assert.deepEqual(record.upstream_sha256, current.upstream_sha256);
+  const rows = passages(data.trimEnd().split("\n").slice(1).map(line => {
+    const [id, previous, text, expected] = line.split("\t");
+    return { id, previous, text, expected, development: split === "dev",
+      missed: record.results.misses.includes(id), ...record.answers[id] };
+  }));
+  assert.equal(rows.length, record.results.passages);
+  assert.equal(rows.filter(row => !row.missed).length, record.results.correct);
+  return { rows, instructions: record.instructions, scores: record.results, alone: record.without_previous };
+}));
+assert.equal(demonstrations.instructions, heldOut.instructions);
+const music = ["note01", "note02", "note09", "note03", "note04", "note10"];
+const signalRows = music.map(id => {
+  const sample = demonstrations.rows.find(row => row.id === id);
+  assert(sample);
+  return sample;
+}).concat(heldOut.rows);
+const signals = heldOut.scores;
+assert.equal(heldOut.rows.filter(row => row.previous).length, 2 * signals.pairs);
+assert.equal(heldOut.alone.both_correct, 0);
+
 const initialCall = firstCall(pairs);
 assert.equal(timing.split_sha256, binary.split_sha256);
 assert.deepEqual(timing.case_numbers, Array.from({ length: 12 }, (_, i) => 1 + 23 * i));
@@ -391,6 +420,12 @@ const fields = new Map<string, string>([
   ["nativePairs", String(history.models["judge/native"].both_correct)],
   ["fittedPairs", String(history.models["judge/fitted"].both_correct)],
   ["call", renderToString(() => Call({ scope: conversation(pairs, initialCall) }))],
+  ["signalBrowser", renderToString(() => Passages({ scope: passageView(signalRows) }))],
+  ["wholePassages", fraction(signals.correct, signals.passages)],
+  ["multiplePassages", fraction(signals.multiple_correct, signals.multiple)],
+  ["emptyPassages", fraction(signals.empty_correct, signals.empty)],
+  ["impliedSignals", fraction(signals.items.implied.matched, signals.items.implied.expected)],
+  ["signalPairs", fraction(signals.both_correct, signals.pairs)],
   ["total", report.total.toLocaleString("en-US")], ["notes", String(report.notes)],
   ["literalErrors", fraction(report.full.falseLiteral, reader.by_label.literal.correct + report.full.falseLiteral)],
   ["dialogue", String(reader.dialogue.rows)], ["rightNotes", String(reader.notes.correct)],
@@ -437,6 +472,7 @@ await Bun.write(`${out}/style.css`, `${await Bun.file("site/style.css").text()}\
 await Bun.write(`${out}/report.js`, bundle.outputs[0]);
 await Bun.write(`${out}/readings.json`, readings);
 await Bun.write(`${out}/results.json`, summary);
+await Bun.write(`${out}/signals.json`, JSON.stringify(signalRows));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);
 for (const name of ["calls", "history"]) {

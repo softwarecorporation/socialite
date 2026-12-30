@@ -3,8 +3,10 @@ import { createMemo, createSignal } from "@tschk/moonshine-dom/reactive";
 import Call from "../.cache/call/CrepusEmit.moonshine-dom";
 import Chart from "../.cache/chart/CrepusEmit.moonshine-dom";
 import Examples from "../.cache/examples/CrepusEmit.moonshine-dom";
+import Passages from "../.cache/passages/CrepusEmit.moonshine-dom";
 import { calls, conversation, firstCall } from "./calls";
 import { type Baseline, chart, detail, example, initial, results } from "./readings";
+import { passages, passageView } from "./signals";
 
 async function load(name: string): Promise<unknown> {
   const response = await fetch(`${name}.json`);
@@ -71,9 +73,10 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
 }
 
 async function start() {
-  const [report, singles, pairs, firstSingles, firstPairs, crossed] = await Promise.all([
+  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes] = await Promise.all([
     load("readings").then(results), load("calls").then(calls), load("history").then(calls),
     load("first-calls").then(calls), load("first-history").then(calls), load("crossed").then(calls),
+    load("signals").then(passages).catch(() => null),
   ]);
   const explorer = document.getElementById("explorer");
   const figure = document.getElementById("report");
@@ -205,6 +208,30 @@ async function start() {
       if (event.pointerType === "mouse" && index() !== i) select();
     });
   });
+
+  const browser = document.getElementById("signal-browser");
+  if (browser && notes) {
+    const [note, setNote] = createSignal({ group: "teacher", index: 0 });
+    const turn = (step: number) => setNote(n => ({ ...n, index: n.index + step }));
+    browser.replaceChildren();
+    render(() => Passages({
+      scope: createMemo(() => passageView(notes, note().group, note().index)),
+      handlers: {
+        prev: () => turn(-1), next: () => turn(1),
+        choose(event: Event) {
+          const field = event.currentTarget;
+          if (field instanceof HTMLSelectElement) setNote({ group: field.value, index: 0 });
+        },
+      },
+    }), browser);
+    browser.querySelector("#signal-result")?.setAttribute("aria-live", "polite");
+    arrows(browser, turn);
+  } else {
+    browser?.querySelector(".filters")?.remove();
+    const notice = document.getElementById("signal-unavailable");
+    notice?.querySelector("button")?.addEventListener("click", () => location.reload());
+    notice?.removeAttribute("hidden");
+  }
 
   const pair = Number(query.get("pair"));
   const [filters, update] = createSignal({
