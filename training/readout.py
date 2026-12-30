@@ -47,7 +47,7 @@ def targets(rows, task):
 
 
 def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, balance, joint, cross,
-        ranking=0, relative=None, interaction=0):
+        ranking=0, relative=None, interaction=0, penalty=None):
     torch.manual_seed(seed)
     y = targets(rows, task)
     pairs = torch.from_numpy(switches(rows))
@@ -96,6 +96,8 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
             loss = loss + cross * F.softplus(gaps.sum(1)).mean()
         if interaction:
             loss = loss + interaction * F.softplus(1 - contrasts @ (w[:, 1] - w[:, 0])).mean()
+        if penalty is not None:
+            loss = loss + penalty(logits, w)
         for column, delta in differences:
             # Rank one centered logit. A non-sarcastic turn is not necessarily literal.
             margin = delta @ (w[:, column] - w.mean(1))

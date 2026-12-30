@@ -1,6 +1,6 @@
 # Can the reader tell which reply fits?
 
-In the second round Socialite missed 22 sarcastic remarks and gave the same answer to all four calls in 17 of 48 reply swaps. A reader can often tell whether a story is funny without checking what the last speaker said. These three experiments test ways to make that shortcut less useful.
+In the second round Socialite missed 22 sarcastic remarks and gave the same answer to all four calls in 17 of 48 reply swaps. A reader can often tell whether a story is funny without checking what the last speaker said. These experiments test ways to make that shortcut less useful.
 
 Both published rounds are now regression tests. None of their answers, the human studies or the source tests can select a model. The experiments use the [second 9B classifier](../benchmarks/replication/selection.json) as a control. They keep the decoder, both prompts, block 27, the eleven-way classifier and the optimizer settings fixed. Each prediction uses one exchange. The classifier cannot compare it with another example at inference.
 
@@ -8,7 +8,7 @@ Both published rounds are now regression tests. None of their answers, the human
 
 Use seeds 42, 43 and 44. For each seed fit the classifier on 1,425 calls, then fit it again without the 358 calls from six writers. Calibrate the temperature on the same 368 development calls for both fits. The [previous score](replication.md#choose-on-development-and-training-calls-only) gives 65% weight to the full fit on development calls and 35% to the reduced fit on the omitted writers.
 
-The first experiment uses that score. The other two add a [separate screen](../data/matched/dev.tsv) of 160 calls from four more writers. These examples never supply training labels, feature statistics or calibration data. Give 60% weight to the previous score and 40% to accuracy on the screen minus 0.1 times its log loss. Scores using different screens are not comparable.
+The first experiment uses that score. The others add a [separate screen](../data/matched/dev.tsv) of 160 calls from four more writers. These examples never supply training labels, feature statistics or calibration data. Give 60% weight to the previous score and 40% to accuracy on the screen minus 0.1 times its log loss. Scores using different screens are not comparable.
 
 Choose the highest three-seed mean within each experiment, keeping the first exact tie. Require a gain of at least 0.005 and a higher score in at least two of three seeds. Apply the additional requirements below to counts averaged over seeds. A complete pair requires both readings. A complete swap requires all four. Count each complete pair or swap once when combining the two tasks.
 
@@ -32,6 +32,27 @@ Add [192 conversations with two endings each](../data/matched/endings.tsv) to bo
 
 Require two more correct answers on the separate screen, at most one additional serious error there and at least one more complete pair or swap overall.
 
+### Penalize a cue that both readings share
+
+After the first three experiments failed, we tested three penalties during training only. The original training calls contain 412 pairs with the same reply and 264 with the same history. Each admits opposite readings. A four-call scenario contributes two pairs of each kind.
+
+1. `midpoint`: minimize the mean squared midpoint of the two log odds of play for each pair.
+2. `all`: minimize the variance of the log odds on distinct replies without history, and separately on distinct histories ending with “I see.” Give the two variances equal weight.
+3. `shared`: repeat the variance penalty using only the replies and histories that occur with both readings.
+
+Use the original training statistics for scaling. Compute each penalty before dropout and calibration. Exclude the omitted writers even when counting distinct cues in a reduced fit. After the control, try weights 0.003, 0.03 and 0.3 for each penalty in order. Use the same requirements as for subtraction. The extra inputs never run at inference.
+
+## None of the four changes earned a new test
+
+The closest candidate added one example of each new ending. On average it got two more of the 160 separate calls right, but solved fewer complete scenarios. We kept the published reader. These are exploratory comparisons on reused development data. The counts sum three fits on the same examples, so a difference of three means one more correct answer per fit on average.
+
+| Best setting per experiment | Mean score change | Change in complete pairs | Change in complete swaps | Change on 160 calls | Reason to stop |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Both short sources, 0.1](../benchmarks/matched/pairs.json) | +0.000216 | +1 | 0 | Not used | Below 0.005. Caught 234 sarcastic lines instead of 238 on omitted writers. |
+| [Subtract 0.25 of the reply](../benchmarks/matched/subtract.json) | +0.001514 | −1 | +4 | +1 | Below 0.005 and fewer than six extra complete groups. |
+| [One copy of both endings](../benchmarks/matched/endings.json) | +0.005073 | −7 | +3 | +6 | Lost four complete groups overall. |
+| [Shared cues, 0.003](../benchmarks/matched/bias.json) | +0.001550 | 0 | 0 | +2 | Below 0.005. No gain on complete groups. |
+
 ## Reserve new tests for a change that passes
 
 If several changes pass, prefer one with unchanged inference cost. Between the two training-only changes, prefer the higher mean on the previous score. Break remaining ties by cost, then experiment order. A failed change gets no test score.
@@ -46,10 +67,10 @@ Prepare the [two environments and source files](README.md#replay-the-call-and-in
 for form in examples evidence; do
   "$M" -m training.represent --size 9B --form "$form" --layers 27
 done
-for study in pairs subtract endings; do
+for study in pairs subtract endings bias; do
   "$M" -m training.matched extract "$study"
   "$P" -m training.matched compare "$study"
 done
 ```
 
-The first loop reproduces the original training batches. The second processes each additional input alone. Different batch shapes can change the decoder states. The reports in `.cache/matched` include every recipe, its three scores and the decision for each requirement. For `pairs`, the sarcasm and serious counts refer to the omitted writers. For the other two experiments they refer to the separate screen.
+The first loop reproduces the original training batches. The second processes each additional input alone. Different batch shapes can change the decoder states. The reports in `.cache/matched` include every recipe, its three scores and the decision for each requirement. For `pairs`, the sarcasm and serious counts refer to the omitted writers. For the other experiments they refer to the separate screen.

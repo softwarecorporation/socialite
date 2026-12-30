@@ -1,4 +1,4 @@
-"""Reproduce three development experiments without loading call-test answers."""
+"""Reproduce matched development experiments without loading call-test answers."""
 
 import argparse
 import hashlib
@@ -13,7 +13,7 @@ from tokenizers import Tokenizer
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
 from training.contrasts import references
-from training.data import CONTRAST_TRAINING, TRAINING, load, switches
+from training.data import CONTRAST_TRAINING, TRAINING, groups, load, switches
 from training.replay import FOLLOWUP, write
 from training.represent import DEV, STATES, TRAIN, read_states
 
@@ -91,10 +91,50 @@ def settings(study):
     elif study == "subtract":
         for a, b in itertools.product((0, 0.25, 0.5, 1), repeat=2):
             yield {"target": a, "history": b}
+    elif study == "bias":
+        yield {"kind": None, "amount": 0}
+        for kind, amount in itertools.product(("midpoint", "all", "shared"), (0.003, 0.03, 0.3)):
+            yield {"kind": kind, "amount": amount}
     else:
         yield {"copies": 0, "ranking": 0}
         for weight, copies in itertools.product((0, 0.3), (1, 2, 4)):
             yield {"copies": copies, "ranking": weight}
+
+
+def shared_cue_penalty(train, rows, data, kind, amount):
+    import torch
+
+    edges, centered = [], []
+    scale = train.std(0).clamp_min(1e-7)
+    for field, source in (("text", "target"), ("previous", "history")):
+        matches = [(i, j) for unit in groups(rows) for i, j in itertools.combinations(unit, 2)
+                   if getattr(rows[i], field) == getattr(rows[j], field)]
+        if any((rows[i].intent == "literal") == (rows[j].intent == "literal") for i, j in matches):
+            raise ValueError("A shared cue must admit opposite readings")
+        if kind == "midpoint":
+            edges.extend(matches)
+            continue
+        # Keep only the first occurrence of each cue in this fit, never the omitted writers.
+        indices = {}
+        for i in range(len(rows)) if kind == "all" else (i for i, _ in matches):
+            indices.setdefault(getattr(rows[i], field), i)
+        states = data[source][list(indices.values())]
+        centered.append((states - states.mean(0)) / scale)
+
+    if kind == "midpoint":
+        pairs = torch.tensor(edges)
+
+        def midpoint(logits, _):
+            odds = logits[:, 1] - logits[:, 0]
+            return amount * odds[pairs].mean(1).square().mean()
+
+        return midpoint
+
+    def variance(_, weights):
+        direction = weights[:, 1] - weights[:, 0]
+        return amount * (sum((part @ direction).square().mean() for part in centered) / len(centered))
+
+    return variance
 
 
 def compare(study):
@@ -128,8 +168,9 @@ def compare(study):
 
         def run(n, seed):
             inputs = torch.cat([x[:n]] + [data["endings"]] * copies) if copies else x[:n]
+            penalty = shared_cue_penalty(inputs, rows[:n], data, **recipe) if recipe.get("kind") else None
             return fit("call", inputs, rows[:n] + endings * copies, calibration, validation, seed,
-                       relative=relative, ranking=recipe.get("ranking", 0), **SPEC["loss"])
+                       relative=relative, ranking=recipe.get("ranking", 0), penalty=penalty, **SPEC["loss"])
 
         fits = []
         for seed in (42, 43, 44):
@@ -166,15 +207,15 @@ def compare(study):
         checks.update(sarcasm=gain("sarcasm") > 0, serious=gain("serious") >= -0.01 * 3 * 180,
                       development=min(gain(k) for k in ("singles", "pairs", "swaps")) >= -3)
     else:
-        checks.update(history=gain("pairs") + gain("swaps") >= (6 if study == "subtract" else 3),
-                      screen=gain("screen") >= (0 if study == "subtract" else 6), serious=gain("serious") >= -3)
+        checks.update(history=gain("pairs") + gain("swaps") >= (3 if study == "endings" else 6),
+                      screen=gain("screen") >= (6 if study == "endings" else 0), serious=gain("serious") >= -3)
     return dict(best=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":
