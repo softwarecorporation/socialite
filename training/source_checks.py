@@ -15,18 +15,9 @@ from training.data import TRAINING, keys, load
 from training.evaluate import predict
 
 
-def evaluate(path):
-    tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
-    reader = session(path)
-    base = session(CACHE / "model.opt.onnx")
-    names = [output.name for output in base.get_outputs()]
-    errors = dict.fromkeys(names, 0.0)
-    report = {"sha256": digest(path), "max_absolute_difference": errors}
-
-    # Exclude repeated setups as well as repeated replies from the disjoint score.
-    # This can only check the inputs to our own fits, not upstream pretraining.
+def training_keys(tokenizer, splits):
     seen = set()
-    for split in TRAINING:
+    for split in splits:
         for row in load(split):
             for text in (row.text, row.previous):
                 seen.update(keys(tokenizer, text))
@@ -35,7 +26,19 @@ def evaluate(path):
             for turn in pair:
                 for text in turn:
                     seen.update(keys(tokenizer, text))
+    return seen
 
+
+def evaluate(path):
+    tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
+    reader = session(path)
+    base = session(CACHE / "model.opt.onnx")
+    names = [output.name for output in base.get_outputs()]
+    errors = dict.fromkeys(names, 0.0)
+    report = {"sha256": digest(path), "max_absolute_difference": errors}
+
+    # Later 9B training files cannot change the original ONNX comparison.
+    seen = training_keys(tokenizer, TRAINING)
     tests = defaultdict(list)
     for name, item, votes, turn in tone_rows():
         if item["split"] == "test":

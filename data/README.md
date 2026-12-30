@@ -1,6 +1,6 @@
 # Fictional English exchanges
 
-Each row asks what the speaker means by `text`, given at most one `previous` turn. An empty `previous` marks a standalone note. The writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
+Each row asks what the speaker means by `text`, given the context in `previous`. An empty `previous` marks a standalone note. The writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
 
 The examples are original model-generated writing. No calls, account histories, audio, or private notes went into these files. Separate sessions wrote training, development, and test scenarios without seeing other splits or predictions. The same model family wrote most of them, so style and subject matter can carry across splits. A second family (GLM-5.3-Flash) wrote `dictated` and `casual`. All three speech-like challenges use written text, without a speech recognizer or a recording.
 
@@ -24,7 +24,84 @@ Keep each `(file, group)` together. A switch is two different setups for exactly
 | `dictated.tsv` | 160 | 80 | 0 | Standalone notes with sincere controls |
 | `casual.tsv` | 238 | 119 | 59 | Unpunctuated dialogue, with 60 unchanged controls |
 
-`python -m training.data --references` prints the counts and file digests. It checks the shapes of the groups and looks for repeated utterances, including matches between a question and a reply. It compares both normalized alphanumeric text and the reader's token IDs. Evaluation collisions went back to the writers before scoring. We dropped overlapping training groups in full. The check also covers the optional training comparisons and external evaluation materials. It cannot detect every paraphrase or rule out exposure during pretraining.
+`python -m training.data --references` prints the counts and file digests. It checks whole setups and target replies for duplicates, including a setup that matches another reply. It compares normalized alphanumeric text and the original ONNX reader’s token IDs. Evaluation collisions went back to the writers before scoring. We dropped overlapping training groups in full. The check covers the optional training comparisons and external evaluation materials. It cannot detect every paraphrase or rule out exposure during pretraining.
+
+## Fresh comparisons after the first release
+
+The [follow-up protocol](../training/contrast.md) treats the original tests as regression checks. The files in `contrast/` come from new writing sessions. We checked whole setups and replies against all earlier files, including the original test sets. We dropped one training pair from `sessions`, two from `voices`, three from `shifts`, one from `distance`, 13 from `frames`, and one four-row group from `crosscalls`.
+
+Individual lines inside a setup can recur. We split each call on ` | `, removed speaker tags and compared normalized lines against the 13,938 training rows. One of the 671 distinct replies in `panel`, “Six will do.”, appears inside a training conversation about cones on a pitch. The test pair concerns bread orders. All three readers got both answers right. We kept the pair. No target from either round of call tests appeared in a training turn. Short exchanges such as “Wait.” followed by “What?” recurred, but no three consecutive turns matched.
+
+| File in `contrast/` | Rows | Groups | Switches | Role |
+| --- | ---: | ---: | ---: | --- |
+| `sessions.tsv` | 389 | 242 | 73 | Training calls with 2 to 12 preceding turns |
+| `voices.tsv` | 596 | 298 | 298 | Training pairs with one sincere, direct reading |
+| `shifts.tsv` | 834 | 417 | 417 | Training pairs, including 373 that switch between two nonliteral readings |
+| `distance.tsv` | 298 | 149 | 149 | Training calls with identical endings |
+| `frames.tsv` | 526 | 263 | 263 | Training pairs that change the speaker, time, or purpose of the reply |
+| `crosscalls.tsv` | 380 | 95 | 190 | Two replies crossed with two call histories that share at least the last four turns |
+| `conversations.tsv` | 358 | 358 | 0 | Training calls with twelve turns and a single target |
+| `panel_dev.tsv` | 240 | 120 | 60 | Eleven-label development set |
+| `call_dev.tsv` | 128 | 128 | 0 | Binary development set, 64 calls per class |
+| `history_dev.tsv` | 80 | 40 | 40 | Binary development calls with identical endings |
+| `grid_dev.tsv` | 160 | 40 | 80 | Development: swap two short replies between two setups |
+| `call_grid_dev.tsv` | 160 | 40 | 80 | Development: swap two replies between two calls with identical endings |
+| `confirmation_dev.tsv` | 240 | 120 | 80 | Separate check on spoken notes and changes of meaning |
+| `panel.tsv` | 992 | 558 | 256 | Eleven-label test from five writers |
+| `calls.tsv` | 274 | 274 | 0 | Binary test from six writers |
+| `history.tsv` | 160 | 80 | 80 | Binary test from two writers with identical endings |
+
+In `crosscalls`, the same history supports one serious reply and one joke or sarcastic reply. An earlier fact reverses both readings. For example, a plan to fetch tweezers makes sense for one job and sounds absurd for another. Neither a reply alone nor a history alone can distinguish all four cases.
+
+Six writers supplied 360 `conversations`. We dropped two whose final lines also appeared in earlier splits. The writers included sincere replies after banter and jokes amid practical instructions. A reader that judges only the mood of the exchange can miss both.
+
+Four new writing sessions supplied the two development grids. In the short exchanges, 20 scenarios contrast jokes with literal replies and 20 contrast verbal irony with literal replies. The corresponding counts for calls are 22 and 18. The grids help distinguish a model that recognizes a funny situation from one that checks whether the reply fits it. We use them for development only.
+
+Three other writers supplied `confirmation_dev`: 40 pairs of punctuated dialogues, 40 without punctuation and 40 pairs of standalone notes. Half of the dialogue pairs switch between two nonliteral meanings. These examples check whether calibration carries over to new writers. They never supply training labels.
+
+`panel` includes 110 notes and 110 individual exchanges, 160 simple switches, 65 pairs that keep their meaning, 65 pairs with a shared setup, and 48 four-way scenarios. In each four-way scenario, two replies cross two setups. Each reply changes meaning. Getting all four right requires information from both sides.
+
+Three sessions using `openai/gpt-6.1-sol` wrote the `shop`, `dispatch` and `station` groups in `panel`. Two using `openai/gpt-6.3-astra` wrote `coast` and `circuit`. Each writing session counts as one writer, even when another session used the same model.
+
+In the call tests, A and B alternate for twelve turns. The separator is ` | `. The target always belongs to A. No later reaction is available. The question offers two choices: playful (`joke` or `sarcasm`) and serious (`literal`). Each target appears once in `calls`. In `history`, the target and at least the last four turns stay the same while an earlier fact changes the intended reading. Each of two blind sessions gets one member of every pair. The released prompt omits writer names, answers, group identifiers, and class totals. These are scripts, not recordings or transcriptions.
+
+## A second set of calls tests changes to the binary reader
+
+After scoring the first set, six new writing sessions produced [274 calls](replication/calls.tsv) with the same class counts: 141 playful, 133 serious. Two other sessions produced [80 pairs](replication/history.tsv) with identical endings. Two writers replaced one overlapping target apiece before any reader saw the calls. We kept all 434 examples. The 274 calls go to each available model. The pairs are a separate local check.
+
+Both rounds used `openai/gpt-6.3-astra` for all eight writing sessions per round. The writers supplied the intended readings. The [first](../benchmarks/contrast/answers) and [second](../benchmarks/replication/answers) comparisons include other GPT models. Family resemblance could help them recognize the authors' writing. None of the readers received the authors' labels.
+
+The second set uses the same question, ordering procedure and [scoring rules](../training/contrast.md). The mix within the playful class changed from 75 jokes and 66 sarcastic remarks to 71 jokes and 70 sarcastic remarks. Compare classifiers on the same 274 calls rather than subtracting one round’s score from the other.
+
+No script or model answer from either test supplies training examples, demonstrations or calibration labels. Separating writing sessions limits direct copying. It cannot remove shared writing habits or establish how often people joke in real conversations.
+
+## Swapping the reply rules out a shortcut
+
+In [48 additional scenarios](replication/crossed.tsv), each of two replies follows each of two histories. The final four turns are identical. For example, one atlas lies flat and another snaps shut. Switch which atlas does what, then change which one the speaker praises. A reader needs both the earlier facts and the final line to get all four answers right.
+
+Four independent sessions wrote 12 scenarios each. `loom` and `peel` used `openai/gpt-6.3-astra`. `reed` and `flint` used `openai/gpt-6.1-sol`. The `loom` and `reed` scripts contrast sarcasm with sincerity. The others contrast jokes with serious proposals. All 192 calls count, including ambiguous ones. This is a separate local test. Its 96 pairs do not contribute to either round's rankings or model selection.
+
+The first commit included a draft of `peel` in which the clue always appeared on turn four. Before screening or scoring, we replaced it with the writer's final version. The clue now varies from turn one to turn eight. All group IDs and labels stayed the same. The other writers still have patterns: for example, the first change in `reed` always comes on turn two.
+
+## Two endings after the same conversation
+
+The [matched experiments](../training/matched.md) came after both test rounds. The [training file](matched/endings.tsv) gives 192 conversations two endings each. The first is sincere. The second is sarcastic in 96 conversations and a joke in 96. The `switches` count is zero because it counts identical replies after different histories. These pairs change the reply instead.
+
+Six separate sessions each wrote 32 training scenarios. `cairn`, `latch` and `lilt` used `openai/gpt-6.3-astra`. `pleat`, `saucer` and `tote` used `openai/gpt-6.1-sol`. Both endings had to fit the last turn. Writers varied the delivery, what went right or wrong and where the relevant detail appeared. Some sessions used a narrow range of sentence lengths. Training on these scripts can teach the reader the writer's habits.
+
+Four other sessions each wrote 40 [development calls](matched/dev.tsv) with unique endings. `banjo` and `cotton` used `openai/gpt-6.3-astra`. `ridge` and `ticket` used `openai/gpt-6.1-sol`. Each contributed 20 serious replies, ten jokes and ten sarcastic remarks. A writer replaced one repeated target before scoring. We kept all 160 calls. These calls help select a recipe. They never enter model fitting or temperature calibration and cannot measure performance on unseen conversations.
+
+## A separate test for the combined classifier
+
+Ten new sessions wrote the [528 calls](fusion) for the [combined reader study](../training/fusion.md). Each session worked from a brief and supplied the intended answers. No session received earlier scripts, model answers or scores. We used all submissions. We checked turn structure, length, normalized text, both tokenizations and repeated sequences of three turns against older scripts. These checks cannot rule out similar situations or a shared writing style. The labels did not receive independent human review.
+
+| Assignment | GPT-6.3 Astra | GPT-6.1 Sol | Per session |
+| --- | --- | --- | ---: |
+| [Individual calls](fusion/calls.tsv) | `citrus`, `gasket`, `quill` | `cedar`, `echo`, `velvet` | 40 calls |
+| [Change the facts](fusion/history.tsv) | `clay` | `straw` | 32 pairs |
+| [Swap replies](fusion/crossed.tsv) | `sprig` | `clasp` | 20 four-call scenarios |
+
+Every session supplied half serious replies, one quarter jokes and one quarter sarcastic replies. The final four turns of each pair or swap stay the same. We reserved these files before selecting the combined classifier. They contribute no features, calibration or labels to a fit. The original two rounds have already informed the research questions and now serve as regression checks.
 
 ## The labels describe a reading, not an action
 

@@ -1,0 +1,50 @@
+<div id="{{round}}" class="round">
+  <div class="leaderboard">
+    <p class="tally">Socialite scored <strong>{{average}}</strong>. It caught {{caught}} of 141 playful remarks and recognized {{direct}} of 133 serious ones. Using unrounded scores, the {{outside}} outside models led by {{minLead}} to {{maxLead}} percentage points.</p>
+    <table aria-label="{{title}}: accuracy on calls and pairs" aria-describedby="{{round}}-scoring">
+      <thead><tr>
+        <th scope="col">Model</th>
+        <th scope="col" data-score="average" aria-sort="descending">Average</th>
+        <th scope="col" data-score="caught">Playful<br>caught</th>
+        <th scope="col" data-score="direct">Serious<br>correct</th>
+        <th scope="col" data-score="both">Pairs<br>solved</th>
+      </tr></thead>
+      <tbody>{{rankings}}</tbody>
+    </table>
+    <p class="note" id="{{round}}-scoring">The average gives playful and serious remarks equal weight. The last column counts pairs where the reader got both meanings right. {{roundNote}} <a href="#note-test">Socialite + note</a> is a separate experiment.</p>
+    <div class="caption"><a href="#call-controls" data-browse>Browse these calls ↓</a><a href="scores.csv" download="socialite-scores.csv">Download scores (CSV) ↓</a></div>
+  </div>
+  <details class="differences">
+    <summary>How close are the scores?</summary>
+    <p>Positive numbers favor the selected reader. We subtract before rounding. If the 95% interval underneath includes zero, these examples don’t establish a clear lead. The second column of scores compares the individual answers in the 80 pairs.</p>
+    <fieldset class="rounds" aria-label="Reader to compare">
+      <label><input type="radio" name="{{round}}-reader" value="primary" checked>Socialite</label>
+      <label><input type="radio" name="{{round}}-reader" value="note">Socialite + note</label>
+    </fieldset>
+    <table aria-label="{{title}}: differences in balanced accuracy, in percentage points">
+      <thead><tr><th scope="col">Compared with</th><th scope="col">274 calls</th><th scope="col">160 calls in pairs</th></tr></thead>
+      <tbody class="primary-gaps">{{gaps}}</tbody>
+      <tbody class="note-gaps">{{noteGaps}}</tbody>
+    </table>
+    <p>All differences are in percentage points. We resampled the same calls for both readers 10,000 times, keeping serious and playful counts fixed. For the second test we resampled whole pairs. The intervals describe these scripts and runs, without adjustment for comparing multiple models.</p>
+    <p>Could one writer explain the score? Six separate sessions wrote these 274 calls. We left out each session in turn and scored the remaining calls. Socialite’s average ranged from {{low}} to {{high}}. All six sessions used the same model to write the scripts.</p>
+  </details>
+  <details class="intervals">
+    <summary>How precise are the playful and serious rates?</summary>
+    <p>Even a perfect score on 141 remarks leaves room for error on the next one. Below each count is a 95% Wilson interval for that rate. It treats the calls as independent. Shared writing styles can make that assumption too optimistic.</p>
+    <table aria-label="{{title}}: correct answers and 95% Wilson intervals by kind of remark">
+      <thead><tr><th scope="col">Model</th><th scope="col">Playful caught</th><th scope="col">Serious correct</th></tr></thead>
+      <tbody>{{intervals}}</tbody>
+    </table>
+    <p>To compare two readers on the same calls, use the paired differences above. Overlap between individual intervals can’t tell you which reader did better.</p>
+  </details>
+  <details class="mistakes">
+    <summary>Which remarks did each model miss?</summary>
+    <p>Socialite missed {{missed}} calls. All {{outside}} outside models got {{outsideRight}} of those right. In the other direction, Socialite got {{outsideWrong}} calls right that every outside model missed.</p>
+    <p>The writers marked each playful line as a joke or sarcasm. The first two columns count remarks the reader took too seriously. The last counts serious remarks it mistook for play.</p>
+    <table aria-label="{{title}}: mistakes by the writer’s intended meaning">
+      <thead><tr><th scope="col">Model</th><th scope="col">Jokes</th><th scope="col">Sarcasm</th><th scope="col">Serious</th></tr></thead>
+      <tbody>{{mistakes}}</tbody>
+    </table>
+  </details>
+</div>

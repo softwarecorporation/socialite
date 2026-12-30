@@ -1,0 +1,305 @@
+{
+  "sha256": "adcf14a3ef81a5b91796ec17a0b80eeaa0e97ac6779ff0b57c6af8c81b350046",
+  "refusals": {
+    "pairs": 33,
+    "ranked": 32,
+    "ties": 0,
+    "positive": 24,
+    "literal": 30,
+    "both": 23,
+    "false_literal": 8,
+    "abstentions": 1
+  },
+  "idioms": {
+    "pairs": 20,
+    "ranked": 18,
+    "ties": 0,
+    "positive": 7,
+    "literal": 5,
+    "both": 1,
+    "false_literal": 5,
+    "abstentions": 8
+  },
+  "idioms_high_literality": {
+    "pairs": 11,
+    "ranked": 10,
+    "ties": 0,
+    "positive": 4,
+    "literal": 5,
+    "both": 1,
+    "false_literal": 3,
+    "abstentions": 4
+  },
+  "nominal_metaphors": {
+    "pairs": 120,
+    "ranked": 112,
+    "ties": 0,
+    "positive": 106,
+    "literal": 84,
+    "both": 75,
+    "false_literal": 3,
+    "abstentions": 13
+  },
+  "metaphors_matched_prefix": {
+    "pairs": 19,
+    "ranked": 19,
+    "ties": 0,
+    "positive": 16,
+    "literal": 15,
+    "both": 13,
+    "false_literal": 0,
+    "abstentions": 3
+  },
+  "turcan_A": {
+    "pairs": 10,
+    "ranked": 9,
+    "ties": 0,
+    "positive": 9,
+    "literal": 7,
+    "both": 7,
+    "false_literal": 0,
+    "abstentions": 2,
+    "forced_intent": {
+      "jokes_caught": 10,
+      "serious_correct": 7,
+      "balanced": 0.85,
+      "pairs": 10,
+      "both_correct": 7
+    },
+    "forced_call": {
+      "jokes_caught": 10,
+      "serious_correct": 5,
+      "balanced": 0.75,
+      "pairs": 10,
+      "both_correct": 5
+    },
+    "served": {
+      "true_positive": 9,
+      "false_positive": 2,
+      "only_ironic_side_flagged": 8
+    }
+  },
+  "turcan_E": {
+    "pairs": 20,
+    "ranked": 20,
+    "ties": 0,
+    "positive": 20,
+    "literal": 18,
+    "both": 18,
+    "false_literal": 0,
+    "abstentions": 0,
+    "forced_intent": {
+      "jokes_caught": 20,
+      "serious_correct": 20,
+      "balanced": 1.0,
+      "pairs": 20,
+      "both_correct": 20
+    },
+    "forced_call": {
+      "jokes_caught": 20,
+      "serious_correct": 9,
+      "balanced": 0.725,
+      "pairs": 20,
+      "both_correct": 9
+    },
+    "served": {
+      "true_positive": 20,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 20
+    }
+  },
+  "ironic_criticism": {
+    "pairs": 5,
+    "ranked": 5,
+    "ties": 0,
+    "positive": 5,
+    "literal": 4,
+    "both": 4,
+    "false_literal": 0,
+    "abstentions": 0,
+    "forced_intent": {
+      "jokes_caught": 5,
+      "serious_correct": 5,
+      "balanced": 1.0,
+      "pairs": 5,
+      "both_correct": 5
+    },
+    "forced_call": {
+      "jokes_caught": 5,
+      "serious_correct": 2,
+      "balanced": 0.7,
+      "pairs": 5,
+      "both_correct": 2
+    },
+    "served": {
+      "true_positive": 5,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 5
+    }
+  },
+  "ironic_praise": {
+    "pairs": 5,
+    "ranked": 5,
+    "ties": 0,
+    "positive": 5,
+    "literal": 5,
+    "both": 5,
+    "false_literal": 0,
+    "abstentions": 0,
+    "forced_intent": {
+      "jokes_caught": 5,
+      "serious_correct": 5,
+      "balanced": 1.0,
+      "pairs": 5,
+      "both_correct": 5
+    },
+    "forced_call": {
+      "jokes_caught": 5,
+      "serious_correct": 1,
+      "balanced": 0.6,
+      "pairs": 5,
+      "both_correct": 1
+    },
+    "served": {
+      "true_positive": 5,
+      "false_positive": 0,
+      "only_ironic_side_flagged": 5
+    }
+  },
+  "many": {
+    "pairs": 9,
+    "ranked": 8,
+    "ties": 0,
+    "positive": 8,
+    "literal": 7,
+    "both": 6,
+    "false_literal": 1,
+    "abstentions": 1,
+    "forced_intent": {
+      "jokes_caught": 8,
+      "serious_correct": 8,
+      "balanced": 0.8888888888888888,
+      "pairs": 9,
+      "both_correct": 7
+    },
+    "forced_call": {
+      "jokes_caught": 8,
+      "serious_correct": 6,
+      "balanced": 0.7777777777777777,
+      "pairs": 9,
+      "both_correct": 5
+    },
+    "served": {
+      "true_positive": 8,
+      "false_positive": 1,
+      "only_ironic_side_flagged": 7
+    }
+  },
+  "rated_irony": {
+    "pairs": 14,
+    "ranked": 13,
+    "ties": 0,
+    "positive": 10,
+    "literal": 6,
+    "both": 4,
+    "false_literal": 0,
+    "abstentions": 8,
+    "forced_intent": {
+      "jokes_caught": 13,
+      "serious_correct": 9,
+      "balanced": 0.7857142857142858,
+      "pairs": 14,
+      "both_correct": 8
+    },
+    "forced_call": {
+      "jokes_caught": 13,
+      "serious_correct": 2,
+      "balanced": 0.5357142857142857,
+      "pairs": 14,
+      "both_correct": 1
+    },
+    "served": {
+      "true_positive": 10,
+      "false_positive": 4,
+      "only_ironic_side_flagged": 6
+    }
+  },
+  "caption_description": {
+    "pairs": 48,
+    "ranked": 42,
+    "ties": 0,
+    "positive": 14,
+    "literal": 48,
+    "both": 14,
+    "false_literal": 13,
+    "abstentions": 6,
+    "forced_intent": {
+      "jokes_caught": 30,
+      "serious_correct": 48,
+      "balanced": 0.8125,
+      "pairs": 48,
+      "both_correct": 30
+    },
+    "forced_call": {
+      "jokes_caught": 24,
+      "serious_correct": 43,
+      "balanced": 0.6979166666666667,
+      "pairs": 48,
+      "both_correct": 22
+    },
+    "joke_or_sarcasm": 21,
+    "either_with_literal_control": 21
+  },
+  "caption_reappraisal": {
+    "pairs": 48,
+    "ranked": 46,
+    "ties": 0,
+    "positive": 14,
+    "literal": 42,
+    "both": 13,
+    "false_literal": 13,
+    "abstentions": 6,
+    "forced_intent": {
+      "jokes_caught": 30,
+      "serious_correct": 47,
+      "balanced": 0.8020833333333333,
+      "pairs": 48,
+      "both_correct": 29
+    },
+    "forced_call": {
+      "jokes_caught": 24,
+      "serious_correct": 47,
+      "balanced": 0.7395833333333333,
+      "pairs": 48,
+      "both_correct": 23
+    },
+    "joke_or_sarcasm": 21,
+    "either_with_literal_control": 19
+  },
+  "confrontations": {
+    "pairs": 4,
+    "ranked": 3,
+    "ties": 0,
+    "positive": 2,
+    "literal": 2,
+    "both": 0,
+    "false_literal": 0,
+    "abstentions": 1,
+    "forced_intent": {
+      "jokes_caught": 4,
+      "serious_correct": 2,
+      "balanced": 0.75,
+      "pairs": 4,
+      "both_correct": 2
+    },
+    "forced_call": {
+      "jokes_caught": 4,
+      "serious_correct": 2,
+      "balanced": 0.75,
+      "pairs": 4,
+      "both_correct": 2
+    },
+    "joke_or_sarcasm": 4,
+    "either_with_literal_control": 2
+  }
+}

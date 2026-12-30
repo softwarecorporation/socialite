@@ -1,0 +1,161 @@
+group	previous	text	intent
+frost-001	I was braced for a callout charge. The plumber talked me through it over the phone for free.	That's decent of him.	literal
+frost-001	Six minutes on the phone about a valve and the plumber's billed us for a home visit.	That's decent of him.	sarcasm
+frost-001	I was braced for a callout charge. The plumber talked me through it over the phone for free.	Bit steep for a few minutes on the phone.	sarcasm
+frost-001	Six minutes on the phone about a valve and the plumber's billed us for a home visit.	Bit steep for a few minutes on the phone.	literal
+frost-002	Eleven minutes to the airport on the express. Sixty quid each, mind.	That's a steal for an airport run.	sarcasm
+frost-002	The airport bus is two quid but it takes two hours. It goes round all the villages.	That's a steal for an airport run.	literal
+frost-002	Eleven minutes to the airport on the express. Sixty quid each, mind.	We'll be there in no time.	literal
+frost-002	The airport bus is two quid but it takes two hours. It goes round all the villages.	We'll be there in no time.	sarcasm
+frost-003	Remember how worried we were about students moving in next door? They dug our car out of the snow before lectures.	We're in for a rough year.	sarcasm
+frost-003	It's their first day and the students next door have blocked our drive with a van and gone off to campus.	We're in for a rough year.	literal
+frost-003	Remember how worried we were about students moving in next door? They dug our car out of the snow before lectures.	I hope they stay till they graduate.	literal
+frost-003	It's their first day and the students next door have blocked our drive with a van and gone off to campus.	I hope they stay till they graduate.	sarcasm
+frost-004	Three little ravioli. That's the whole lunch special.	Bit mean with the portions.	literal
+frost-004	I can't get my mouth round this sandwich and apparently that whole bowl of chips is just for me.	Bit mean with the portions.	sarcasm
+frost-004	Three little ravioli. That's the whole lunch special.	That'll see you through till tonight.	sarcasm
+frost-004	I can't get my mouth round this sandwich and apparently that whole bowl of chips is just for me.	That'll see you through till tonight.	literal
+frost-005	I put in the delivery notes that the baby's asleep. He texted from the gate, even eased the latch shut behind him.	Nice to know they read the notes.	literal
+frost-005	I wrote 'Please don't ring, I'm on nights' in the delivery notes. He held the bell down till I came downstairs.	Nice to know they read the notes.	sarcasm
+frost-005	I put in the delivery notes that the baby's asleep. He texted from the gate, even eased the latch shut behind him.	Might as well leave that box blank.	sarcasm
+frost-005	I wrote 'Please don't ring, I'm on nights' in the delivery notes. He held the bell down till I came downstairs.	Might as well leave that box blank.	literal
+frost-006	He spent six days on that little splashback, but the pattern runs perfectly round both corners.	He's got an eye for detail.	literal
+frost-006	He had the kitchen tiled by noon. The top row slopes down towards the sink.	He's got an eye for detail.	sarcasm
+frost-006	He spent six days on that little splashback, but the pattern runs perfectly round both corners.	He's quick, I'll give him that.	sarcasm
+frost-006	He had the kitchen tiled by noon. The top row slopes down towards the sink.	He's quick, I'll give him that.	literal
+frost-007	Both kids went back for thirds of your stew and asked if they could take some for lunch tomorrow.	They hated it, then.	sarcasm
+frost-007	I turned my back for a minute and the kids were scraping your stew into the dog's bowl.	They hated it, then.	literal
+frost-007	Both kids went back for thirds of your stew and asked if they could take some for lunch tomorrow.	That went down well.	literal
+frost-007	I turned my back for a minute and the kids were scraping your stew into the dog's bowl.	That went down well.	sarcasm
+frost-008	We're still behind that tractor and there's our ferry pulling away. Sorry, the back road was my idea.	Good call taking the back road.	sarcasm
+frost-008	See why I had us take the back road? That's the early ferry and they're still loading.	Good call taking the back road.	literal
+frost-008	We're still behind that tractor and there's our ferry pulling away. Sorry, the back road was my idea.	Last time you get to navigate.	literal
+frost-008	See why I had us take the back road? That's the early ferry and they're still loading.	Last time you get to navigate.	sarcasm
+frost-009	Next door have brought us half their potato crop, all because we lent them a garden fork.	That's more than fair.	literal
+frost-009	We did half the digging and next door kept all the decent potatoes. They left us the green ones.	That's more than fair.	sarcasm
+frost-009	Next door have brought us half their potato crop, all because we lent them a garden fork.	Stingy lot, aren't they?	sarcasm
+frost-009	We did half the digging and next door kept all the decent potatoes. They left us the green ones.	Stingy lot, aren't they?	literal
+frost-010	He spotted the fault from one photo. When I asked what the warning meant he asked me if I could read.	He's got a lovely way with people.	sarcasm
+frost-010	He was ever so patient with Gran. Took him three goes to put the batteries in the right way round, though.	He's got a lovely way with people.	literal
+frost-010	He spotted the fault from one photo. When I asked what the warning meant he asked me if I could read.	He knows his stuff.	literal
+frost-010	He was ever so patient with Gran. Took him three goes to put the batteries in the right way round, though.	He knows his stuff.	sarcasm
+frost-011	The plasterer's gone. There's dust in every chair, on both rugs and all the way up the stairs.	She left it cleaner than she found it.	sarcasm
+frost-011	Dad warned us about the mess plasterers make. She's hoovered the flat and even wiped the leaves on the rubber plant.	She left it cleaner than she found it.	literal
+frost-011	The plasterer's gone. There's dust in every chair, on both rugs and all the way up the stairs.	We'll be cleaning up after her all week.	literal
+frost-011	Dad warned us about the mess plasterers make. She's hoovered the flat and even wiped the leaves on the rubber plant.	We'll be cleaning up after her all week.	sarcasm
+frost-012	There's your bag already. First one off the plane.	They're quick here.	literal
+frost-012	Our bags are finally coming through. Two whole flights landed and cleared baggage claim while we waited.	They're quick here.	sarcasm
+frost-012	There's your bag already. First one off the plane.	Good thing I brought a book.	sarcasm
+frost-012	Our bags are finally coming through. Two whole flights landed and cleared baggage claim while we waited.	Good thing I brought a book.	literal
+frost-013	How are you managing with this curry? I had to go for the milk after one bite.	Could do with a touch more chilli.	sarcasm
+frost-013	Did they forget the spices in this curry? All I can taste is coconut.	Could do with a touch more chilli.	literal
+frost-013	How are you managing with this curry? I had to go for the milk after one bite.	It's got a kick to it.	literal
+frost-013	Did they forget the spices in this curry? All I can taste is coconut.	It's got a kick to it.	sarcasm
+frost-014	The page says to call to cancel. The recorded message says cancellations can only be done online.	Once they've got you, they've got you.	literal
+frost-014	I tapped cancel and that was it. They're even refunding me for the rest of the month.	Once they've got you, they've got you.	sarcasm
+frost-014	The page says to call to cancel. The recorded message says cancellations can only be done online.	They make it easy to leave.	sarcasm
+frost-014	I tapped cancel and that was it. They're even refunding me for the rest of the month.	They make it easy to leave.	literal
+frost-015	Since next door lowered the fence we get sunlight right across the kitchen. That man walking his dog just watched me eat breakfast.	It's nice to get some sun in here.	literal
+frost-015	Nobody can see in since next door put that screen up. Mind you, we've got the kitchen light on at midday.	It's nice to get some sun in here.	sarcasm
+frost-015	Since next door lowered the fence we get sunlight right across the kitchen. That man walking his dog just watched me eat breakfast.	At least we've got our privacy.	sarcasm
+frost-015	Nobody can see in since next door put that screen up. Mind you, we've got the kitchen light on at midday.	At least we've got our privacy.	literal
+frost-016	The locksmith slid the latch back through the letterbox, no damage at all. You were all set to break a window.	I could've done that with a brick.	sarcasm
+frost-016	The locksmith had a go at the lock for an hour, then took a hammer to the glass and reached in.	I could've done that with a brick.	literal
+frost-016	The locksmith slid the latch back through the letterbox, no damage at all. You were all set to break a window.	Worth calling a professional.	literal
+frost-016	The locksmith had a go at the lock for an hour, then took a hammer to the glass and reached in.	Worth calling a professional.	sarcasm
+frost-017	They bumped us off the last flight. All we got was a coffee voucher and directions to the quietest benches.	You poor things.	literal
+frost-017	They needed two volunteers to fly tomorrow. We get a night at the beach hotel and first class all the way home.	You poor things.	sarcasm
+frost-017	They bumped us off the last flight. All we got was a coffee voucher and directions to the quietest benches.	I'd take that deal.	sarcasm
+frost-017	They needed two volunteers to fly tomorrow. We get a night at the beach hotel and first class all the way home.	I'd take that deal.	literal
+frost-018	I cut into your loaf. There's a big hole in the middle and half the dough underneath is raw.	I should stick to buying it.	literal
+frost-018	You got that crust just right this time. Could you bake two loaves next weekend? Everyone wants some.	I should stick to buying it.	sarcasm
+frost-018	I cut into your loaf. There's a big hole in the middle and half the dough underneath is raw.	I'm getting the hang of this.	sarcasm
+frost-018	You got that crust just right this time. Could you bake two loaves next weekend? Everyone wants some.	I'm getting the hang of this.	literal
+frost-019	The pharmacist called right across a packed shop to ask if my piles had cleared up.	Very discreet.	sarcasm
+frost-019	I hope nobody in the queue heard. The pharmacist took me into the back room and practically whispered.	Very discreet.	literal
+frost-019	The pharmacist called right across a packed shop to ask if my piles had cleared up.	I bet the whole queue heard.	literal
+frost-019	I hope nobody in the queue heard. The pharmacist took me into the back room and practically whispered.	I bet the whole queue heard.	sarcasm
+frost-020	You were worried about next door's dog? He and your little boy have been rolling a ball under the fence all morning.	I'll have to keep those two apart.	sarcasm
+frost-020	Next door's dog snapped at your lad twice when he tried to roll the ball back through the gate.	I'll have to keep those two apart.	literal
+frost-020	You were worried about next door's dog? He and your little boy have been rolling a ball under the fence all morning.	He's good with kids.	literal
+frost-020	Next door's dog snapped at your lad twice when he tried to roll the ball back through the gate.	He's good with kids.	sarcasm
+tinsel-001	I'm bringing my terrier over for those calendar photos. How will you get him to pose?	I'll hold a strip of bacon just above the lens.	literal
+tinsel-001	My brother's nervous about his first acting headshots. How will you put him at ease?	I'll hold a strip of bacon just above the lens.	joke
+tinsel-001	I'm bringing my terrier over for those calendar photos. How will you get him to pose?	I'll ask him which side he likes better.	joke
+tinsel-001	My brother's nervous about his first acting headshots. How will you put him at ease?	I'll ask him which side he likes better.	literal
+tinsel-002	My starter's acting up again. Just one click when I turn the key.	Try feeding it a spoonful of rye flour.	joke
+tinsel-002	There's barely a bubble in my sourdough starter this morning. Think we can revive it?	Try feeding it a spoonful of rye flour.	literal
+tinsel-002	My starter's acting up again. Just one click when I turn the key.	Hang on, I've got jumper cables.	literal
+tinsel-002	There's barely a bubble in my sourdough starter this morning. Think we can revive it?	Hang on, I've got jumper cables.	joke
+tinsel-003	Dad's refereeing the family soccer game this year. The cousins have already started a petition against him.	I can lend him my whistle.	literal
+tinsel-003	Dad's officiating at our wedding. With those two families in one room, he'll have trouble keeping order.	I can lend him my whistle.	joke
+tinsel-003	Dad's refereeing the family soccer game this year. The cousins have already started a petition against him.	Will he do the bit where he asks if anyone objects?	joke
+tinsel-003	Dad's officiating at our wedding. With those two families in one room, he'll have trouble keeping order.	Will he do the bit where he asks if anyone objects?	literal
+tinsel-004	Sunday's our big jam session. We've got twenty pounds of blackberries to get through.	I'll bring my harmonica.	joke
+tinsel-004	A couple of blues guitarists are coming over for a jam on Sunday. You in?	I'll bring my harmonica.	literal
+tinsel-004	Sunday's our big jam session. We've got twenty pounds of blackberries to get through.	How many jars should I sterilize?	literal
+tinsel-004	A couple of blues guitarists are coming over for a jam on Sunday. You in?	How many jars should I sterilize?	joke
+tinsel-005	Wait, how on earth do you know your hamster ran three miles last night?	I fitted a little counter to his wheel.	literal
+tinsel-005	Your training partner runs off trail, right? How do you get his exact mileage?	I fitted a little counter to his wheel.	joke
+tinsel-005	Wait, how on earth do you know your hamster ran three miles last night?	He sends me the route from his GPS watch.	joke
+tinsel-005	Your training partner runs off trail, right? How do you get his exact mileage?	He sends me the route from his GPS watch.	literal
+tinsel-006	The twins next door keep reaching through my fence and picking my strawberries.	Have you had a word with their parents?	literal
+tinsel-006	Those starlings will have stripped my whole strawberry patch by tomorrow.	Have you had a word with their parents?	joke
+tinsel-006	The twins next door keep reaching through my fence and picking my strawberries.	Want to borrow my plastic hawk?	joke
+tinsel-006	Those starlings will have stripped my whole strawberry patch by tomorrow.	Want to borrow my plastic hawk?	literal
+tinsel-007	Last time you hosted brunch, smoke came pouring out of the kitchen. What's on the menu this time?	I can borrow a fog machine.	joke
+tinsel-007	I'm doing props for a play about a terrible cook. How do I get smoke billowing out of the kitchen?	I can borrow a fog machine.	literal
+tinsel-007	Last time you hosted brunch, smoke came pouring out of the kitchen. What's on the menu this time?	I'll do my usual bacon and eggs.	literal
+tinsel-007	I'm doing props for a play about a terrible cook. How do I get smoke billowing out of the kitchen?	I'll do my usual bacon and eggs.	joke
+tinsel-008	We're sick of arguing over which shots were in during doubles. Could you come down to the court?	I can call the lines for you.	literal
+tinsel-008	My neighbor's taking me to court over the property line. Would you come along?	I can call the lines for you.	joke
+tinsel-008	We're sick of arguing over which shots were in during doubles. Could you come down to the court?	Will I have to swear an oath?	joke
+tinsel-008	My neighbor's taking me to court over the property line. Would you come along?	Will I have to swear an oath?	literal
+tinsel-009	How's that little gingerbread village for the school fair coming along?	We've hired an architect.	joke
+tinsel-009	Any progress on the bakery renovation? Did you decide what to do about the roof?	We've hired an architect.	literal
+tinsel-009	How's that little gingerbread village for the school fair coming along?	I'm sticking the roof on with icing.	literal
+tinsel-009	Any progress on the bakery renovation? Did you decide what to do about the roof?	I'm sticking the roof on with icing.	joke
+tinsel-010	Last dumpling. You're eyeing it too, aren't you? How do we settle this?	Rock, paper, scissors?	literal
+tinsel-010	Your council's split over where the new footbridge should go. What do you suggest?	Rock, paper, scissors?	joke
+tinsel-010	Last dumpling. You're eyeing it too, aren't you? How do we settle this?	Let's hold a public hearing.	joke
+tinsel-010	Your council's split over where the new footbridge should go. What do you suggest?	Let's hold a public hearing.	literal
+tinsel-011	Hear that hiss along the seam? Any idea how to keep our air mattress inflated till morning?	If we both wear earplugs, we won't hear a thing.	joke
+tinsel-011	We're sharing a tent with my brother and he talks in his sleep all night. How are we gonna sleep?	If we both wear earplugs, we won't hear a thing.	literal
+tinsel-011	Hear that hiss along the seam? Any idea how to keep our air mattress inflated till morning?	A few strips of duct tape should do it.	literal
+tinsel-011	We're sharing a tent with my brother and he talks in his sleep all night. How are we gonna sleep?	A few strips of duct tape should do it.	joke
+tinsel-012	The guy at my credit union offered me a pretty good loan. What else should I ask him?	Is the interest rate fixed?	literal
+tinsel-012	That cute teller at the bank finally admitted he's interested in me. Now what?	Is the interest rate fixed?	joke
+tinsel-012	The guy at my credit union offered me a pretty good loan. What else should I ask him?	See if he's free for dinner Friday.	joke
+tinsel-012	That cute teller at the bank finally admitted he's interested in me. Now what?	See if he's free for dinner Friday.	literal
+tinsel-013	Clouds are clearing! Where should we go for the best view of the stars?	Let's stand by the red carpet.	joke
+tinsel-013	It's opening night at the film festival. Any chance we'll get to see the stars?	Let's stand by the red carpet.	literal
+tinsel-013	Clouds are clearing! Where should we go for the best view of the stars?	I've booked us an hour on the observatory telescope.	literal
+tinsel-013	It's opening night at the film festival. Any chance we'll get to see the stars?	I've booked us an hour on the observatory telescope.	joke
+tinsel-014	Heading out to the mailbox in this snow, are you?	I'm going in my slippers.	literal
+tinsel-014	So you're doing that three-week trek across the tundra after all?	I'm going in my slippers.	joke
+tinsel-014	Heading out to the mailbox in this snow, are you?	I've arranged two supply drops along the way.	joke
+tinsel-014	So you're doing that three-week trek across the tundra after all?	I've arranged two supply drops along the way.	literal
+tinsel-015	The laundromat swallowed another sock. How do you get yours to stay in pairs?	Speed dating by the dryers.	joke
+tinsel-015	We got the laundromat for our singles night. Any ideas for pairing people off?	Speed dating by the dryers.	literal
+tinsel-015	The laundromat swallowed another sock. How do you get yours to stay in pairs?	Clip them together before the wash.	literal
+tinsel-015	We got the laundromat for our singles night. Any ideas for pairing people off?	Clip them together before the wash.	joke
+tinsel-016	I'm entering my buck in the rabbit show. What are you judges looking for?	An even bite and a nice dense coat.	literal
+tinsel-016	My brother's auditioning for your choir next week. What do you look for in a tenor?	An even bite and a nice dense coat.	joke
+tinsel-016	I'm entering my buck in the rabbit show. What are you judges looking for?	Can he sight-read music?	joke
+tinsel-016	My brother's auditioning for your choir next week. What do you look for in a tenor?	Can he sight-read music?	literal
+tinsel-017	Things are getting serious with the guy I'm seeing. What should I find out before we move in together?	Is he licensed and insured?	joke
+tinsel-017	I'm thinking of hiring that plumber for the bathroom remodel. Anything I should check first?	Is he licensed and insured?	literal
+tinsel-017	Things are getting serious with the guy I'm seeing. What should I find out before we move in together?	Does he want kids someday?	literal
+tinsel-017	I'm thinking of hiring that plumber for the bathroom remodel. Anything I should check first?	Does he want kids someday?	joke
+tinsel-018	How'd you keep your bowling ball in the lane? Mine went straight into the gutter every time.	I switched on lane assist.	joke
+tinsel-018	You drove through all that fog last night. How did you stay in your lane?	I switched on lane assist.	literal
+tinsel-018	How'd you keep your bowling ball in the lane? Mine went straight into the gutter every time.	I asked them to put the kiddie bumpers up.	literal
+tinsel-018	You drove through all that fog last night. How did you stay in your lane?	I asked them to put the kiddie bumpers up.	joke
+tinsel-019	That loaf you baked is all crust. What am I supposed to cut it with?	Try the serrated bread knife.	literal
+tinsel-019	The old oak came down across the driveway. What have we got that'll cut through that?	Try the serrated bread knife.	joke
+tinsel-019	That loaf you baked is all crust. What am I supposed to cut it with?	Want me to get the chainsaw from the shed?	joke
+tinsel-019	The old oak came down across the driveway. What have we got that'll cut through that?	Want me to get the chainsaw from the shed?	literal
+tinsel-020	Now you're renting your spare room to tourists, what do you charge for one night?	Two breakfast burritos, no beans.	joke
+tinsel-020	I owe you breakfast for letting me crash last night. What do you want from the taco truck?	Two breakfast burritos, no beans.	literal
+tinsel-020	Now you're renting your spare room to tourists, what do you charge for one night?	Ninety bucks plus a cleaning fee.	literal
+tinsel-020	I owe you breakfast for letting me crash last night. What do you want from the taco truck?	Ninety bucks plus a cleaning fee.	joke

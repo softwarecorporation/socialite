@@ -1,0 +1,241 @@
+group	previous	text	intent
+pool-001	The builders have finished, and everyone's gone out for the day.	Lovely, another quiet afternoon.	literal
+pool-001	Next door's started drilling again, right beside your reading chair.	Lovely, another quiet afternoon.	sarcasm
+pool-002	There's hardly any space left for the carrots in your allotment bed.	The marrows are taking over.	figurative
+pool-002	Shall we give your vegetables little uniforms and let them invade my greenhouse?	The marrows are taking over.	joke
+pool-003	What exactly did your brother say about somewhere to leave his parcel?	There's space by the back gate.	reported
+pool-003	I've put this enormous parcel right across your front doorstep. Is that all right?	There's space by the back gate.	indirect
+pool-004	How much do I owe you for the spare tomato plant?	One biscuit should cover it.	literal
+pool-004	What's your fee for waving at my goldfish while I'm away?	One biscuit should cover it.	joke
+pool-005	Your missing rabbit's back in his hutch, safe and well.	Oh, thank goodness.	emotion
+pool-005	Good news, the council's replacing our tiny pothole with a much bigger trench.	Oh, thank goodness.	sarcasm
+pool-006	Why have you stopped halfway home with your bicycle?	The wheels have come off.	literal
+pool-006	How's the residents' gardening club doing since both organisers resigned?	The wheels have come off.	figurative
+pool-007	Before those shed thefts, what was your usual habit with the back gate?	I used to leave it unlocked.	past
+pool-007	You just told me you still leave the back gate unlocked. Surely you've stopped?	I used to leave it unlocked.	retraction
+pool-008	Any idea why the council probably rejected our outdoor film night?	The neighbours would complain.	uncertain
+pool-008	Suppose we screened horror films in the garden at three in the morning. What would happen?	The neighbours would complain.	hypothetical
+pool-009	Where should I put your shopping while you find your keys?	On the kitchen table.	literal
+pool-009	Where did your sister say she'd left the spare allotment key? Give me her exact words.	On the kitchen table.	reported
+pool-010	I'm taking this parcel to the postbox now. Does it need anything else?	A stamp might help.	indirect
+pool-010	I posted your unstamped envelope after you reminded me three times. Any brilliant advice now?	A stamp might help.	sarcasm
+pool-011	What have you already eaten this morning?	I've had breakfast.	literal
+pool-011	Fancy coming in for a full fry-up before we tackle the hedge?	I've had breakfast.	indirect
+pool-012	If your knitted scarf gets any longer, we'll need somewhere grand to display it.	We could wrap it round the town hall.	joke
+pool-012	Imagine the model town hall were only ten centimetres tall. Where could this scarf go in our display?	We could wrap it round the town hall.	hypothetical
+pool-013	What was your dad's exact answer when I asked about his old exercise routine?	A swim before work, every Friday.	reported
+pool-013	What was your regular exercise routine before the local pool closed?	A swim before work, every Friday.	past
+pool-014	Is the carving you made for the craft fair a freestanding sculpture or a relief?	It's a relief.	literal
+pool-014	How does it feel knowing your lost dog is safely back home?	It's a relief.	emotion
+pool-015	How are things with the neighbour you keep arguing with about parking?	We're wrapping our parking complaints in cotton wool.	figurative
+pool-015	We've both been shouting about parking for twenty minutes. Very delicate of us, isn't it?	We're wrapping our parking complaints in cotton wool.	sarcasm
+pool-016	Where is the spare rake? You put it away yourself this morning.	It's in the shed.	literal
+pool-016	Where might the spare rake be? Neither of us has seen it since autumn.	It's in the shed.	uncertain
+pool-017	The frost killed every seedling you grew for your late mum's memorial garden. How are you feeling?	I'm devastated.	emotion
+pool-017	I've eaten the wonky biscuit you nominated for mayor of the street. Will you recover?	I'm devastated.	joke
+pool-018	Which day is the pottery fair? I haven't seen the notice.	Saturday, not Sunday.	literal
+pool-018	You said the pottery fair was Sunday, but the notice says Saturday. Which is it?	Saturday, not Sunday.	retraction
+pool-019	Shall I add you to the litter-picking rota as well as the gardening rota?	My plate's already full.	indirect
+pool-019	Why has taking on three neighbourhood committees left you so exhausted?	My plate's already full.	figurative
+pool-020	What time will you collect me for the garden centre tomorrow?	Half nine, outside yours.	literal
+pool-020	What exactly did the minibus driver text you about tomorrow's garden centre pickup?	Half nine, outside yours.	reported
+pool-021	This hardback's fifty pence. You've got forty quid for books and seeds. Good price?	That leaves a tidy sum for runner bean seeds.	literal
+pool-021	That battered paperback costs your entire forty-quid book-and-seed budget. Good price?	That leaves a tidy sum for runner bean seeds.	sarcasm
+pool-022	Which watering can might have leaked? You haven't checked either yet.	Probably the blue one, actually.	uncertain
+pool-022	You were certain the red watering can leaked, but its base is dry. Still sticking with that?	Probably the blue one, actually.	retraction
+pool-023	Will you be the judge at our street's cake competition? We need a definite answer.	I'll judge the cakes.	literal
+pool-023	My cupcakes have been behaving disgracefully. Who'll sentence them for crimes against icing?	I'll judge the cakes.	joke
+pool-024	When you lived here, did you go to the evening chess club every day?	Not on Thursdays.	past
+pool-024	Can you feed my guinea pigs every Thursday evening for the next month?	Not on Thursdays.	indirect
+pool-025	Our dinghy's taking on water. Are you scooping it out as well, or just me?	We're both bailing out this leaky dinghy.	literal
+pool-025	The gardening club's broke, and we've both been covering its bills. How would you put it?	We're both bailing out this leaky dinghy.	figurative
+pool-026	The repair bloke's missed his fourth appointment. What would you call that sort of service?	Reliable as ever.	sarcasm
+pool-026	What exact phrase did the repair bloke use to describe himself on his leaflet?	Reliable as ever.	reported
+pool-027	Why are your hands covered in black grease?	I'm fixing my bike.	literal
+pool-027	Can you drop everything and drive me to the tip right now?	I'm fixing my bike.	indirect
+pool-028	I've hired your garden gnome to guard the biscuit tin. Any verdict on his first shift?	All right, the biscuits are safe.	joke
+pool-028	You said you'd chuck all the biscuits out, but please leave them for the walking group.	All right, the biscuits are safe.	retraction
+pool-029	If the park closed for a month, where would you take the dog instead?	I'd walk the dog along the canal.	hypothetical
+pool-029	Before the park opened, what would you normally do after breakfast?	I'd walk the dog along the canal.	past
+pool-030	There, I've lifted that heavy compost sack off your back. What's changed?	That's a weight off my shoulders.	literal
+pool-030	Your planning appeal's been approved. How do you feel after all those sleepless nights?	That's a weight off my shoulders.	emotion
+pool-031	How would you describe all this fuss about whose turn it is to sweep the shared path?	A storm in a teacup.	figurative
+pool-031	Any guess at this charade? Someone's stirring a mug while making thunder noises.	A storm in a teacup.	uncertain
+pool-032	Which jam shall I bring you from the farm shop?	The plum one, please.	literal
+pool-032	What exactly did your aunt say when I asked which jam she wanted?	The plum one, please.	reported
+pool-033	Would you like another slice of that enormous fruitcake?	I can't face another one.	indirect
+pool-033	How are you feeling about these weekly rows at the allotment meetings?	I can't face another one.	emotion
+pool-034	Which bus goes to the swimming pool? You've just checked the timetable.	The number twelve.	literal
+pool-034	Which bus might go to the swimming pool? Neither of us knows this end of town.	The number twelve.	uncertain
+pool-035	You said my seedlings were dead, but look at all these new shoots.	I take back every word.	retraction
+pool-035	You called my shed flimsy, but only the roof's blown off. Still think you were right?	I take back every word.	sarcasm
+pool-036	What's your exercise plan for tomorrow morning?	A lap of the park before breakfast.	literal
+pool-036	What was your daily walking routine before your knee trouble started?	A lap of the park before breakfast.	past
+pool-037	Why are your garden gnomes all carrying tiny placards today?	The gnomes have formed a union.	joke
+pool-037	What exact sentence did the gardening club chair put in that silly email about your display?	The gnomes have formed a union.	reported
+pool-038	Where shall we have our cuppa? It's dry out, and I've brought the tray.	Tea on the patio.	literal
+pool-038	Imagine we had a patio instead of this muddy patch. How would we spend a sunny afternoon?	Tea on the patio.	hypothetical
+pool-039	Why can't you keep adding errands to an already exhausting week?	There's only so much room on my plate.	figurative
+pool-039	Shall I squeeze another three roast potatoes onto your dinner?	There's only so much room on my plate.	indirect
+pool-040	Who might have knocked over your seed tray while we were both out?	The cat did it.	uncertain
+pool-040	I watched you drop that biscuit in your tea. Are you blaming someone else for a laugh?	The cat did it.	joke
+plaid-001	did you stack the pies to get em both out here	ive got a pie in each hand	literal
+plaid-001	hey can you unlock the trunk too or do i need to set these bags down	ive got a pie in each hand	indirect
+plaid-002	say we had a day well more like an hour to show him chicago from the train what would we do	wed ride the brown line up to kimball	hypothetical
+plaid-002	how did you and auntie get to art class every saturday back in high school	wed ride the brown line up to kimball	past
+plaid-003	hang on theres a jackhammer right under us and now the fire alarm is going off	nice and quiet in here	sarcasm
+plaid-003	can you hear any street noise inside that booth we built	nice and quiet in here	literal
+plaid-004	what are you taking off my bike to fit it in that case	the wheels are coming off	literal
+plaid-004	two cooks quit and we just lost the walk in cooler how bad is it back there	the wheels are coming off	figurative
+plaid-005	its been a month since she moved to denver how are you doing kiddo	i miss my big sister	emotion
+plaid-005	whats that last line on the card your little brother sent no the one below his drawing	i miss my big sister	reported
+plaid-006	they gave you a double on your birthday after you asked for it off twice	im just thrilled	sarcasm
+plaid-006	how does it feel to see your granddaughter win that full scholarship	im just thrilled	emotion
+plaid-007	aw come on stay for one more round the place is open till two	i gotta be at the bakery by four	indirect
+plaid-007	you said he gave you a reason for leaving early how did he put it	i gotta be at the bakery by four	reported
+plaid-008	where did you hide the spare key while i was at work	under the mat by the mailboxes	literal
+plaid-008	youve never been here either but where do you reckon they stash a key	under the mat by the mailboxes	uncertain
+plaid-009	if you got a storefront rent free in logan square what would you open	a little bookstore with coffee in the back	hypothetical
+plaid-009	whats your sister putting in that empty shop next to the laundromat	a little bookstore with coffee in the back	literal
+plaid-010	dad look i got all the rubber ducks to stop at the red washcloth	we oughta put you in charge of traffic	joke
+plaid-010	so i waved both trucks through at once and now theyre stuck nose to nose in the alley	we oughta put you in charge of traffic	sarcasm
+plaid-011	back when we lived over the diner when did dad usually take us out for perch	fridays right after the noon news	past
+plaid-011	whens your gardening spot on the radio i mean since they shuffled things around	fridays right after the noon news	literal
+plaid-012	nobody knows which branch is closing yet but if you had to bet on one	the one on ashland	uncertain
+plaid-012	you told me the clinic on clark but that one closed which one did you mean	the one on ashland	retraction
+plaid-013	man i sit across from you once and i can barely see over your sandwich	want me to grab you a high chair	joke
+plaid-013	the baby keeps sliding off my lap in this booth	want me to grab you a high chair	literal
+plaid-014	hon where do you want me to pull up with the groceries	come around back uh to the alley	literal
+plaid-014	what did the mover yell down to the driver just now	come around back uh to the alley	reported
+plaid-015	the cats chasing an ice cube and half the building came out to watch	we could charge admission	joke
+plaid-015	suppose we turned the old depot into a museum how would we cover the heating bill	we could charge admission	hypothetical
+plaid-016	you said six inches off but thats about up to your chin are you sure	just the ends	retraction
+plaid-016	what parts of the loaf did grandpa always save for his soup	just the ends	past
+plaid-017	first time singing solo in front of all these people how nervous are you	im shaking	emotion
+plaid-017	you two are making the cocktails so whos shaking and whos pouring	im shaking	literal
+plaid-018	im at the hot dog stand now how do you want yours	no onions on mine	literal
+plaid-018	wait you asked for extra onions but you have that interview right after lunch still want extra	no onions on mine	retraction
+plaid-019	her text starts with avoid addison today whats the next line	theres a game at wrigley	reported
+plaid-019	any theories on why every parking spot on our block is taken on a tuesday afternoon	theres a game at wrigley	uncertain
+plaid-020	how do three people keep that sandwich line moving so fast	that crew is a well oiled machine	figurative
+plaid-020	all six of em loaded the same cooler and the other three got left on the dock	that crew is a well oiled machine	sarcasm
+plaid-021	mind if i leave this fan on high while i run downstairs	its blowing right in my face	indirect
+plaid-021	you getting any air over by the register or does it all miss you	its blowing right in my face	literal
+plaid-022	heres your badge and parking pass we got both forms processed while you were pouring that coffee	you folks sure are quick with the paperwork	literal
+plaid-022	we finally got that mileage form approved the one you turned in eleven months ago	you folks sure are quick with the paperwork	sarcasm
+plaid-023	wanna step out on the glass ledge with me while were up here	i hate being up that high	indirect
+plaid-023	what bothers you so much about the seats in the upper deck	i hate being up that high	emotion
+plaid-024	do they give you any breaks from watching that screen at the dispatch desk	im glued to this chair till six	figurative
+plaid-024	okay dad i cast a sticky spell on your seat and it wears off at dinnertime	im glued to this chair till six	joke
+plaid-025	whats mom got written on the foil over the tamales	save two for your brother	reported
+plaid-025	im packing the rest of these cookies for school okay	save two for your brother	literal
+plaid-026	you doing payroll or the schedule or wait are you still on inventory	im juggling all three	figurative
+plaid-026	whoa is one of those oranges tucked in your sleeve or are they all in the air	im juggling all three	literal
+plaid-027	when grandma went to bingo where did she always hide her winnings	in the lining of her coat	past
+plaid-027	her earring fell down her collar and both pockets are empty where do you think it wound up	in the lining of her coat	uncertain
+plaid-028	can you help me change that bulb over the stairs i cant reach it	ill bring the ladder	literal
+plaid-028	my kid says the moon looks cold and wants to take it a scarf	ill bring the ladder	joke
+plaid-029	whats your commute to the plant like from your new place i mean without a car	two buses and a train	literal
+plaid-029	before mom bought the chevy what did she take to nursing school every morning	two buses and a train	past
+plaid-030	say we took the band on tour someday would we have to rent a truck for all this gear	your van would fit all of it	hypothetical
+plaid-030	aw man your couch and chairs are still on the curb i wish i could help you move	your van would fit all of it	indirect
+plaid-031	we had to fetch our own forks and nobody took our order for forty minutes	the service was outstanding	sarcasm
+plaid-031	what did that five star review say about the waitstaff word for word	the service was outstanding	reported
+plaid-032	closest guess wins the last fry how much is a milkshake at the ballpark	fourteen bucks	uncertain
+plaid-032	you got the receipt right what are they charging for parking today	fourteen bucks	literal
+plaid-033	are we sticking with white like you picked before we saw how see through it was	lets go with blue	retraction
+plaid-033	which ribbon should i tie on the gift bag blue or gold	lets go with blue	literal
+plaid-034	if you were fixing this for the little kids what would you do about the chili oil	id leave that part out	hypothetical
+plaid-034	you wanted me to mention the divorce in my toast now that your ex is here do you still want that	id leave that part out	retraction
+plaid-035	do you have time to wait for the next bus or are you due at work right now	i cant wait	literal
+plaid-035	your best friend gets in tomorrow how excited are you	i cant wait	emotion
+plaid-036	my kid wants to know whos the mayor of our alley	probably a raccoon	joke
+plaid-036	something pried the lid off the trash can again any idea what	probably a raccoon	uncertain
+plaid-037	where would that terrier of yours hide whenever it thundered back at the old place	under the table	past
+plaid-037	how does he pay his helpers if none of them are on the books	under the table	figurative
+plaid-038	where do you want these flower buckets for the sidewalk sale	right along the curb	literal
+plaid-038	imagine they took out the parking meters on milwaukee where would you run a bike lane	right along the curb	hypothetical
+plaid-039	hey coach i ate two of the postgame orange slices before we even started am i off the team	clean out your locker	joke
+plaid-039	what do i gotta do before they swap out the lockers after lunch	clean out your locker	literal
+plaid-040	im headed back up to the counter before we eat you need anything	theres no fork in here	indirect
+plaid-040	check that camping kit for me does it come with a fork or just a spoon	theres no fork in here	literal
+lace-001		The toast is burned. Please put two more slices in. My eggs are already on the plate.	literal
+lace-001		Wonderful, the toaster has turned breakfast into charcoal again. Exactly how I like to start the morning.	sarcasm
+lace-002		Lovely, another sock has vanished in the wash. This machine is really earning its keep.	sarcasm
+lace-002		I'm embarrassed that I still haven't figured out how to wash a sweater without shrinking it.	emotion
+lace-003		The basil is charging the parsley rent now. Things are getting competitive on that windowsill.	joke
+lace-003		Please move the basil onto the kitchen windowsill. It's getting no light behind the curtain.	literal
+lace-004		The vacuum and I have agreed to see other people. It keeps bringing up all my old dirt.	joke
+lace-004		The housework is a treadmill. I finish one round and end up right where I started.	figurative
+lace-005		The bus stop has moved across the road. We need to wait beside the pharmacy now.	literal
+lace-005		My commute eats the best part of my day. There's barely anything left when I get home.	figurative
+lace-006		I can't get the front door open with a grocery bag in each hand.	indirect
+lace-006		If the grocery store delivered here, I'd stop hauling these bags up the hill.	hypothetical
+lace-007		It's getting hard to hear our conversation over that television.	indirect
+lace-007		Please turn the television down. I can't hear you from this end of the sofa.	literal
+lace-008		The mechanic said the bicycle needs a new chain before I ride it again.	reported
+lace-008		I think the bicycle chain might be slipping, but it could just be the gears.	uncertain
+lace-009		The spare key is in the little bowl beside the door.	literal
+lace-009		If I lost my keys on a walk, I'd have to wait on the steps until someone came home.	hypothetical
+lace-010		Take back what I said about keeping the blue curtains. I don't want them after all.	retraction
+lace-010		I used to choose dark curtains for every room. Back then I liked shutting out the afternoon light.	past
+lace-011		The receptionist said I should arrive with the completed form, not fill it out in the waiting room.	reported
+lace-011		Please put the completed form in my bag. I'm leaving for the appointment now.	literal
+lace-012		Perfect, the umbrella has flipped inside out. A very thoughtful way to collect the rain.	sarcasm
+lace-012		My umbrella is auditioning to be a satellite dish. One more gust and it'll start receiving sports channels.	joke
+lace-013		I'm relieved that the dog is eating normally again. I was really worried about him.	emotion
+lace-013		The dog's food is in the cupboard under the sink. Give him one scoop now.	literal
+lace-014		This coffee is a lifeline. Without a quiet cup before work, the whole morning feels harder.	figurative
+lace-014		That last bit of coffee smells good. There's an empty mug right here beside me.	indirect
+lace-015		The library book is on the hall table. Please put it by the door.	literal
+lace-015		I might have left the library book under the passenger seat, but I haven't checked there yet.	uncertain
+lace-016		If we had a bigger freezer, I'd make enough soup to last all week.	hypothetical
+lace-016		My neighbor said the soup freezes better without the noodles in it.	reported
+lace-017		Forget my suggestion to move the desk into the bedroom. I don't want it there.	retraction
+lace-017		Please move the desk against the bedroom wall. I've cleared the space beside the outlet.	literal
+lace-018		The hallway paint might still be tacky. I'm not sure it's ready for another coat.	uncertain
+lace-018		I take back what I said about painting the hallway green. Let's not use that color.	retraction
+lace-019		I used to go for a run before breakfast every morning. That was my routine at the old apartment.	past
+lace-019		My running shoes are beside the back door. Please bring them over here.	literal
+lace-020		I used to pick up every call during dinner. I thought being available all the time was important.	past
+lace-020		Great, another sales call halfway through dinner. I was worried I'd get to eat while the food was hot.	sarcasm
+lace-021		The printer is out of paper. Please refill the tray with the stack beside it.	literal
+lace-021		Brilliant, the printer jammed on the very last page. It always knows when I'm in a hurry.	sarcasm
+lace-022		I'm disappointed that my cake sank. I was looking forward to sharing something I felt proud of.	emotion
+lace-022		My cake is just keeping a low profile. It doesn't want the muffins to feel intimidated.	joke
+lace-023		The remote has joined a witness protection program. That's why it keeps changing its hiding place.	joke
+lace-023		The remote is under the green cushion. Please pass it to me.	literal
+lace-024		My inbox is a crowded doorway. Every time I clear a space, three more things push through.	figurative
+lace-024		If all my email disappeared overnight, I'd probably enjoy the quiet until someone asked for a reply.	hypothetical
+lace-025		The next train leaves from platform four. Let's go through the tunnel to get there.	literal
+lace-025		Changing trains with all these bags is an obstacle course. Every staircase feels like another barrier.	figurative
+lace-026		I'd love to stay for another game, but my alarm goes off awfully early.	indirect
+lace-026		My cousin said the card game works better with four players than with three.	reported
+lace-027		It's rather cold in here with that window open.	indirect
+lace-027		Please close the bedroom window. The room is cold now.	literal
+lace-028		I suspect the apples on that stall are cheaper, though I can't read the small sign from here.	uncertain
+lace-028		I used to buy all my apples at the market. I liked choosing each one myself.	past
+lace-029		The restaurant closes at nine. We need to order before the kitchen shuts.	literal
+lace-029		If the restaurant had an outdoor table, I'd bring the dog and make an afternoon of it.	hypothetical
+lace-030		Ignore my suggestion to cancel the picnic. I was too quick to give up on it.	retraction
+lace-030		I'm excited about the picnic. Just thinking about sitting outside with everyone makes me happy.	emotion
+lace-031		The pharmacist said to keep this bottle away from heat and direct sunlight.	reported
+lace-031		Please put this bottle in the bathroom cabinet. There's room on the bottom shelf.	literal
+lace-032		Excellent, the mattress has developed a spring right under my shoulder. Such a luxurious night's sleep.	sarcasm
+lace-032		This mattress is stealing my sleep. I wake up sore before the day has even started.	figurative
+lace-033		I'm nervous about getting my hair cut that short. I'm afraid I won't feel like myself afterward.	emotion
+lace-033		Please trim the ends and leave the length below my shoulders.	literal
+lace-034		The barber said my fringe would sit flatter if I dried it in the other direction.	reported
+lace-034		My fringe has elected itself team captain. The rest of my hair is refusing to follow its instructions.	joke
+lace-035		Please put the parking ticket on the dashboard where it can be seen through the windshield.	literal
+lace-035		I think parking might be free on this side of the street, but the sign is confusing.	uncertain
+lace-036		I've got an early start, and that music is coming straight through the wall.	indirect
+lace-036		I take back my complaint about the music next door. The noise was coming from my own radio.	retraction
+lace-037		Scratch what I said about throwing out the cracked mug. I'd like to keep it.	retraction
+lace-037		Please throw out the cracked mug beside the sink. The handle is loose too.	literal
+lace-038		If I had a bathtub here, I'd soak my feet after every long walk.	hypothetical
+lace-038		I used to take a long bath after work. That was how I unwound before dinner.	past
+lace-039		I used to put hot sauce on nearly everything. I preferred my food much spicier then.	past
+lace-039		Please pass the hot sauce. This bowl needs a little more heat.	literal
+lace-040		I'm annoyed that the lift is broken again. Carrying everything upstairs makes coming home feel like work.	emotion
+lace-040		Maybe the lift has stopped because someone is holding a door open upstairs. I can't tell from here.	uncertain

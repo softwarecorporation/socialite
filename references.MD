@@ -1,6 +1,38 @@
 # What went into Socialite
 
-The published reader uses Pipecat’s Tone rc2 weights and an intent branch trained on 8,225 [fictional English examples](data/README.md). It also saw 2,045 ambiguous replies with the preceding turn removed. Those replies reuse training text. No source below provides an eleven-way ground truth for real conversations.
+The context reader and the two original ONNX readers use different pretrained models. The [training sets](data/README.md) contain fictional English exchanges and notes. No source below provides an eleven-way ground truth for real conversations.
+
+## Which models read the same calls?
+
+We collected [nine sets of answers in the first round](benchmarks/contrast/answers) and [seven on the new calls](benchmarks/replication/answers). The records list the requested model IDs, instructions, input checksums and missing runs. All the outside models saw the same twelve turns and final remark for each call. Their answers are for evaluation only. We trained on the writers’ labels for separate scripts.
+
+The [writers](data/README.md#a-second-set-of-calls-tests-changes-to-the-binary-reader) and readers ran in separate sessions. The question files omitted the answers. We instructed Amp readers to use only the question file and check the format of their own responses. Those instructions did not enforce filesystem isolation. MiMo received the questions on standard input with tools disabled. The recorded checksums verify the inputs and answers, not the providers' internal model versions.
+
+The comparison asks two questions: how many playful remarks did a reader catch, and how many serious remarks did it take seriously? We give those rates equal weight. Play includes jokes, teasing, sarcasm, pretend plans and playful exaggeration. A polite refusal can be indirect without being playful. We test indirect replies separately.
+
+Each round has 141 playful and 133 serious remarks. Matching the class counts of a private benchmark does not reproduce its difficulty. We did not have the full recordings or answer key. Here, a scriptwriter chose the meaning in advance. No later reaction confirms it. Compare scores only within the same round.
+
+The two rates have 95% Wilson intervals that treat each call as one independent observation. Six sessions using the same model wrote each round, so the intervals can understate uncertainty. For differences between models, the [scorer](training/calls.py) resamples the same calls for both readers and keeps related calls together.
+
+## Qwen3.5 supplies the context reader’s text representations
+
+We compared [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) and [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a). Their text decoders repeat three Gated DeltaNet blocks and one gated attention block eight times. The 4B decoder has 2,560 values per token, the 9B decoder 4,096. We use the text path only. The original pretraining examples are not included in these releases, so we cannot check them for overlap with the tests.
+
+The local weights are the MLX community’s four-bit conversions of [4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/32f3e8ecf65426fc3306969496342d504bfa13f3) and [9B](https://huggingface.co/mlx-community/Qwen3.5-9B-MLX-4bit/tree/938d8919941c6e7efd3c7150eff7fe9d12afa631). Both releases use [Apache-2.0](licenses/Apache-2.0.txt). [The loader](socialite/context.py) pins the revisions and verifies each downloaded file. [MLX](https://github.com/ml-explore/mlx) and [MLX LM](https://github.com/ml-explore/mlx-lm) use the MIT license. This repository does not redistribute either decoder.
+
+We selected the 9B decoder and kept its weights fixed. Two [classifiers](training/readout.py) read its final non-padding token. The eleven-intent classifier uses blocks 27 and 30 and 13,938 labeled examples. The first playful-or-serious classifier used block 32 and 1,425 of those same examples.
+
+The [follow-up experiment](training/replication.md) held the intent weights fixed. We compared seven ways to present the same 1,425 calls, including one that asks the decoder to describe the situation before judging the reply. We wrote the demonstrations in the `examples` prompt separately. Neither the demonstrations nor the local descriptions came from test answers. None of the readers stores the speaker’s words.
+
+The [primary classifier](benchmarks/replication/selection.json) reads block 27 twice, once with two examples of changing context and once with a request to check the facts. One classifier reads the two sets of features together. The [separate experiment with a note](training/grounding.md) lets the same decoder write a short description of how the reply fits the conversation. The model discards the text after each reading. We froze both sets of weights before scoring the second round.
+
+The [combined experiment](training/fusion.md) trains one classifier on both direct readings and blocks 20 and 24 from that same local description. It uses no other decoder or outside answers. We [froze the weights and inputs](https://github.com/softwarecorporation/socialite/commit/206e362ad835d3e7399e408608f3b6c86f5ab043) before evaluating [528 new calls from ten writing sessions](data/README.md#a-separate-test-for-the-combined-classifier). No outside model judged those calls. We knew both sets of outside results by then, so comparisons with them are replays.
+
+The selected intent classifier also learned from 575 Tone pairs with the same reply and 575 Fig-QA comparisons chosen by a fixed hash order. These examples teach the model which side is more sarcastic or more figurative, without assigning a label to the other side. The [development score](training/contrast.md) went from 0.72872 to 0.72985 with that extra training signal. Both variants solved the same number of complete switches on `panel_dev` across three runs. The [small difference](benchmarks/contrast/tune.json) does not establish an advantage on new examples.
+
+## The original ONNX experiment
+
+Socialite v1 uses Pipecat’s Tone rc2 weights and an intent branch trained on 8,225 fictional English examples. It also saw 2,045 ambiguous replies with the preceding turn removed. Those replies reuse training text.
 
 We tested Qwen’s predictions and two sets of published training comparisons before choosing the model. Here’s what changed on the 480 development examples. The numbers are mean [selection scores](training/protocol.md) across seeds 42, 43 and 44, not percentages.
 
@@ -14,11 +46,11 @@ We tested Qwen’s predictions and two sets of published training comparisons be
 
 We [selected the recipe](benchmarks/selection.json) with the highest mean. Its half-point lead was small. The same recipe without the extra playful examples won on seed 42. We kept the preselected seed 42 for the published weights and used no test scores to make that choice.
 
-The published branch uses neither Qwen targets nor the extra Tone and Fig-QA comparisons. The original Tone weights are common to every run.
+The chosen ONNX branch uses neither Qwen targets nor the extra Tone and Fig-QA comparisons. Both ONNX readers use the same original Tone weights.
 
-## Pipecat supplies the encoder and five predictions
+## Pipecat supplies the ONNX encoder and five predictions
 
-The [Tone rc2 release](https://github.com/pipecat-ai/pipecat-tone/tree/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/releases/reader/rc2) uses a six-layer MiniLM encoder. The [implementation](https://github.com/pipecat-ai/pipecat-tone/blob/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/src/lab/reader/model.py) averages token states for emotion, intensity, and backchannels. Move and sarcasm also use four learned attention queries. The encoder reads the reply first, then the preceding turn. Socialite retains those five outputs. Its added branch copies and fine-tunes upper layers and learns which tokens to read in each turn.
+The [Tone rc2 release](https://github.com/pipecat-ai/pipecat-tone/tree/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/releases/reader/rc2) uses a six-layer MiniLM encoder. The [implementation](https://github.com/pipecat-ai/pipecat-tone/blob/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/src/lab/reader/model.py) averages token states for emotion, intensity, and backchannels. Move and sarcasm also use four learned attention queries. The encoder reads the reply first, then the preceding turn. Socialite v1 retains those five outputs. Its added branch copies and fine-tunes upper layers and learns which tokens to read in each turn.
 
 Pipecat's [student training record](https://huggingface.co/pipecat-ai/tone-models/blob/903e845254ec6705a94e94e6c4df1755cccd2894/data/reader/models/tonetext/tonetext-r3c-student-minilm-l6-seed2/result.json) lists 24,200,471 parameters, 1,111,319 training lines, and five Ettin-1B teachers. The [loader](https://github.com/pipecat-ai/pipecat-tone/blob/9ac7bcda1c061d20a4466c46b2d3a3c3fab6bb20/src/lab/reader/data.py) combines committee judgments with teacher distributions where a judgment is missing. It protects the preceding turn from dropout when the sarcasm depends on that turn. Socialite uses the released weights. It did not reconstruct or train on all 1.1 million lines.
 
@@ -28,17 +60,17 @@ The [source checks](benchmarks/sources.json) found no numerical change in Tone's
 
 [Daily's BSD-2-Clause terms](licenses/Tone.txt) cover Tone's model and its own data. The [MiniLM checkpoint](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) uses [Apache-2.0](licenses/Apache-2.0.txt). Pipecat's third-party corpora retain their respective terms. This repository does not redistribute those corpora.
 
-## Qwen supplies competing readings in a separate experiment
+## Qwen3 supplied competing readings for the ONNX experiment
 
 [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077) is an [Apache-2.0](licenses/Apache-2.0.txt) causal decoder with 28 blocks, 16 attention heads and eight key/value heads. The [Qwen3 report](https://arxiv.org/html/2505.09388v1) describes about 36 trillion pretraining tokens for the family. The small models first learned from larger models' responses, then matched teacher logits on sequences the small models generated. We used the published decoder. We did not obtain its original training corpus or reproduce that training procedure.
 
-[The teacher script](training/teacher.py) asks Qwen to choose one of eleven names, with a conversation and a note per class as demonstrations. The server runs locally, with reasoning disabled. It returns a distribution over the distinct first tokens of the names. This comparison measures that prompt and constraint, not Qwen's best free-form reasoning. The `--qwen` experiment softens the distribution with temperature eight and gives it 12% of the label weight. The other 88% comes from the original annotation with label smoothing. Qwen is never needed to run Socialite.
+[The teacher script](training/teacher.py) asks Qwen to choose one of eleven names, with a conversation and a note per class as demonstrations. The server runs locally, with reasoning disabled. It returns a distribution over the distinct first tokens of the names. This comparison measures that prompt and constraint, not Qwen's best free-form reasoning. The `--qwen` experiment softens the distribution with temperature eight and gives it 12% of the label weight. The other 88% comes from the original annotation with label smoothing. Neither ONNX reader needs Qwen at inference time.
 
 We chose the prompt on training data. An earlier version asked for letters. It chose “I” on 3,237 of the 3,991 initial examples. On a balanced sample of 110 training turns the letter prompt matched 13 labels and the final prompt matched 50. These are prompt development results, not a test of either reader. We used [llama.cpp build 10150](https://github.com/ggml-org/llama.cpp/tree/dee2a846b) to run the teacher.
 
 The final prompt agreed with the writer on 3,020 of the 7,337 training examples common to all finalists. It got both readings of 193 of the 1,933 identical-reply pairs right. These counts include the 22 demonstrations. We kept the authors’ labels, then tested whether the teacher’s alternative readings helped on development. The [selection record](benchmarks/selection.json) pairs each `+ teacher` run with the same recipe without teacher scores.
 
-On the [1,104 held-out examples](benchmarks/test.json), the forced-choice comparison gave Socialite's intent branch 775 correct answers and Qwen 493. Applying the same Tone sarcasm threshold to each raised those counts to 778 and 519. These numbers exclude abstention as an option. Socialite's normal decision rule allowed it to abstain 110 times and scored 733 correct answers.
+On the [1,104 held-out examples](benchmarks/test.json), the forced-choice comparison gave Socialite v1’s intent branch 775 correct answers and Qwen 493. Applying the same Tone sarcasm threshold to each raised those counts to 778 and 519. These numbers exclude abstention as an option. Socialite v1’s normal decision rule allowed it to abstain 110 times and scored 733 correct answers.
 
 ## Fig-QA distinguishes a metaphor from its paraphrase
 
@@ -74,8 +106,19 @@ We kept the following sources out of the training pool:
 
 The 63 irony pairs reuse situations, and three papers share an author. Most labels describe experimental conditions rather than consensus on individual remarks. For humor, report the exact `joke` reading and a separate, broader `joke` or `sarcasm` count. The captions lack their visual context, and a serious reply can still express emotion. These controlled comparisons do not estimate accuracy on spontaneous dialogue.
 
+We asked both 9B call classifiers to choose between playful and serious. Each cell below counts pairs where the reader got **both** answers right. The last column uses the unchanged eleven-way classifier. It compares the combined probability of joke and sarcasm with the probability of a literal reading.
+
+| Study material | [First 9B reader](benchmarks/contrast/transfer.json) | [Socialite](benchmarks/replication/transfer.json) | Intent scores |
+| --- | ---: | ---: | ---: |
+| Ironic and sincere remarks | 23/63 | 41/63 | 52/63 |
+| Humorous captions and picture descriptions | 22/48 | 27/48 | 30/48 |
+| Same captions and rationalizing comments | 23/48 | 29/48 | 29/48 |
+| Humorous and direct responses | 2/4 | 3/4 | 2/4 |
+
+The two caption rows share all 48 jokes. Count them separately. The [replay instructions](training/README.md#check-the-external-materials) explain how to recover the counts from the original materials.
+
 ## What runs on the benchmark page
 
-[Crepuscularity 0.16.5](https://github.com/softwarecorporation/crepuscularity/releases/tag/v0.16.5) compiles the chart and the paired examples for [Moonshine](https://github.com/softwarecorporation/moonshine). [Moonshine DOM 0.4.49](https://www.npmjs.com/package/@tschk/moonshine-dom/v/0.4.49) renders the first view at build time. Its signals update the comparison, filters, and pager in the browser. Both projects use the ISC license. The deployed bundle includes [Moonshine's notice](https://github.com/softwarecorporation/moonshine/blob/main/LICENSE).
+[Crepuscularity 0.16.5](https://github.com/softwarecorporation/crepuscularity/releases/tag/v0.16.5) compiles the transcripts, chart and paired examples for [Moonshine](https://github.com/softwarecorporation/moonshine). [Moonshine DOM 0.4.49](https://www.npmjs.com/package/@tschk/moonshine-dom/v/0.4.49) renders these views at build time. Its signals update the comparisons, filters and pagers in the browser. Both projects use the ISC license. The deployed bundle includes [Moonshine's notice](https://github.com/softwarecorporation/moonshine/blob/main/LICENSE).
 
 The page uses the Latin variable fonts from [Inter 6.0.1](https://www.npmjs.com/package/@fontsource-variable/inter/v/6.0.1) and [Source Serif 4 6.0.2](https://www.npmjs.com/package/@fontsource-variable/source-serif-4/v/6.0.2). Their [Inter](site/fonts/inter-LICENSE.txt) and [Source Serif](site/fonts/source-serif-4-LICENSE.txt) Open Font License notices accompany the files. [Bun](https://bun.com/) builds the static site. [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) serves those files. Neither the model nor a text submission endpoint runs on the site.

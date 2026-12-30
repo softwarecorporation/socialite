@@ -1,0 +1,460 @@
+{
+  "best": {
+    "sources": [
+      "tone",
+      "short"
+    ],
+    "ranking": 0.1
+  },
+  "advance": false,
+  "checks": {
+    "score": false,
+    "seeds": true,
+    "sarcasm": false,
+    "serious": true,
+    "development": true
+  },
+  "trials": [
+    {
+      "recipe": {
+        "sources": [],
+        "ranking": 0
+      },
+      "mean": 0.8331327534334746,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8325293574927064,
+          "original": 0.8325293574927064,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 80,
+          "serious": 152,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8300547748805138,
+          "original": 0.8300547748805138,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 152,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8368141279272037,
+          "original": 0.8368141279272037,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 153,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone"
+        ],
+        "ranking": 0.1
+      },
+      "mean": 0.8316733327872656,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8315910974472548,
+          "original": 0.8315910974472548,
+          "singles": 123,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 153,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8291800347402494,
+          "original": 0.8291800347402494,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 153,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8342488661742928,
+          "original": 0.8342488661742928,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 153,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone"
+        ],
+        "ranking": 0.35
+      },
+      "mean": 0.8281024113524982,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8272913709060599,
+          "original": 0.8272913709060599,
+          "singles": 123,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 149,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8288018983895045,
+          "original": 0.8288018983895045,
+          "singles": 123,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 149,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8282139647619303,
+          "original": 0.8282139647619303,
+          "singles": 123,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 76,
+          "serious": 151,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone"
+        ],
+        "ranking": 1.0
+      },
+      "mean": 0.8264959560281355,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8286902904612539,
+          "original": 0.8286902904612539,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 11,
+          "sarcasm": 76,
+          "serious": 147,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8228881089124045,
+          "original": 0.8228881089124045,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 9,
+          "sarcasm": 76,
+          "serious": 146,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8279094687107481,
+          "original": 0.8279094687107481,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 76,
+          "serious": 149,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "short"
+        ],
+        "ranking": 0.1
+      },
+      "mean": 0.8325050050864586,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8313770600801025,
+          "original": 0.8313770600801025,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 153,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8321465317159831,
+          "original": 0.8321465317159831,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 151,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8339914234632905,
+          "original": 0.8339914234632905,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 151,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "short"
+        ],
+        "ranking": 0.35
+      },
+      "mean": 0.8292985498083523,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8286789000830771,
+          "original": 0.8286789000830771,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 78,
+          "serious": 154,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8282892631798846,
+          "original": 0.8282892631798846,
+          "singles": 123,
+          "pairs": 29,
+          "swaps": 11,
+          "sarcasm": 79,
+          "serious": 151,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8309274861620952,
+          "original": 0.8309274861620952,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 78,
+          "serious": 151,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "short"
+        ],
+        "ranking": 1.0
+      },
+      "mean": 0.8264497517618807,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8297776631617572,
+          "original": 0.8297776631617572,
+          "singles": 122,
+          "pairs": 30,
+          "swaps": 11,
+          "sarcasm": 77,
+          "serious": 152,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8244321604560584,
+          "original": 0.8244321604560584,
+          "singles": 121,
+          "pairs": 29,
+          "swaps": 11,
+          "sarcasm": 76,
+          "serious": 153,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8251394316678267,
+          "original": 0.8251394316678267,
+          "singles": 123,
+          "pairs": 28,
+          "swaps": 11,
+          "sarcasm": 76,
+          "serious": 152,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone",
+          "short"
+        ],
+        "ranking": 0.1
+      },
+      "mean": 0.8333487251530809,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8353398566568351,
+          "original": 0.8353398566568351,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 79,
+          "serious": 152,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8312178911280818,
+          "original": 0.8312178911280818,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 78,
+          "serious": 152,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8334884276743257,
+          "original": 0.8334884276743257,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 152,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone",
+          "short"
+        ],
+        "ranking": 0.35
+      },
+      "mean": 0.828797624874194,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.83239751030643,
+          "original": 0.83239751030643,
+          "singles": 123,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 153,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.827045120718202,
+          "original": 0.827045120718202,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 151,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8269502435979497,
+          "original": 0.8269502435979497,
+          "singles": 123,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 76,
+          "serious": 152,
+          "screen": null
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "sources": [
+          "tone",
+          "short"
+        ],
+        "ranking": 1.0
+      },
+      "mean": 0.8307884903400713,
+      "fits": [
+        {
+          "seed": 42,
+          "score": 0.8325173311075711,
+          "original": 0.8325173311075711,
+          "singles": 124,
+          "pairs": 31,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 151,
+          "screen": null
+        },
+        {
+          "seed": 43,
+          "score": 0.8301039278703235,
+          "original": 0.8301039278703235,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 150,
+          "screen": null
+        },
+        {
+          "seed": 44,
+          "score": 0.8297442120423193,
+          "original": 0.8297442120423193,
+          "singles": 124,
+          "pairs": 30,
+          "swaps": 10,
+          "sarcasm": 77,
+          "serious": 150,
+          "screen": null
+        }
+      ]
+    }
+  ]
+}

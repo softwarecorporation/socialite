@@ -1,0 +1,993 @@
+group	previous	text	intent
+shop-001	The sleeves cover your hands even with the cuffs folded. What do you need?	I need a smaller size.	literal
+shop-001	The customer left a voice message about the jacket. Give me her opening sentence so I can find it in the transcript.	I need a smaller size.	reported
+shop-002	The tracking page is blank, and neither of us has checked the shelves. Where would you put the parcel if you had to guess?	The parcel is in the stockroom.	uncertain
+shop-002	You just scanned the parcel and carried it through the back door. Where is it now?	The parcel is in the stockroom.	literal
+shop-003	The inspector withdrew the order closing our jam kiosk, so we can trade tomorrow. You've spent a fortnight expecting to lose it.	I can finally breathe at the jam counter.	emotion
+shop-003	The kiosk extractor is working again, and the sugary dust has cleared around the jam display. Is breathing any easier at your counter?	I can finally breathe at the jam counter.	literal
+shop-004	I'm putting the kettle on before we open the hardware shop. How do you take yours?	Black coffee, no sugar.	literal
+shop-004	Before the night shifts gave you heartburn, what did you drink on your break at the hotel?	Black coffee, no sugar.	past
+shop-005	Picture us opening a flower stall together next spring. How do we divide the work if I handle the deliveries?	I run the stall.	hypothetical
+shop-005	Are you the market caretaker, or are these vegetables your business?	I run the stall.	literal
+shop-006	We've got the blue kettle and the red kettle in stock. Which one shall I wrap?	The red one.	literal
+shop-006	I've put the blue kettle on your bill, as you asked. Still happy with that color now you've seen it beside the tiles?	The red one.	retraction
+shop-007	The only card reader has frozen on our busiest morning, and the engineer can't come until Monday. Well, that's convenient.	Perfect timing.	sarcasm
+shop-007	The replacement key arrived just as the guest reached reception, so nobody had to wait. How did that work out?	Perfect timing.	literal
+shop-008	Before you repair the cracked hinge on my music box, how do you divide up the labor charge?	I bill hinge work in twenty-minute blocks.	literal
+shop-008	You've spent your tea break freeing the hinge on our dented biscuit tin with a teaspoon. Is the tin getting an itemized invoice?	I bill hinge work in twenty-minute blocks.	joke
+shop-009	The toy boat at your market stall keeps sinking during demonstrations. What are you doing with that foam block under it?	I'm keeping it afloat.	literal
+shop-009	The little bookshop barely covers rent, but your weekend takings stop it closing. What does your second job mean for the business?	I'm keeping it afloat.	figurative
+shop-010	I'll spread these paper receipts across the counter while you make the next batch of drinks.	The counter is wet.	indirect
+shop-010	I'm recording hazards for the catering class. What's the condition of the counter by the sink?	The counter is wet.	literal
+shop-011	The locksmith rang while you were serving. What problem did he say he found, in his own words?	The shutter is stuck.	reported
+shop-011	You pressed the shop's opening switch twice, but nothing moved. What's wrong?	The shutter is stuck.	literal
+shop-012	The cover is off and you've shown me where the drive belt has snapped. What repair does the machine need?	It needs a new belt.	literal
+shop-012	All you've heard is my imitation of the sewing machine's squeal over the phone. What's your tentative diagnosis?	It needs a new belt.	uncertain
+shop-013	The upholstery pin went into the thumb that caught an oak splinter yesterday. How bad is it now?	That hurts more than yesterday's oak splinter.	literal
+shop-013	You pulled an oak splinter out after building that display yesterday, and now the tutor has called the whole thing childish in front of everyone. You look wounded.	That hurts more than yesterday's oak splinter.	emotion
+shop-014	When you worked at the bakery before it was remodeled, which entrance did you use every morning?	The loading door.	past
+shop-014	I'm outside the bakery with the sacks of flour. Which entrance should I use?	The loading door.	literal
+shop-015	The tailor next door has finally posted a sign. What time do they finish on Saturdays?	They close at four.	literal
+shop-015	The market makes all stalls shut at four. If the tailor moved here, what would that mean for their Saturdays?	They close at four.	hypothetical
+shop-016	You said the new phone screen was scratched, so I marked it for return. Is that still your assessment after peeling off the film?	The screen is fine.	retraction
+shop-016	I've checked the replacement phone's battery and speaker. What did your inspection find about the screen?	The screen is fine.	literal
+shop-017	The lift is working, the linen cart is waiting, and the corridor is completely clear. Are we having a difficult start?	Everything is going wrong.	sarcasm
+shop-017	First the lift failed, then the linen cart broke, and now every room key has stopped working. How is your shift going?	Everything is going wrong.	literal
+shop-018	You've finished one guest check-in and already slumped over the desk like a broken toy. Shall I wind you up?	My battery is flat.	joke
+shop-018	You plugged your work phone into our tester at the repair counter. Why won't it switch on?	My battery is flat.	literal
+shop-019	No courier, internet, or telephone for three days, and the shop can't reach any supplier. Where does that leave you?	We're on an island.	figurative
+shop-019	The trainee thinks the mainland ferry is optional for this hotel placement. Can you explain where the hotel actually is?	We're on an island.	literal
+shop-020	Did the previous guest leave anything in the wardrobe, or is it clear?	The wardrobe is full.	literal
+shop-020	I'll hang this extra duvet in the room's wardrobe with the coats and the spare pillows.	The wardrobe is full.	indirect
+shop-021	I'm updating the sign on our shop door. What are today's opening hours at the end of the afternoon?	We close at five.	literal
+shop-021	The market manager's email contradicts our rota. Read me the sentence about closing, keeping her wording.	We close at five.	reported
+shop-022	The guest pointed at the bed and held up two fingers, but the lobby was too noisy to hear him. What do you think he meant?	The guest wants another pillow.	uncertain
+shop-022	You've just read the guest's request on the housekeeping app. What should I take to room six?	The guest wants another pillow.	literal
+shop-023	We've barely sat down with the tea things and the owner says our training kitchen is closing. How are you taking the news?	I feel sick before I've even touched my tea.	emotion
+shop-023	That cream bun sat in the warm van all morning, and you ate it while the kettle was heating. Why have you pushed your untouched cup away?	I feel sick before I've even touched my tea.	literal
+shop-024	The grinder needs regular cleaning, and I'm making next month's rota. How often do you come to do it?	Every other Tuesday.	literal
+shop-024	Back when you still serviced the old market's grinders, how often did you make the trip?	Every other Tuesday.	past
+shop-025	Suppose you were given a tiny guesthouse with no evening staff. Where would you set the check-in cutoff?	I close at six.	hypothetical
+shop-025	I'd like to drop off my shoes for repair this evening. How late are you at the counter?	I close at six.	literal
+shop-026	I told the courier you approved leaving the watch outside. Can I keep that instruction?	Keep it behind the counter.	retraction
+shop-026	This repaired watch is waiting for its owner to collect it. Where should I put it until then?	Keep it behind the counter.	literal
+shop-027	That single missing screw is the only thing stopping us finishing the whole repair. How useful is our enormous box of the wrong screws?	Just what we needed.	sarcasm
+shop-027	The supplier found the exact screw that was missing, and it's here before the customer returns. Is this the right delivery?	Just what we needed.	literal
+shop-028	One shift at reception and you've already claimed the best chair. Planning to rule the whole hotel by teatime?	I'm here for the crown.	joke
+shop-028	The costume shop has your reserved crown and your colleague's rented cloak behind the counter. Which item are you collecting?	I'm here for the crown.	literal
+shop-029	First the shop's buyers stopped trusting the manager, and now the sales team won't speak to her either. What do you make of the growing divisions?	The cracks are spreading.	figurative
+shop-029	Last week only one tile by the shop entrance had a hairline fracture. What do you see on the neighboring tiles today?	The cracks are spreading.	literal
+shop-030	I'll leave the delivery van running while I spend half an hour choosing tiles inside.	The exhaust comes straight into the shop.	indirect
+shop-030	Why did the air monitor beside the open shop door register fumes during the delivery?	The exhaust comes straight into the shop.	literal
+shop-031	The receptionist left a short message for the guest who's waiting outside. Pass on the sentence she gave you, without speaking for yourself.	Your room is ready.	reported
+shop-031	You've inspected the cleaned room and activated my key. Can I go up now?	Your room is ready.	literal
+shop-032	You've tested the fuse with the meter and there's no continuity. What has failed in the lamp?	The fuse has blown.	literal
+shop-032	The lamp went dark with a pop, but it's still at the customer's house and you haven't tested anything. Any initial thoughts?	The fuse has blown.	uncertain
+shop-033	Your green kitchen tunic has heavy lining, and the extractor beside the grill has stopped. Are you too hot to stay at that station?	I'm burning up in this green tunic.	literal
+shop-033	You called the tutor Dad while modeling your green tunic, and the entire evening class heard. How are you holding up with everyone smiling at you?	I'm burning up in this green tunic.	emotion
+shop-034	At your old fish stall, before you switched trades, which apron did you reach for each morning?	The blue apron.	past
+shop-034	I'm handing out clean aprons for this plumbing workshop. Which one do you want?	The blue apron.	literal
+shop-035	Your repair business isn't hiring, but imagine a sudden queue out to the street. What's your first staffing decision in that version?	You handle the bookings.	hypothetical
+shop-035	I've finished learning the reception software and today's appointments are arriving. What am I responsible for this shift?	You handle the bookings.	literal
+shop-036	The sample basket is empty. How much of this new cheese would you like before deciding?	Just a small piece.	literal
+shop-036	I cut a thick wedge because you asked for a large sample. Do you actually want all of it?	Just a small piece.	retraction
+shop-037	The new hotel hair dryers drown out the brass clock two paces away. How does this compare with the quiet model we ordered?	Quiet enough to hear the brass clock ticking.	sarcasm
+shop-037	We've shut the breakfast room's new double-glazed windows, and the market noise has vanished. How quiet is it beside that brass clock?	Quiet enough to hear the brass clock ticking.	literal
+shop-038	My blood test is in twenty minutes and the clinic said to fast. Can I have a biscuit from the hotel desk?	No treats for you.	literal
+shop-038	I've taken the last three staff biscuits and now I'm reaching for the chocolate display. Are you going to confiscate my snack privileges?	No treats for you.	joke
+shop-039	You keep smoothing things over between the hotel kitchen and reception, so they can work together. What role have you ended up taking?	I'm building a bridge.	figurative
+shop-039	For the carpentry assessment, each trainee is making a different garden structure. What's yours?	I'm building a bridge.	literal
+shop-040	The till display is angled toward you. Can you read the total clearly from there?	I can't see the price.	literal
+shop-040	Those are the last bags of apples from today's orchard delivery. Would you like one before I pack the rest away?	I can't see the price.	indirect
+shop-041	Your repaired mixer is ready at the counter. When can you pick it up?	I can collect it tomorrow.	literal
+shop-041	The customer called about the repaired mixer. Which sentence in her message tells us when she'll come?	I can collect it tomorrow.	reported
+shop-042	The large bracket fits, but the little bracket is still sealed and we have no ruler. What's your hunch about the little one?	The small one will fit.	uncertain
+shop-042	You've matched the small gasket to the groove and checked every measurement. Which one can I install?	The small one will fit.	literal
+shop-043	Your buoyancy vest is supporting you in the hotel pool, and the slow current is carrying you along the edge. Where are you now?	I'm floating by the chipped turquoise tiles.	literal
+shop-043	The hotel offered you the maintenance apprenticeship, and you're practically skipping along the corridor with its chipped turquoise tiles. How does it feel to have that letter in your hand?	I'm floating by the chipped turquoise tiles.	emotion
+shop-044	I'm taking your spare market pitch for today. How do you want me to pay?	Cash at the end of the day.	literal
+shop-044	When you used to rent out your spare market table, how did you usually collect the fee?	Cash at the end of the day.	past
+shop-045	If our pottery course ran a pretend shop for the assessment, what would your opening offer be?	Buy two and get one free.	hypothetical
+shop-045	The sign says there's an offer on these bars of soap. What's the deal today?	Buy two and get one free.	literal
+shop-046	You mentioned Saturday for the boiler visit, so I reserved it. Now that you've checked your hotel rota, should I leave that booking?	Make it Monday.	retraction
+shop-046	The repair diary has open appointments on Monday and Wednesday. Which day should I put you down for?	Make it Monday.	literal
+shop-047	The repair manual promised a tool-free panel, but removing it has taken six different screwdrivers. How are you finding the design?	Very user friendly.	sarcasm
+shop-047	The trainees all completed the hotel booking exercise without help, even those new to computers. What did you think of the software?	Very user friendly.	literal
+shop-048	That biscuit tin is in your lap again. Are you saving us from the terrible danger of having anything left for tea?	I'm protecting the stock.	joke
+shop-048	You've lowered the shop's security shutters before moving the valuable watches out of the safe. Why take that precaution?	I'm protecting the stock.	literal
+shop-049	The rope from the awning has wrapped around your arms while you were lowering it. Why can't you reach the shop door?	I'm tied up.	literal
+shop-049	You have three alterations to finish and customers waiting at the counter. Can you discuss next month's window display now?	I'm tied up.	figurative
+shop-050	You can put the new shelving wherever you like; I was thinking right across that rear doorway.	That's our only exit.	indirect
+shop-050	The fire assessor wants the rear door identified on the floor plan. What function does it have in this shop?	That's our only exit.	literal
+shop-051	The senior technician has sent her verdict on the fan. Before you give your own opinion, repeat the conclusion she wrote.	The motor needs replacing.	reported
+shop-051	You've completed the bench tests on my fan. Can you tell me what the repair involves?	The motor needs replacing.	literal
+shop-052	You're leading tonight's electrical class, and you've already set out all the equipment. Where does the session begin?	The class starts upstairs.	literal
+shop-052	The training center moved rooms this term, and the noticeboard is missing. From what you dimly remember, where might tonight's session begin?	The class starts upstairs.	uncertain
+shop-053	Shall I add another crate to the stack you're carrying into the shop?	I can't take any more.	literal
+shop-053	First the hotel cut your hours, then the course was canceled, and now the rent is rising. You've had to absorb so much this week.	I can't take any more.	emotion
+shop-054	During those years on the early hotel shift, what was your regular lunch from the corner shop?	A cheese roll and an apple.	past
+shop-054	I'm going to the corner shop before our next lesson. What would you like me to bring back for lunch?	A cheese roll and an apple.	literal
+shop-055	Imagine you bought this empty shop and could change one thing before opening. What's your first move?	The partition comes down.	hypothetical
+shop-055	The builder has your signed plan and is waiting to start work in the shop. What demolition is approved for today?	The partition comes down.	literal
+shop-056	The last meter reading from your drill was low. How is the battery after charging overnight?	It's fully charged.	literal
+shop-056	You told me the drill battery was empty, but you've just noticed you were reading the spare pack. What's the position with the one in the drill?	It's fully charged.	retraction
+shop-057	The plumber has changed his promised arrival to sometime after the next market day, with no hour or date. Does that help you finish the appointments in your blue diary?	Now I can put a time in the blue diary.	sarcasm
+shop-057	The plumber has confirmed Tuesday at eleven instead of leaving the visit open-ended. Can you finish the booking in your blue appointment diary?	Now I can put a time in the blue diary.	literal
+shop-058	Everyone at the hotel desk is wearing navy today instead of black. Has something changed officially?	It's the new dress code.	literal
+shop-058	The hotel laundry has shrunk your work trousers almost to doll size. Are bare ankles compulsory on reception now?	It's the new dress code.	joke
+shop-059	You've dipped a reagent strip into the hotel pool and are comparing its color with the chart. What task are you doing?	I'm testing the water.	literal
+shop-059	You don't want to commit to running a stall yet, so you're trying one Saturday at the market first. How do you see this weekend?	I'm testing the water.	figurative
+shop-060	The guest asked whether there's room for an extra folding bed. What did you find when you measured the gap?	There's barely room to stand.	literal
+shop-060	I'll roll this second linen cart into the little reception booth and work beside you.	There's barely room to stand.	indirect
+shop-061	You usually charge for estimates on clocks this old. What do I owe for today's inspection?	There is no charge.	literal
+shop-061	The supplier's refund note ends with a sentence about the collection fee. Read that line to me rather than interpreting it.	There is no charge.	reported
+shop-062	We can't open the flour sack until the delivery dispute is settled. Judging by its weight in your hands, will it cover tomorrow's baking class?	We have enough flour.	uncertain
+shop-062	You've weighed the flour and checked it against every recipe for tomorrow's class. Is another order necessary?	We have enough flour.	literal
+shop-063	The hotel rejected your internal application after encouraging you for months. You really thought you'd be moving out of the laundry.	I'm crushed.	emotion
+shop-063	The fallen display cabinet is pinning you against the counter. Tell the emergency operator what has happened to you.	I'm crushed.	literal
+shop-064	Which sessions are you attending this term while you work evenings at the hotel?	Only the morning classes.	literal
+shop-064	Before your work schedule changed last year, which training sessions did you usually attend?	Only the morning classes.	past
+shop-065	The florist has accepted your offer, and you've both signed the sale today. Who owns the shop now?	The shop is mine.	literal
+shop-065	Let's imagine the inheritance went differently and you received the florist's business instead of the van. In that version, who owns the shop?	The shop is mine.	hypothetical
+shop-066	I marked your order as a dozen rolls after our call. Are you keeping that quantity after counting the guests?	Six will do.	retraction
+shop-066	I've baked plenty of rolls for the market. How many would you like in your bag?	Six will do.	literal
+shop-067	The hotel's new staff entrance makes us walk an extra ten minutes through the rain. What an improvement for the late shift.	A real luxury.	sarcasm
+shop-067	This tiny hotel gives each night porter a private rest room with a proper bed and a shower. What's that like compared with your old job?	A real luxury.	literal
+shop-068	You've come back from wood-finishing class the same orange as every display board. Do we file you on the sample rack now?	I match the samples.	joke
+shop-068	At this paint counter, do you sell brushes or work out which mixed color corresponds to what the customer brought in?	I match the samples.	literal
+shop-069	The shop is technically still open, but the empty shelves and unpaid rent mean closure is close. How much longer can it last?	It's running on fumes.	figurative
+shop-069	This engine demonstration uses vapor from the fuel chamber rather than liquid fed straight to the cylinder. What's powering it right now?	It's running on fumes.	literal
+shop-070	I'm going to start drilling this shelf bracket above the hotel breakfast tables while the guests finish eating.	People are still eating.	indirect
+shop-070	Has breakfast service finished, or are there still diners in the hotel restaurant?	People are still eating.	literal
+shop-071	The delivery dispute file needs the stallholder's actual denial. What was the sentence he gave you at the counter?	I never signed for it.	reported
+shop-071	The courier says you accepted this damaged parcel and wrote your name on his device. Is that true?	I never signed for it.	literal
+shop-072	You've looked through today's reservations and the occupancy display. Do we have a room for the walk-in guest?	Room eight is empty.	literal
+shop-072	You haven't checked the occupancy display, but you saw no bags by that door this morning. Which room do you suspect is free?	Room eight is empty.	uncertain
+shop-073	The fabric shop accepted your window display for the local exhibition, and your classmates have come to celebrate. You're trembling as you read the acceptance.	My heart is racing.	emotion
+shop-073	The first-aid tutor has counted your pulse after the stair exercise. What change do you notice yourself?	My heart is racing.	literal
+shop-074	At the old training center, where did you always sit during the winter evening lessons?	The seat beside the radiator.	past
+shop-074	There are two places left for tonight's bookkeeping lesson. Which would you prefer?	The seat beside the radiator.	literal
+shop-075	If the hotel lost power during tomorrow's practice drill, what would your assigned action be before we escorted anyone downstairs?	I check every room.	hypothetical
+shop-075	You're the only supervisor on the hotel housekeeping shift today. How do you make sure no room is missed?	I check every room.	literal
+shop-076	This drawer contains used repair parts mixed with new stock. What should I do with the cracked pulley?	Leave it out.	literal
+shop-076	You asked me to add the cracked pulley to the demonstration kit, and it's in my hand. Have you changed your mind after seeing that sharp edge?	Leave it out.	retraction
+shop-077	The master joiner has finished the hand-carved cabinet for the shop window, with every joint and inlay flawless. How would you rate it?	A masterpiece.	literal
+shop-077	I asked for a square shelf, and all four corners are different angles. Have a look at my carpentry assessment piece.	A masterpiece.	sarcasm
+shop-078	That's your fourth brownie from the shop's sample tray. Do you have a solemn official reason for eating the evidence?	I run quality control.	joke
+shop-078	The bakery owner says you supervise all the product checks, not the ovens. What is your role here?	I run quality control.	literal
+shop-079	The hotel has three urgent maintenance requests and you can't tell which one matters most. What do you need from the supervisor?	I need a compass.	figurative
+shop-079	The surveying class is marking out the market stalls outdoors, and I have the tape measure. What navigation tool is missing from your kit?	I need a compass.	literal
+shop-080	Is this fitting room occupied? I can't see any feet beneath the curtain.	Someone is in there.	literal
+shop-080	I'll pull this fitting-room curtain aside to reach the spare hangers.	Someone is in there.	indirect
+coast-001	I can see the bedroom latch from the garden. Is the kitchen one shut as well?	The kitchen window's still open.	literal
+coast-001	I'm heading out now. Shout if there's anything you want me to shut before I set the alarm.	The kitchen window's still open.	indirect
+coast-002	That reversing alarm's been going off under your bedroom since five. Getting lots of sleep, are we?	Oh, I love that sound.	sarcasm
+coast-002	Hang on, I'll put the phone out the window. Hear that curlew? First one back on the flats!	Oh, I love that sound.	emotion
+coast-003	Remind me what Nora asked for when she rang in from the boat. I've got everybody else's breakfast down.	Black coffee and a toasted currant bun.	reported
+coast-003	Back in your trawler days, what was your usual at the café after a night out hauling nets?	Black coffee and a toasted currant bun.	past
+coast-004	Say the bank gave you the money to turn that retired ferry into a floating restaurant. What would you do with the upstairs bit?	I'd put a tiny bar on the top deck.	hypothetical
+coast-004	That crab's stacked two bits of bark on my flip-flop. What else should we add to his luxury cruise ship?	I'd put a tiny bar on the top deck.	joke
+coast-005	The same shopkeepers who booed our plan to save the sea baths are selling raffle tickets for the repairs. Even Vic's got a book by the till.	For once we're swimming with the tide.	figurative
+coast-005	From here to the orange swim marker, is the ebb going to drag us backwards like it did in the relay?	For once we're swimming with the tide.	literal
+coast-006	You picked out blue for the splashback yesterday. Still want that now you've seen the green sample next to the sink?	Forget the blue tiles. Go with green.	retraction
+coast-006	I couldn't hear the landlord over the saw. Can you give me her exact words about the tiles?	Forget the blue tiles. Go with green.	reported
+coast-007	The pass is closed and Liv won't drive through tunnels. No signal from her. Which way do you think she went?	She's taken the coast road.	uncertain
+coast-007	You're riding shotgun with Liv, aren't you? Tell me which route she's taken out of town so we can follow.	She's taken the coast road.	literal
+coast-008	Is my beach umbrella in the way? You've been leaning sideways since I put it up.	I was hoping to see a bit of the sea.	indirect
+coast-008	Two days offshore, water in every direction. So, tourist, what did you come all this way to see?	I was hoping to see a bit of the sea.	joke
+coast-009	You went straight back up on deck the second I started the motor. What's bothering you down here?	I can't stand the smell of diesel.	emotion
+coast-009	Read me Len's reason for asking to move berths. His handwriting defeats me.	I can't stand the smell of diesel.	reported
+coast-010	When you rented that boathouse, how did you start most mornings?	I'd swim out to the green buoy before breakfast.	past
+coast-010	If the bay were warm enough in February and you had it all to yourself, what's the first thing you'd do?	I'd swim out to the green buoy before breakfast.	hypothetical
+coast-011	Water's coming through the roof of cabin three. How's the floor in cabin four?	Nice and dry in here.	literal
+coast-011	Is that rain dripping straight off the tent zip onto your sleeping bag? Good thing we paid for waterproofing.	Nice and dry in here.	sarcasm
+coast-012	You asked me to pour you a rum, but the taxi's cancelled and you're driving us back. Still want it?	I'll stick with tea.	retraction
+coast-012	Here, let me pour you a drop of that malt I brought back from the islands.	I'll stick with tea.	indirect
+coast-013	See that pale smudge over the bow? I think that's the headland. Couldn't see a thing ten minutes ago.	Looks like the fog's lifting.	uncertain
+coast-013	How's the old brain after that run of night shifts? Can you concentrate on your coursework again?	Looks like the fog's lifting.	figurative
+coast-014	I'm trying to find that cottage listing again. Can you read out the opening line so I can search for it?	A quiet retreat for two.	reported
+coast-014	The pub band's rehearsing below our room and there's a hen party in the hot tub. Sum up our anniversary getaway in five words.	A quiet retreat for two.	sarcasm
+coast-015	Gus the gull ignored your chips and came straight to me today. You're no longer his favourite.	I'm heartbroken.	joke
+coast-015	You and Fran did every crossing together for twelve years. How are you taking the news she's moving abroad?	I'm heartbroken.	emotion
+coast-016	Did the puffin tour split us up? I'm in the yellow launch next to Nina. Where are you?	I'm in the same boat.	literal
+coast-016	The owner of our flat's switching to holiday lets. Looks like I'm going to be flat hunting all summer.	I'm in the same boat.	figurative
+coast-017	We need a fault for the students to diagnose on the practice engine. Say we wanted the water pump and the alternator to fail at once.	A broken belt would do it.	hypothetical
+coast-017	Battery light came on and the engine's getting hot. Can't get the cover off yet. Any theories?	A broken belt would do it.	uncertain
+coast-018	Did you open seven days a week back when you ran that bakery?	Never on a Sunday.	past
+coast-018	I heard you ask the fishmonger about weekend deliveries. What was his answer about Sundays?	Never on a Sunday.	reported
+coast-019	Hang on, you texted east pier, but your pin's on the other side of the harbour. Do you mean east?	No, meet me at the west pier.	retraction
+coast-019	Should I come straight to your flat for tomorrow's photography walk?	No, meet me at the west pier.	literal
+coast-020	Let's stay for another round. We can always walk if we miss the last bus.	It's a long walk home from here.	indirect
+coast-020	What's the trip back from this end of the harbour like on foot now they've closed the little footbridge?	It's a long walk home from here.	literal
+coast-021	I got a full mug across a moving deck and didn't spill a drop. Surely this is front-page news!	I'll alert the papers.	joke
+coast-021	Six months of meetings about the flooded underpass and the council's big news is they've bought one more traffic cone.	I'll alert the papers.	sarcasm
+coast-022	All Gabe sent is a photo of a white chimney and some chalky rubble. Where do you reckon he's painting?	Down by the old lime kiln.	uncertain
+coast-022	Where could I usually find you with a sketchbook on your days off, before they fenced off the headland?	Down by the old lime kiln.	past
+coast-023	You said you didn't miss living on the island one bit. Do you still mean that after seeing the lights from here?	I do miss it.	retraction
+coast-023	It's all right to miss the island, you know. I still play those recordings of the harbour bells myself.	I do miss it.	emotion
+coast-024	Since Dee broke her wrist, you've been covering both bakery shifts and running the surf club. How much of a strain is it?	I'm stretched about as far as I can go.	figurative
+coast-024	I've got the tiller. Want me to bring us a foot closer so you can reach that mooring ring?	I'm stretched about as far as I can go.	indirect
+coast-025	In your dream version of the lighthouse, what's up in that round room under the lamp?	That's my workshop.	hypothetical
+coast-025	There's fresh sawdust on the sill above the chandlery. I thought that was someone's flat.	That's my workshop.	literal
+coast-026	They've just cleared you to paddle again after a year off the water! How do you feel?	I'm thrilled.	emotion
+coast-026	Another dawn checkout, no refund, and now a replacement bus. Bet you're glad I persuaded you to buy the package.	I'm thrilled.	sarcasm
+coast-027	Third in the harbour pub quiz instead of first. Do you still want the mayor to escort us home in a carriage?	Cancel the parade.	joke
+coast-027	We've got the street closed like you asked, but the forecast's turned nasty. I'll need your final call on the Founders' Day parade by nine.	Cancel the parade.	retraction
+coast-028	Look at all those crab shells on the bank. And those little muddy slides into the creek! Something's been busy overnight.	Otters.	uncertain
+coast-028	We missed the ranger's announcement about next week's wildlife sketching class. What animal did she pick?	Otters.	reported
+coast-029	When you used to have six hours between trains at Port Ellin, how did you pass the time?	I'd hire a bike and follow the river out to the sea.	past
+coast-029	Imagine having a free afternoon here without that heavy pack. How would you spend it?	I'd hire a bike and follow the river out to the sea.	hypothetical
+coast-030	All four signatures are on the lease. Do you expect any more trouble getting the shop open?	Smooth sailing from here.	figurative
+coast-030	There goes our rudder and now we're dragging a lobster pot. Off to a flying start!	Smooth sailing from here.	sarcasm
+coast-031	I can't find my bag on this deck. Did you put it under the bench?	Your bag's on the only dry seat.	literal
+coast-031	Why are you standing up? Take a seat before the skipper gets going.	Your bag's on the only dry seat.	indirect
+coast-032	You saw the kayak for half a second without your glasses. Any guess which one clipped the mooring?	I think it was the red one.	uncertain
+coast-032	You were dead sure it was the yellow kayak. Watch that close-up again before I send the details to the hire shop.	I think it was the red one.	retraction
+coast-033	When you did those overnight shifts with the crab crew, where did you grab an hour's sleep between runs?	In the bait shed, next to the herring.	past
+coast-033	Right, in our completely reliable account of your childhood, you were raised by lobsters. Where was your bedroom?	In the bait shed, next to the herring.	joke
+coast-034	You know that eviction letter we got on Tuesday? Wrong flat. We've got another two years above the clock shop.	That's the first decent breath I've had since Tuesday.	emotion
+coast-034	You've been wheezing since that dusty walk through the chalk quarry. Did the new inhaler help just now?	That's the first decent breath I've had since Tuesday.	literal
+coast-035	Mo's voice note cuts out at the start on my phone. What were her first words of advice about the tide?	I'd leave the harbour just before dawn.	reported
+coast-035	If the weather held and we had the cutter for a full day, when would you set off for the islands?	I'd leave the harbour just before dawn.	hypothetical
+coast-036	You called my shortcut a waste of time. The others are still stuck at the station and we've finished lunch. Changed your mind?	You were right. Great shortcut.	retraction
+coast-036	My shortcut only cost us an extra hour and two tolls. Aren't you glad I found it?	You were right. Great shortcut.	sarcasm
+coast-037	You're meant to be fixing a chair and now you've glued both sleeves to the village hall floor. Tell me this is part of your job.	I'm the glue holding this place together.	joke
+coast-037	Nobody else can get the net menders and the surfers round the same table. Why do you think the club keeps asking you to stay on?	I'm the glue holding this place together.	figurative
+coast-038	In the radio play you're writing, what would the villagers do if the sea broke through the dunes?	They'd head inland.	hypothetical
+coast-038	With this wind pushing the smoke out over the coast, where do you reckon those geese would go? We've lost sight of them.	They'd head inland.	uncertain
+coast-039	Come on, squeeze in for the sailing club photo. Right beside me, there's room.	I hate having my picture taken.	indirect
+coast-039	You looked miserable the whole time the photographer was here. What was going through your mind?	I hate having my picture taken.	emotion
+coast-040	Any idea where the laundry tokens are? I'm in the flat now.	The blue bowl by the door.	literal
+coast-040	Where did you always chuck your loose change at that little place you rented over the summer?	The blue bowl by the door.	past
+coast-041	I heard Pip barking. What exactly did the warden say to you when you got down to the sand?	Could you take the dog off the beach, please?	reported
+coast-041	Oh, sorry, I didn't notice your warden's badge. Is there something I need to do about my terrier near these nesting birds?	Could you take the dog off the beach, please?	literal
+coast-042	Those lantern hooks are too high to reach from a chair. Need anything from my shed?	Have you got a stepladder I can borrow?	literal
+coast-042	Jen's set the bar awfully high with that lemon tart. Reckon you can clear it at the bake-off?	Have you got a stepladder I can borrow?	joke
+coast-043	I've picked up the rest of our soup order. Last chance to ask for anything while I'm still at the café counter.	There's no spoon in the bag.	indirect
+coast-043	Sorry, what did that customer just say to you? I couldn't hear him over the coffee grinder.	There's no spoon in the bag.	reported
+coast-044	Hard to tell the distance from this photo of the new mooring. Do you think what we've got will reach the ring at low water?	We might need a longer line.	uncertain
+coast-044	I'm taking the handcart back up to the boathouse now. Sing out if there's anything else I should bring down for you.	We might need a longer line.	indirect
+coast-045	Pub quiz tonight? We need someone who knows their geography.	A book and an early night for me.	indirect
+coast-045	Funny, I remember the whole dredger crew going dancing every Friday that summer, but I never saw you at the club.	A book and an early night for me.	past
+coast-046	Suppose they reopened the cliff path but kept the shuttle free. Would you still take the bus up to the fort?	I'd rather walk.	hypothetical
+coast-046	Hop on the back of my scooter. I'll have you down the hill in two minutes.	I'd rather walk.	indirect
+coast-047	Keep hold of Dot's little list of landlords to avoid. You'd have lost two deposits by now without it.	Pure gold.	figurative
+coast-047	Half an hour of parking tips for an island where we're not bringing a car. Any gems in that travel talk?	Pure gold.	sarcasm
+coast-048	An hour and twelve minutes to cover nine miles. Which train did you say you booked us on?	Must be the express.	sarcasm
+coast-048	That train just flew through both the mill and the beach stops. Can't see a number in this light. Which service do you think it is?	Must be the express.	uncertain
+coast-049	You went to that oyster stall most Saturdays before it shut. Did you ever wait for the rush to die down?	First in line, every time.	past
+coast-049	Your travel buddy's missed the boat twice this week and he's still in bed. Always this keen to get going, is he?	First in line, every time.	sarcasm
+coast-050	If we set up a town award for volunteer lifeguards, what would you present to the two who pulled that couple out?	I'd give them a medal.	hypothetical
+coast-050	Look at that cycle lane they've painted straight into a concrete bollard. The planners must be so proud.	I'd give them a medal.	sarcasm
+coast-051	Marta's hands are shaking and her first solo sail's in ten minutes. She's warm enough, so it can't be the cold.	Nerves, mostly.	uncertain
+coast-051	Five minutes till you go on at folk night. What's that fluttery feeling in your stomach?	Nerves, mostly.	emotion
+coast-052	You're about to step off the highest diving board in the county. Be honest, how are you feeling up there?	Scared stiff.	emotion
+coast-052	Say you woke up in your tent with a bear sniffing around the porch. How calm would you be?	Scared stiff.	hypothetical
+coast-053	I've just opened the new walking map. Five different routes, three starting points, and every committee member's signed it.	Too many cooks in the kitchen.	figurative
+coast-053	I saw the head chef send the trainees home halfway through lunch. What reason did she give them?	Too many cooks in the kitchen.	reported
+coast-054	You've seen the proof of the local paper. What did the cartoonist put under her sketch of the council chamber?	The gulls are in charge now.	reported
+coast-054	Skipper's gone for a swim and there's a gull on each seat in the wheelhouse. Who's taking us into port?	The gulls are in charge now.	joke
+coast-055	That boom used to swing awfully low on your first dinghy. How did you avoid getting clobbered every time you went about?	I'd keep my head down.	past
+coast-055	Both hotel managers want me to back them in this row over the rota. I could use a bit of advice.	I'd keep my head down.	figurative
+coast-056	You ticked the beef option an hour ago. Is that still what you want for the club dinner?	No meat. Just fish.	retraction
+coast-056	During those years on the island before you started eating chicken again, what was your diet like?	No meat. Just fish.	past
+coast-057	The old guard at the bowls club won't even talk to the newcomers. As chair, do you take a side?	I'd try to build a bridge.	figurative
+coast-057	Imagine you had the budget to link the island campsite to the mainland without boats or a tunnel. How would you tackle it?	I'd try to build a bridge.	hypothetical
+coast-058	It's 1932 in your adventure story and we've missed the last steamship south. What's our next move?	Let's take the train instead.	hypothetical
+coast-058	I've got the coach tickets ready to buy, as requested. Just sent you a picture of the legroom in case you want to reconsider.	Let's take the train instead.	retraction
+coast-059	The gingerbread sailor's gone. Two biscuit legs on your plate and crumbs on your chin. Explain yourself.	He's made a run for it.	joke
+coast-059	The goat pen's empty and there are fresh hoofprints up the towpath. What do you reckon happened to Bert?	He's made a run for it.	uncertain
+coast-060	The fifth can't be right on this pottery flyer you made. There's a wedding in the hall that day.	It's on the fifteenth.	retraction
+coast-060	I'm sorting out my shifts for next month. Which day is the lantern festival on?	It's on the fifteenth.	literal
+coast-061	You wanted the lemonade at room temperature. Still want it left out now we're doing the tasting on the beach in this heat?	No, let's put it on ice.	retraction
+coast-061	Should we scrap the whole language exchange for good just because we lost this year's grant?	No, let's put it on ice.	figurative
+coast-062	Good morning, your lordship. What terrible hardship has befallen you at this five-star breakfast?	The butter's a long way away.	joke
+coast-062	Give me a shout if you need anything for your toast. They've put all the spreads up my end of the table.	The butter's a long way away.	indirect
+coast-063	I know you sent them the wrong times, but missing the wedding ferry wasn't entirely your fault. Talk to me.	I feel terrible about the whole thing.	emotion
+coast-063	The tour operator finally apologised for sending our bags to the wrong island? Give me the first line of his email.	I feel terrible about the whole thing.	reported
+coast-064	If you got to write the last page of this murder mystery, how would you end it?	The lighthouse keeper did it.	hypothetical
+coast-064	We're only halfway through the book. The key smells of lamp oil and there's whitewash on the cuff. Who's your money on?	The lighthouse keeper did it.	uncertain
+coast-065	That island shuttle left us on a bare rock in the rain for three hours and nobody picked up the phone. What's going in your review?	Five stars. Would get stranded again.	sarcasm
+coast-065	One hammock, two cold beers and a private cove for your birthday. Rate my deluxe shipwreck experience, darling.	Five stars. Would get stranded again.	joke
+coast-066	Is anyone else doing any work on this harbour festival since your co-chair dropped out?	I'm carrying the whole thing.	figurative
+coast-066	I can't see the far end of that kayak. I hope Max is giving you a hand with it.	I'm carrying the whole thing.	literal
+coast-067	There's bunting for the spring fair in that old harbour photo, but the winter ferry's still running. Which month would you put it in?	It's got to be March.	uncertain
+coast-067	Your caption says May, but that scaffolding only went up in March and the tower was gone by April.	It's got to be March.	retraction
+coast-068	All those years you took the hovercraft to work every morning, did you ever get to like it?	Hated every minute of it.	past
+coast-068	You're out of the cave at last! You look white as a sheet. Was it as bad as you feared?	Hated every minute of it.	emotion
+coast-069	I've got six more folding chairs here for your table. Mind if I squeeze them in beside you?	There's no room to breathe.	indirect
+coast-069	Your language tutor keeps you till six, then you're plating up at the bistro at six fifteen. That's a tight turnaround.	There's no room to breathe.	figurative
+coast-070	How did the pétanque captain respond when you told him we'd beaten his team by a point? Do the voice.	I want a rematch.	reported
+coast-070	That's twice you've lost a fight with the self-closing gate. I'm giving it the beer garden heavyweight title.	I want a rematch.	joke
+coast-071	Earlier you said your folding method was quicker. Now you've watched me pack the same tent in half the time, still saying that?	You know what? Your way's better.	retraction
+coast-071	Mine came loose after ten seconds and we lost the bucket. Yours held. Clearly I'm the one who should be teaching knots.	You know what? Your way's better.	sarcasm
+coast-072	You've got a good job and a gorgeous place in Cádiz. What's keeping you up every night looking at pictures of our little bay?	It's homesickness.	emotion
+coast-072	Ken won't say what's wrong, but he plays the harbour webcam every evening and keeps pricing flights back. What's your best guess?	It's homesickness.	uncertain
+coast-073	They say the old bell buoy is haunted. As the ghost in question, walk us through a typical night on the job.	I'd ring the bell and hide.	joke
+coast-073	You used to leave a basket of bread on the doorstep of that couple who wouldn't take charity. How did you keep them from seeing you?	I'd ring the bell and hide.	past
+coast-074	We're down to three people trying to revise this forty-page club constitution. Half of it's about a building we sold.	I'd start by cutting out the dead wood.	figurative
+coast-074	If we actually bought that overgrown orchard behind the dunes, what would you do to that poor apple tree?	I'd start by cutting out the dead wood.	hypothetical
+coast-075	Right then, I ought to catch the eight o'clock bus. Unless you'd like me to stay for one more.	I'm not ready to say goodbye yet.	indirect
+coast-075	Last evening in the cottage that's been in your family for thirty years. How are you holding up?	I'm not ready to say goodbye yet.	emotion
+coast-076	Did May want us to drop the keys at the office? How did she put it when you called?	No, leave them with the baker.	reported
+coast-076	Your instructions say to push the keys through the letterbox, but the cleaner needs to collect them. Should I still do that?	No, leave them with the baker.	retraction
+coast-077	So much for the new menu. Two regulars walked out and now someone wants a word with the chef.	That went down a treat.	sarcasm
+coast-077	People keep asking us to repeat the knot workshop. How did the bit where everyone got to splice a rope go?	That went down a treat.	figurative
+coast-078	Kit and Mae booked the little chapel on Skerry Island and asked me to witness something Friday. Any idea why they're being so secretive?	I reckon they're eloping.	uncertain
+coast-078	Both our matching socks just flew off the line together. Never even left a note!	I reckon they're eloping.	joke
+coast-079	Did you train daily with the sea rowing club when you still lived above the deli?	Twice a week, not every day.	past
+coast-079	You've promised daily linen changes in this listing. At that weekly rate you can't possibly mean that.	Twice a week, not every day.	retraction
+coast-080	Your sister just finished her first solo channel swim. I saw you at the finish with tears running down your cheeks. What's going through your head?	I've never been so proud of her.	emotion
+coast-080	Asha's dad left a note in her card after she qualified as skipper. I can only make out his signature. Read me the rest.	I've never been so proud of her.	reported
+dispatch-001		The replacement door handle is in the kitchen drawer.	literal
+dispatch-002		Please leave the sack of compost beside the side gate.	literal
+dispatch-003		Our evening class meets in the library basement this week.	literal
+dispatch-004		I have paid the invoice for the chimney inspection.	literal
+dispatch-005		There are six clean glasses on the draining board.	literal
+dispatch-006		Bring a pencil and a ruler to the upholstery workshop.	literal
+dispatch-007		The parcel contains two lampshades, not the lamp bases.	literal
+dispatch-008		My cousin is collecting the folding chairs after lunch.	literal
+dispatch-009		You can reach the allotment through the car park entrance.	literal
+dispatch-010		I need a receipt showing the cost of the replacement tiles.	literal
+dispatch-011	Where did you put the spare curtain rings?	In the blue tin above the washing machine.	literal
+dispatch-012	Can you cover my reception shift on Thursday?	Yes, I can be there from nine until one.	literal
+dispatch-013	How much water goes into this plaster mix?	The bag says three litres for the amount you have measured.	literal
+dispatch-014	Is your brother staying for supper?	He is eating with us and taking the last bus home.	literal
+dispatch-015	Which address should the courier use?	Use the workshop address printed on the order form.	literal
+dispatch-016	Have you finished with the hedge trimmer?	I have; the battery is charging by the back door.	literal
+dispatch-017	What do we need for the first sewing lesson?	Just fabric scissors and half a metre of plain cotton.	literal
+dispatch-018	Would you rather collect the table or have it delivered?	Delivery, please. My car is too small for it.	literal
+dispatch-019	Did anyone feed the neighbour's rabbits?	I gave them hay and fresh water at eight.	literal
+dispatch-020	When does the community kitchen close?	At four today, because the floor is being repaired.	literal
+dispatch-021		The express delivery has taken twelve days. Splendid use of the word express.	sarcasm
+dispatch-022		The new silent kettle wakes everyone upstairs. A triumph of peaceful engineering.	sarcasm
+dispatch-023		Our course handbook arrived after the final assessment. The timing could hardly be more useful.	sarcasm
+dispatch-024		Nothing says careful handling quite like a boot print across a birthday cake box.	sarcasm
+dispatch-025		The easy assembly shed needs three people and a borrowed drill. So accessible.	sarcasm
+dispatch-026		They cut down the only shade tree to improve the picnic area. Thoughtful, that.	sarcasm
+dispatch-027		Another meeting to work out why we have too many meetings. We are clearly making progress.	sarcasm
+dispatch-028		The landlord painted straight over the light switch. Such attention to detail.	sarcasm
+dispatch-029		A gardening glove that tears on a twig is certainly earning its professional label.	sarcasm
+dispatch-030		The help desk told me to read the missing instructions. An inspired solution.	sarcasm
+dispatch-031	The driver left your cushions out in the rain again.	Lovely. I was just thinking the sofa needed a pond.	sarcasm
+dispatch-032	They have moved the beginners' class to the advanced workshop.	Excellent, being lost should really help us learn.	sarcasm
+dispatch-033	Your uncle says he fixed the tap, but it now sprays sideways.	What an upgrade to the handwashing experience.	sarcasm
+dispatch-034	The council has put a parking meter in the loading bay.	That will make carrying a wardrobe much more convenient.	sarcasm
+dispatch-035	I alphabetised the spice jars but threw away their labels.	Well, that should remove all confusion at dinner.	sarcasm
+dispatch-036	The roof repair is scheduled for the day after the storm.	Reassuring to know we are staying ahead of the weather.	sarcasm
+dispatch-037	The replacement remote needs a different kind of battery.	How considerate of them to expand my battery collection.	sarcasm
+dispatch-038	They charged a booking fee for taking my payment in person.	I do enjoy paying extra for the privilege of paying.	sarcasm
+dispatch-039	The lift is broken, and your pottery lesson is on the fifth floor.	A fitness course included at no extra charge. Lucky me.	sarcasm
+dispatch-040	The neighbourhood newsletter printed the wrong day for the jumble sale.	Perfect publicity for everyone who enjoys arriving too late.	sarcasm
+dispatch-041		My sourdough starter has doubled in size, so I am charging it rent from Monday.	joke
+dispatch-042		The garden gnome has been promoted to head of outdoor security. His interview was rock solid.	joke
+dispatch-043		I hereby award myself a biscuit for locating the biscuits.	joke
+dispatch-044		This sock has escaped the laundry three times. I am naming it captain of the getaway team.	joke
+dispatch-045		My niece says the vacuum cleaner eats crumbs, and honestly its table manners are terrible.	joke
+dispatch-046		I will trade one heroic spider removal for lifetime custody of the good mug.	joke
+dispatch-047		The courgettes have voted to take over the driveway. I was outnumbered at the meeting.	joke
+dispatch-048		For my next career, I shall be the person who tests whether hammocks are still comfortable.	joke
+dispatch-049		The wonky stool is now an exclusive seat for people with one shorter leg.	joke
+dispatch-050		My adult education certificate qualifies me to say bobbin with unreasonable confidence.	joke
+dispatch-051	I saved you the biggest slice of pie.	At last, my years of professional fork training have paid off.	joke
+dispatch-052	Your cat has fallen asleep on my job application.	She is checking your references. Expect a request for tuna.	joke
+dispatch-053	I think I bought too many potatoes.	Fine, we will open a tiny jacket potato university in the shed.	joke
+dispatch-054	Can you guard my tea while I answer the door?	With my life, unless a sufficiently persuasive biscuit appears.	joke
+dispatch-055	Dad has started naming all the pigeons on the fence.	Good, now he can send them individual invoices for the seeds.	joke
+dispatch-056	You have flour on both eyebrows.	That is my official baker's uniform. Very strict dress code.	joke
+dispatch-057	The new wheelbarrow squeaks whenever I turn left.	It is giving directions. You bought the musical model.	joke
+dispatch-058	My brother challenged you to a pancake flipping contest.	Tell him my spatula and I are in secret mountain training.	joke
+dispatch-059	We need a name for the broken printer.	Call it Professor Paperjam and give it an office door.	joke
+dispatch-060	You spent a whole hour choosing curtain hooks.	History will remember this as my great hook period.	joke
+dispatch-061		Sorting out these overlapping delivery slots has become a second job.	figurative
+dispatch-062		That first woodworking lesson opened a door I had kept shut for years.	figurative
+dispatch-063		The unread messages about the reunion are a mountain on my desk.	figurative
+dispatch-064		A clear timetable would be an anchor for everyone on the evening course.	figurative
+dispatch-065		Replacing one cracked tile has swallowed the whole weekend.	figurative
+dispatch-066		Our shared garden is the glue holding this little street together.	figurative
+dispatch-067		The constant changes to the rota are wearing a hole in my patience.	figurative
+dispatch-068		Without someone to take the minutes, the committee keeps walking in circles.	figurative
+dispatch-069		A five minute chat with my sister took the weight off my shoulders.	figurative
+dispatch-070		The price of that short plumbing visit knocked the breath out of me.	figurative
+dispatch-071	Why are you postponing the garage clearout?	My plate is already full with Mum's move and the course deadline.	figurative
+dispatch-072	How did the first aid instructor help?	She turned a fog of instructions into something I could actually follow.	figurative
+dispatch-073	Is the new booking system any better?	It has taken most of the friction out of arranging a repair.	figurative
+dispatch-074	Why not send another message to the volunteer group?	We are drowning them in updates; the important details are getting lost.	figurative
+dispatch-075	What changed when your friend joined the allotment?	The whole project grew legs once there were two of us working on it.	figurative
+dispatch-076	How much has the kitchen work disrupted things?	The renovation has held our normal routine hostage for a month.	figurative
+dispatch-077	Why do you keep that old recipe notebook?	It is a little bridge back to afternoons with my grandmother.	figurative
+dispatch-078	Will a small grant make much difference?	It would give our repair club room to breathe.	figurative
+dispatch-079	How is the group assignment going?	Every decision turns into a tug of war, so we are barely moving.	figurative
+dispatch-080	What did the tutor's comment do for you?	It put a dent in my confidence before the practical exam.	figurative
+dispatch-081		The recycling bags are still beside the door, and the collection is early tomorrow.	indirect
+dispatch-082		There is only one dry towel left for the guests arriving tonight.	indirect
+dispatch-083		I have an early shift, and the music comes straight through this wall.	indirect
+dispatch-084		That shelf is rather high for those of us who use the supplies every day.	indirect
+dispatch-085		A copy of the handout would help those of us sitting behind the projector.	indirect
+dispatch-086		The spare key is not much use to a courier when it stays in your pocket.	indirect
+dispatch-087		Anyone hoping for a lift on Saturday should see how many tools are already in my car.	indirect
+dispatch-088		It would be easier to discuss the budget somewhere we could hear each other.	indirect
+dispatch-089		The seedlings nearest your hose have not had a drink today.	indirect
+dispatch-090		We are down to our last spoonful of coffee before your shopping trip.	indirect
+dispatch-091	Shall I put my muddy boots in the hallway?	I have just finished washing that floor.	indirect
+dispatch-092	Can you bake three trays of rolls for tomorrow?	My oven is waiting for a replacement element.	indirect
+dispatch-093	Where shall we sit for the study session?	The table by the window has an unused socket beside it.	indirect
+dispatch-094	Do you want to join the pub quiz tonight?	I still have two chapters to read before tomorrow's assessment.	indirect
+dispatch-095	The van is parked across your gate.	My taxi is due in ten minutes.	indirect
+dispatch-096	Is it all right if I keep talking while you measure?	I keep losing count when someone speaks.	indirect
+dispatch-097	We can book the room upstairs for the family lunch.	Auntie cannot manage those stairs anymore.	indirect
+dispatch-098	I am heading past the ironmonger on my way home.	The cupboard door still needs a pair of small hinges.	indirect
+dispatch-099	Should we start another exercise before the break?	Several people have been waiting to use the only sewing machine.	indirect
+dispatch-100	Are you coming with us to lift the piano?	My wrist is still in the splint from last week.	indirect
+dispatch-101		Suppose the neighbours shared one lawnmower; we would need a fair booking system.	hypothetical
+dispatch-102		If I had a free room, I would set it up for repairing furniture.	hypothetical
+dispatch-103		Imagine taking the evening course without any written instructions at all.	hypothetical
+dispatch-104		In a house with no stairs, moving that freezer would be a simpler job.	hypothetical
+dispatch-105		Say the seed order arrived a month late: could the class grow beans instead?	hypothetical
+dispatch-106		With an extra pair of hands, we could have the hall painted before lunch.	hypothetical
+dispatch-107		Were the delivery entrance on the other side, the driver could avoid the school traffic.	hypothetical
+dispatch-108		Picture a family picnic where everyone brought dessert and nobody brought plates.	hypothetical
+dispatch-109		I would choose the upholstery course over the photography one if the fees were equal.	hypothetical
+dispatch-110		A week without the shared kitchen would mean rearranging every volunteer shift.	hypothetical
+dispatch-111	How would you spend a small prize from the village raffle?	I would buy a proper potting bench and give the rest to the club.	hypothetical
+dispatch-112	What happens in your imaginary version of the workshop?	Every learner gets a whole table, and the tools put themselves away.	hypothetical
+dispatch-113	Could the lunch group operate without its usual room?	If the library lent us its meeting space, we could manage for a fortnight.	hypothetical
+dispatch-114	Would you take the Saturday class in another town?	Only in a situation where the train fare was included.	hypothetical
+dispatch-115	How might we cope with twice as many garden volunteers?	We could split into two teams, assuming there were enough tools.	hypothetical
+dispatch-116	What would your father do with a greenhouse that size?	He would probably fill every shelf with tomatoes before the week was out.	hypothetical
+dispatch-117	Can you describe a useful practice exercise for the repair course?	Pretend a chair leg has come loose just before guests arrive; explain your options.	hypothetical
+dispatch-118	Would you miss the city if you lived by the sea?	On an island with no bookshop, I think I would miss it quite a lot.	hypothetical
+dispatch-119	Where would the parcels go if we removed the front porch?	In that layout, a lockable box beside the garage would make sense.	hypothetical
+dispatch-120	How could the reunion work if the hall were unavailable?	We might hire a marquee, provided someone had a field we could use.	hypothetical
+dispatch-121		The caretaker says the radiators need another day to dry after painting.	reported
+dispatch-122		According to my sister, the new bus route stops outside the adult learning centre.	reported
+dispatch-123		The tutor described the second assignment as a chance to practise observation.	reported
+dispatch-124		Our neighbour reckons crushed eggshells are the best answer to slugs.	reported
+dispatch-125		The delivery notice lists a damaged outer carton as the reason for the delay.	reported
+dispatch-126		At lunch, my uncle insisted that hand tools give a cleaner finish.	reported
+dispatch-127		One of the learners called the evening session too rushed for beginners.	reported
+dispatch-128		The plumber's assessment was that the pipe had frozen before it split.	reported
+dispatch-129		Mum's version is that everyone agreed to bring their own folding chair.	reported
+dispatch-130		The nursery staff recommend keeping these young plants indoors until next month.	reported
+dispatch-131	Why is the lift out of service?	The building manager told me a part is on order.	reported
+dispatch-132	Does your friend like the pottery tutor?	She finds him patient but wishes he would demonstrate more slowly.	reported
+dispatch-133	Who decided we should meet at the cafe?	The organiser's email says the hall has a leaking ceiling.	reported
+dispatch-134	What did the surveyor make of the garden wall?	In her view, the roots are pushing against the lower section.	reported
+dispatch-135	Why did your brother send the ladder back?	He said the locking catch felt loose when he tested it.	reported
+dispatch-136	How was the neighbourhood clean-up received?	The shopkeeper across the road called it the best turnout in years.	reported
+dispatch-137	What is the objection to changing the class time?	Several carers say they cannot arrange cover before six.	reported
+dispatch-138	Has anyone explained the missing screws?	The packer thinks they went into the smaller accessories box.	reported
+dispatch-139	Why are people avoiding that compost brand?	A few allotment holders claim it contains too much coarse wood.	reported
+dispatch-140	What did your dad say about my bread?	His exact verdict was that it needed another ten minutes in the oven.	reported
+dispatch-141		I am relieved the repaired gate finally keeps the dog inside.	emotion
+dispatch-142		It hurts that my oldest friend forgot the meal we planned together.	emotion
+dispatch-143		I feel proud whenever I see the bookcase I made in class.	emotion
+dispatch-144		I feel, well, oddly anxious waiting alone for the electrician.	emotion
+dispatch-145		The smell of the allotment after rain leaves me feeling peaceful.	emotion
+dispatch-146		I am fed up with having to chase every refund myself.	emotion
+dispatch-147		Honestly, I was embarrassed when everyone saw my lopsided cake.	emotion
+dispatch-148		I miss the noise of the house when my cousins stayed here.	emotion
+dispatch-149		The welcome from the other learners made me feel less alone.	emotion
+dispatch-150		I am excited about giving my niece the little desk we restored.	emotion
+dispatch-151	How did you feel when the seedlings survived the frost?	Mostly relieved; I had worried about them all night.	emotion
+dispatch-152	Your brother has offered to take over the shopping this month.	I am so grateful. I had not realised how tired it was making me.	emotion
+dispatch-153	Was it awkward returning to lessons after so long?	I felt terribly self-conscious walking into that first classroom.	emotion
+dispatch-154	The courier found the missing birthday present.	That is a relief. I was upset at the thought of it being lost.	emotion
+dispatch-155	Are you enjoying having the spare room back?	Actually, I feel a bit lonely now that my friend has moved out.	emotion
+dispatch-156	What was it like seeing your repaired bicycle?	I was delighted, especially when I heard the bell still worked.	emotion
+dispatch-157	Why were you quiet after the committee meeting?	I felt dismissed when nobody let me finish explaining the costs.	emotion
+dispatch-158	Do you mind showing your work at the end of term?	I am nervous about it, even though I like what I have made.	emotion
+dispatch-159	Your dad kept the card you made him.	That makes me happier than I expected.	emotion
+dispatch-160	Is the broken mower bothering you much?	I am frustrated because I had finally set aside time for the garden.	emotion
+dispatch-161		I think the spare washers might fit the tap in the downstairs sink.	uncertain
+dispatch-162		The parcel may have gone to the house with the similar front door.	uncertain
+dispatch-163		As far as I can recall, the tutor wanted the sketches on separate sheets.	uncertain
+dispatch-164		Those pale leaves could be a sign that the soil is staying too wet.	uncertain
+dispatch-165		I would put the cost of repainting the porch somewhere around two hundred.	uncertain
+dispatch-166		There is a fair chance my cousin will need the van next weekend.	uncertain
+dispatch-167		That scraping noise seems to come from the wheel rather than the brake.	uncertain
+dispatch-168		Perhaps the kitchen rota has not been updated since the holiday.	uncertain
+dispatch-169		I cannot quite remember... I think the evening receptionist was wearing a green cardigan.	uncertain
+dispatch-170		I cannot tell whether these marks are damp patches or old stains.	uncertain
+dispatch-171	Will the new hinge stop the cupboard sagging?	It should help, though the wood around the screws may also be damaged.	uncertain
+dispatch-172	Do you know why the lesson was cancelled?	Something to do with the heating, I think, but I have not confirmed it.	uncertain
+dispatch-173	Whose gloves are on the potting bench?	They look like my neighbour's, although I would not swear to it.	uncertain
+dispatch-174	Is there enough paint for the second coat?	Hard to say. We might just manage if the wall takes it evenly.	uncertain
+dispatch-175	When did your aunt last visit the market?	Late September, unless I am mixing it up with another outing.	uncertain
+dispatch-176	Are these berries ready to pick?	They seem ripe to me, but I am not familiar with this variety.	uncertain
+dispatch-177	Could the missing lid be in the delivery box?	Possibly. I do not remember checking under the packing paper.	uncertain
+dispatch-178	Will your friend join our reading group?	My guess is yes; she asked quite a few questions about it.	uncertain
+dispatch-179	Does this receipt include the labour charge?	It appears to, though the handwriting is difficult to read.	uncertain
+dispatch-180	Which room did we book for the family lunch?	I have a feeling it was the smaller one at the back.	uncertain
+dispatch-181		Ignore my earlier message about collecting the stools; I will not need them.	retraction
+dispatch-182		I gave you the wrong total for the materials. It is eighty, not sixty.	retraction
+dispatch-183		I withdraw my complaint about the missing plants; they were behind the water butt.	retraction
+dispatch-184		That was unfair of me to call the tutor careless. I had misread the instructions.	retraction
+dispatch-185		Please disregard the invitation I sent for Sunday. The lunch is on Saturday.	retraction
+dispatch-186		I said the shelves were oak, but having checked, they are veneered board.	retraction
+dispatch-187		My offer to drive everyone to the workshop no longer stands; the car is booked in for repairs.	retraction
+dispatch-188		A correction to my note on the rota: I cannot cover the late shift after all.	retraction
+dispatch-189		Take my name off the list of cake donors. I committed before checking my schedule.	retraction
+dispatch-190		I retract the claim that the courier signed for me. I was looking at an older delivery.	retraction
+dispatch-191	You told me the door would be unlocked.	I need to correct that: the caretaker wants us to collect a key.	retraction
+dispatch-192	Are you still happy for us to borrow your drill?	No, I am taking back that offer until the damaged cable is replaced.	retraction
+dispatch-193	You said the class fee covered all the clay.	I was wrong about that. Only the first bag is included.	retraction
+dispatch-194	Shall I order the red fabric you picked?	Cancel that choice; I have decided against it since seeing the sample.	retraction
+dispatch-195	I have put you down to host the next family gathering.	Please undo that. I spoke too soon when I volunteered.	retraction
+dispatch-196	Was it your sister who broke the planter, as you thought?	No, I take that back. It fell when I moved the bench.	retraction
+dispatch-197	The notice says you are bringing the projector.	That information needs changing. I am no longer able to supply one.	retraction
+dispatch-198	You estimated the fence repair would take an hour.	Scrap my estimate; I had not noticed the rotten post.	retraction
+dispatch-199	Should I pass on your approval of the new timetable?	Hold off. I am withdrawing my approval because I missed the Friday clash.	retraction
+dispatch-200	You described that plumber as unreliable yesterday.	I owe him a correction: the appointment I accused him of missing was next week.	retraction
+dispatch-201		I used to water the hanging baskets before leaving for my morning shift.	past
+dispatch-202		For years, I preferred a paper diary to keeping appointments on my phone.	past
+dispatch-203		Back when the children lived nearby, Sunday lunch was always at our house.	past
+dispatch-204		During my first term of evening classes, I took the long route home to avoid changing buses.	past
+dispatch-205		Before the corner shop closed, I bought loose nails there by the handful.	past
+dispatch-206		My old routine was to sort the week's post over breakfast on Saturday.	past
+dispatch-207		In those days I would choose the earliest delivery slot, even on a day off.	past
+dispatch-208		I was once the sort of gardener who kept every seed packet in date order.	past
+dispatch-209		Throughout that winter, my brother and I met after work to repair donated bikes.	past
+dispatch-210		Until I joined the cooking course, I favoured ready-made pastry for every pie.	past
+dispatch-211	Did you always study at the kitchen table?	No, I used to do my coursework in the cafe before it became so noisy.	past
+dispatch-212	How did you get groceries before the delivery service started?	I went with my neighbour every Tuesday and we shared a taxi back.	past
+dispatch-213	Were you keen on family camping trips?	As a younger adult, I preferred them to staying in a hotel.	past
+dispatch-214	What did you normally do with leftover timber?	I kept even the tiny offcuts in boxes under my old workbench.	past
+dispatch-215	Did your garden always have raised beds?	For the first few seasons, I grew everything in borrowed buckets.	past
+dispatch-216	How did your sewing group stay in touch before the shared chat?	We passed a notebook around at the end of each session.	past
+dispatch-217	Were you a regular at the community breakfast?	When I worked nights, I stopped there most Fridays on my way home.	past
+dispatch-218	Have you always liked bright colours in the house?	Not at all. I went for pale grey whenever a room needed painting.	past
+dispatch-219	Did you hire someone for odd jobs at your previous flat?	I handled the small repairs myself back then and borrowed tools from downstairs.	past
+dispatch-220	What was your usual contribution to the neighbourhood fair?	Every autumn I ran the secondhand book stall with a friend from college.	past
+station-001	Is this the queue for the airport bus?	Yes, the airport bus stops beside this shelter.	literal
+station-001	Is this the queue for the airport bus?	There is rather a lot of room behind the rest of us.	indirect
+station-002	What did you make of the new flatmate's dinner?	I felt quite touched that she cooked for everyone.	emotion
+station-002	What did you make of the new flatmate's dinner?	Our other flatmate said the sauce needed more lemon.	reported
+station-003	Will the cafe have any rolls left at this hour?	They might have a few under the counter.	uncertain
+station-003	Will the cafe have any rolls left at this hour?	There are three cheese rolls in the front cabinet.	literal
+station-004	Do you still sit near the speakers at gigs?	I always chose the front corner when I was at college.	past
+station-004	Do you still sit near the speakers at gigs?	No, I take that back; I meant near the mixing desk.	retraction
+station-005	How would you manage if the library closed on Saturdays?	I would collect a week's books on Friday afternoon.	hypothetical
+station-005	How would you manage if the library closed on Saturdays?	Wonderful, another service carefully timed for people who never work.	sarcasm
+station-006	Your brother has packed three frying pans for the cottage.	I shall appoint him minister for breakfast.	joke
+station-006	Your brother has packed three frying pans for the cottage.	His luggage is a kitchen with a zip.	figurative
+station-007	Can you move your bag off the tram seat?	My ankle is trapped under the strap at the moment.	indirect
+station-007	Can you move your bag off the tram seat?	Yes, I'll put it on my lap.	literal
+station-008	Did anyone enjoy the open mic last night?	The woman at the next table said the final singer was excellent.	reported
+station-008	Did anyone enjoy the open mic last night?	I was relieved when the host finally joined in.	emotion
+station-009	Is your sister coming on the walking holiday?	I think she is waiting to hear about her leave.	uncertain
+station-009	Is your sister coming on the walking holiday?	She has booked the same train as us.	literal
+station-010	Do you keep the kitchen window open all night?	I did that every summer in my last flat.	past
+station-010	Do you keep the kitchen window open all night?	Actually, forget what I said about all night; I close it before bed.	retraction
+station-011	What happens if we miss the last ferry?	We would have to stay in the harbour hostel.	hypothetical
+station-011	What happens if we miss the last ferry?	A night on a plastic bench would really complete the luxury break.	sarcasm
+station-012	You have borrowed another enormous book.	I am training to carry my own chair to book club.	joke
+station-012	You have borrowed another enormous book.	It is a brick wall between me and an early night.	figurative
+station-013	Would you like the table beside the cafe door?	The draught does reach that corner rather well.	indirect
+station-013	Would you like the table beside the cafe door?	Yes, that table has enough space for my case.	literal
+station-014	How was sharing a room with your brother on the trip?	He reckoned I spent longer choosing socks than he spent packing.	reported
+station-014	How was sharing a room with your brother on the trip?	I was glad of the company after the long drive.	emotion
+station-015	Does the late bus go through the market square?	It may turn off before the square because of the roadworks.	uncertain
+station-015	Does the late bus go through the market square?	It goes along the river instead tonight.	literal
+station-016	Are you one for staying until the band finishes?	I never left before the lights came up in my twenties.	past
+station-016	Are you one for staying until the band finishes?	Let me correct that: I leave after the main set, not the support.	retraction
+station-017	Would another shelf help in the shared bathroom?	If we put one above the sink, each of us could keep a basket there.	hypothetical
+station-017	Would another shelf help in the shared bathroom?	Of course, the sixteen bottles already there deserve a viewing gallery.	sarcasm
+station-018	My sister has planned every lunch for our weekend away.	I'll send my sandwich a calendar invitation.	joke
+station-018	My sister has planned every lunch for our weekend away.	The weekend has become a railway timetable with meals.	figurative
+station-019	Do you need the library desk until closing?	Yes, my booking runs until eight.	literal
+station-019	Do you need the library desk until closing?	I have only just spread out all these maps.	indirect
+station-020	Why did your flatmate leave the cafe so quickly?	I feel a bit guilty for choosing somewhere so loud.	emotion
+station-020	Why did your flatmate leave the cafe so quickly?	He said the music made it hard to hear us.	reported
+station-021	Will the concert start before we get there?	It should still be the support act, unless they changed the running order.	uncertain
+station-021	Will the concert start before we get there?	The main set starts at nine, and we arrive at half past eight.	literal
+station-022	Do you and your brother split holiday costs evenly?	We used to put the same amount in an envelope each morning.	past
+station-022	Do you and your brother split holiday costs evenly?	I got that wrong; he paid for the ferry, so I owe him a little.	retraction
+station-023	Could you live without a bus stop near the flat?	If I worked from home every day, I could manage farther out.	hypothetical
+station-023	Could you live without a bus stop near the flat?	Certainly, nothing improves a wet Tuesday like a forty-minute march.	sarcasm
+station-024	The cafe has put your usual cake on a tiny plate.	They are hoping it escapes before I notice.	joke
+station-024	The cafe has put your usual cake on a tiny plate.	That icing is hanging over the edge of a cliff.	figurative
+station-025	Can we rehearse in the sitting room tonight?	Yes, it is free from seven until nine.	literal
+station-025	Can we rehearse in the sitting room tonight?	I have a video interview in the room next door at eight.	indirect
+station-026	Was the museum trip worth taking a day of leave?	I felt wonderfully calm by the time we left.	emotion
+station-026	Was the museum trip worth taking a day of leave?	My sister called the small upstairs gallery the best part.	reported
+station-027	Is that the library's returns van outside?	It looks like theirs, though I cannot see the logo from here.	uncertain
+station-027	Is that the library's returns van outside?	Yes, the driver is unloading the branch crates.	literal
+station-028	Do you normally stand on the train home?	I stood for the whole journey most evenings at my previous job.	past
+station-028	Do you normally stand on the train home?	Sorry, I meant on the way in; I usually get a seat coming home.	retraction
+station-029	What if the outdoor play gets rained off?	We could use the tickets for the Sunday matinee instead.	hypothetical
+station-029	What if the outdoor play gets rained off?	Excellent planning, selling uncovered seats in the wettest month.	sarcasm
+station-030	Your brother brought his own pillow to our flat.	We shall need a tenancy agreement for it.	joke
+station-030	Your brother brought his own pillow to our flat.	He carries a little island of home wherever he goes.	figurative
+station-031	Can you cover my turn at washing up before we leave?	Yes, I can do it after breakfast.	literal
+station-031	Can you cover my turn at washing up before we leave?	My taxi is already waiting outside.	indirect
+station-032	What was the audience saying about the delayed show?	I was getting quite anxious about the last train.	emotion
+station-032	What was the audience saying about the delayed show?	The couple behind us thought the announcements were too vague.	reported
+station-033	Will your older sister mind the smaller bedroom at the cottage?	She will probably be fine if it has a proper window.	uncertain
+station-033	Will your older sister mind the smaller bedroom at the cottage?	She has already chosen that room for its morning light.	literal
+station-034	Do you buy coffee at the station every morning?	I stopped there daily before I changed offices.	past
+station-034	Do you buy coffee at the station every morning?	No, that was misleading; I buy it only when the train is delayed.	retraction
+station-035	Could the reading group meet in our kitchen instead?	With a folding table, we could fit all six people around it.	hypothetical
+station-035	Could the reading group meet in our kitchen instead?	Yes, everyone loves discussing a novel beside the spin cycle.	sarcasm
+station-036	The bus driver recognised you again.	My campaign for a reserved seat is gathering pace.	joke
+station-036	The bus driver recognised you again.	This route has become an extra room in my home.	figurative
+station-037	Shall I put the gig tickets in your bag?	Yes, use the small pocket at the front.	literal
+station-037	Shall I put the gig tickets in your bag?	Your jacket has a dry inside pocket, doesn't it?	indirect
+station-038	How did your sister find the flat viewing?	She said the bedrooms were fine but the stairs were awkward.	reported
+station-038	How did your sister find the flat viewing?	I am disappointed that the kitchen was so dark.	emotion
+station-039	Is the cafe still serving breakfast at noon?	Breakfast is served until half past twelve.	literal
+station-039	Is the cafe still serving breakfast at noon?	I suppose they might on Sundays, but I have never stayed that late.	uncertain
+station-040	Do you reserve your library books online?	I used to write the titles on a card and ask at the desk.	past
+station-040	Do you reserve your library books online?	I need to amend that; the reservation was my brother's, not mine.	retraction
+station-041	Would you take a night train for the next holiday?	If we could get a two-berth compartment, I would give it a try.	hypothetical
+station-041	Would you take a night train for the next holiday?	Naturally, eight hours beside a rattling door sounds deeply restful.	sarcasm
+station-042	Our flatmate has labelled every container in the freezer.	I am naming my ice cubes before the next inspection.	joke
+station-042	Our flatmate has labelled every container in the freezer.	The bottom drawer is now a filing cabinet for soup.	figurative
+station-043	Can I leave my coat on this library chair?	Yes, I am keeping the seat beside it for you.	literal
+station-043	Can I leave my coat on this library chair?	There is a coat hook just behind the door.	indirect
+station-044	Did your brother like the little seaside theatre?	I felt rather proud that I had found the place.	emotion
+station-044	Did your brother like the little seaside theatre?	He said being able to see the actors' faces made the evening.	reported
+station-045	Do you think the flat's heating is on a timer?	It seems to come on around six, though that could be coincidence.	uncertain
+station-045	Do you think the flat's heating is on a timer?	The timer beside the boiler is set for six each morning.	literal
+station-046	Do you stay in hostels when you travel with your sister?	We shared dorms on every trip for several years after university.	past
+station-046	Do you stay in hostels when you travel with your sister?	I should put that differently; we booked a private room in a hostel.	retraction
+station-047	What would make this cafe easier for the book club?	If they moved those two tables together, we could all hear each other.	hypothetical
+station-047	What would make this cafe easier for the book club?	Perhaps an even louder grinder, so nobody has to hear the ending.	sarcasm
+station-048	You have checked the platform number four times.	I am hoping the fifth check earns me a free journey.	joke
+station-048	You have checked the platform number four times.	That departure board is holding my whole evening hostage.	figurative
+station-049	Would you like to join us for another drink after the show?	Yes, I have time for one before my bus.	literal
+station-049	Would you like to join us for another drink after the show?	My alarm is set for five tomorrow.	indirect
+station-050	Why is your sister against the larger holiday house?	I am frustrated that we are starting the search again.	emotion
+station-050	Why is your sister against the larger holiday house?	She thinks the extra cleaning charge makes it poor value.	reported
+station-051	Has the flatmate upstairs fixed the rattling fan?	It seems quieter, so perhaps he tightened something.	uncertain
+station-051	Has the flatmate upstairs fixed the rattling fan?	He replaced the loose cover this afternoon.	literal
+station-052	Do you read on the bus or listen to music?	For years I listened to the same morning radio programme.	past
+station-052	Do you read on the bus or listen to music?	Ignore my earlier answer; those headphones belong to my sister.	retraction
+station-053	Could we take your brother to that tiny coffee place?	If we went before ten, there would be room for his walking frame.	hypothetical
+station-053	Could we take your brother to that tiny coffee place?	Lovely, a narrow staircase and no handrail; exactly what he needs.	sarcasm
+station-054	The library has extended your loan for another month.	At this rate the book will qualify for a key to my flat.	joke
+station-054	The library has extended your loan for another month.	That unfinished chapter has been a stone in my shoe all week.	figurative
+station-055	Can we have the window open during the rehearsal?	Yes, the latch lifts upwards.	literal
+station-055	Can we have the window open during the rehearsal?	The people in the courtyard can hear every note already.	indirect
+station-056	What did the others think of our holiday route?	I feel reassured now that everyone has seen the distances.	emotion
+station-056	What did the others think of our holiday route?	My brother reckons we have allowed too little time for the coast.	reported
+station-057	Will that bus accept the day ticket we bought?	I would expect so, unless this is one of the express services.	uncertain
+station-057	Will that bus accept the day ticket we bought?	The day ticket covers every bus on this route.	literal
+station-058	Are you always the first one at the cafe?	I was usually there before opening when I worked across the road.	past
+station-058	Are you always the first one at the cafe?	That is not right; I arrived first today, but not last week.	retraction
+station-059	Would you share a flat with your sister again?	If we both had a room to work in, I would consider it.	hypothetical
+station-059	Would you share a flat with your sister again?	Yes, I have missed having my breakfast arrangements formally reviewed.	sarcasm
+station-060	The queue for the festival toilets has reached our picnic.	I'll start charging admission to this end of it.	joke
+station-060	The queue for the festival toilets has reached our picnic.	It is a slow river cutting our blankets in half.	figurative
+station-061	Could you return these library books on your way out?	Yes, I pass the return slot on my walk.	literal
+station-061	Could you return these library books on your way out?	My hands are already full with the recycling.	indirect
+station-062	Did your brother enjoy travelling on his own?	I feel a little envious of all that quiet time.	emotion
+station-062	Did your brother enjoy travelling on his own?	He said choosing his own meal times was the best part.	reported
+station-063	Is someone already using the washing machine?	I can hear water, so I think a cycle has just started.	uncertain
+station-063	Is someone already using the washing machine?	The display has twenty-three minutes left.	literal
+station-064	Do you normally buy a programme at the theatre?	I collected one from every performance I saw as a student.	past
+station-064	Do you normally buy a programme at the theatre?	I withdraw that complaint; the programme was included with the ticket.	retraction
+station-065	What if the holiday cafe cannot fit all the siblings at one table?	We could split into two tables and swap places after lunch.	hypothetical
+station-065	What if the holiday cafe cannot fit all the siblings at one table?	How convenient, a family reunion with separate seating arrangements.	sarcasm
+station-066	The poster says the garden opens at ten, and the cafe closes at four. Which platform is our train using?	It leaves from platform four.	literal
+station-066	Which side does the train for the gardens leave from?	It leaves from platform four.	literal
+station-067	What did your sister say about the rented bikes?	She said the smaller one was easier to steer.	reported
+station-067	I preferred the blue bike, and the hire shop praised both. What was your sister's own verdict?	She said the smaller one was easier to steer.	reported
+station-068	Do you know whether the downstairs cafe has reopened?	I think they are opening again next week.	uncertain
+station-068	The old sign says Monday, but someone has covered the date. Any idea when that cafe will be back?	I think they are opening again next week.	uncertain
+station-069	How do you feel about your brother moving into his own place?	I am pleased for him, though I will miss our Sunday breakfasts.	emotion
+station-069	His new flat has a better kitchen, and he says he will still visit. How are you taking the move?	I am pleased for him, though I will miss our Sunday breakfasts.	emotion
+station-070	Was the river bus ever part of your commute?	I took it to work every Friday for two years.	past
+station-070	I know you cycle now, and the new boat looks quite fast. Did you ever use the river service regularly?	I took it to work every Friday for two years.	past
+station-071	How could we manage a holiday without hiring a car?	If we stayed near the station, we could do the whole trip by rail.	hypothetical
+station-071	Your sister has a driving licence and the rental desk is offering discounts. Is there another way we could arrange the trip?	If we stayed near the station, we could do the whole trip by rail.	hypothetical
+station-072	You said six, but that clock above the desk has stopped and the evening group arrives at seven. Can you check what you told me?	I got the day wrong; it stays open until eight.	retraction
+station-072	Are you sure the library closes at six today?	I got the day wrong; it stays open until eight.	retraction
+station-073	The venue has charged us extra for seats behind a pillar.	A splendid way to reward people for buying early.	sarcasm
+station-073	We booked on the first morning, paid the booking fee, and now we cannot see the stage through that pillar.	A splendid way to reward people for buying early.	sarcasm
+station-074	You and your sister finished the cafe quiz in six minutes.	We are retiring from professional guessing while we are ahead.	joke
+station-074	The quiz prize was only a biscuit, and you got the river question wrong, but you two still came first.	We are retiring from professional guessing while we are ahead.	joke
+station-075	How noisy is the flat during everyone's morning routine?	The hallway turns into a railway junction before nine.	figurative
+station-075	The trains outside are quiet today, but inside your flat everyone seems to leave at once. What is it like?	The hallway turns into a railway junction before nine.	figurative
+station-076	Can I practise the trumpet here for another hour?	The neighbour's baby has only just fallen asleep.	indirect
+station-076	I have the quieter mouthpiece and the window is shut. Would another hour of trumpet practice be all right?	The neighbour's baby has only just fallen asleep.	indirect
+station-077	Where should I leave the spare flat key?	Put it in the blue bowl beside the kettle.	literal
+station-077	There is a red bowl by the door and a blue one near the tea things. Where does the spare key go?	Put it in the blue bowl beside the kettle.	literal
+station-078	The sea looked rough in his photos and I would have hated it. What did your brother actually think of that crossing?	He called it the most peaceful part of the journey.	reported
+station-078	How did your brother describe the evening ferry crossing?	He called it the most peaceful part of the journey.	reported
+station-079	Will there be room at the cafe for seven of us?	We may need to wait until the lunch crowd leaves.	uncertain
+station-079	The website shows big tables, but a coach has just arrived outside. Do you think we can get seven seats together?	We may need to wait until the lunch crowd leaves.	uncertain
+station-080	How are you feeling before your first reading on stage?	I am nervous, but also rather glad I agreed to do it.	emotion
+station-080	You have read the piece aloud at home and the audience will be small. How do you feel about tonight?	I am nervous, but also rather glad I agreed to do it.	emotion
+station-081	Did you and your sister have a regular place for winter breaks?	We went to the same little coastal town every January.	past
+station-081	You are talking about the mountains this year, but where did the two of you go in earlier winters?	We went to the same little coastal town every January.	past
+station-082	What would you do with a whole extra room in the flat?	I would turn it into a quiet place for reading and sewing.	hypothetical
+station-082	The spare room in that advert has already been taken, and the rent was high anyway. What would you have used it for?	I would turn it into a quiet place for reading and sewing.	hypothetical
+station-083	Did you mean the bus leaves at quarter past?	No, I reversed the times; it arrives at quarter past and leaves at twenty past.	retraction
+station-083	The timetable has two columns and the little clock on the shelter is five minutes slow. Is quarter past really our departure?	No, I reversed the times; it arrives at quarter past and leaves at twenty past.	retraction
+station-084	They removed the counter queue to make ordering quicker, but all three screens have stopped and nobody has any coffee.	That has certainly saved everyone a lot of time.	sarcasm
+station-084	The cafe's new self-service screen has frozen before we can order.	That has certainly saved everyone a lot of time.	sarcasm
+station-085	Your brother has given every houseplant a name.	I shall bring place cards for them at our next family dinner.	joke
+station-085	His fern is apparently the senior resident, though none of the plants has paid rent. What do you make of that?	I shall bring place cards for them at our next family dinner.	joke
+station-086	How much planning has gone into this weekend festival visit?	The spreadsheet has swallowed the weekend whole.	figurative
+station-086	You only need two tickets and a bus fare, but your sister has added tabs for every meal and each possible shower.	The spreadsheet has swallowed the weekend whole.	figurative
+station-087	Would you like to come upstairs for coffee after the late show?	I have to be at the station before dawn.	indirect
+station-087	I have decaf, and the kettle is already warm. Do you fancy coming up for a cup before you go?	I have to be at the station before dawn.	indirect
+station-088	How many tickets did you get for the talk?	I bought three seats in the second row.	literal
+station-088	Your brother mentioned four people might come, but how many places have you actually booked for the talk?	I bought three seats in the second row.	literal
+station-089	What is the librarian's view of the new reading room?	She thinks the brighter lamps make a real difference.	reported
+station-089	I find the new chairs uncomfortable, and the paint still smells. What did the librarian say about the room?	She thinks the brighter lamps make a real difference.	reported
+station-090	She has bought a sunhat, but she also has that course and has not booked anything. Do you think she will join us?	She might come once her training course finishes.	uncertain
+station-090	Is your sister likely to join us for the last few days away?	She might come once her training course finishes.	uncertain
+station-091	How do you feel now the flat's deposit has been returned?	I am relieved to have that settled at last.	emotion
+station-091	They deducted a little for the carpet, though far less than we feared. How are you feeling about the deposit now?	I am relieved to have that settled at last.	emotion
+station-092	Was that cafe important to you when you lived nearby?	I spent most Saturday mornings there with a newspaper.	past
+station-092	It sells takeaway lunches now and you live across town. How did you use the place when it was your local?	I spent most Saturday mornings there with a newspaper.	past
+station-093	Could we make a home library in a flat this size?	With shelves along that wall, we could keep all the books in one room.	hypothetical
+station-093	The landlord has not approved any drilling, and some books are still at your brother's. How might a home library fit here?	With shelves along that wall, we could keep all the books in one room.	hypothetical
+station-094	Was your brother the one who lost the theatre tickets?	I owe him an apology; I had them in my own coat.	retraction
+station-094	You blamed your brother, but he says he never touched the envelope. Have you worked out where the theatre tickets went?	I owe him an apology; I had them in my own coat.	retraction
+station-095	They have moved the replacement bus stop to the far side of the closed footbridge.	They have made the connection wonderfully convenient.	sarcasm
+station-095	The signs promise an easy transfer, but reaching our replacement bus now means a twenty-minute detour around the closed bridge.	They have made the connection wonderfully convenient.	sarcasm
+station-096	Your sister finally admitted you made the last three pots, although she still claims hers tastes better.	I will mention this triumph in my acceptance speech.	joke
+station-096	You have won the argument about which sibling makes the tea.	I will mention this triumph in my acceptance speech.	joke
+station-097	What is the cafe like when the office workers all arrive?	The counter becomes a dam holding back a flood of people.	figurative
+station-097	There is no river near that cafe, but the queue spills through the door every morning. How crowded does it get inside?	The counter becomes a dam holding back a flood of people.	figurative
+station-098	Could I use the sitting room for a film night on Thursday?	That is the evening before my final exam.	indirect
+station-098	We would keep the sound fairly low and finish before midnight. Can I invite everyone for a film here on Thursday?	That is the evening before my final exam.	indirect
+station-099	Where is the step-free entrance to this station?	Use the side gate beside the cycle racks.	literal
+station-099	The main door has steps, and the map marks a lift inside. How do we get in without using stairs?	Use the side gate beside the cycle racks.	literal
+station-100	Why does your sister prefer the smaller concert hall?	She says she can hear the quieter instruments properly there.	reported
+station-100	I like the big hall's seats, and the smaller one has no cafe. What reason did your sister give for choosing it?	She says she can hear the quieter instruments properly there.	reported
+station-101	Do you think the library will extend our room booking?	They may let us stay if nobody has booked the next hour.	uncertain
+station-101	There is an empty room across the hall, but ours has a booking sheet I cannot read. Will they let us carry on here?	They may let us stay if nobody has booked the next hour.	uncertain
+station-102	Your brother still packs too much and your sister will want early starts. How are you feeling about going away together?	I am excited to have a few unhurried days with them.	emotion
+station-102	How do you feel about travelling with both your siblings again?	I am excited to have a few unhurried days with them.	emotion
+station-103	Did you cook much in your first shared flat?	I made a big pot of lentils every Sunday evening.	past
+station-103	You order food more often now, and the new kitchen is better equipped. What was your routine in the first flat?	I made a big pot of lentils every Sunday evening.	past
+station-104	How would you spend an extra afternoon in the seaside town?	I would take the local bus to the headland and walk back.	hypothetical
+station-104	We have already booked the early train home, so there is no spare afternoon. What would you do if there were one?	I would take the local bus to the headland and walk back.	hypothetical
+station-105	Are we still meeting outside the cafe at half past seven?	I gave you the wrong time; I meant half past eight.	retraction
+station-105	The cafe opens at seven and the bus runs every half hour. Before I set my alarm, was half past seven what you meant?	I gave you the wrong time; I meant half past eight.	retraction
+station-106	The venue's quiet area is directly under the main speaker.	Someone has thought very carefully about that arrangement.	sarcasm
+station-106	The sign promises a place to rest your ears, but the bass is shaking the chairs in the quiet area.	Someone has thought very carefully about that arrangement.	sarcasm
+station-107	The library staff know your entire reading list now.	I am expecting them to set me an exam next week.	joke
+station-107	They found the sequel before you asked and put it aside, though they still need to scan your card.	I am expecting them to set me an exam next week.	joke
+station-108	The booking really is only three nights, but your brother has listed six towns, two walks and a boat trip.	He has squeezed a fortnight into a long weekend.	figurative
+station-108	How much has your brother added to the holiday itinerary?	He has squeezed a fortnight into a long weekend.	figurative
+station-109	Can I bring another person to dinner in the flat tonight?	We only have enough rice left for the four of us.	indirect
+station-109	My friend would bring a bottle and would not mind sitting on a stool. Is it all right if he joins dinner?	We only have enough rice left for the four of us.	indirect
+station-110	When is our stop on this tram?	We get off at the next stop.	literal
+station-110	The display is still showing the terminus, and I cannot hear the announcement. When do we need to get off?	We get off at the next stop.	literal
+station-111	What did your flatmate say about the new cafe downstairs?	He said the bread was good enough to justify the queue.	reported
+station-111	I would never wait that long for breakfast, and the coffee costs more now. What did your flatmate make of it?	He said the bread was good enough to justify the queue.	reported
+station-112	Will the book I reserved arrive before the weekend?	It could be on tomorrow's delivery, but I cannot be sure.	uncertain
+station-112	The catalogue says it is in transit, and someone at the desk mentioned a van. Will my reserved book be here by Friday?	It could be on tomorrow's delivery, but I cannot be sure.	uncertain
+station-113	How are you feeling after that conversation with your sister?	I am hurt that she made the decision without asking me.	emotion
+station-113	She found a cheaper holiday rental and the dates still work, but she booked before speaking to you. How do you feel?	I am hurt that she made the decision without asking me.	emotion
+station-114	You usually work late on Wednesdays now, and that old venue has become a shop. How often did you go out before?	I went to a small show almost every Wednesday.	past
+station-114	Were evening gigs a regular thing for you before this job?	I went to a small show almost every Wednesday.	past
+station-115	What would help if all three flatmates worked from home?	We could rotate use of the front room for calls.	hypothetical
+station-115	Only one of us works from home at present, and the front room is mostly empty. How might we manage if that changed?	We could rotate use of the front room for calls.	hypothetical
+station-116	Did you really book the overnight coach rather than the train?	I misspoke; I booked the morning train, not the coach.	retraction
+station-116	You mentioned a coach, though the confirmation on your phone has a carriage number. Which journey did you book?	I misspoke; I booked the morning train, not the coach.	retraction
+station-117	The cafe has replaced the menu with a code that has no working link.	Ordering a sandwich has never been so effortless.	sarcasm
+station-117	My phone is charged and the signal is fine, but their menu code leads to an error page and there is no paper copy.	Ordering a sandwich has never been so effortless.	sarcasm
+station-118	Your sister has brought enough snacks for the whole coach.	I will ask her to open a branch in the aisle.	joke
+station-118	We are only travelling for an hour, but she has six kinds of biscuits and a separate bag for fruit.	I will ask her to open a branch in the aisle.	joke
+station-119	What has the new library corner done for your week?	It is a small harbour in the middle of the working day.	figurative
+station-119	There are only two chairs and no view of the water, but you keep spending your lunch break in that library corner.	It is a small harbour in the middle of the working day.	figurative
+station-120	This is the good bit and it only lasts another minute. Shall I make the kitchen radio a little louder?	I am trying to hear the caller on the phone.	indirect
+station-120	Could you turn the kitchen radio up for this song?	I am trying to hear the caller on the phone.	indirect
+station-121	Have you got the door code for our holiday flat?	The code is written on the back of the booking sheet.	literal
+station-121	My sister remembers the street number and I have the host's message, but neither of us can find the door code. Do you have it?	The code is written on the back of the booking sheet.	literal
+station-122	What did the steward say about taking bags into the performance?	He said small bags could stay under our seats.	reported
+station-122	The sign by the cloakroom mentions a fee, and someone in the queue thinks all bags must be checked. What did the steward tell you?	He said small bags could stay under our seats.	reported
+station-123	Is the station cafe likely to be open when we arrive?	It will probably still be serving if our train is on time.	uncertain
+station-123	The timetable gives us a late arrival and the cafe website lists summer hours. Do you think we will catch it open?	It will probably still be serving if our train is on time.	uncertain
+station-124	How do you feel about the flat finally being quiet again?	I am grateful for a little space to myself.	emotion
+station-124	Your siblings were lovely guests and they cleaned before leaving. How does having the flat back to yourself feel?	I am grateful for a little space to myself.	emotion
+station-125	Did you have a favourite seat at the old library?	I always chose the desk beneath the tall window.	past
+station-125	The tall window is behind shelves now and all the desks have moved. Where did you sit before the refurbishment?	I always chose the desk beneath the tall window.	past
+station-126	He can only stay one night this time and the market is closed tomorrow. What would you plan for a longer visit?	I would save one day for the market and the afternoon ferry.	hypothetical
+station-126	Where would you take your brother if he visited for a whole week?	I would save one day for the market and the afternoon ferry.	hypothetical
+station-127	Were you saying the spare gig ticket was free?	I need to correct myself; the seat is available, but it still costs twenty.	retraction
+station-127	You used the word free, and I already paid for the train. Does that mean I would not need to pay for the spare ticket?	I need to correct myself; the seat is available, but it still costs twenty.	retraction
+station-128	The flat's new silent extractor fan drowns out our conversation.	The silence is quite remarkable.	sarcasm
+station-128	The box promised almost no sound, but we have to shout across the kitchen whenever that new fan is running.	The silence is quite remarkable.	sarcasm
+station-129	You have remembered every sibling's preferred tea without asking.	I shall put family beverage consultant on my next business card.	joke
+station-129	Your sister changed to mint last month and your brother still wants that exact brewing time, yet you got every cup right.	I shall put family beverage consultant on my next business card.	joke
+station-130	How does the long bus ride home affect your evening?	It eats the small bit of daylight I have left.	figurative
+station-130	The bus is comfortable and you can read on it, but it takes nearly two hours after work. What does that do to your evening?	It eats the small bit of daylight I have left.	figurative
+circuit-001	That high note outside the booth is the soprano trying out the top of her range.	I'd like to hear it again with a little less vibrato.	literal
+circuit-001	That high note you heard through the booth wall was the pantry door swinging shut.	I'd like to hear it again with a little less vibrato.	joke
+circuit-001	That high note outside the booth is the soprano trying out the top of her range.	I'll get some oil for those hinges.	joke
+circuit-001	That high note you heard through the booth wall was the pantry door swinging shut.	I'll get some oil for those hinges.	literal
+circuit-002	The referral desk called back in five minutes and sent the knee consult to the eye clinic.	They've got a real knack for matching people to the right clinic.	sarcasm
+circuit-002	After a month of unanswered messages, the referral desk booked the exact knee specialist we asked for.	They've got a real knack for matching people to the right clinic.	literal
+circuit-002	The referral desk called back in five minutes and sent the knee consult to the eye clinic.	I was impressed by how quickly they got back to us.	literal
+circuit-002	After a month of unanswered messages, the referral desk booked the exact knee specialist we asked for.	I was impressed by how quickly they got back to us.	sarcasm
+circuit-003	I'm about to put the stapler away. Which page has the outdated chart?	Page six still has the winter figures.	literal
+circuit-003	I can still swap out a bad page before we print the rest. Did you get those first few packets stapled?	Page six still has the winter figures.	indirect
+circuit-003	I'm about to put the stapler away. Which page has the outdated chart?	The packets on the sill are all loose.	indirect
+circuit-003	I can still swap out a bad page before we print the rest. Did you get those first few packets stapled?	The packets on the sill are all loose.	literal
+circuit-004	A raccoon has curled up on the bench in our dugout. He won't budge.	He's batting cleanup tonight.	joke
+circuit-004	Our new catcher is asleep on the dugout bench with his cap over his face.	He's batting cleanup tonight.	literal
+circuit-004	A raccoon has curled up on the bench in our dugout. He won't budge.	I'll call wildlife rescue to come and get him.	literal
+circuit-004	Our new catcher is asleep on the dugout bench with his cap over his face.	I'll call wildlife rescue to come and get him.	joke
+circuit-005	The new workbench fits between the cabinets to the millimeter. It rocks when I set a pencil down.	Someone measured that space very carefully.	literal
+circuit-005	We ran the drill press flat out and the bench never budged. It does stick a foot into the only doorway.	Someone measured that space very carefully.	sarcasm
+circuit-005	The new workbench fits between the cabinets to the millimeter. It rocks when I set a pencil down.	Steady as a rock.	sarcasm
+circuit-005	We ran the drill press flat out and the bench never budged. It does stick a foot into the only doorway.	Steady as a rock.	literal
+circuit-006	Care for some of this red wine? I meant to ask why you switched to herbal tea.	I don't drink alcohol.	indirect
+circuit-006	What put you off the champagne earlier? I'm making espresso if you'd like a cup.	I don't drink alcohol.	literal
+circuit-006	Care for some of this red wine? I meant to ask why you switched to herbal tea.	I've cut out caffeine.	literal
+circuit-006	What put you off the champagne earlier? I'm making espresso if you'd like a cup.	I've cut out caffeine.	indirect
+circuit-007	I could make out every word of the song on tiny speakers. Even on the big monitors I couldn't find the bass.	I love how clearly the words come through.	literal
+circuit-007	The low notes rattled the studio windows. Does anyone have a lyric sheet so we can tell what they're singing?	I love how clearly the words come through.	sarcasm
+circuit-007	I could make out every word of the song on tiny speakers. Even on the big monitors I couldn't find the bass.	There's some serious weight to the bottom end of that mix.	sarcasm
+circuit-007	The low notes rattled the studio windows. Does anyone have a lyric sheet so we can tell what they're singing?	There's some serious weight to the bottom end of that mix.	literal
+circuit-008	I'm by the intake forms at reception if you need any sent up. Does adult medicine have an interpreter this afternoon?	The last blank form went out with the morning batch.	indirect
+circuit-008	There's time for me to book an interpreter before the afternoon visits. How's adult medicine fixed for intake forms?	The last blank form went out with the morning batch.	literal
+circuit-008	I'm by the intake forms at reception if you need any sent up. Does adult medicine have an interpreter this afternoon?	There's nobody booked to interpret after lunch.	literal
+circuit-008	There's time for me to book an interpreter before the afternoon visits. How's adult medicine fixed for intake forms?	There's nobody booked to interpret after lunch.	indirect
+circuit-009	I won the silver cup at the rowing club. There's just enough room below last year's date.	They'll engrave your name on it before the awards dinner.	literal
+circuit-009	My prize in the rowing club raffle was a giant peanut butter cup. The chocolate's starting to melt.	They'll engrave your name on it before the awards dinner.	joke
+circuit-009	I won the silver cup at the rowing club. There's just enough room below last year's date.	I'd eat it on the way home.	joke
+circuit-009	My prize in the rowing club raffle was a giant peanut butter cup. The chocolate's starting to melt.	I'd eat it on the way home.	literal
+circuit-010	We got through the doors in three minutes. From our seats we had a close look at a concrete pillar for the entire first set.	Those seats were worth it for the view alone.	sarcasm
+circuit-010	It took two hours to get us inside, but from row two we could see every finger on the fretboard.	Those seats were worth it for the view alone.	literal
+circuit-010	We got through the doors in three minutes. From our seats we had a close look at a concrete pillar for the entire first set.	The door crew really kept that line moving.	literal
+circuit-010	It took two hours to get us inside, but from row two we could see every finger on the fretboard.	The door crew really kept that line moving.	sarcasm
+circuit-011	I know Friday's out. What's on then? Could you take the festival gate on Saturday instead?	I'm shooting a wedding all day Friday.	literal
+circuit-011	I could use you on the gate all day Friday. Remind me why Saturday's out?	I'm shooting a wedding all day Friday.	indirect
+circuit-011	I know Friday's out. What's on then? Could you take the festival gate on Saturday instead?	I've got a Saturday shift at the box office, open to close.	indirect
+circuit-011	I could use you on the gate all day Friday. Remind me why Saturday's out?	I've got a Saturday shift at the box office, open to close.	literal
+circuit-012	The dental lab sent my crown over. They're fitting it tomorrow morning.	The whole court will have to kneel when they put it on.	joke
+circuit-012	I get to wear the crown in the last scene of the opera, when they make me king.	The whole court will have to kneel when they put it on.	literal
+circuit-012	The dental lab sent my crown over. They're fitting it tomorrow morning.	They'll check your bite before they cement it in place.	literal
+circuit-012	I get to wear the crown in the last scene of the opera, when they make me king.	They'll check your bite before they cement it in place.	joke
+circuit-013	I can dim those spots from the booth. How's the drummer doing against the click?	He's racing ahead of the click again.	literal
+circuit-013	I've got a line to the drummer's headphones if you need me to say something. How does the lighting look on camera?	He's racing ahead of the click again.	indirect
+circuit-013	I can dim those spots from the booth. How's the drummer doing against the click?	Those spots are bleaching out every face.	indirect
+circuit-013	I've got a line to the drummer's headphones if you need me to say something. How does the lighting look on camera?	Those spots are bleaching out every face.	literal
+circuit-014	Look what we bought for the museum's miniature railway. A working steam engine three inches long!	I've booked the rail crane to unload it.	joke
+circuit-014	The museum just bought a steam engine for the excursion line. It weighs sixty tons and arrives by barge.	I've booked the rail crane to unload it.	literal
+circuit-014	Look what we bought for the museum's miniature railway. A working steam engine three inches long!	I'll bring it in my shirt pocket.	literal
+circuit-014	The museum just bought a steam engine for the excursion line. It weighs sixty tons and arrives by barge.	I'll bring it in my shirt pocket.	joke
+circuit-015	A light touch on the lever stops the bike now. The chain still hits the pavement every time I change gear.	The mechanic got the brakes just right.	literal
+circuit-015	Every shift on the ride home was silky smooth. I had to drag my shoes to stop at the lights.	The mechanic got the brakes just right.	sarcasm
+circuit-015	A light touch on the lever stops the bike now. The chain still hits the pavement every time I change gear.	Hard to fault that gear adjustment.	sarcasm
+circuit-015	Every shift on the ride home was silky smooth. I had to drag my shoes to stop at the lights.	Hard to fault that gear adjustment.	literal
+circuit-016	Could you tow the four-ton press to the trade fair? How much floor space did they give you?	The truck's rated to tow two tons.	indirect
+circuit-016	How much can your truck pull? We'd like to put our twenty-foot demo table inside your stand if you'll let us.	The truck's rated to tow two tons.	literal
+circuit-016	Could you tow the four-ton press to the trade fair? How much floor space did they give you?	I've got a ten-foot square to work with.	literal
+circuit-016	How much can your truck pull? We'd like to put our twenty-foot demo table inside your stand if you'll let us.	I've got a ten-foot square to work with.	indirect
+circuit-017	Our new bike courier just finished her first run. She's waiting downstairs for the next parcel.	I'll find out what our new recruit wants for lunch.	literal
+circuit-017	The little delivery drone just landed back on the pad after its first parcel run.	I'll find out what our new recruit wants for lunch.	joke
+circuit-017	Our new bike courier just finished her first run. She's waiting downstairs for the next parcel.	I'll check the propellers before the next run.	joke
+circuit-017	The little delivery drone just landed back on the pad after its first parcel run.	I'll check the propellers before the next run.	literal
+circuit-018	The new bins have pictures big enough to see across the concourse. It took both hands and a knee to open the lid.	It's nice being able to open those one-handed.	sarcasm
+circuit-018	A fingertip lifts the lids. The only clue about what goes in which bin is three slightly different shades of gray.	It's nice being able to open those one-handed.	literal
+circuit-018	The new bins have pictures big enough to see across the concourse. It took both hands and a knee to open the lid.	They've made the sorting instructions wonderfully clear.	literal
+circuit-018	A fingertip lifts the lids. The only clue about what goes in which bin is three slightly different shades of gray.	They've made the sorting instructions wonderfully clear.	sarcasm
+circuit-019	I got a new bass for the club gig. Five strings and an active pickup.	Try it straight through the amp with no pedals first.	literal
+circuit-019	I landed a bass just before the lake froze over. It's gutted and on ice.	Try it straight through the amp with no pedals first.	joke
+circuit-019	I got a new bass for the club gig. Five strings and an active pickup.	I'd go with lemon and butter under the broiler.	joke
+circuit-019	I landed a bass just before the lake froze over. It's gutted and on ice.	I'd go with lemon and butter under the broiler.	literal
+circuit-020	We'd love you to narrate the trailer today. Why did you turn down the Portuguese proofing job?	I've lost my voice completely.	indirect
+circuit-020	What's keeping you out of the vocal booth today? Could you check the Portuguese subtitles for us instead?	I've lost my voice completely.	literal
+circuit-020	We'd love you to narrate the trailer today. Why did you turn down the Portuguese proofing job?	I can't read Portuguese.	literal
+circuit-020	What's keeping you out of the vocal booth today? Could you check the Portuguese subtitles for us instead?	I can't read Portuguese.	indirect
+circuit-021	All forty mugs came out the same shade of blue. We lost thirty-eight handles taking them out of the kiln.	That glaze recipe is a model of consistency.	literal
+circuit-021	The handles survived a week in the diner without a single break. We ordered navy and got everything from sky blue to brown.	That glaze recipe is a model of consistency.	sarcasm
+circuit-021	All forty mugs came out the same shade of blue. We lost thirty-eight handles taking them out of the kiln.	I'd call the new way of attaching handles a success.	sarcasm
+circuit-021	The handles survived a week in the diner without a single break. We ordered navy and got everything from sky blue to brown.	I'd call the new way of attaching handles a success.	literal
+circuit-022	The promoters want the real moon to rise over the bay just as the band goes on.	I'll give the winch operator the cue myself.	joke
+circuit-022	Our stage moon hangs from a winch in the flies. We want it to rise as the band comes on.	I'll give the winch operator the cue myself.	literal
+circuit-022	The promoters want the real moon to rise over the bay just as the band goes on.	We'd better check the moonrise tables before we pick a date.	literal
+circuit-022	Our stage moon hangs from a winch in the flies. We want it to rise as the band comes on.	We'd better check the moonrise tables before we pick a date.	joke
+circuit-023	I'm taking the key to the equipment cage back downstairs. Did those cardboard tubes ever turn up?	We still have nothing to roll the posters into.	literal
+circuit-023	I'm right by the mailing tubes at the supply shop if you need a pack. Is the equipment cage open now?	We still have nothing to roll the posters into.	indirect
+circuit-023	I'm taking the key to the equipment cage back downstairs. Did those cardboard tubes ever turn up?	We're still locked out of the cage.	indirect
+circuit-023	I'm right by the mailing tubes at the supply shop if you need a pack. Is the equipment cage open now?	We're still locked out of the cage.	literal
+circuit-024	The timing crew gave all four hundred runners the exact same finish time. Every turn had an arrow and a marshal, though.	We can really put our faith in those official times.	sarcasm
+circuit-024	The chip times agreed with the finish video to a hundredth. I had to shout myself hoarse directing runners at the unmarked fork.	We can really put our faith in those official times.	literal
+circuit-024	The timing crew gave all four hundred runners the exact same finish time. Every turn had an arrow and a marshal, though.	The organizers did a fine job of marking the route.	literal
+circuit-024	The chip times agreed with the finish video to a hundredth. I had to shout myself hoarse directing runners at the unmarked fork.	The organizers did a fine job of marking the route.	sarcasm
+circuit-025	The caterer brought enough for seconds and thirds, but not one dish had an ingredient card.	Nobody could call those portions stingy.	literal
+circuit-025	Every sauce came with a list down to the last spice. There were three sandwiches for twelve of us.	Nobody could call those portions stingy.	sarcasm
+circuit-025	The caterer brought enough for seconds and thirds, but not one dish had an ingredient card.	I appreciate all the trouble they took to list the ingredients.	sarcasm
+circuit-025	Every sauce came with a list down to the last spice. There were three sandwiches for twelve of us.	I appreciate all the trouble they took to list the ingredients.	literal
+circuit-026	The gallery board finally picked a new chair. She's been running the print room for years.	I'll ask the upholsterer for a price on the seat.	joke
+circuit-026	The gallery bought an old walnut chair for the reading room. You can see the springs.	I'll ask the upholsterer for a price on the seat.	literal
+circuit-026	The gallery board finally picked a new chair. She's been running the print room for years.	Our bylaws give the chair the deciding vote in a tie.	literal
+circuit-026	The gallery bought an old walnut chair for the reading room. You can see the springs.	Our bylaws give the chair the deciding vote in a tie.	joke
+circuit-027	You can use my long extension cord if you need it. Where did we leave the second projector?	The second projector's still at the annex.	literal
+circuit-027	I'm at the annex for the last gear run before tonight's two-screen show. Does your cord reach the outlet?	The second projector's still at the annex.	indirect
+circuit-027	You can use my long extension cord if you need it. Where did we leave the second projector?	We're about six feet short of the outlet.	indirect
+circuit-027	I'm at the annex for the last gear run before tonight's two-screen show. Does your cord reach the outlet?	We're about six feet short of the outlet.	literal
+circuit-028	The new irrigation line left the seedlings floating. The heater held the greenhouse at eighteen degrees Celsius all night.	That's a beautifully controlled dose of water.	sarcasm
+circuit-028	Each root got exactly the teaspoon of water we set. By dawn there was ice inside the heated greenhouse.	That's a beautifully controlled dose of water.	literal
+circuit-028	The new irrigation line left the seedlings floating. The heater held the greenhouse at eighteen degrees Celsius all night.	Looks like the thermostat was money well spent.	literal
+circuit-028	Each root got exactly the teaspoon of water we set. By dawn there was ice inside the heated greenhouse.	Looks like the thermostat was money well spent.	sarcasm
+circuit-029	I've got a new climbing partner for the indoor wall. She's already got her harness on.	She's going to belay me on the overhang.	literal
+circuit-029	The terrier's by the front door in her new walking harness. She looks ready.	She's going to belay me on the overhang.	joke
+circuit-029	I've got a new climbing partner for the indoor wall. She's already got her harness on.	I put a few liver treats in my pocket in case she gets distracted.	joke
+circuit-029	The terrier's by the front door in her new walking harness. She looks ready.	I put a few liver treats in my pocket in case she gets distracted.	literal
+circuit-030	I'm at the postage meter with room for one more batch. When were you supposed to be off the phones?	The renewal letters are sitting here without stamps.	indirect
+circuit-030	I can relieve you at the switchboard before I go. What still needs postage?	The renewal letters are sitting here without stamps.	literal
+circuit-030	I'm at the postage meter with room for one more batch. When were you supposed to be off the phones?	My turn on the phones ended half an hour ago.	literal
+circuit-030	I can relieve you at the switchboard before I go. What still needs postage?	My turn on the phones ended half an hour ago.	indirect
+circuit-031	Why wouldn't the rental desk let you have the cargo van? We could use you on the forklift this afternoon.	My license doesn't cover a van that heavy.	literal
+circuit-031	Could you rent the big cargo van for us? I thought I'd see you on the forklift today. What's keeping you off it?	My license doesn't cover a van that heavy.	indirect
+circuit-031	Why wouldn't the rental desk let you have the cargo van? We could use you on the forklift this afternoon.	My forklift certificate has expired.	indirect
+circuit-031	Could you rent the big cargo van for us? I thought I'd see you on the forklift today. What's keeping you off it?	My forklift certificate has expired.	literal
+circuit-032	The ferry docked at exactly six as advertised. Our bags were out in the rain under a torn tarp the whole way.	Good to know they take such care of the luggage.	sarcasm
+circuit-032	Our luggage made it through the storm bone dry. We turned up at the dock three hours behind schedule.	Good to know they take such care of the luggage.	literal
+circuit-032	The ferry docked at exactly six as advertised. Our bags were out in the rain under a torn tarp the whole way.	You can set your watch by that crossing.	literal
+circuit-032	Our luggage made it through the storm bone dry. We turned up at the dock three hours behind schedule.	You can set your watch by that crossing.	sarcasm
+circuit-033	The mechanic says the starter on our pickup is beyond saving.	I can get a rebuilt one from the auto parts store.	literal
+circuit-033	The baker says there's no saving our sourdough starter after that heat wave.	I can get a rebuilt one from the auto parts store.	joke
+circuit-033	The mechanic says the starter on our pickup is beyond saving.	You can have a spoonful of mine to feed with rye flour.	joke
+circuit-033	The baker says there's no saving our sourdough starter after that heat wave.	You can have a spoonful of mine to feed with rye flour.	literal
+circuit-034	I'm passing the ice machine if you need a refill. What are we charging for a glass of lemonade today?	It's just water in my cooler now.	indirect
+circuit-034	I've got chalk to change that $1 on the menu board if it's out of date. Any ice left in your cooler?	It's just water in my cooler now.	literal
+circuit-034	I'm passing the ice machine if you need a refill. What are we charging for a glass of lemonade today?	Lemonade's two dollars a glass as of this morning.	literal
+circuit-034	I've got chalk to change that $1 on the menu board if it's out of date. Any ice left in your cooler?	Lemonade's two dollars a glass as of this morning.	indirect
+circuit-035	You can't hear a word through the meeting pod walls. The vent doesn't work and it's ninety degrees in there.	I'd feel safe discussing a confidential matter in there.	literal
+circuit-035	The pod stayed cool through the whole heat wave. Someone at reception just repeated my entire call back to me.	I'd feel safe discussing a confidential matter in there.	sarcasm
+circuit-035	You can't hear a word through the meeting pod walls. The vent doesn't work and it's ninety degrees in there.	Full marks to whoever designed the ventilation.	sarcasm
+circuit-035	The pod stayed cool through the whole heat wave. Someone at reception just repeated my entire call back to me.	Full marks to whoever designed the ventilation.	literal
+circuit-036	The star of our winter show is flying in tomorrow. She's coming straight from a sold-out tour.	A little tape should keep our star on the top branch.	joke
+circuit-036	I've cut the star for the winter show out of gold card. It's going on the tree in the lobby.	A little tape should keep our star on the top branch.	literal
+circuit-036	The star of our winter show is flying in tomorrow. She's coming straight from a sold-out tour.	I'll see that there's a private dressing room ready.	literal
+circuit-036	I've cut the star for the winter show out of gold card. It's going on the tree in the lobby.	I'll see that there's a private dressing room ready.	joke
+circuit-037	We finished assembling the steel horse for the parade. It's out behind the forge.	The whole horse needs two coats of rustproof primer by Friday.	literal
+circuit-037	The riding school lent us a horse for the parade. She's in the paddock by the forge.	The whole horse needs two coats of rustproof primer by Friday.	joke
+circuit-037	We finished assembling the steel horse for the parade. It's out behind the forge.	I brought an apple for the horse to munch on.	joke
+circuit-037	The riding school lent us a horse for the parade. She's in the paddock by the forge.	I brought an apple for the horse to munch on.	literal
+circuit-038	The six dance jackets were ready a day early. Nobody could lift an arm in them.	That's just the freedom of movement we asked for.	sarcasm
+circuit-038	We can turn cartwheels in those jackets. It's a shame they showed up an hour after the final curtain.	That's just the freedom of movement we asked for.	literal
+circuit-038	The six dance jackets were ready a day early. Nobody could lift an arm in them.	The wardrobe team certainly respected the deadline.	literal
+circuit-038	We can turn cartwheels in those jackets. It's a shame they showed up an hour after the final curtain.	The wardrobe team certainly respected the deadline.	sarcasm
+circuit-039	I can wheel the portable ramp over if you need it. Where's the sign-in table supposed to go?	The sign-in table belongs in the east lobby.	literal
+circuit-039	I'm taking the sign-in table to the west lobby unless the plan's changed. How many steps up to the side hall?	The sign-in table belongs in the east lobby.	indirect
+circuit-039	I can wheel the portable ramp over if you need it. Where's the sign-in table supposed to go?	There are three high steps up to the side hall and no ramp.	indirect
+circuit-039	I'm taking the sign-in table to the west lobby unless the plan's changed. How many steps up to the side hall?	There are three high steps up to the side hall and no ramp.	literal
+circuit-040	I bought a single square foot of turf for the bald patch by the goal.	We should be able to graze a hundred head of cattle on it.	joke
+circuit-040	We now own six hundred acres of good pasture along the river.	We should be able to graze a hundred head of cattle on it.	literal
+circuit-040	I bought a single square foot of turf for the bald patch by the goal.	I can roll it up and carry it under one arm.	literal
+circuit-040	We now own six hundred acres of good pasture along the river.	I can roll it up and carry it under one arm.	joke
+circuit-041	We scored seven goals, which was just as well after giving away six in the first half.	The attack was in excellent form.	literal
+circuit-041	We didn't concede once in two hours of play. We didn't get a single shot on target either.	The attack was in excellent form.	sarcasm
+circuit-041	We scored seven goals, which was just as well after giving away six in the first half.	That was a master class in defending.	sarcasm
+circuit-041	We didn't concede once in two hours of play. We didn't get a single shot on target either.	That was a master class in defending.	literal
+circuit-042	What made you leave the brass band concert so early? I have a spare ticket to the touring photo show if you fancy it.	Three visits to that exhibition were plenty for me.	indirect
+circuit-042	We're going to hear the brass band again tonight. Join us? Why did you pass on the photo show?	Three visits to that exhibition were plenty for me.	literal
+circuit-042	What made you leave the brass band concert so early? I have a spare ticket to the touring photo show if you fancy it.	I can't stand brass bands.	literal
+circuit-042	We're going to hear the brass band again tonight. Join us? Why did you pass on the photo show?	I can't stand brass bands.	indirect
+circuit-043	The truck went to a town with the same name two counties over. All the plates made it intact, wrapped individually in felt.	I'd trust that crew with my best china.	literal
+circuit-043	The driver found that unmarked cottage without a single wrong turn. The movers packed the plates loose and we got a box of shards.	I'd trust that crew with my best china.	sarcasm
+circuit-043	The truck went to a town with the same name two counties over. All the plates made it intact, wrapped individually in felt.	The driver's got a fine sense of direction.	sarcasm
+circuit-043	The driver found that unmarked cottage without a single wrong turn. The movers packed the plates loose and we got a box of shards.	The driver's got a fine sense of direction.	literal
+circuit-044	Any chance of bringing your skates to the rink this morning? What do you do every evening at the college?	Both skates are in the shop for new bearings until Friday.	indirect
+circuit-044	What happened to those new skates of yours? Want to join our weeknight pottery course this term?	Both skates are in the shop for new bearings until Friday.	literal
+circuit-044	Any chance of bringing your skates to the rink this morning? What do you do every evening at the college?	I teach bookkeeping every weeknight this term.	literal
+circuit-044	What happened to those new skates of yours? Want to join our weeknight pottery course this term?	I teach bookkeeping every weeknight this term.	indirect
+circuit-045	The archive sent us the town charter on its original parchment scroll.	I'll get an acid-free box for it from conservation.	literal
+circuit-045	The bakery sent us a cinnamon scroll as big as a dinner plate.	I'll get an acid-free box for it from conservation.	joke
+circuit-045	The archive sent us the town charter on its original parchment scroll.	I get the gooey bit in the middle.	joke
+circuit-045	The bakery sent us a cinnamon scroll as big as a dinner plate.	I get the gooey bit in the middle.	literal
+circuit-046	The live feed to the outdoor screen ran without a single dropout. The subtitles were a whole scene ahead of the dialogue.	Someone took real care syncing those subtitles.	sarcasm
+circuit-046	Every caption hit its cue. We sat through a frozen picture and a spinning circle eleven times.	Someone took real care syncing those subtitles.	literal
+circuit-046	The live feed to the outdoor screen ran without a single dropout. The subtitles were a whole scene ahead of the dialogue.	What a smooth, uninterrupted stream.	literal
+circuit-046	Every caption hit its cue. We sat through a frozen picture and a spinning circle eleven times.	What a smooth, uninterrupted stream.	sarcasm
+circuit-047	I'm walking over to dispatch before the cutoff. Which invoice still needs a signature?	The stage rigging bill is still unsigned.	literal
+circuit-047	I can sign a supplier invoice while I'm here. What has to ship today?	The stage rigging bill is still unsigned.	indirect
+circuit-047	I'm walking over to dispatch before the cutoff. Which invoice still needs a signature?	Those costume swatches have to go out this afternoon.	indirect
+circuit-047	I can sign a supplier invoice while I'm here. What has to ship today?	Those costume swatches have to go out this afternoon.	literal
+circuit-048	We're launching the new ticket app on the first day of the boat show.	I've got a bottle of champagne to break across the bow.	joke
+circuit-048	We're launching the new harbor tug at the shipyard on Saturday.	I've got a bottle of champagne to break across the bow.	literal
+circuit-048	We're launching the new ticket app on the first day of the boat show.	I'll get it listed in both app stores.	literal
+circuit-048	We're launching the new harbor tug at the shipyard on Saturday.	I'll get it listed in both app stores.	joke

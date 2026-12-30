@@ -3,6 +3,7 @@ div controls
     "Compare with"
   picker #baseline aria-label="Comparison reader" bind=baseline @change=baseline
     option value="alone" "Reply alone"
+    option value="prior" "Socialite v1"
     option value="control" "Simpler model"
 div chart
   div chart-head
@@ -18,10 +19,13 @@ div chart
       span primary
         "Socialite {total}"
       span secondary
-        if simpler
-          "Simpler model {control}"
+        if original
+          "Socialite v1 {prior}"
         else
-          "Reply alone {alone}"
+          if simpler
+            "Simpler model {control}"
+          else
+            "Reply alone {alone}"
   div plot
     div scale
       span "100%"
@@ -35,12 +39,16 @@ div chart
           div measures
             div primary
               "{bar.fullLabel}"
-            if simpler
-              div secondary control
-                "{bar.controlLabel}"
+            if original
+              div secondary prior
+                "{bar.priorLabel}"
             else
-              div secondary
-                "{bar.aloneLabel}"
+              if simpler
+                div secondary control
+                  "{bar.controlLabel}"
+              else
+                div secondary
+                  "{bar.aloneLabel}"
           if interactive
             button category
               "{bar.name}"

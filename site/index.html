@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Socialite: How much does context matter?</title>
-  <meta name="description" content="See how one line changes a local model’s reading of a joke, a hint or a direct answer. Explore {{total}} fictional English examples, including the mistakes.">
+  <title>Socialite: Was that a joke?</title>
+  <meta name="description" content="Compare a local model with other readers on two rounds of 274 scripted calls. Read the disagreements and see when a change of context flips the meaning.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://socialite.tsc.hk/">
-  <meta property="og:title" content="Socialite: How much does context matter?">
+  <meta property="og:title" content="Socialite: Was that a joke?">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://socialite.tsc.hk/">
-  <meta property="og:description" content="Give one reply two different meanings. See when a small, local model can tell them apart.">
+  <meta property="og:description" content="Two rounds of 274 fictional calls. Compare the readers, see their mistakes and read the conversations.">
   <meta property="og:image" content="https://socialite.tsc.hk/benchmark.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -26,8 +26,9 @@
       <a class="wordmark" href="#top"><img src="mark.svg" width="26" height="26" alt="">Socialite</a>
       <nav aria-label="On this page">
         <a href="#results">Results</a>
+        <a href="#calls">Calls</a>
+        <a href="#intent">Intent</a>
         <a href="#examples">Same reply</a>
-        <a href="#tests">Harder tests</a>
         <a href="#method">Method</a>
       </nav>
       <a class="source" href="https://github.com/softwarecorporation/socialite/tree/{{revision}}">GitHub <span aria-hidden="true">↗</span></a>
@@ -35,10 +36,93 @@
   </header>
   <main>
     <section class="intro" id="results" aria-labelledby="title">
-      <h1 id="title">How much does context matter?</h1>
-      <p class="lead">Socialite reads intent on your device. On {{total}} AI-written replies and notes, it got <strong>{{full}}</strong> right with context and <strong>{{alone}}</strong> without it. A simpler model trained on the same examples got <strong>{{control}}</strong> with context.</p>
-      <noscript>Enable JavaScript to filter the examples, or <a href="readings.json">read the predictions</a>.</noscript>
-      <p id="unavailable" role="alert" hidden>The interactive controls couldn’t load. <a href="readings.json">Open the data</a> or <a href="./">try again</a>.</p>
+      <h1 id="title">Was that a joke?</h1>
+      <p class="lead">We gave each model twelve lines of conversation. Was the next remark playful or serious? Each round used 274 calls written by AI.</p>
+      <p class="model-size">Socialite runs locally with <strong>{{size}} parameters</strong> and 4-bit weights. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#read-an-exchange-locally">5.97 GB download ↗</a></p>
+      <noscript>Enable JavaScript to filter the examples, or <a href="calls.json">read the predictions</a>.</noscript>
+      <p id="unavailable" role="alert" hidden>The interactive controls couldn’t load. <a href="calls.json">Open the data</a> or <a href="./">try again</a>.</p>
+      <fieldset class="rounds" aria-label="Comparison round">
+        <label><input type="radio" id="fresh" name="round" checked>New calls</label>
+        <label><input type="radio" id="earlier" name="round">First calls, replayed</label>
+      </fieldset>
+      {{freshBoard}}
+      {{previousBoard}}
+      <details id="note-test">
+        <summary>Does writing a note before answering help?</summary>
+        <p>Socialite reads each call twice. One prompt shows examples of a reply that changes meaning. The other asks how well the remark fits the facts. One classifier uses both readings to decide. In a separate experiment, the same model writes a short note about the scene and discards it after deciding.</p>
+        <p>On the 274 new calls, Socialite scored {{callAverage}} and Socialite + note scored {{noteAverage}}. The 95% interval for the change was {{noteInterval}} percentage points. Across five fits, the version with a note scored {{noteSpread}}. It solved {{noteBoth}} of the 80 new pairs and {{noteComplete}} of the 48 reply swaps.</p>
+        <p>On one {{chip}}, Socialite took {{primaryTime}} per call. The version with a note took {{noteTime}}. We timed the same twelve calls five times with the model already loaded. The figures show the median and range of the five per-call averages. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/replication/timing.json">See the timings ↗</a></p>
+        <p>We chose both versions before scoring the new calls. The note is a separate experiment. Choose either reader in the <a href="#calls">call browser</a> to see where it disagreed with other models.</p>
+      </details>
+      <details id="combined">
+        <summary>What if the reader uses both the conversation and the note?</summary>
+        <p>We trained one classifier to read the conversation alongside the model’s own short note. We then gave the local readers 528 previously unseen calls. <strong>No outside model took these tests.</strong> We scored them separately from both rankings above.</p>
+        <table aria-label="Correct on separate tests of the local readers">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Single<br>calls</th><th scope="col">Both<br>right</th><th scope="col">All four<br>right</th></tr></thead>
+          <tbody>{{localRows}}</tbody>
+        </table>
+        <p>For “Both right” we kept the reply and changed the facts. For “All four right” we also swapped in a different reply. The combined reader solved one more swap, but it took 22 of the 80 serious remarks in those swaps as jokes. Socialite made that mistake 14 times.</p>
+        <p>On single calls, combining the readings fixed four answers and spoiled two. The 95% interval for the change was {{combinedInterval}} percentage points. That leaves room for a small loss as well as a gain, so we kept Socialite’s default.</p>
+        <p>We also replayed the two sets of calls that outside models read. The combined reader scored {{combinedFirst}} in the first round and {{combinedSecond}} in the second, below the default both times. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#replay-the-outside-comparisons">See each model’s lead ↗</a></p>
+        <p><a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#combine-the-conversation-and-the-note">Reproduce the tests ↗</a></p>
+      </details>
+      <details>
+        <summary>Who took the test?</summary>
+        <p>Nine outside models finished the first round. Seven finished the second. Both Gemini routes hit a usage limit. DeepSeek V4.1 Flash, Grok 4.7 and Muse Wonder didn’t return complete runs in either round. Missing results have no score.</p>
+        <p>We also ran three earlier local readers: the first 9B classifier, Socialite v1 and its simpler counterpart. Each local reader judged one call at a time. The outside models saw anonymous batches. Every model saw the same words and had to choose, but prompts and computing budgets differed.</p>
+        <p>We left the answer key out of the questions. MiMo ran without tools. The other outside readers had file access. We asked them to read only the questions and check their answers’ format, but we didn’t restrict which files they could open.</p>
+        <p>Both Gemini models and GPT-6.2 Astra gave identical answers on all 434 first-round calls. Ties appear alphabetically. See the instructions and answers for the <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/replication/answers">new calls</a> and the <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/contrast/answers">first calls</a>.</p>
+      </details>
+    </section>
+
+    <section class="story" id="calls" aria-labelledby="calls-title">
+      <h2 id="calls-title">What happened earlier?</h2>
+      <p>On the 274 new calls, Socialite scored <strong>{{callAverage}}</strong> with twelve preceding lines, {{lastOnly}} with just the last one and {{aloneCalls}} with the reply alone. The first 9B reader scored {{beforeCalls}} with all twelve lines.</p>
+      <p>Adding the first eleven lines <span data-effect="gains">corrected {{historyGains}} mistakes</span> and <span data-effect="losses">turned {{historyLosses}} correct answers into mistakes</span>. The gain came from serious remarks. Socialite recognized 119 instead of 63, but caught eight fewer sarcastic lines and two fewer jokes.</p>
+      <p>We also wrote pairs of calls with identical last four lines and identical replies. An earlier detail changed the meaning. Socialite got <strong>both right in {{bothCalls}} of 80 new pairs</strong>. The first 9B reader solved {{beforePairs}}. Seeing only the shared ending makes it impossible to solve a pair.</p>
+      <details id="shifts">
+        <summary>Can a reader notice the change and still get it wrong?</summary>
+        <p>“Pass me the binoculars.” The first 9B reader gave that a 0.8% chance of being a joke when the speaker was looking for an eagle across a lake. When the speaker was looking for a moth on their own nose, the chance rose to 12.3%. It still called both requests serious. <a href="?test=first-history&amp;call=93&amp;against=first-9b%2Ffull#call-controls">Read the pair</a>.</p>
+        <p>“They took that label to heart.” When every cup arrived in pieces, the reader gave the remark a 99.6% chance of being playful. When every cup arrived intact, it still gave it 93.0%. <a href="?test=first-history&amp;call=132&amp;against=first-9b%2Ffull#call-controls">Read both deliveries</a>.</p>
+        <p>The first 9B reader gave the playful version a higher probability in all 80 original pairs. It solved 62 pairs. It called both versions playful 13 times and both serious five times. The nine outside readers solved 78 to 80 pairs each.</p>
+        <table aria-label="How the three readers responded to changed context on the new pairs">
+          <caption>What changed on the 80 new pairs?</caption>
+          <thead><tr><th scope="col">Reader</th><th scope="col">Higher for<br>play</th><th scope="col">Both<br>right</th></tr></thead>
+          <tbody>{{shiftRows}}</tbody>
+        </table>
+        <p>Each local reader judged one call at a time. We compared the probabilities afterward. A pair counts as solved only if the reader chose the right answer both times.</p>
+      </details>
+      <details id="swaps">
+        <summary>What if we swap the reply too?</summary>
+        <p>Two atlases are on the table. One stays open and the other snaps shut. Is “just right for tracing rivers” sincere praise? It depends on which atlas the speaker means.</p>
+        <p>In a separate test, we changed which atlas stayed open, then which atlas the speaker praised. Socialite got all four answers right in {{swappedComplete}} of 48 situations like this. Guessing from the situation alone or the reply alone can’t solve one.</p>
+        <table aria-label="Local readers on the reply swaps">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Calls<br>correct</th><th scope="col">Both<br>right</th><th scope="col">All four<br>right</th><th scope="col">Same<br>answer</th></tr></thead>
+          <tbody>{{swappedRows}}</tbody>
+        </table>
+        <p>“Same answer” counts situations where the reader called all four remarks serious or all four playful. It gets two calls right that way, but never a complete pair.</p>
+        <p>Two writing sessions used GPT-6.3 Astra and two used GPT-6.1 Sol. These scores don’t count toward either ranking. Select “48 reply swaps” below to try both replies in each situation.</p>
+      </details>
+      <div class="filters" id="call-controls">
+        <label>Test <select id="call-test"><option value="history">80 new pairs</option><option value="calls">274 new calls</option><option value="crossed">48 reply swaps</option><option value="first-history">80 first pairs</option><option value="first-calls">274 first calls</option></select></label>
+        <label>Show <select id="call-filter"><option value="all">All calls</option><option value="different">Disagreements</option><option value="gains">Only first right</option><option value="losses">Only second right</option><option value="both">Both right</option><option value="neither">Both wrong</option><option value="misses">First reader missed</option><option value="persistent">All 5 runs missed</option></select></label>
+        <label>First reader <select id="reader"><option value="primary">Socialite</option><option value="note">Socialite + note</option></select></label>
+        <label>Second reader <select id="against"></select></label>
+      </div>
+      <div id="call-browser">{{call}}</div>
+      <p class="call-note">A pair or swap appears if any call matches the filter. “All 5 runs missed” means the first reader made the same mistake after five separate training runs. Percentages show <a href="#confidence">confidence in the displayed answer</a>. The outside readers supplied only their choices.</p>
+      <div class="links">
+        <a href="calls.json" download="socialite-calls.json">274 new calls ↓</a>
+        <a href="history.json" download="socialite-history.json">80 new pairs ↓</a>
+        <a href="crossed.json" download="socialite-crossed.json">48 reply swaps ↓</a>
+        <a href="first-calls.json" download="socialite-first-calls.json">274 first calls ↓</a>
+        <a href="first-history.json" download="socialite-first-history.json">80 first pairs ↓</a>
+      </div>
+    </section>
+
+    <section class="story" id="intent" aria-labelledby="meaning-title">
+      <h2 id="meaning-title">Eleven ways to mean it</h2>
+      <p>Quoting someone, hinting at a request and making a joke are different things. On {{total}} new replies and notes, Socialite got <strong>{{full}}</strong> right with context and <strong>{{alone}}</strong> without it. Socialite v1 got {{prior}} and the simpler reader got {{control}}.</p>
       <figure id="report" aria-labelledby="chart-title">{{chart}}</figure>
       <div class="caption">
         <span>Undecided answers count as misses. The {{notes}} notes had no preceding line in either run.</span>
@@ -48,21 +132,22 @@
 
     <section class="story" id="examples" aria-labelledby="pair-title">
       <h2 id="pair-title">Same reply, different meaning</h2>
-      <p>We put the same reply after two different lines. Each time, the writer meant it literally in only one exchange. Socialite got <em>both</em> readings right in <strong>{{solved}} of {{pairs}} pairs</strong>. The simpler model got both right in <strong>{{controlSolved}}</strong>.</p>
+      <p>We put the same reply after two different lines. Sometimes a joke became a serious answer. Sometimes neither reading was literal. Socialite got <em>both</em> readings right in <strong>{{solved}} of {{pairs}} pairs</strong>. The simpler model got both right in <strong>{{controlSolved}}</strong>.</p>
       <div id="explorer">{{examples}}</div>
     </section>
 
     <section class="story" id="tests" aria-labelledby="test-title">
       <h2 id="test-title">Could the question give it away?</h2>
-      <p>Ask what a friend said and a model might guess the answer is a quote. We replaced each reply with a single mask token. Socialite still matched both labels in <strong>{{masked}} of {{pairs}} pairs</strong>. Of the {{solved}} pairs it solved with the reply visible, it missed {{needed}} when we hid it.</p>
+      <p>Ask what a friend said and a model might guess the answer is a quote. We replaced the reply with “[MASK]”. Socialite still matched both labels in <strong>{{masked}} of {{pairs}} pairs</strong>. Of the {{solved}} pairs it solved with the reply visible, it missed {{needed}} when we hid it.</p>
       <div class="comparison" id="comparison">
         <table>
-          <caption>Same test, three ways of reading it</caption>
+          <caption>Same test, four ways of reading it</caption>
           <thead><tr><th scope="col">Reader</th><th scope="col">Correct<br>of {{total}}</th><th scope="col">Both right<br>of {{pairs}}</th><th scope="col">No<br>call</th><th scope="col">False<br>literal</th></tr></thead>
           <tbody>{{scores}}</tbody>
         </table>
-        <p class="note">The simpler model trained on the same examples. It averages the whole exchange instead of tracking each speaker’s words separately. “No call” means the model couldn’t decide. A false literal is a line it took at face value when the writer meant something else.</p>
+        <p class="note">The simpler model averages the words of the exchange. “No call” means the reader couldn’t decide. A false literal is a line it took at face value when the writer meant something else.</p>
       </div>
+      <p>Socialite got <strong>{{literalErrors}} literal predictions wrong</strong>. Take “I can collect it tomorrow.” One speaker was quoting a customer. Both older readers recognized the quote. Socialite treated it as the speaker’s own plan. <a href="?pair=41#explorer" data-browse>Compare the two exchanges</a></p>
       <p>Adding the previous line turned {{gained}} misses into correct answers and {{lost}} correct answers into misses. In {{fromAbstention}} of those {{gained}} gains, Socialite had been undecided about the reply alone.</p>
       <p>On the <strong>{{answered}} replies where it chose a label both ways</strong>, Socialite got {{rightWith}} right with context and {{rightWithout}} without it.</p>
       <a class="data-link" href="results.json" download="socialite-results.json">Download test results ↓</a>
@@ -71,24 +156,33 @@
     <section class="story" id="challenges" aria-labelledby="challenge-title">
       <h2 id="challenge-title">Which line was sarcastic?</h2>
       <p>The pizza came in twelve minutes, but all the olives were on one slice. “They didn’t keep us waiting” is sincere. “Everybody gets a fair share of the olives” is sarcastic. Now imagine an evenly topped pizza that took an hour and a half to arrive. Both meanings flip.</p>
-      <p>We tried this with jokes and sarcasm. Socialite got <strong>all four readings right in {{complete}} of {{crossed}} scenarios</strong>. The simpler model did so in <strong>{{controlComplete}}</strong>.</p>
+      <p>We tried this with jokes and sarcasm in the {{total}}-example test above. Socialite got <strong>all four readings right in {{complete}} scenarios</strong>. Socialite v1 managed {{originalComplete}} and the simpler model {{controlComplete}}.</p>
       <div class="comparison">
         <table>
-          <caption>Four more tests, separate from the main score</caption>
-          <thead><tr><th scope="col">Test</th><th scope="col">Socialite</th><th scope="col">Simpler model</th></tr></thead>
+          <caption>Five earlier tests, separate from the main score</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">Socialite</th><th scope="col">Socialite v1</th><th scope="col">Simpler model</th></tr></thead>
           <tbody>{{challenges}}</tbody>
         </table>
-        <p class="note">The top line counts correct turns. The lower line counts scenarios where every turn was correct. Each scenario has two or four turns. All examples are written, including the ones that sound like speech.</p>
+        <p class="note">The top line counts correct turns. The lower line counts scenarios where every turn was correct. We knew the earlier readers’ results on these tests before training the new one.</p>
       </div>
       <h3>When people wrote the examples</h3>
-      <p>We tested both models on examples that researchers wrote for studies of language. In four studies of irony, the same remark followed two different setups. To score a point, a model had to call the ironic version sarcastic and the sincere version literal.</p>
+      <p>We tested all three local readers on examples from language studies. In four studies of irony, the same remark followed two different setups. To score a point, a model had to call the ironic version sarcastic and the sincere version literal.</p>
       <div class="comparison" id="studies">
         <table>
           <caption>Pairs with both readings correct</caption>
-          <thead><tr><th scope="col">Study material</th><th scope="col">Socialite</th><th scope="col">Simpler model</th></tr></thead>
+          <thead><tr><th scope="col">Study material</th><th scope="col">Socialite</th><th scope="col">Socialite v1</th><th scope="col">Simpler model</th></tr></thead>
           <tbody>{{studies}}</tbody>
         </table>
         <p class="note">Every row requires the exact intended label on one side and a literal reading on the other. Some studies reuse situations. None of these scores measure accuracy on spontaneous conversation.</p>
+      </div>
+      <p>What if the only choices are <em>playful</em> and <em>serious</em>? On these short exchanges the new call classifier recognized 19 more sincere remarks than the first 9B reader. It missed one more ironic remark.</p>
+      <div class="comparison" id="binary-irony">
+        <table>
+          <caption>Same irony pairs, two possible answers</caption>
+          <thead><tr><th scope="col">Reader</th><th scope="col">Irony<br>caught</th><th scope="col">Sincere<br>correct</th><th scope="col">Both<br>right</th></tr></thead>
+          <tbody>{{binaryIrony}}</tbody>
+        </table>
+        <p class="note">The best result here came from the eleven intent scores. We added the scores for joke and sarcasm and compared the sum with the literal score. Nobody could abstain.</p>
       </div>
       <p>What if we count the jokes alone? Without seeing the pictures, Socialite called <strong>{{captions}} captions</strong> jokes. If we accept sarcasm too, the count is {{playful}}.</p>
       <a class="data-link" href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks">See all the test files ↗</a>
@@ -96,15 +190,61 @@
 
     <section class="story" id="method" aria-labelledby="method-title">
       <h2 id="method-title">How we tested Socialite</h2>
-      <p>Separate AI writing sessions created the fictional training and test examples. We checked for repeated lines, kept related examples together and chose the model on 480 development examples before scoring any of these tests.</p>
+      <p>Separate AI sessions wrote the training and test examples. We checked for repeated replies and setups, kept related examples together and chose the model on development data before scoring the new tests.</p>
+      <p>GPT-6.3 Astra wrote both sets of calls and supplied the intended meanings. Other GPT models may recognize its style. All nine outside models agreed with the writer on 244 of the first 274 calls. All seven agreed with the writer on 245 of the new 274.</p>
+      <details id="close-calls">
+        <summary>Where did the outside models disagree?</summary>
+        <p>“No, the cello gets the window seat.” The passenger bought a second ticket. <a href="?test=calls&amp;call=15&amp;against=haiku-5.5#call-controls">Three of seven</a> took the remark seriously, as the writer intended. On <a href="?test=calls&amp;call=18&amp;against=haiku-5.5#call-controls">“I’ll wear my good socks then”</a>, only two caught the joke. Both lines could sound different out loud.</p>
+        <p>GPT-6.2 Astra missed just <a href="?test=calls&amp;call=142&amp;against=gpt-6.2-astra#call-controls">one new call</a>. Even a reader with every answer right could lead it by only 0.35 percentage points. The test can’t reliably separate the top few scores.</p>
+      </details>
+      <details>
+        <summary>Why did the first version lose?</summary>
+        <p>On the original test, the simpler model got 763 answers right and Socialite v1 got 733. Most of the difference came from direct statements. The simpler model recognized 42 that v1 missed. In the other direction, v1 recognized 16 that the simpler model missed.</p>
+        <p>Of those 42 statements, v1 declined to interpret 21 and called 11 jokes. Making it pick a label every time didn’t close the gap.</p>
+        <p>Changing the training seed reversed the overall result twice in four more runs. Both designs struggled when the same words carried two different meanings. Neither solved a single four-way swap on the earlier stress test. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-how-much-the-training-run-mattered">See the original five runs ↗</a></p>
+      </details>
+      <details>
+        <summary>What changed between the two call tests?</summary>
+        <p>The first 9B reader took 15 jokes and 13 sarcastic remarks seriously. It also mistook 15 serious remarks for play. All nine outside models got 32 of those 43 calls right.</p>
+        <p>Compared with showing just the last turn, showing the full conversation corrected 56 mistakes and introduced 17. On 11 of those 17 calls, all nine outside models saw the same conversation and got the answer right.</p>
+        <p>Was the first reader too cautious? GPT-6 Luna and Claude Haiku 5.5 each caught 136 of 141 playful remarks while misreading 11 serious ones. With the same limit of 11 mistakes on serious remarks, the first 9B reader could catch at most 109 playful ones. Even the <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-whether-a-different-cutoff-could-close-the-gap">best cutoff chosen after seeing the answers</a> put its average at 87.10%, below the lowest outside score of 94.09%. We kept the original cutoff.</p>
+        <p>Changing the training seed didn’t fix most of these errors. Across five fits, the local reader always missed 22 calls that all nine outside models got right.</p>
+        <p>In a separate exercise we gave the reader two situations and two replies. It picked the same answer for all four combinations in 15 of 40 scenarios, even though each situation called for one playful and one serious reading.</p>
+        <p>We kept the same language model and intent classifier. We tested seven ways to ask how the last remark fits the situation, then chose a call classifier before looking at the new scores.</p>
+        <p>On the 274 new calls, Socialite corrected {{callGains}} of the first 9B reader’s mistakes and missed {{callLosses}} answers it had right. The difference was inconclusive. Across five runs of the new training recipe, the average ranged from {{callSpread}}. All five runs missed {{persistent}} of the same calls. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/replication">See each run ↗</a></p>
+      </details>
+      <details id="missed-irony">
+        <summary>Where did the other models do better?</summary>
+        <p>Each outside reader caught at least 66 of 70 sarcastic remarks. Socialite caught 48. All seven recognized 21 of the 22 it missed. In one call a security light noticed a branch moving but missed a person walking up the drive. Socialite took <a href="?test=calls&amp;call=37&amp;against=gpt-6.2-astra#call-controls">“Nobody’s getting up this drive without being spotted”</a> at face value.</p>
+        <p>Simply calling more things jokes would cost it serious answers. A passenger’s name sounded funny, but the person booking the ticket <a href="?test=calls&amp;call=5&amp;against=haiku-5.5#call-controls">really did need the spelling</a>. Every outside reader got that one too.</p>
+        <p>Even picking a cutoff after seeing the answers would raise Socialite’s score only to 85.10%. The lowest outside score was 93.40%. We kept every reader’s original decision. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-whether-a-different-cutoff-could-close-the-gap">Check the counts ↗</a></p>
+      </details>
+      <details id="model">
+        <summary>How big is Socialite?</summary>
+        <p>Socialite’s local base model, Qwen3.5-{{size}}, has 8.95 billion parameters in its text decoder. Two classifiers share it. One chooses between playful and serious. The other estimates eleven possible meanings. Their 106,509 fitted parameters and settings add 428 KB.</p>
+        <p>The one-time download is 5.97 GB (5.56 GiB) for the 4-bit model, tokenizer and settings. The files include vision weights that Socialite skips. This measures the files, not the memory needed to run them. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-the-model-size">Check the sizes ↗</a></p>
+      </details>
+      <details>
+        <summary>What does training add to Qwen?</summary>
+        <p>We asked Qwen to answer J for playful or S for serious. We read the same final token two ways. On the 274 new calls, picking the more likely letter scored {{native}}. A classifier trained on our 1,425 calls scored {{fitted}}. The 95% interval for the difference was {{judgeInterval}} percentage points.</p>
+        <p>Qwen’s next letter solved {{nativePairs}} of the 80 new pairs. The trained classifier solved {{fittedPairs}}. You can inspect both under “Socialite checks” in the <a href="#calls">call browser</a>. This comparison holds the prompt fixed. It doesn’t test Qwen with other prompts or time to reason before answering.</p>
+        <p>Choose “Intent scores” in the call browser to try a different rule. Add the scores for joke and sarcasm and compare the sum with the literal score. This scored {{forcedIntent}} on the 274 new calls, versus {{callAverage}} for the two-way classifier. We used that same addition rule for Socialite v1 and the simpler reader.</p>
+      </details>
       <details>
         <summary>What counts as a correct reading?</summary>
-        <p>The reader chooses one of eleven meanings or says it can’t decide. It gets credit only for the writer’s exact label. A joke marked sarcastic counts as a miss, even if a person might accept both.</p>
+        <p>On calls, every reader chooses between playful and serious. Playful includes teasing, sarcasm and pretend plans. We use the writer’s intended meaning as the answer. We don’t have a later reaction to confirm it.</p>
+        <p>A polite refusal can be indirect without being a joke. We test those replies separately. The eleven-way test lets Socialite decline to answer and gives credit only for the writer’s exact label. A joke marked sarcastic counts as a miss there, even if a person might accept both.</p>
+      </details>
+      <details id="confidence">
+        <summary>How often was Socialite confident and right?</summary>
+        <p>On the 274 new calls, Socialite gave its choice at least 90% probability {{highCalls}} times. It matched the writer {{highRight}} of those times. On the 160 new calls with shared endings, it matched {{highHistoryRight}} of {{highHistory}} such choices.</p>
+        <p>The first 9B reader reached 90% confidence on just 81 of the first 274 calls. It got 80 right. In <a href="?test=first-calls&amp;call=220&amp;against=first-9b%2Ffull#call-controls">the one it missed</a>, three proofreaders let the wrong date into a newsletter. “We ought to have you three check every issue.” The reader was 93.9% sure the speaker meant it. All nine outside models caught the sarcasm.</p>
+        <p>The Brier score measures the average squared error of those probabilities. Lower is better. Socialite scored {{brier}} on the 274 new calls, versus {{beforeBrier}} for the first 9B reader. Always giving both choices a 50% chance scores 0.250.</p>
+        <p>We adjusted the probabilities on separate development examples. They describe how strongly the model favors one answer over the other. They can’t tell us how sure the speaker was.</p>
       </details>
       <details>
         <summary>What did the model see?</summary>
-        <p>One line of English text and, when available, the line immediately before it. No audio, facial expressions or later reactions. The reply-only comparison uses the same model with the preceding line removed.</p>
-        <p>We trained the intent classifier on {{trainingRows}} examples. For {{strippedRows}} ambiguous replies, we also showed it the reply alone and gave credit to both possible meanings. The finished model is one {{size}} MiB file that runs offline on a CPU. This page displays saved results.</p>
+        <p>The model saw the target line and up to twelve preceding turns for calls, or one previous line for short exchanges. It had no audio, facial expressions or later reactions. The reply-only comparison removes the preceding lines. This page displays saved predictions and collects no conversation text.</p>
       </details>
       <details>
         <summary>What changed for replies and notes?</summary>
@@ -113,20 +253,20 @@
         <p>We resampled whole scenarios 10,000 times. Across all {{total}} examples, the 95% interval for the change in accuracy from adding context was {{interval}} percentage points.</p>
       </details>
       <details>
-        <summary>How did a larger language model do?</summary>
-        <p>We made both models choose a label on every example. Socialite’s intent classifier got {{headChoices}} of {{total}} right. A language model with 1.7 billion parameters shown 22 examples got {{teacherChoices}} right. With the same sarcasm detector applied to both, the counts were {{headWithTone}} and {{teacherWithTone}}.</p>
-        <p>This tests one prompt with a fixed list of choices. Neither model could skip a question or explain its answer. The chart above lets Socialite decline to answer.</p>
+        <summary>What if the model has to guess?</summary>
+        <p>We took the highest-scoring label on all {{total}} examples, before abstentions or overrides. Socialite got {{headChoices}} right and the simpler model got {{simpleChoices}}.</p>
       </details>
       <details>
-        <summary>Does the comparison with the simpler model hold up?</summary>
-        <p>We trained Socialite and the simpler model with five different random seeds. Socialite got more answers right in {{repeatWins}} runs. The difference in correct answers (Socialite minus the simpler model) ranged from {{minGap}} to {{maxGap}} on the same {{total}} examples.</p>
-        <p>We picked the seed for the published weights before testing. For that seed, the 95% interval for the accuracy difference between the models was {{againstMean}} percentage points.</p>
+        <summary>Does the comparison with the earlier readers hold up?</summary>
+        <p>We trained Socialite with five different random seeds and compared each run with the same released simpler model. Socialite got more answers right in {{repeatWins}} runs. The difference in correct answers (Socialite minus the simpler model) ranged from {{minGap}} to {{maxGap}} on the same {{total}} examples.</p>
+        <p>We picked the published seed before testing. Its 95% interval for the accuracy difference was {{againstMean}} percentage points against the simpler reader and {{againstFirst}} against Socialite v1.</p>
+        <p>Three more writing sessions supplied a separate check. Socialite got {{confirmation}} readings right and mistook {{confirmationMistakes}} nonliteral remarks for literal ones.</p>
       </details>
       <details>
         <summary>Can the scores predict performance on real calls?</summary>
         <p>No. These examples have deliberately chosen meanings. A real speaker can mean several things at once. A prediction is never evidence of a promise, a correction or permission to act.</p>
       </details>
-      <p class="links"><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#readme">Run Socialite locally ↗</a> <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/protocol.md">Read the protocol ↗</a></p>
+      <p class="links"><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#readme">Run Socialite locally ↗</a> <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/replication.md">Read the protocol ↗</a></p>
     </section>
   </main>
   <footer><span>Socialite</span><a href="#top">Back to top ↑</a></footer>

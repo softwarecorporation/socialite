@@ -14,7 +14,14 @@ from socialite import INTENTS, encode
 from socialite.assets import CACHE, digest, fetch
 
 TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry", "play")
-EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual")
+CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
+                     "contrast/frames", "contrast/crosscalls", "contrast/conversations")
+REPLICATION = ("replication/calls", "replication/history", "replication/crossed")
+FUSION_TESTS = ("fusion/calls", "fusion/history", "fusion/crossed")
+EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
+              "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
+              "contrast/history_dev", "contrast/history", "contrast/grid_dev", "contrast/call_grid_dev",
+              "contrast/confirmation_dev", *REPLICATION)
 
 
 @dataclass(frozen=True)
@@ -60,6 +67,10 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
+    history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history", "fusion/history"}
+    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed", "fusion/crossed"}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls", "matched/dev", "fusion/calls"}
+    calls = {"contrast/sessions", "matched/endings", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -68,16 +79,59 @@ def check(include_references=False):
         "stress": {"literal", "joke", "sarcasm"},
         "spoken": {"literal", "joke", "indirect"},
         "casual": {"literal", "joke", "sarcasm", "indirect"},
+        "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
+        **{name: {"literal", "joke", "sarcasm"} for name in (*calls, "contrast/grid_dev")},
     }
-    for split in (*TRAINING, *EVALUATION):
+    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev", *FUSION_TESTS):
         rows = load(split)
         units = groups(rows)
         labels = subsets.get(split, set(INTENTS))
         if len({row.group for row in rows}) != len(units) or {row.intent for row in rows} != labels:
             raise ValueError(f"Noncontiguous groups or incomplete labels in {split}")
+        if split in calls:
+            for row in rows:
+                turns = row.previous.split(" | ")
+                lengths = range(2, 13, 2) if split == "contrast/sessions" else (12,)
+                if len(turns) not in lengths or any(not text.startswith("AB"[i % 2] + ": ") or not text[3:].strip()
+                                                    for i, text in enumerate(turns)):
+                    raise ValueError(f"Malformed conversation: {row.group}")
+        if split in FUSION_TESTS:
+            count = {"fusion/calls": 60, "fusion/history": 32, "fusion/crossed": 40}[split]
+            if [sum(r.intent == label for r in rows) for label in ("literal", "joke", "sarcasm")] != [2 * count, count, count]:
+                raise ValueError(f"Unexpected class counts in {split}")
+        elif split.endswith("/calls") and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
+            raise ValueError("Expected 141 playful and 133 serious calls")
+        elif split.endswith("/history") and len(units) != 80:
+            raise ValueError("Expected 80 pairs of calls")
+        if split == "replication/crossed" and (len(units) != 48 or sum(r.intent == "joke" for r in rows) != 48):
+            raise ValueError("Expected 24 joke and 24 sarcasm scenarios")
+        if split in ("matched/endings", "matched/dev"):
+            count = 96 if split == "matched/endings" else 40
+            if [sum(r.intent == label for r in rows) for label in ("literal", "joke", "sarcasm")] != [2 * count, count, count]:
+                raise ValueError(f"Unexpected class counts in {split}")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
-            if split in ("standalone", "dictated"):
+            if split in singles and len(unit) != 1:
+                raise ValueError(f"Expected a single target per call: {a.group}")
+            if split == "matched/endings" and (len(unit) != 2 or a.previous != b.previous or a.text == b.text
+                                                or a.intent != "literal" or b.intent == "literal"):
+                raise ValueError(f"Expected a sincere reply followed by a playful alternative: {a.group}")
+            if split == "contrast/grid_dev" and (len(unit) != 4 or any(not rows[i].previous for i in unit)
+                                                  or not any(rows[i].intent == "literal" for i in unit)):
+                raise ValueError(f"Invalid short exchange grid: {a.group}")
+            if split in history or split in crossed_calls:
+                if len(unit) != (2 if split in history else 4):
+                    raise ValueError(f"Unexpected number of call readings: {a.group}")
+                other = rows[unit[1]]
+                if (a.text != other.text or a.previous == other.previous
+                        or a.previous.split(" | ")[-4:] != other.previous.split(" | ")[-4:]
+                        or (a.intent == "literal") == (other.intent == "literal")):
+                    raise ValueError(f"Invalid history contrast: {a.group}")
+            confirmation = split == "contrast/confirmation_dev"
+            if split in ("contrast/shifts", "contrast/voices", "contrast/frames") or (confirmation and a.previous):
+                if len(unit) != 2 or a.text != b.text or not b.previous or a.previous == b.previous or a.intent == b.intent:
+                    raise ValueError(f"Invalid change of meaning: {a.group}")
+            elif split in ("standalone", "dictated") or confirmation:
                 if len(unit) != 2 or a.previous or b.previous or a.text == b.text or a.intent == b.intent:
                     raise ValueError(f"Invalid note contrast: {a.group}")
             elif split == "alternatives":
@@ -111,7 +165,7 @@ def check(include_references=False):
             texts = itertools.chain.from_iterable(itertools.chain.from_iterable(pairs))
             return {key for text in texts if text for key in keys(tokenizer, text) if key}
 
-        held_out = {k for k, (split, _) in seen.items() if split in EVALUATION}
+        held_out = {k for k, (split, _) in seen.items() if split in (*EVALUATION, "matched/dev", *FUSION_TESTS)}
         for name, _, pairs in materials():
             external = pair_keys(pairs)
             if shared := external.intersection(seen):
