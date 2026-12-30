@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 import math
 import tempfile
 from collections import defaultdict
@@ -17,6 +18,7 @@ from training.replay import write
 DATA = Path("data/affect")
 OUTPUT = CACHE / "affect"
 RECIPES = ("attention", "paired", "wide")
+RETENTION = ("tokens", "retain")
 BATCH = 8
 EPOCHS = 4
 
@@ -64,13 +66,42 @@ def prefix(encoder, rows):
     return states
 
 
-def objective(view, state, target, rival):
+def next_logits(view, state, count):
+    import mlx.core as mx
+
+    x = view.text.layers[-1](state, mask="causal")
+    return view.language.lm_head(view.text.norm(x[0, -count:])).astype(mx.float32)
+
+
+def anchors(encoder, rows, states):
+    """Protect tokens the unmodified reader already gets right on indirect training passages."""
     import mlx.core as mx
     from mlx import nn
 
-    x = view.text.layers[-1](state, mask="causal")
-    logits = view.language.lm_head(view.text.norm(x[0, -len(target):])).astype(mx.float32)
-    loss = nn.losses.cross_entropy(logits, mx.array(target), reduction="mean")
+    frozen = {}
+    with (DATA / "train.tsv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+            key = row["id"]
+            if key not in rows or not any(s[2] == "implied" for s in json.loads(row["answer"])):
+                continue
+            target = mx.array(rows[key][1])
+            logits = next_logits(encoder, states[key], len(target))
+            loss = nn.losses.cross_entropy(logits, target, reduction="none")
+            frozen[key] = mx.where(mx.argmax(logits, axis=-1) == target, loss + 0.1, mx.inf)
+            mx.eval(frozen[key])
+    return frozen
+
+
+def objective(view, state, target, rival, mean_length=None, anchor=None):
+    import mlx.core as mx
+    from mlx import nn
+
+    logits = next_logits(view, state, len(target))
+    losses = nn.losses.cross_entropy(logits, mx.array(target), reduction="none")
+    if anchor is not None:
+        losses = losses + mx.maximum(0.0, losses - anchor)
+    # Gradients are averaged over passages below. Normalize only the token loss.
+    loss = losses.mean() if mean_length is None else losses.sum() / mean_length
     if rival is not None:
         pivot, other = rival
         margin = logits[pivot, target[pivot]] - logits[pivot, other]
@@ -95,6 +126,7 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
     print(recipe, seed, params_count, "trainable parameters", flush=True)
     optimizer = optim.AdamW(learning_rate=0.0008 if recipe != "wide" else 0.0004, weight_decay=0.01)
     gradient = nn.value_and_grad(adapter, objective)
+    frozen = anchors(encoder, rows, states) if recipe == "retain" else {}
     details = dict(recipe=recipe, seed=seed, trainable=params_count, revision=REVISIONS["9B"],
                    train_sha256=digest(DATA / "train.tsv"), epochs=[])
     directory = OUTPUT / f"{recipe}-{seed}"
@@ -104,11 +136,12 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
         losses, norms = [], []
         for start in range(0, len(order), BATCH):
             batch = order[start:start + BATCH]
+            mean_length = sum(len(rows[k][1]) for k in batch) / len(batch) if recipe in RETENTION else None
             total = None
             for key in batch:
                 target = rows[key][1]
                 rival = rivals.get(key) if recipe != "attention" else None
-                loss, grad = gradient(view, states[key], target, rival)
+                loss, grad = gradient(view, states[key], target, rival, mean_length, frozen.get(key))
                 total = grad if total is None else tree_map(lambda a, b: a + b, total, grad)
                 mx.eval(loss, total)
                 losses.append(loss.item())
@@ -134,7 +167,7 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("recipes", choices=RECIPES, nargs="+")
+    parser.add_argument("recipes", choices=(*RECIPES, *RETENTION), nargs="+")
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

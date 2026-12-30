@@ -61,7 +61,10 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_signal_adapter_selection_replays_from_every_development_reading(self):
         records = Path("benchmarks/affect/attribution")
-        self.assertEqual(attribution.replay(records), json.loads((records / "selection.json").read_bytes()))
+        for name, recipes in (("selection", attribution.RECIPES), ("retention", attribution.RETENTION)):
+            with self.subTest(study=name):
+                saved = json.loads((records / f"{name}.json").read_bytes())
+                self.assertEqual(attribution.replay(records, recipes), saved)
 
     def test_evidence_checks_replay_without_changing_the_original_quotes(self):
         records = Path("benchmarks/affect")

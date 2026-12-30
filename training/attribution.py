@@ -11,7 +11,7 @@ from socialite.context import ContextReader, REVISIONS
 from training.replay import write
 from training.signal_comparison import unmatched
 from training.signals import cases, score
-from training.tune_signals import DATA, OUTPUT, RECIPES
+from training.tune_signals import DATA, OUTPUT, RECIPES, RETENTION
 
 ORIGINAL = Path("data/signals/dev.tsv")
 CHECKPOINTS = (2, 4)
@@ -72,7 +72,7 @@ def choose(base, trials, controls):
     return max(ranks, key=ranks.get, default=None)
 
 
-def replay(directory):
+def replay(directory, recipes=RECIPES):
     def verified(tag, split, adapter_sha):
         record = json.loads((directory / split / f"{tag}.json").read_text())
         path = ORIGINAL if split == "controls" else DATA / "dev.tsv"
@@ -84,7 +84,7 @@ def replay(directory):
 
     baseline = verified("original", "dev", None)
     trials, controls = {}, {}
-    for recipe in RECIPES:
+    for recipe in recipes:
         training = json.loads((directory / f"{recipe}-42/training.json").read_text())
         if (training["recipe"] != recipe or training["seed"] != 42 or training["revision"] != REVISIONS["9B"]
                 or training["train_sha256"] != digest(DATA / "train.tsv")):
@@ -117,14 +117,15 @@ def evaluate(base, name, seed, epoch):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", choices=("original", *RECIPES, "select"))
+    parser.add_argument("name", choices=("original", *RECIPES, *RETENTION, "select", "retention"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     parser.add_argument("--epochs", type=int, choices=CHECKPOINTS, nargs="+", default=CHECKPOINTS)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    if args.name == "select":
-        result = replay(OUTPUT)
-        write(OUTPUT / "selection.json", result)
+    if args.name in ("select", "retention"):
+        original = args.name == "select"
+        result = replay(OUTPUT, RECIPES if original else RETENTION)
+        write(OUTPUT / ("selection.json" if original else "retention.json"), result)
         print("Selected:", result["selected"])
     else:
         base = ContextReader(args.directory)
