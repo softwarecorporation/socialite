@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import quotes, signal_comparison
+from training import attribution, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -58,6 +58,10 @@ class BenchmarkTests(unittest.TestCase):
             for key, field in (("with_context", "answers"), ("repeated_alone", "repeated_without_previous")):
                 n = sum(signal_comparison.agree(answer, right[field][i]) for i, answer in left[field].items())
                 self.assertEqual(n, counts[key])
+
+    def test_signal_adapter_selection_replays_from_every_development_reading(self):
+        records = Path("benchmarks/affect/attribution")
+        self.assertEqual(attribution.replay(records), json.loads((records / "selection.json").read_bytes()))
 
     def test_quote_review_replays_from_all_three_choice_orders(self):
         saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())

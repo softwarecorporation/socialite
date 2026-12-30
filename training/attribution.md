@@ -28,6 +28,22 @@ For each survivor, check the original 34 development passages. Require at least 
 
 If nothing qualifies, do not open a new test. Record the failures before designing a different development experiment. If a candidate qualifies, freeze it before collecting independent test writing. Compare full-context readings and a repeat with the preceding line removed. Keep each pair intact when resampling within each writer. Inspect misses and report empty cases, abstentions, attribution, and interpretation errors even when the total improves. Do not promote an adapter on the development result alone.
 
+## All six updates missed indirect signals
+
+The best total came from the paired update after four epochs. It read ten more passages correctly and solved three more pairs. But it lost four of the original reader’s correct implied items and picked up just one new one. **None qualified.** The original reader stayed in place. We did not request a new test for these updates.
+
+| Update, epoch | Complete /96 | Pairs /20 | Several signals /24 | No claims /16 | Implied items /16 | Unmatched items | Abstentions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 58 | 9 | 17 | 8 | 14 | 26 | 12 |
+| Attention, 2 | 62 | 9 | 19 | 13 | 4 | 15 | 7 |
+| Attention, 4 | 64 | 11 | 17 | 15 | 9 | 7 | 4 |
+| Paired, 2 | 65 | 12 | 17 | 14 | 9 | 10 | 5 |
+| Paired, 4 | 68 | 12 | 19 | 13 | 11 | 18 | 5 |
+| Wide, 2 | 63 | 8 | 21 | 13 | 2 | 9 | 11 |
+| Wide, 4 | 65 | 8 | 21 | 13 | 6 | 14 | 7 |
+
+An empty list and an abstention mean different things. After four epochs the attention update returned an empty list on **21 passages that contained a signal**, compared with two for the original. Those omissions explain part of the apparent drop in unmatched predictions. See the [individual readings](../benchmarks/affect/attribution/dev) and [selection record](../benchmarks/affect/attribution/selection.json). These counts test the kind, person, basis and quote. They don’t grade the free-text paraphrase.
+
 ## Reproduce the development runs
 
 Use the [pinned MLX environment](../requirements-mlx.txt) on Apple silicon. Prepare the decoder once. The commands below use the default cache and do not require an API or a network connection after preparation.

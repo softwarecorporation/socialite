@@ -1,0 +1,33 @@
+{
+  "recipe": "wide",
+  "seed": 42,
+  "trainable": 335872,
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "train_sha256": "1d31108776444c4be316fee87c8dd0ef855f87c1847f77852ccbfe108a8a066c",
+  "epochs": [
+    {
+      "epoch": 1,
+      "sha256": "1fb60f5d96cefb27f9510e4873785dd006353de7ce04fe88cbdcd529435e8eb3",
+      "mean_loss": 1.139336888169997,
+      "max_norm": 97.19168853759766
+    },
+    {
+      "epoch": 2,
+      "sha256": "e91943029ca6fd7ede99a7d0da532793f34085adc49bf403933d9d5771b8773d",
+      "mean_loss": 0.47048733528698816,
+      "max_norm": 24.71968650817871
+    },
+    {
+      "epoch": 3,
+      "sha256": "2bd6897a190d3967d2a3c9be6227f8808ebb512cadeec3e1a18b607aa2dc6e73",
+      "mean_loss": 0.34821526406831255,
+      "max_norm": 13.964677810668945
+    },
+    {
+      "epoch": 4,
+      "sha256": "3656e968e4bffc99a75842638ded50100bb0bd9f94fd85799d42e1e25aecfdef",
+      "mean_loss": 0.2782817855967842,
+      "max_norm": 19.120361328125
+    }
+  ]
+}
