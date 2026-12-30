@@ -26,7 +26,7 @@ DEV = {
 }
 FIRST_FORMS = {"labels": "intent", "frame": "intent", "judge": "call", "match": "call"}
 CALL_FORMS = ("literal", "listener", "examples", "evidence")
-FORMS = {**FIRST_FORMS, **dict.fromkeys(CALL_FORMS, "call"), "caption": "call"}
+FORMS = {**FIRST_FORMS, **dict.fromkeys((*CALL_FORMS, *CAPTION_TOKENS), "call")}
 PILOT = {"train": 950, "contrast/voices": 160, "contrast/shifts": 260, "contrast/sessions": 210,
          "contrast/distance": 160, "play": 140, "dry": 120}
 RANKING = {"tone": "sarcasm", "figures": "figurative"}
@@ -44,6 +44,11 @@ def replication_digests():
     paths = [Path("training/replication.md"), Path("benchmarks/contrast/selection.json"),
              *Path("data/replication").glob("*.tsv"), *Path("benchmarks/replication/answers").glob("*.txt")]
     return {**input_digests(), **{str(path): digest(path) for path in sorted(paths)}}
+
+
+def grounding_digests():
+    paths = ("training/grounding.md", "benchmarks/replication/selection.json", "benchmarks/replication/tune.json")
+    return {**replication_digests(), **{name: digest(Path(name)) for name in paths}}
 
 
 def inputs(split, size, form):
@@ -77,7 +82,7 @@ def inputs(split, size, form):
         prompts = [render(r.text, r.previous, form) for r in rows]
     else:
         raise ValueError(f"{split} is not a fitting or calibration split")
-    generation = [CAPTION_TOKENS, CAPTION_END] if form == "caption" else []
+    generation = [CAPTION_TOKENS[form], CAPTION_END] if form in CAPTION_TOKENS else []
     signature = json.dumps([REVISIONS[size], prompts, *generation], ensure_ascii=False).encode()
     return rows, prompts, hashlib.sha256(signature).hexdigest()
 
@@ -112,7 +117,7 @@ def extract(encoder, directory, size, form, layers, split):
     states = np.empty((len(prompts), width * len(missing)), dtype=np.float32)
     for i in range(0, len(prompts), 256):
         part = prompts[i:i + 256]
-        states[i:i + len(part)] = encoder.encode(part, missing, caption=form == "caption")
+        states[i:i + len(part)] = encoder.encode(part, missing, form=form)
         print(form, split, i + len(part), "of", len(prompts), "seconds", round(time.monotonic() - started, 1), flush=True)
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for layer, x in zip(missing, np.split(states, len(missing), axis=1), strict=True):
@@ -136,7 +141,7 @@ def main():
     subset.add_argument("--ranking", action="store_true", help="Also encode the Tone and Fig-QA training comparisons")
     args = parser.parse_args()
     task = FORMS[args.form]
-    if args.form == "caption" and args.size != "9B":
+    if args.form in CAPTION_TOKENS and args.size != "9B":
         parser.error("The caption experiment uses the 9B language head")
     if (args.pilot or args.ranking) and task != "intent":
         parser.error("--pilot and --ranking apply only to intent representations")

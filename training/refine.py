@@ -13,8 +13,8 @@ from socialite.assets import CACHE, digest
 from socialite.context import probabilities
 from training.data import groups, load
 from training.readout import development, fit, matrix, summarize
-from training.replay import BENCH, frozen, write
-from training.represent import CALL_FORMS, DEV, STATES, TRAIN, replication_digests
+from training.replay import BENCH, FOLLOWUP, frozen, write
+from training.represent import CALL_FORMS, DEV, STATES, TRAIN, grounding_digests, replication_digests
 from training.select import LAYERS, quality
 
 
@@ -100,6 +100,27 @@ def tune(directory, original, screened):
     return dict(trials=trials, selected=chosen["spec"], score=chosen["mean"])
 
 
+def ground(directory):
+    history = json.loads((FOLLOWUP / "tune.json").read_text())
+    if history["inputs_sha256"] != replication_digests():
+        raise ValueError("The caption comparison used different inputs")
+    caption = max((t for t in history["trials"] if t["spec"]["form"] == "caption"), key=lambda t: t["mean"])
+
+    def compare(layers, form="consequence"):
+        return trial(directory, dict(form=form, layers=layers, loss=caption["spec"]["loss"]), [42, 43, 44])
+
+    blocks = [compare([n]) for n in LAYERS]
+    ranked = sorted(blocks, key=lambda t: -t["mean"])
+    top = [t["spec"]["layers"][0] for t in ranked[:2]]
+    single = [caption, *blocks, compare(top)]
+    pairs = [compare([top[0], 27], ["consequence", name]) for name in ("examples", "evidence")]
+    winner = max(single, key=lambda t: t["mean"])
+    pair = max(pairs, key=lambda t: t["mean"])
+    if pair["mean"] >= winner["mean"] + 0.01:
+        winner = pair
+    return dict(trials=single + pairs, selected=winner["spec"], score=winner["mean"])
+
+
 def package(directory, out, selection, spec):
     # Only the call head changes. Copy the original intent weights for each matching seed.
     form, layers = spec["form"], spec["layers"]
@@ -116,40 +137,49 @@ def package(directory, out, selection, spec):
         np.savez(path, **weights)
         record["fits"].append(dict(run, call=development("call", scores, temp), reader_sha256=digest(path)))
         print(seed, record["fits"][-1]["reader_sha256"], flush=True)
+    return record
 
+
+def judge_control(directory, out, loss):
     # Keep one fixed screen fit to compare with Qwen's native J/S decision.
     # It does not participate in choosing the release or in live inference.
-    judge = dict(form="judge", layers=[32], loss=selection["recipe"]["call"]["loss"])
+    judge = dict(form="judge", layers=[32], loss=loss)
     train, rows = matrix(directory, "9B", judge["form"], judge["layers"], TRAIN["call"])
     dev, validation = matrix(directory, "9B", judge["form"], judge["layers"], DEV["call"])
     params, temp, scores = fit("call", train, rows, dev, validation, 42, **judge["loss"])
     path = out / "judge-42.npz"
     np.savez(path, **params)
-    record["judge"] = dict(spec=judge, seed=42, development=development("call", scores, temp), sha256=digest(path))
-    return record
+    return dict(spec=judge, seed=42, development=development("call", scores, temp), sha256=digest(path))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("screen", "tune", "fit"))
+    parser.add_argument("stage", choices=("screen", "tune", "fit", "ground"))
     parser.add_argument("--states", type=Path, default=STATES)
-    parser.add_argument("--out", type=Path, default=CACHE / "refined")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(2)
-    sources = replication_digests()
+    out = args.out or CACHE / ("grounded" if args.stage == "ground" else "refined")
+    out.mkdir(parents=True, exist_ok=True)
+    digests = grounding_digests if args.stage == "ground" else replication_digests
+    sources = digests()
     selection = json.loads((BENCH / "selection.json").read_text())
     original = selection["recipe"]["call"]
     if args.stage == "screen":
         record = dict(trials=screen(args.states, original))
+    elif args.stage == "ground":
+        record = ground(args.states)
+        record.update(package(args.states, out, selection, record["selected"]))
     else:
         previous = "screen" if args.stage == "tune" else "tune"
-        history = json.loads((args.out / f"{previous}.json").read_text())
+        history = json.loads((out / f"{previous}.json").read_text())
         if history["inputs_sha256"] != sources:
             raise ValueError("The replication inputs changed between stages")
         if args.stage == "tune":
             record = tune(args.states, original, history["trials"])
         else:
-            record = package(args.states, args.out, selection, history["selected"])
-    if sources != replication_digests():
+            record = package(args.states, out, selection, history["selected"])
+            record["judge"] = judge_control(args.states, out, original["loss"])
+    if sources != digests():
         raise ValueError("The replication inputs changed during fitting")
-    write(args.out / f"{args.stage}.json", dict(record, inputs_sha256=sources))
+    write(out / f"{args.stage}.json", dict(record, inputs_sha256=sources))
