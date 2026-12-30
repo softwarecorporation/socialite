@@ -98,6 +98,37 @@ for name, model in data["models"].items():
 
 Fixing only the 22 missed sarcastic remarks would give 128/141 playful and 119/133 serious, or 90.13%. Each serious correction is worth slightly more because there are fewer serious calls. Even the best 30 corrections, all 14 serious and 16 playful, would score 93.26%. Matching Haiku’s 93.40% takes at least 31 corrections. Four serious and 27 playful corrections would match its counts exactly. These are calculations with the answers in hand, not model runs.
 
+### Could picking a different classifier for each call close the gap?
+
+The default, first 9B, note-only and combined classifiers all missed the same **19 calls in round two**: six serious remarks, five jokes and eight sarcastic lines. All seven outside models got 14 of those 19 right. Even if we knew which classifier to trust on every disagreement, we could recover only 30 of the default’s 49 misses. That would give 128/141 playful and 127/133 serious, or **93.13%**, below Claude Haiku 5.5 at 93.40%.
+
+In round one, the four classifiers shared 14 misses. The same calculation gives 94.95% (131/141 playful and 129/133 serious). In neither round did the combined classifier get a call right that all three others missed. These limits apply only to choosing among those four saved answers at seed 42. A new classifier can disagree with all four.
+
+```python
+import json
+from collections import Counter
+from pathlib import Path
+
+for label, folder in [("contrast", "replication/regression"), ("replication", "replication")]:
+    original = json.loads(Path(f"benchmarks/{folder}/calls.json").read_text())
+    combined = json.loads(Path(f"benchmarks/fusion/regression/{label}.json").read_text())
+    assert original["cases"] == combined["cases"]
+    models = original["models"]
+    choices = [models[k]["decisions"] for k in ("socialite/full", "first-9b/full", "grounded/full")]
+    choices.append(combined["models"]["combined/full"]["decisions"])
+    outside = [run["decisions"] for name, run in models.items() if "/" not in name]
+    misses = Counter()
+    unanimous = 0
+    for i, (row, *answers) in enumerate(zip(original["cases"], *choices, strict=True)):
+        expected = "S" if row["intent"] == "literal" else "J"
+        if expected not in answers[:3]:
+            assert answers[3] != expected
+            misses[row["intent"]] += 1
+            unanimous += all(run[i] == expected for run in outside)
+    limit = 1 - (misses["literal"] / 133 + (misses["joke"] + misses["sarcasm"]) / 141) / 2
+    print(label, misses, unanimous, f"{limit:.2%}")
+```
+
 ### Check whether the probability moved in the right direction
 
 In the [first 80 pairs](../benchmarks/contrast/history.json), the first 9B reader always assigned a higher probability of play to the playful version. It still gave the same answer to both versions 18 times. Comparing the two probabilities after the fact gives the reader information it never has in a single conversation.
@@ -319,6 +350,18 @@ The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, 
 ### Can the reader tell which reply fits?
 
 The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges, 192 conversations with two endings and 198 new settings for existing replies. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
+
+### Does the fact check help more when the other prompt disagrees?
+
+We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.
+
+| [Best setting per family](../benchmarks/matched/interactions.json) | Calls right / 1,425 | Complete pairs / 412 | Complete swaps / 95 | Selection score |
+| --- | ---: | ---: | ---: | ---: |
+| Add the two readings | 1,207 | 238 | 25 | 1.03537 |
+| Mix the readings, 1/8 | 1,202 | 231 | 22 | 1.02447 |
+| Allow interactions only within each reading, 1/8 | 1,213 | 241 | 26 | 1.04338 |
+
+Mixing the readings lost to the linear control on all three groups of writers. The last row did best, recognizing nine more serious remarks but four fewer sarcastic ones than the linear control. We specified that mixing had to beat both controls. It failed, so we skipped compression and testing on new calls.
 
 ### Did separate labels help with sarcasm?
 
