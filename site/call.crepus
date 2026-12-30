@@ -1,0 +1,58 @@
+div #call-example
+  div head-to-head
+    "Across all {total} calls, both readers got {both} right and {neither} wrong. Where they disagreed, {reader} got {gains} right and {opponent} got {losses} right."
+  if available
+    div target
+      "“{target}”"
+    if paired
+      div call-guide
+        "A ends both calls with this line. The turns in bold are the ones that changed."
+    else
+      div call-guide
+        "A says this after the following exchange."
+    if interactive
+      div readers-toggle
+        if crossed
+          button #swap-reply @click=swap "Swap reply ({reply} of 2)"
+        checkbox #all-readers bind=expanded @change=expand
+          "Show every reader’s answer"
+    div transcripts
+      for reading in readings
+        div transcript
+          div call-number
+            if interactive
+              a href={reading.url} "Call {reading.number}"
+            else
+              "Call {reading.number}"
+          div preceding
+            for line in reading.lines
+              div turn
+                span speaker "{line.speaker}"
+                if line.changed
+                  span changed "{line.text}"
+                else
+                  span "{line.text}"
+          div verdict
+            span intended "Writer: {reading.writer}"
+            if reading.right
+              span correct "{reading.reader}: {reading.socialite} ({reading.confidence}) ✓"
+            else
+              span missed "{reading.reader}: {reading.socialite} ({reading.confidence}) ✕"
+            if reading.correct
+              span correct "{reading.opponent}: {reading.choice} ✓"
+            else
+              span missed "{reading.opponent}: {reading.choice} ✕"
+          if expanded
+            div answers
+              for answer in reading.answers
+                div votes
+                  strong "{answer.choice} ({answer.count})"
+                  span "{answer.names}"
+  else
+    div empty
+      "No calls match this filter. Select another model or show all calls."
+if multiple
+  div pager
+    button #call-prev aria-label="Previous call" @click=prev "←"
+    span #call-position "{position}"
+    button #call-next aria-label="Next call" @click=next "→"

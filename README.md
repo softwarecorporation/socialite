@@ -1,55 +1,138 @@
 # Socialite
 
-**“The spare key is under the blue pot.”** Is the speaker telling you where to look, or repeating someone else’s claim?
+**“I have an early train.”** Is that travel information or a polite way to turn down another drink?
 
 | What came before the reply | Socialite’s reading |
 | --- | --- |
-| Where did you put the spare key? | `literal` |
-| What did the caretaker say in the voicemail? Repeat it word for word. | `reported` |
-| No previous line | `unknown` |
+| What time are you travelling tomorrow? | `literal` |
+| Are you staying for another round? | `indirect` |
 
-Socialite reads short English exchanges and standalone notes. One local ONNX model estimates intent, emotion, intensity, conversational move and whether the speaker is signaling that they’re listening. After setup, inference runs on the CPU without a server or a network connection.
+Socialite reads English conversations and notes on your machine. One four-bit Qwen3.5-9B model answers two different questions. `read` estimates eleven possible meanings and can abstain. `call` makes a forced choice between playful and serious. Both work offline after setup.
 
-[Explore the benchmarks](https://socialite.tsc.hk/) · [Inspect each prediction](benchmarks/readings.json) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+[Compare the models](https://socialite.tsc.hk/) · [Read the calls](https://socialite.tsc.hk/#calls) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
 
-## How much did context help?
+## Was the last remark playful or serious?
 
-Socialite got **733 of 1,104** unseen examples right, compared with **541** when we removed the preceding line. A simpler model trained on the same examples got **763** right. Both models are in this repository. We chose Socialite on development data and [froze the weights](benchmarks/selection.json) before running this comparison.
+On [274 new calls](benchmarks/replication/calls.json), Socialite caught **106 of 141 playful remarks** and took **119 of 133 serious ones** seriously. Its balanced accuracy was **82.33%**, above both older CPU readers and below all seven outside models that finished the test.
 
-[![Accuracy by intended meaning, with and without the previous line](benchmarks/benchmark.png)](https://socialite.tsc.hk/#results)
+We gave each reader twelve lines of dialogue and one final remark. They saw no later reactions. The score averages the two success rates, giving them equal weight. A reader that always guesses “serious” scores 50%. We test indirect replies like the one about the train separately.
 
-| Reader | Correct | Both readings right | Undecided | Mistaken for literal |
+Rank the models by [playful remarks caught](https://socialite.tsc.hk/?test=calls&sort=caught#results) or [serious remarks recognized](https://socialite.tsc.hk/?test=calls&sort=direct#results). Select a model’s name to inspect every disagreement with Socialite.
+
+The two rightmost columns count disagreements on the new calls. Select a score to read those disagreements. The two rounds use different scripts. Compare readers **down a column**, not across rounds. The [score download](https://socialite.tsc.hk/scores.csv) includes the counts and confidence intervals for each kind of remark.
+
+| Reader | First calls, replay | New calls | Only Socialite right | Only other reader right |
 | --- | ---: | ---: | ---: | ---: |
-| Socialite | 733/1,104 (66.4%) | 65/192 | 110 | 72 |
-| Socialite without context | 541/1,104 (49.0%) | 0/192 | 329 | 105 |
-| Simpler model with context | 763/1,104 (69.1%) | 80/192 | 112 | 75 |
+| GPT-6.2 Astra | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gpt-6.2-astra&show=different#call-controls) | [99.65%](https://socialite.tsc.hk/?test=calls&against=gpt-6.2-astra&show=different#call-controls) | 1 | 49 |
+| Kimi K3.1 Pro | [99.27%](https://socialite.tsc.hk/?test=first-calls&against=kimi-k3.1-pro&show=different#call-controls) | [99.29%](https://socialite.tsc.hk/?test=calls&against=kimi-k3.1-pro&show=different#call-controls) | 2 | 49 |
+| GLM 5.3 | [98.89%](https://socialite.tsc.hk/?test=first-calls&against=glm-5.3&show=different#call-controls) | [98.91%](https://socialite.tsc.hk/?test=calls&against=glm-5.3&show=different#call-controls) | 2 | 48 |
+| Claude Opus 5.5 | [99.25%](https://socialite.tsc.hk/?test=first-calls&against=opus-5.5&show=different#call-controls) | [98.58%](https://socialite.tsc.hk/?test=calls&against=opus-5.5&show=different#call-controls) | 4 | 49 |
+| MiMo V2.6 Pro | [98.91%](https://socialite.tsc.hk/?test=first-calls&against=mimo-v2.6-pro&show=different#call-controls) | [96.79%](https://socialite.tsc.hk/?test=calls&against=mimo-v2.6-pro&show=different#call-controls) | 8 | 48 |
+| GPT-6 Luna | [94.09%](https://socialite.tsc.hk/?test=first-calls&against=gpt-6-luna&show=different#call-controls) | [96.24%](https://socialite.tsc.hk/?test=calls&against=gpt-6-luna&show=different#call-controls) | 6 | 45 |
+| Claude Haiku 5.5 | [94.09%](https://socialite.tsc.hk/?test=first-calls&against=haiku-5.5&show=different#call-controls) | [93.40%](https://socialite.tsc.hk/?test=calls&against=haiku-5.5&show=different#call-controls) | 10 | 41 |
+| Socialite | **87.06%** | **82.33%** | – | – |
+| First 9B reader | [84.43%](https://socialite.tsc.hk/?test=first-calls&against=first-9b%2Ffull&show=different#call-controls) | [81.97%](https://socialite.tsc.hk/?test=calls&against=first-9b%2Ffull&show=different#call-controls) | 23 | 22 |
+| Socialite + note | [80.45%](https://socialite.tsc.hk/?test=first-calls&against=grounded%2Ffull&show=different#call-controls) | [77.96%](https://socialite.tsc.hk/?test=calls&against=grounded%2Ffull&show=different#call-controls) | 32 | 20 |
+| Socialite v1 | [63.24%](https://socialite.tsc.hk/?test=first-calls&against=reader%2Ffull&show=different#call-controls) | [65.75%](https://socialite.tsc.hk/?test=calls&against=reader%2Ffull&show=different#call-controls) | 75 | 30 |
+| Simpler model | [64.47%](https://socialite.tsc.hk/?test=first-calls&against=mean%2Ffull&show=different#call-controls) | [63.27%](https://socialite.tsc.hk/?test=calls&against=mean%2Ffull&show=different#call-controls) | 78 | 26 |
+| Gemini 4 Hydrogen | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gemini-4-hydrogen&show=different#call-controls) | Not run | – | – |
+| Gemini 4 Neon | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gemini-4-neon&show=different#call-controls) | Not run | – | – |
 
-Separate AI writing sessions supplied the examples and their intended meanings. A miss includes an undecided answer. The test contains 944 replies and 160 standalone notes. Removing context leaves the notes unchanged. On the 591 replies where Socialite picked a label both ways, it got 445 right with context and 403 without.
+We knew the [first 274 calls](benchmarks/contrast/answers) when we changed the classifier. We set aside [274 different calls](benchmarks/replication/answers) first, and kept the language model and eleven-way classifier fixed. The change corrected 23 answers and spoiled 22 on the new calls. Its advantage over the first 9B reader was 0.35 percentage points (paired 95% interval: −4.38 to +5.21). That’s inconclusive.
 
-The [paired comparison](benchmarks/test.json) resamples whole scenarios. The 95% interval for the change in accuracy was +14.49 to +20.29 percentage points against the reply alone and −4.62 to −0.82 against the simpler model. These intervals describe this test and this pair of weights. Across [five matched runs](training/README.md#check-how-much-the-training-run-mattered), context helped every time. Socialite beat the simpler model twice.
+The biggest gap was sarcasm. Socialite took 22 of 70 sarcastic lines and 13 of 71 jokes seriously. It also mistook 14 serious remarks for play. All seven outside readers got 39 of these 49 calls right, including the [security light that noticed a branch but missed a person](https://socialite.tsc.hk/?test=calls&call=37&against=gpt-6.2-astra#call-controls). In the other direction, Socialite caught [a joke about good socks](https://socialite.tsc.hk/?test=calls&call=18&against=haiku-5.5#call-controls) that five outside readers missed.
 
-## Where does it go wrong?
-
-In 192 pairs, the exact same reply meant two different things. The first pair shows a mistake: Socialite read “Have you tried throwing a stick?” as a joke about both a robot vacuum and a dog. [Browse all 192 pairs](https://socialite.tsc.hk/#examples) or filter for disagreements.
-
-[![The same question about a robot vacuum and a dog, with both models’ predictions](benchmarks/examples.png)](https://socialite.tsc.hk/#examples)
+Writing a short note about the scene before deciding lowered the score to 77.96%. It also [took longer](benchmarks/replication/timing.json): 1,524 ms per call versus 727 ms on an Apple M5 Pro, comparing the median of five runs with the model loaded. But on a [separate test of 80 pairs](benchmarks/replication/history.json) with identical endings, the model with a note got both answers right in 54 pairs, compared with 44 for Socialite. A reader seeing just the ending can’t solve any pair.
 
 <details>
-<summary>See a disagreement the other way around</summary>
+<summary>See how all 14 readers answered “Pass me the binoculars.”</summary>
 
-The models disagreed on at least one reading in 77 pairs. Select **Models disagree** and advance one pair. Socialite read “I'm already in bed” as a direct answer about location and an indirect refusal to go out. The simpler model read the refusal as figurative.
+In the first round, every reader took the request seriously when the speaker wanted to spot an eagle across a lake. When the speaker wanted to see a moth on their own nose, 11 of 14 caught the joke. Socialite missed it.
 
-<img src="benchmarks/comparison-mobile.png" width="330" alt="Indirect answers on the mobile chart: Socialite got 63 of 87 right, the simpler model got 62."> <img src="benchmarks/disagreement-mobile.png" width="330" alt="Two interpretations of I'm already in bed, with the disagreement filter on.">
+[![Two calls with the same request, the turns that changed and each reader’s answer](benchmarks/pair.png)](https://socialite.tsc.hk/?test=first-history&call=93&against=first-9b%2Ffull#call-controls)
 
 </details>
 
-The setup alone can give away the answer. With the reply hidden, Socialite still got both labels right in 34 pairs. On a [harder test](benchmarks/stress.json) that swapped two replies between two setups, neither model got all four readings right in any of 72 scenarios.
+Separate [GPT-6.3 Astra sessions](data/README.md#a-second-set-of-calls-tests-changes-to-the-binary-reader) wrote and labeled the fictional calls. Other GPT models may recognize that writing style. The outside readers saw anonymous batches. Socialite processed one conversation at a time. The readers shared the same words and task, but their [instructions, file access and computing budgets differed](references.MD#which-models-read-the-same-calls). Nobody ran this comparison on private calls.
 
-On [examples from human studies](benchmarks/transfer.json), Socialite got both sides right in 14 of 33 indirect-answer pairs and 10 of 63 irony pairs. These were written experiments. They don’t measure accuracy on spontaneous conversations, audio or a particular speaker.
+## How much did context help?
+
+On a separate test of 882 replies and 110 standalone notes, Socialite got **833 of 992** meanings right. Removing the preceding line cost it 267 correct answers. The notes had no previous line in either run.
+
+[![Correct readings for each of eleven meanings, with and without context](benchmarks/benchmark.png)](https://socialite.tsc.hk/#intent)
+
+| Reader | Correct | Both readings right | Undecided | Mistaken for literal |
+| --- | ---: | ---: | ---: | ---: |
+| Socialite | 833/992 | 153/256 | 46 | 35 |
+| Socialite without context | 566/992 | 0/256 | 88 | 212 |
+| Socialite v1 | 632/992 | 65/256 | 91 | 76 |
+| Simpler model | 633/992 | 71/256 | 113 | 79 |
+
+In 256 pairs the exact same reply meant two different things. A reader earns the pair only if it gets both meanings right. An undecided answer counts as a miss. [Inspect each prediction](benchmarks/contrast/readings.json) or [browse the pairs](https://socialite.tsc.hk/#examples).
+
+The [paired comparison](benchmarks/contrast/panel.json) puts the gain over the simpler reader at 20.16 percentage points (95% interval: 16.83 to 23.49). Across [five fits](benchmarks/contrast/seeds) Socialite got 829 to 836 answers right. Each fit used the same test. We chose the published seed before scoring it.
+
+The new reader is much larger and trained on more examples. This comparison measures the whole change. It cannot tell us which change caused the gain. On the [original test](benchmarks/contrast/test.json), Socialite got 974 of 1,104 right, the simpler reader 763 and v1 733. We knew the old scores before training, so this is a regression check.
+
+## Where does it go wrong?
+
+“The parcel is in the stockroom.” A worker who just put it there is stating a fact. Someone guessing where it is might use exactly the same words. Socialite got the first one right but read the guess as a hypothetical.
+
+[![An identical reply in two situations, with the writer’s intent and all three readers’ predictions](benchmarks/examples.png)](https://socialite.tsc.hk/?pair=2#explorer)
+
+The setup alone can give away the answer. With the reply hidden, Socialite still got both labels right in 53 pairs. When we crossed two replies with two situations, it got all four readings right in only 10 of 48 new scenarios.
+
+On [human-written study materials](benchmarks/contrast/transfer.json), Socialite got both sides right in 44 of 63 irony pairs, 23 of 33 indirect-answer pairs and **only 1 of 20 idiom pairs**. These studies do not measure accuracy on spontaneous speech, audio or a particular speaker.
+
+On those same 63 irony pairs, [asking only whether the remark was playful or serious](benchmarks/replication/transfer.json) gave a different result. The new call classifier solved 41 pairs, up from 23 for the first 9B classifier. It recognized 19 more sincere remarks and missed one more ironic remark. Combining the eleven intent scores for that two-way choice did better still, solving 52 pairs. The call classifier was trained on longer conversations.
 
 ## Read an exchange locally
 
-From the repository root, use Python 3.12 to prepare the model once:
+On Apple silicon, run these commands from the repository root with Python 3.12. The first setup downloads and verifies about 5.6 GiB of model files. The classifier weights are in this checkout.
+
+```sh
+python3.12 -m venv .cache/mlx
+. .cache/mlx/bin/activate
+python -m pip install -r requirements-mlx.txt
+python -m socialite.context prepare
+python -m socialite.context read 'I have an early train.' --previous 'Are you staying for another round?'
+```
+
+To read several exchanges, load the decoder once:
+
+```python
+from socialite.context import ContextReader
+
+reader = ContextReader()
+reply = "I have an early train."
+print(reader.read(reply, "What time are you travelling tomorrow?")["intent"])  # literal
+print(reader.read(reply, "Are you staying for another round?")["intent"])  # indirect
+print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
+```
+
+`call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history and rejects prompts longer than 512 tokens, including the instructions.
+
+<details>
+<summary>Try Socialite + note on the same exchange</summary>
+
+This experiment uses the same decoder and a different call classifier. The decoder writes a short description of the situation before answering. The reader discards the description and returns the same two fields. Run this in a fresh Python process after setup:
+
+```python
+from pathlib import Path
+from socialite.context import ContextReader
+
+reader = ContextReader(weights=Path("benchmarks/replication/grounded/seeds/42.npz"))
+print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
+```
+
+The eleven-way `read` classifier is identical in both versions. See the [selection rules](training/grounding.md) and [timing procedure](training/README.md#reproduce-the-separate-experiment-with-a-note).
+
+</details>
+
+<details>
+<summary>Use the smaller CPU reader instead</summary>
+
+Socialite v1 runs on the CPU. It also estimates emotion, intensity, conversational move and whether the speaker is signaling that they’re listening. Use a separate environment because the two runtimes need different tokenizer versions.
 
 ```sh
 python3.12 -m venv .venv
@@ -78,9 +161,13 @@ python -m socialite read 'Actually, scratch that. I changed my mind.'
 
 This note returns `retraction`. `Reader` keeps no conversation history. Pass the preceding turn explicitly each time. The model accepts up to 160 tokens including separators. The reader rejects longer exchanges instead of silently dropping part of the context.
 
+</details>
+
 ## Interpret the result
 
-The [eleven labels](data/README.md#the-labels-describe-a-reading-not-an-action) describe different uses of language. `uncertain` means the speaker seems unsure. `unknown` means the model declined to choose. The intent head must give one label at least 0.50 probability. A separate sarcasm score of at least 0.59 overrides that choice, including an abstention. The output exposes both scores and whether the override fired.
+The [eleven labels](data/README.md#the-labels-describe-a-reading-not-an-action) describe different uses of language. `uncertain` means the speaker seems unsure. `unknown` means no label reached 0.50 probability. Only the older CPU reader overrides that decision when a separate sarcasm score reaches 0.59.
+
+Socialite called 227 of the 992 examples literal. The writer intended a different meaning in 35 of those cases. In [“I can collect it tomorrow”](https://socialite.tsc.hk/?pair=41#explorer), the speaker repeated a customer’s message. Both older readers caught the quote. Socialite missed it. A memory system that saved a pickup reminder for the speaker would assign the plan to the wrong person.
 
 Keep the source text and the speaker’s identity separate from the prediction. A `reported` remark can be true. A `retraction` label cannot tell you which statement to withdraw. Never treat a reading as consent, approval, or evidence that somebody made a commitment.
 
@@ -96,4 +183,4 @@ bun run check
 bun run dev
 ```
 
-Crepuscularity compiles the chart and example browser for Moonshine. The first view renders at build time. Select a bar for counts, switch between the two comparisons, or filter for mistakes and disagreements. The arrow keys move between bars and between pairs when those controls have focus.
+Crepuscularity compiles the transcripts, chart and example browser for Moonshine. Both scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. The arrow keys move between bars and between pairs when those controls have focus.

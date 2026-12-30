@@ -3,6 +3,7 @@ div filters
     "Filter by"
     picker #meaning aria-label="Filter by intended meaning" bind=meaning @change=filter
       option value="all" "All meanings"
+      option value="literal" "Literal"
       option value="joke" "Joke"
       option value="sarcasm" "Sarcasm"
       option value="indirect" "Indirect"
@@ -37,6 +38,12 @@ div #example
             else
               span missed
                 "Socialite: {reading.choice} ✕"
+            if reading.priorCorrect
+              span correct
+                "Socialite v1: {reading.prior} ✓"
+            else
+              span missed
+                "Socialite v1: {reading.prior} ✕"
             if reading.controlCorrect
               span correct
                 "Simpler model: {reading.control} ✓"
