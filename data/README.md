@@ -14,6 +14,17 @@ Four other sessions wrote [80 test passages](signals/test.tsv) after we froze th
 
 Each set of 20 contains six direct accounts with several signals, four situations with implied signals, four controls and three pairs. In each pair the same reply follows two different lines. The groups change who the reply describes, whether an item is wanted or required, and whether someone speaks for themselves or plays a part. These deliberately similar situations test specific distinctions. They do not represent how often people express them in conversation.
 
+### Training the reader to use the setup
+
+The first test is now a regression check. For the next reader, eight sessions wrote [320 training passages](affect/train.tsv) and complete answers, including 64 pairs with the same reply. Four more wrote [96 development passages](affect/dev.tsv) with 20 pairs and a shorter answer key. For example, “A lathe” can be essential to repair a clock spindle or something the repairer could do without. Only the earlier question tells us which.
+
+| Split | Requested GPT-6.3 Astra sessions | Requested GPT-6.1 Sol sessions |
+| --- | --- | --- |
+| Training | `porch`, `ramp`, `switch` | `hearth`, `league`, `lobby`, `shift`, `wild` |
+| Development | `rail`, `stage` | `fair`, `sky` |
+
+Four separate reviews covered all 320 training rows. Before fitting we clarified 14, mostly to remove assumptions in paraphrases. For example, someone who wants to run a half marathon might already have entered it. The development references stayed unchanged. No turn appears in both splits, even after removing case, spaces and punctuation. The writing sessions shared a labeling guide and model families, so this separation does not remove stylistic similarities.
+
 ## Splits and sampling units
 
 Keep each `(file, group)` together. A switch is two different setups for exactly the same reply with different intended meanings. A scenario can contain two switches, so the number of switches can exceed the number of groups.

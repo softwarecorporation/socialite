@@ -1,0 +1,97 @@
+id	previous	text	expected
+fair01	How does Nell feel about finding the missing cup from her set?	She's delighted.	emotion:Nell:stated:delighted
+fair02		I'm nervous about letting the watch out of my sight. I want it running again, but I need a written receipt before I leave it.	emotion:speaker:stated:nervous;want:speaker:stated:running;need:speaker:stated:receipt
+fair03		The stamp album is under the counter. The loose envelopes go in the drawer beside it.	-
+fair04	What equipment is absolutely essential for you to repair this clock spindle?	A lathe.	need:speaker:implied:lathe
+fair05		Ada's upset about the chipped platter, but Leon wants to buy it anyway.	emotion:Ada:stated:upset;want:Leon:stated:buy
+fair06	Are you worried about sending your gran's brooch through the post?	Absolutely.	emotion:speaker:implied:Absolutely
+fair07		I'd like to trade my spare postcards for railway tickets.	want:speaker:stated:trade
+fair08	You're playing an angry collector in a fictional scene. Say the next line in character.	I'm furious about the cracked vase.	-
+fair09		I love the little brass weights. I'd rather collect those than another shelf of glass.	emotion:speaker:stated:love;want:speaker:stated:collect
+fair10	Your request to the stallholder still stands. What does your note say?	I want the silver thimble.	want:speaker:stated:thimble
+fair11		The bookbinder needs linen thread to sew the loose sections back in.	need:The bookbinder:stated:linen
+fair12		I'm disappointed with the coin fair. Half the stalls are selling phone cases.	emotion:speaker:stated:disappointed
+fair13		I wanted that enamel sign last summer, but I don't want it now.	-
+fair14	How does Ruth feel about finding the missing cup from her set?	She's delighted.	emotion:Ruth:stated:delighted
+fair15		I'm thrilled with the old trunk. I'd like the matching key, and I need a van to get this thing home.	emotion:speaker:stated:thrilled;want:speaker:stated:key;need:speaker:stated:van
+fair16		I'd prefer a cobbler who does the stitching by hand.	want:speaker:stated:prefer
+fair17		I need the owner's permission before I can bid on her behalf.	need:speaker:stated:permission
+fair18	What equipment would be nice for you to have, though you can repair this clock spindle without it?	A lathe.	want:speaker:implied:lathe
+fair19		The engraver needs the original inscription to copy, and Mina's delighted he can save the ring.	need:The engraver:stated:inscription;emotion:Mina:stated:delighted
+fair20	Do you want to put your gran's brooch in the auction?	Absolutely.	want:speaker:implied:Absolutely
+fair21		Grandad's old toolbox makes me happy every time I open it.	emotion:speaker:stated:happy
+fair22	Tell me honestly how you feel about what the delivery company did to your vase.	I'm furious about the cracked vase.	emotion:speaker:stated:furious
+fair23		I'm fed up with this zip, and I want a tailor who'll actually replace it.	emotion:speaker:stated:fed up;want:speaker:stated:replace
+fair24	Your request to the stallholder is withdrawn and no longer reflects what you want. What does your note say?	I want the silver thimble.	-
+rail01		My brother wants to keep our family name on the shop. I’m embarrassed by the fuss over it.	want:My brother:stated:wants;emotion:speaker:stated:embarrassed
+rail02	What does the railway column from 1891 say about the stationmaster?	He’s proud of the new waiting room.	-
+rail03	We’ve got two allotments free, one by the stream and one by the railway.	I’d like the little plot beside the railway, please.	want:speaker:stated:like
+rail04	What’s one thing you’d like on the sleeper but could do without?	Privacy.	want:speaker:implied:Privacy
+rail05	They still call it the foreign quarter, don’t they?	I hate that name.	emotion:speaker:stated:hate
+rail06	How’s Idris getting on with his emigration papers?	He’s frustrated. He wants to leave by June, but the consulate requires him to get his birth certificate translated first.	emotion:Idris:stated:frustrated;want:Idris:stated:wants;need:Idris:stated:requires
+rail07	How does Nell feel about the plan to close our station?	She’s furious.	emotion:Nell:stated:furious
+rail08	Where do you want to put down roots?	Alderwick.	want:speaker:implied:Alderwick
+rail09		Our neighbour is relieved the last train still runs. She needs it to get home from her shift at the mill.	emotion:Our neighbour:stated:relieved;need:Our neighbour:stated:needs
+rail10	You’re leaving the country for good on Friday. How are you feeling?	I’m scared I’ll forget what home sounds like.	emotion:speaker:stated:scared
+rail11	Can the lodger stay through October?	He must renew his residence permit first.	need:the lodger:stated:must
+rail12		I used to want the old house back. Not anymore.	-
+rail13	Have you spoken to the others about getting to the reunion?	Nora needs step-free access. Ed prefers the coach.	need:Nora:stated:needs;want:Ed:stated:prefers
+rail14	What does this morning’s railway column say about the stationmaster?	He’s proud of the new waiting room.	emotion:the stationmaster:stated:proud
+rail15		It’s funny. I feel more welcome in the queue for the six ten than I do at family reunions.	emotion:speaker:stated:welcome
+rail16	What’s the one thing you absolutely need to change your dressing on the sleeper?	Privacy.	need:speaker:implied:Privacy
+rail17		I need to face forwards or I get sick. I prefer a window seat. That long tunnel still scares me.	need:speaker:stated:need;want:speaker:stated:prefer;emotion:speaker:stated:scares
+rail18	Where did your grandparents change trains?	Alderwick.	-
+rail19	How should I introduce Sal at the village meeting?	She prefers ‘neighbour’ to ‘newcomer’.	want:Sal:stated:prefers
+rail20		Three years abroad and I still get a lump in my throat when I hear our village dialect on the tram.	emotion:speaker:implied:lump
+rail21	Let’s rehearse the departure scene. What’s your first line?	I’m scared I’ll forget what home sounds like.	-
+rail22		For the transfer at Mere Junction, the man in seat twelve requires assistance with the stairs.	need:the man in seat twelve:stated:requires
+rail23	How does the postmistress feel about the plan to close our station?	She’s furious.	emotion:the postmistress:stated:furious
+rail24		I’m fond of this street, but I still want to be buried in my old village.	emotion:speaker:stated:fond;want:speaker:stated:want
+sky01		I'm thrilled about the meteor shower. I want the northern observing spot, but I need my glasses to read the star chart.	emotion:speaker:stated:thrilled;want:speaker:stated:northern;need:speaker:stated:glasses
+sky02	Leda has just checked the satellite picture. How is she feeling?	She is anxious about tonight's cloud cover.	emotion:Leda:stated:anxious
+sky03	Without another battery, your weather radio cannot run through the crossing. What do you need to take?	A second battery.	need:speaker:implied:battery
+sky04		The telescope is beside the tent. Our next weather report arrives at six.	-
+sky05	Read the frightened explorer's line from this fictional rehearsal scene. You are acting, not describing yourself.	I'm scared of the ridge crossing.	-
+sky06		Pavel is frustrated by the missing fuel crate. Una wants the supply flight moved to Tuesday.	emotion:Pavel:stated:frustrated;want:Una:stated:Tuesday
+sky07	Record how you feel right now, rather than how you felt yesterday. How do you feel about the balloon launch?	I'm nervous about the balloon launch.	emotion:speaker:stated:nervous
+sky08		I'd rather hear an ordinary story from home than another summary of our mileage.	want:speaker:stated:ordinary
+sky09	The storm has trapped the crew on the plateau. Tell me how you actually feel about them now.	I'm worried about the crew.	emotion:speaker:stated:worried
+sky10		I'm disappointed by this fog. I'd prefer a later departure, and I require a visibility report before I can authorize any boat movement.	emotion:speaker:stated:disappointed;want:speaker:stated:later;need:speaker:stated:visibility report
+sky11	Mara has just checked the satellite picture. How is she feeling?	She is anxious about tonight's cloud cover.	emotion:Mara:stated:anxious
+sky12		The home call dropped during the evacuation warning. My hands are shaking; I've called back nine times and still can't reach anyone.	emotion:speaker:implied:shaking
+sky13	Your radio already has enough power for the crossing. What optional extra would you like to take?	A second battery.	want:speaker:implied:battery
+sky14		Etta needs the corrected coordinates to locate our food cache. Her brother is relieved that our message finally reached home.	need:Etta:stated:corrected coordinates;emotion:Her brother:stated:relieved
+sky15	Record only how you felt yesterday; that feeling has completely gone. How do you feel about the balloon launch?	I'm nervous about the balloon launch.	-
+sky16		For this permit, we must submit the route map by noon. Without it, we cannot enter the reserve.	need:speaker:stated:route map
+sky17	We have stopped rehearsing. Tell me honestly how you feel about tomorrow's route.	I'm scared of the ridge crossing.	emotion:speaker:stated:scared
+sky18		I miss my partner. I'd like our next call to be private, without everyone leaning over the radio.	emotion:speaker:stated:miss;want:speaker:stated:private
+sky19		I'm proud of that blurry Saturn photo. First time I've found it without someone pointing!	emotion:speaker:stated:proud
+sky20	Nothing has happened to the crew. Imagine a storm trapping them on the plateau; the following line is conditional, not your actual feeling.	I'm worried about the crew.	-
+sky21		I need dry socks to keep walking safely. I'd prefer the wool pair, though either pair would do.	need:speaker:stated:dry socks;want:speaker:stated:wool
+sky22		Could we spend tomorrow watching for the comet instead of sorting lens caps?	want:speaker:implied:watching
+sky23		The quartermaster requires our signed cargo list before releasing the replacement tent.	need:The quartermaster:stated:signed cargo list
+sky24		My sister says she's lonely at home this week, even with the daily expedition updates.	emotion:My sister:stated:lonely
+stage01	Bea was right under that lamp when it came loose. Have you heard from her since they wrapped?	She says she's still shaken.	emotion:Bea:stated:shaken
+stage02		I got halfway through telling my husband about work, went blank and called out, “Line?” Our play closed three weeks ago.	-
+stage03		I'm proud of the documentary. I want to introduce it myself, but I need a ramp to get onto that stage.	emotion:speaker:stated:proud;want:speaker:stated:want;need:speaker:stated:need
+stage04	We've covered the essentials. What's on your wish list for the dockside interviews?	A windscreen for the mic.	want:speaker:implied:windscreen
+stage05	Let's run the kitchen scene again. I'll slam the cupboard and you give me your line.	I'm still angry with you.	-
+stage06		Joss wants another take, but the boy in the bear suit needs his inhaler.	want:Joss:stated:wants;need:the boy in the bear suit:stated:needs
+stage07	Where did you end up filming the last scene of the harbour story?	The old ferry terminal.	-
+stage08		The council just gave our little theatre a five-year lease. I can't stop grinning.	emotion:speaker:implied:grinning
+stage09	Ten years on, how do you feel about your part in the documentary?	I regret letting them film the funeral.	emotion:speaker:stated:regret
+stage10	Is this still the scene?	No. I want an apology, not notes on my delivery.	want:speaker:stated:want
+stage11	How are ticket sales at the village hall?	Sold out! I'm thrilled. I'd like to put on a Sunday matinee too.	emotion:speaker:stated:thrilled;want:speaker:stated:like
+stage12	Kit was up the ladder when that lamp came loose. Have you heard from her since they wrapped?	She says she's still shaken.	emotion:Kit:stated:shaken
+stage13		I have to get written consent from everyone we interviewed before I can enter the film in the festival.	need:speaker:stated:have to
+stage14		After we rehearsed the trial scene, Vic called his wife “Your Honour” over dinner. He's mortified. His wife wants the story in the programme.	emotion:Vic:stated:mortified;want:His wife:stated:wants
+stage15	Where would you most like to film the last scene of the harbour story?	The old ferry terminal.	want:speaker:implied:terminal
+stage16		I'm so relieved that boom mic only shows up in the rehearsal footage.	emotion:speaker:stated:relieved
+stage17	We're done rehearsing. I'm asking you for real. Are we okay?	I'm still angry with you.	emotion:speaker:stated:angry
+stage18	Shall I get your double for the fall?	I need the stunt coordinator here first. I'm nervous, sure, but I'd prefer to do the fall myself.	need:speaker:stated:need;emotion:speaker:stated:nervous;want:speaker:stated:prefer
+stage19		After twelve years in the box office, our oldest volunteer would rather paint scenery this season.	want:our oldest volunteer:stated:rather
+stage20	Only put down things you can't work without. What's on your list for the dockside interviews?	A windscreen for the mic.	need:speaker:implied:windscreen
+stage21	What's the arrangement for the fisherman we're interviewing tomorrow?	He needs an interpreter, even for the chat before we roll.	need:the fisherman:stated:needs
+stage22	You said you've changed your mind. What did you tell the documentary crew ten years ago?	I regret letting them film the funeral.	-
+stage23	May we use your interview in the film?	I want people to hear my story. But I need a guarantee that nobody at the factory can identify me.	want:speaker:stated:want;need:speaker:stated:need
+stage24		I spent all afternoon rehearsing a breakup. At supper I gave my partner the whole speech. All I really want is a weekend on my own.	want:speaker:stated:want
