@@ -332,6 +332,7 @@ python -m training.data --references
 python -m training.transfer > .cache/transfer.json
 python -m training.transfer --reader .cache/mean.onnx > .cache/transfer-mean.json
 python -m training.source_checks > .cache/sources.json
+cmp .cache/sources.json benchmarks/sources.json
 ```
 
 Compare [Socialite v1](../benchmarks/transfer.json) and the [simpler reader](../benchmarks/transfer-mean.json) with [the 9B reader](../benchmarks/contrast/transfer.json) on the same pairs. The website adds the six irony conditions across four studies. It uses `caption_description` for jokes and picture descriptions. Don't pool the two caption comparisons or add any restricted subset back into its parent set.
@@ -340,7 +341,7 @@ For the two-way comparison, sum `jokes_caught`, `serious_correct` and `both_corr
 
 `ranked` counts pairs where the relevant intent score rose. `both` requires an exact label on each side under the actual decision rule. An increase from 0.01 to 0.02 can earn the first point without earning the second. For irony, `only_ironic_side_flagged` counts a positive sarcasm call and no such call on the control. The latter could still be an abstention.
 
-The source checks compare the five original outputs with the unmodified encoder on the source test batches. The binary sarcasm check excludes every turn that overlaps any candidate's training text. The metaphor check uses the source development set because its test labels are hidden. It measures the figurative score, not multiple-choice accuracy.
+The source checks compare the five original outputs with the unmodified encoder on the source test batches. The v1 check excludes setups and replies found in any of the original ONNX candidates’ training materials. This leaves 862 `flips` examples. The later 9B training files overlap 12 more examples, so comparisons that include the 9B reader must exclude those too. We cannot rule out overlap with upstream pretraining. The metaphor check uses the source development set because its test labels are hidden. It measures the figurative score, not multiple-choice accuracy.
 
 ## Fit the original ONNX readers
 
