@@ -100,6 +100,37 @@ for name, model in data["models"].items():
 
 Fixing only the 22 missed sarcastic remarks would give 128/141 playful and 119/133 serious, or 90.13%. Each serious correction is worth slightly more because there are fewer serious calls. Even the best 30 corrections, all 14 serious and 16 playful, would score 93.26%. Matching Haiku’s 93.40% takes at least 31 corrections. Four serious and 27 playful corrections would match its counts exactly. These are calculations with the answers in hand, not model runs.
 
+### Could picking a different classifier for each call close the gap?
+
+The default, first 9B, note-only and combined classifiers all missed the same **19 calls in round two**: six serious remarks, five jokes and eight sarcastic lines. All seven outside models got 14 of those 19 right. Even if we knew which classifier to trust on every disagreement, we could recover only 30 of the default’s 49 misses. That would give 128/141 playful and 127/133 serious, or **93.13%**, below Claude Haiku 5.5 at 93.40%.
+
+In round one, the four classifiers shared 14 misses. The same calculation gives 94.95% (131/141 playful and 129/133 serious). In neither round did the combined classifier get a call right that all three others missed. These limits apply only to choosing among those four saved answers at seed 42. A new classifier can disagree with all four.
+
+```python
+import json
+from collections import Counter
+from pathlib import Path
+
+for label, folder in [("contrast", "replication/regression"), ("replication", "replication")]:
+    original = json.loads(Path(f"benchmarks/{folder}/calls.json").read_text())
+    combined = json.loads(Path(f"benchmarks/fusion/regression/{label}.json").read_text())
+    assert original["cases"] == combined["cases"]
+    models = original["models"]
+    choices = [models[k]["decisions"] for k in ("socialite/full", "first-9b/full", "grounded/full")]
+    choices.append(combined["models"]["combined/full"]["decisions"])
+    outside = [run["decisions"] for name, run in models.items() if "/" not in name]
+    misses = Counter()
+    unanimous = 0
+    for i, (row, *answers) in enumerate(zip(original["cases"], *choices, strict=True)):
+        expected = "S" if row["intent"] == "literal" else "J"
+        if expected not in answers[:3]:
+            assert answers[3] != expected
+            misses[row["intent"]] += 1
+            unanimous += all(run[i] == expected for run in outside)
+    limit = 1 - (misses["literal"] / 133 + (misses["joke"] + misses["sarcasm"]) / 141) / 2
+    print(label, misses, unanimous, f"{limit:.2%}")
+```
+
 ### Check whether the probability moved in the right direction
 
 In the [first 80 pairs](../benchmarks/contrast/history.json), the first 9B reader always assigned a higher probability of play to the playful version. It still gave the same answer to both versions 18 times. Comparing the two probabilities after the fact gives the reader information it never has in a single conversation.
@@ -320,7 +351,72 @@ The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, 
 
 ### Can the reader tell which reply fits?
 
-The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges and 192 new conversations with two endings. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
+The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges, 192 conversations with two endings and 198 new settings for existing replies. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
+
+### Does it help to ask about each reading separately?
+
+We [changed one word](readings.md) in the proposed interpretation of each call: “A is being serious” or “A is being playful.” All 1,953 exchanges produced different states for the two words. Subtracting those states gave the lowest selection score. The best alternative, asking only about the serious reading, solved ten fewer pairs and two fewer swaps than the default.
+
+| [Input to the classifier](../benchmarks/matched/readings.json) | Selection score | Complete pairs / 120 | Complete swaps / 120 | Separate calls / 480 | Sarcasm / 120 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original examples and fact check | 0.86338 | 91 | 30 | 446 | 114 |
+| Serious | 0.84238 | 81 | 28 | 437 | 106 |
+| Playful | 0.83305 | 82 | 22 | 438 | 109 |
+| Average | 0.83161 | 85 | 22 | 430 | 107 |
+| Playful minus serious | 0.81565 | 81 | 28 | 428 | 113 |
+| Both, side by side | 0.82730 | 83 | 27 | 430 | 107 |
+
+The scores average three seeds. Counts add the three predictions on each development example. The last column counts the sarcastic subset of the separate calls. Each seed also has a second fit that omits six writing sessions, for 36 fits in total. The original six fits reproduced the [published control](../benchmarks/matched/fusion.json) exactly. No alternative qualified for an independent test.
+
+### Did the writer shift the decision?
+
+All three [writing-session classifiers](sessions.md) gave the playful version a higher probability in the same 384 pairs. The original still called both versions serious or both playful in 147 of those pairs. Penalizing features that differed between writing sessions left **149** such errors. The shuffled control left 147. The penalty did not solve this problem. These results cannot rule out other effects of writing style.
+
+| [Training penalty](../benchmarks/matched/sessions.json) | Singles / 453 | Complete pairs / 412 | Complete swaps / 95 | Matched score |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 426 | 237 | 23 | 0.86338 |
+| Shuffled sessions | 429 | 237 | 26 | 0.86157 |
+| Actual sessions | 424 | 235 | 23 | 0.85835 |
+
+Counts come from nine fits, each of which omitted five writing sessions. A swap contributes two pairs. The last column comes from 18 separate fits on the [matched development screen](matched.md#score-each-change-against-the-same-control). We kept the original classifier. To repeat the comparison with the original states and the separate screen already extracted, run `"$P" -m training.matched compare sessions`.
+
+### Did the reply point to the right earlier turn?
+
+We [used attention at block 24](routing.md) to give more weight to earlier turns that the final remark picked out. The classifier did worse than the original. It also scored below a control that kept the transcript fixed but moved each turn’s values to a different turn by the same speaker, wherever possible.
+
+| [Inputs](../benchmarks/matched/routing.json) | Selection score | Complete pairs / 120 | Complete swaps / 120 | Separate calls / 480 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.86338 | 91 | 30 | 446 |
+| Add rotated turn values | 0.86033 | 90 | 23 | 448 |
+| Add matched turn values | 0.84939 | 89 | 27 | 437 |
+
+Counts add three runs of the same development examples. In a separate check, disturbing turns where the histories differed hurt the classifier more than disturbing unchanged turns in only **19 of 40** scenarios. Only one of the three seeds showed the expected effect on average. This test measures the extra features, not everything the decoder knows about earlier turns.
+
+To repeat all 18 fits, first extract the [original two prompt states](matched.md#repeat-the-experiments). Run `"$M" -m training.matched extract routing`, then `"$P" -m training.matched compare routing`. The extraction saves batches of 64 individual calls. It checks each saved batch against the prompt digest before reusing it.
+
+### Did separating changes in the reply and the history help?
+
+We used [95 training scenarios](axes.md) to measure how the decoder reacts to changing the final remark or changing the preceding conversation. We gave the classifier products of those two measurements. The classifier solved three more swaps across three runs, but a control that randomly exchanged the roles of the two measurements solved five more. The original reader got eight more serious calls right on the separate screen than the new classifier did.
+
+| [Features](../benchmarks/matched/axes.json) | Selection score | Complete swaps / 120 | Swaps with six writers omitted / 120 | Serious calls / 240 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.86338 | 30 | 27 | 219 |
+| Products with shuffled roles | 0.85884 | 35 | 31 | 213 |
+| Products with separate roles | 0.85694 | 33 | 33 | 211 |
+
+Only the middle count column uses reduced training data. With fewer writers the separate roles helped on swaps, but log loss increased on both development sets at both training sizes. We kept the original classifier and left the new test calls unscored. To repeat all 18 fits with the [original states and separate screen](matched.md#repeat-the-experiments), run `"$P" -m training.matched compare axes`.
+
+### Does the fact check help more when the other prompt disagrees?
+
+We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.
+
+| [Best setting per family](../benchmarks/matched/interactions.json) | Calls right / 1,425 | Complete pairs / 412 | Complete swaps / 95 | Selection score |
+| --- | ---: | ---: | ---: | ---: |
+| Add the two readings | 1,207 | 238 | 25 | 1.03537 |
+| Mix the readings, 1/8 | 1,202 | 231 | 22 | 1.02447 |
+| Allow interactions only within each reading, 1/8 | 1,213 | 241 | 26 | 1.04338 |
+
+Mixing the readings lost to the linear control on all three groups of writers. The last row did best, recognizing nine more serious remarks but four fewer sarcastic ones than the linear control. We specified that mixing had to beat both controls. It failed, so we skipped compression and testing on new calls.
 
 ### Did separate labels help with sarcasm?
 

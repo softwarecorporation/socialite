@@ -58,6 +58,14 @@ The closest candidate added one example of each new ending. On average it got tw
 | [Shared cues, 0.003](../benchmarks/matched/bias.json) | +0.001550 | 0 | 0 | +2 | Below 0.005. No gain on complete groups. |
 | [Both endings, 0.6](../benchmarks/matched/strength.json) | +0.005073 | −7 | +3 | +6 | The same control won again. Stronger regularization did not fix the loss of complete groups. |
 
+## What if longer replies had two readings too?
+
+In single-row training scenarios, 65 of 99 sarcastic replies had at least 40 characters. Among replies with two settings, only 28 of 198 sarcastic replies did. We left out 30 sarcastic lines from conversations with two endings. A classifier could exploit the length of the reply. After the [combined reader](fusion.md) test, we tried [198 new settings](../data/README.md#a-second-conversation-for-the-same-reply) that reversed the meaning without changing a word of the reply.
+
+Start with the same control. Add the new settings once, then try two and four copies of both sides. Count the original training row as the first copy of its side. Repeat with a ranking weight of 0.3 on the playful versus serious log odds. Withhold both sides of a pair together. This leaves 198 additions in the full fit and 34 in the reduced fit before repetition. Use the same requirements as for subtraction.
+
+The [control won](../benchmarks/matched/mirrors.json). Adding the new settings once without a ranking loss came closest. The mean score fell from 0.86338 to 0.84986. Over three fits it solved two more pairs but six fewer swaps. On the separate screen, it still recognized 114 of 120 sarcastic remarks and missed nine more serious ones. We stopped before testing on unseen calls. The result leaves open whether the classifier used length as a shortcut.
+
 ## Reserve new tests for a change that passes
 
 If several changes pass, prefer one with unchanged inference cost. Between training-only changes, prefer the higher mean on the previous score. Break remaining ties by cost, then experiment order. A failed change gets no test score.
@@ -72,7 +80,7 @@ Prepare the [two environments and source files](README.md#replay-the-call-and-in
 for form in examples evidence; do
   "$M" -m training.represent --size 9B --form "$form" --layers 27
 done
-for study in pairs subtract endings bias strength; do
+for study in pairs subtract endings bias strength mirrors; do
   "$M" -m training.matched extract "$study"
   "$P" -m training.matched compare "$study"
 done

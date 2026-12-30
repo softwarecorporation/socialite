@@ -62,6 +62,25 @@ def keys(tokenizer: Tokenizer, text: str):
     return "".join(c for c in normalized if c.isalnum()), tuple(tokenizer.encode(text, add_special_tokens=False).ids)
 
 
+def mirror_sources(rows: list[Turn], mirrors: list[Turn]) -> list[int]:
+    """Link each new history to its one original training call, in mirror file order."""
+    singles = {rows[i].group: i for unit in groups(rows) if len(unit) == 1 for i in unit}
+    source = []
+    for other in mirrors:
+        if other.group not in singles:
+            raise ValueError(f"Missing original single call: {other.group}")
+        i = singles[other.group]
+        old = rows[i]
+        if (old.text != other.text or old.previous == other.previous
+                or old.previous.count(" | ") != other.previous.count(" | ")
+                or (old.intent == "literal") == (other.intent == "literal")):
+            raise ValueError(f"Expected the same reply with the opposite reading: {other.group}")
+        source.append(i)
+    if len(set(source)) != 198 or len(source) != 198:
+        raise ValueError("Expected 198 different original training calls")
+    return source
+
+
 def check(include_references=False):
     fetch(CACHE)
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
@@ -69,7 +88,8 @@ def check(include_references=False):
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
     history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history", "fusion/history"}
     crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed", "fusion/crossed"}
-    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls", "matched/dev", "fusion/calls"}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls",
+               "matched/dev", "matched/mirrors", "fusion/calls"}
     calls = {"contrast/sessions", "matched/endings", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
@@ -82,16 +102,18 @@ def check(include_references=False):
         "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
         **{name: {"literal", "joke", "sarcasm"} for name in (*calls, "contrast/grid_dev")},
     }
-    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev", *FUSION_TESTS):
+    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev", "matched/mirrors", *FUSION_TESTS):
         rows = load(split)
         units = groups(rows)
         labels = subsets.get(split, set(INTENTS))
         if len({row.group for row in rows}) != len(units) or {row.intent for row in rows} != labels:
             raise ValueError(f"Noncontiguous groups or incomplete labels in {split}")
+        if split == "matched/mirrors":
+            mirror_sources(load("contrast/sessions") + load("contrast/conversations"), rows)
         if split in calls:
             for row in rows:
                 turns = row.previous.split(" | ")
-                lengths = range(2, 13, 2) if split == "contrast/sessions" else (12,)
+                lengths = range(2, 13, 2) if split in ("contrast/sessions", "matched/mirrors") else (12,)
                 if len(turns) not in lengths or any(not text.startswith("AB"[i % 2] + ": ") or not text[3:].strip()
                                                     for i, text in enumerate(turns)):
                     raise ValueError(f"Malformed conversation: {row.group}")
@@ -148,7 +170,8 @@ def check(include_references=False):
                 raise ValueError(f"Invalid scenario: {a.group}")
         encode(tokenizer, [(r.text, r.previous) for r in rows])
         for row in rows:
-            for turn in (row.text, row.previous):
+            # Mirror replies already have an exact match in the original training group.
+            for turn in ((row.previous,) if split == "matched/mirrors" else (row.text, row.previous)):
                 if not turn:
                     continue
                 for key in keys(tokenizer, turn):

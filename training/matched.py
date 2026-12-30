@@ -12,8 +12,9 @@ from tokenizers import Tokenizer
 
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
+from training import axes, readings, routing, sessions
 from training.contrasts import references
-from training.data import CONTRAST_TRAINING, TRAINING, groups, load, switches
+from training.data import CONTRAST_TRAINING, TRAINING, groups, load, mirror_sources, switches
 from training.replay import FOLLOWUP, write
 from training.represent import DEV, STATES, TRAIN, extract, read_states
 
@@ -46,10 +47,11 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
-    if study == "fusion":
+    if study in ("fusion", "readings", "sessions", "routing", "axes"):
         return
-    if study in ("endings", "strength"):
-        yield "endings", [(r.text, r.previous) for r in load("matched/endings")]
+    if study in ("endings", "strength", "mirrors"):
+        source = "endings" if study == "strength" else study
+        yield source, [(r.text, r.previous) for r in load(f"matched/{source}")]
     else:
         rows = [r for split in (*TRAIN["call"], *DEV["call"]) for r in load(split)] + extra
         yield "target", [(r.text, "") for r in rows]
@@ -86,7 +88,19 @@ def features(study, encoder=None):
 
 
 def settings(study):
-    if study == "fusion":
+    if study == "readings":
+        for kind in readings.RECIPES:
+            yield {"reading": kind}
+    elif study == "sessions":
+        for kind in sessions.CONDITIONS:
+            yield {"offsets": kind}
+    elif study == "routing":
+        for kind in routing.CONDITIONS:
+            yield {"retrieval": kind}
+    elif study == "axes":
+        for kind in axes.CONDITIONS:
+            yield {"directions": kind}
+    elif study == "fusion":
         for share in ("direct", "plain", 0.125, 0.25, 0.5, 0.75, 0.875, "caption"):
             yield {"caption_share": share}
     elif study == "pairs":
@@ -161,7 +175,19 @@ def compare(study):
         raise ValueError("Unexpected omitted writers")
     extra = [] if study == "pairs" else load("matched/dev")
     endings = load("matched/endings") if study in ("endings", "strength") else []
+    if study == "mirrors":
+        mirrors = load("matched/mirrors")
+        originals = mirror_sources(rows, mirrors)
     data = {k: torch.from_numpy(v) for k, v in features(study).items()}
+    predictions = {}
+    if study == "readings":
+        proposals = readings.states()
+        serious, playful = (proposals[name] for name in readings.VIEWS)
+    if study == "sessions":
+        heldout, predictions["folds"] = sessions.heldout(train, rows, dev, validation, SPEC["loss"])
+        offsets = {n: sessions.bases(train[:n], rows[:n]) for n in (len(rows), cut)}
+    if study == "routing":
+        routes = routing.states()
     if study == "fusion":
         captions = []
         for splits, expected in ((TRAIN["call"], rows), (DEV["call"], validation), (["matched/dev"], extra)):
@@ -184,26 +210,54 @@ def compare(study):
             x, calibration, screen = captions if share == "caption" else combined
             if isinstance(share, float):
                 loss["caption_share"] = share
+        elif study == "readings" and recipe["reading"] != "direct":
+            full = torch.from_numpy(readings.design(recipe["reading"], serious, playful))
+            x, calibration, screen = full.split((len(rows), len(validation), len(extra)))
+        elif study == "routing" and recipe["retrieval"] != "direct":
+            supplement = torch.from_numpy(routes[recipe["retrieval"]])
+            parts = supplement.split((len(rows), len(validation), len(extra)))
+            x, calibration, screen = (torch.cat((original, part), dim=1)
+                                      for original, part in zip((train, dev, screen), parts, strict=True))
+        elif study == "axes" and recipe["directions"] != "direct":
+            # Only the 95 grids shared by both fits can determine the projection.
+            projection = axes.project(train[:cut].numpy(), rows[:cut], shuffled=recipe["directions"] == "shuffled")
+            x, calibration, screen = (torch.from_numpy(axes.expand(block.numpy(), projection))
+                                      for block in (train, dev, screen))
         relative = {s: data[s][::2] - data[s][1::2] for s in recipe.get("sources", [])}
         copies = recipe.get("copies", 0)
         if "regularization" in recipe:
             loss["regularization"] = recipe["regularization"]
-        if copies and loss["ranking"]:
+        if endings and loss["ranking"]:
             # Twice the centered playful logit is the log odds. Each sincere reply comes first.
             relative["endings"] = 2 * (data["endings"][1::2] - data["endings"][::2])
 
         def run(n, seed):
-            inputs = torch.cat([x[:n]] + [data["endings"]] * copies) if copies else x[:n]
-            penalty = shared_cue_penalty(inputs, rows[:n], data, **recipe) if recipe.get("kind") else None
-            return fit("call", inputs, rows[:n] + endings * copies, calibration, validation, seed,
-                       relative=relative, penalty=penalty, **loss)
+            inputs, labels, ranking = x[:n], rows[:n], relative
+            if copies and study == "mirrors":
+                # Withhold the new history whenever the original writer is held out.
+                keep = [j for j, i in enumerate(originals) if i < n]
+                first = [originals[j] for j in keep]
+                old, new = x[first], data["mirrors"][keep]
+                before, after = [rows[i] for i in first], [mirrors[j] for j in keep]
+                inputs = torch.cat([inputs, new] + [old, new] * (copies - 1))
+                labels += after + (before + after) * (copies - 1)
+                if loss["ranking"]:
+                    sign = torch.tensor([1 if r.intent == "literal" else -1 for r in before])[:, None]
+                    ranking = {"mirrors": 2 * (new - old) * sign}
+            elif copies:
+                inputs = torch.cat([inputs] + [data["endings"]] * copies)
+                labels += endings * copies
+            penalty = shared_cue_penalty(inputs, labels, data, **recipe) if recipe.get("kind") else None
+            if study == "sessions":
+                penalty = sessions.penalty(offsets[n][recipe["offsets"]])
+            return fit("call", inputs, labels, calibration, validation, seed, relative=ranking, penalty=penalty, **loss)
 
         fits = []
         for seed in (42, 43, 44):
             params, temp, probs = run(len(rows), seed)
             dev_stats = development("call", probs, temp)
-            reduced, _, _ = run(cut, seed)
-            scores = probabilities(x[cut:].numpy(), reduced, "call")
+            reduced, _, reduced_dev = run(cut, seed)
+            scores = omitted_scores = probabilities(x[cut:].numpy(), reduced, "call")
             unseen = summarize("call", omitted, scores)
             balance = (unseen["jokes_caught"] / 178 + unseen["serious_correct"] / 180) / 2
             base = 0.65 * quality("call", dev_stats) + 0.35 * (balance - 0.1 * unseen["log_loss"])
@@ -212,6 +266,18 @@ def compare(study):
                 scores = probabilities(screen.numpy(), params, "call")
                 panel = summarize("call", extra, scores)
                 score = 0.6 * base + 0.4 * (panel["correct"] / len(extra) - 0.1 * panel["log_loss"])
+            if study in ("readings", "sessions", "routing", "axes"):
+                kind, = recipe.values()
+                for split, values in (("dev", probs), ("omitted", omitted_scores), ("screen", scores)):
+                    predictions[f"{kind}-{seed}-{split}"] = values
+                if kind in ("shared", "change"):
+                    for start, fit_params in ((len(rows), params), (cut, reduced)):
+                        readings.check_projection(kind, serious[start:], playful[start:], fit_params)
+                if kind == "routed":
+                    routing.intervene(predictions, seed, params, routes, dev, validation)
+                if study == "axes":
+                    predictions[f"{kind}-{seed}-reduced-dev"] = reduced_dev
+                    predictions[f"{kind}-{seed}-reduced-screen"] = probabilities(screen.numpy(), reduced, "call")
             caught = sum(int(p[1] > p[0]) for p, r in zip(scores, extra or omitted, strict=True) if r.intent == "sarcasm")
             single, pair, grid = (dev_stats[k] for k in DEV["call"])
             fits.append(dict(seed=seed, score=score, original=base, singles=single["correct"],
@@ -219,9 +285,16 @@ def compare(study):
                              serious=panel["serious_correct"], screen=panel["correct"] if extra else None))
         trials.append(dict(recipe=recipe, mean=mean(f["score"] for f in fits), fits=fits))
         print(recipe, trials[-1]["mean"], flush=True)
+        if predictions and len(trials) == 1:
+            control = json.loads(Path("benchmarks/matched/fusion.json").read_text())["trials"][0]
+            if fits != control["fits"]:
+                raise ValueError("The direct control did not reproduce the published fits")
 
-    best = max(trials, key=lambda t: t["mean"])
     baseline = trials[0]
+    if study in ("sessions", "routing", "axes"):
+        _, shuffled, best = trials  # The middle fit is a negative control, never a candidate.
+    else:
+        best = max(trials[1:] if study == "readings" else trials, key=lambda t: t["mean"])
     matched = list(zip(best["fits"], baseline["fits"], strict=True))
 
     def gain(name):
@@ -235,13 +308,28 @@ def compare(study):
     else:
         checks.update(history=gain("pairs") + gain("swaps") >= (3 if study == "endings" else 6),
                       screen=gain("screen") >= (6 if study == "endings" else 0), serious=gain("serious") >= -3)
+    if predictions:
+        checks.update(sarcasm=gain("sarcasm") >= 0, singles=gain("singles") >= -3)
+        np.savez(OUT / f"{study}.npz", **predictions)
+    if study == "sessions":
+        checks.update(heldout["checks"], shuffled=best["mean"] > shuffled["mean"])
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
+                    omitted_writers=heldout)
+    if study == "routing":
+        effects = routing.interventions(predictions, trials, checks)
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
+                    interventions=effects)
+    if study == "axes":
+        sizes = axes.compare(predictions, trials, checks)
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials, sizes=sizes)
     return dict(best=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors",
+                                          "readings", "sessions", "routing", "axes"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":
@@ -249,5 +337,9 @@ if __name__ == "__main__":
         features(args.study, encoder)
         if args.study == "fusion":
             extract(encoder, STATES, "9B", "caption", CAPTION, "matched/dev")
+        elif args.study == "readings":
+            readings.states(encoder)
+        elif args.study == "routing":
+            routing.states(encoder)
     else:
         write(OUT / f"{args.study}.json", compare(args.study))

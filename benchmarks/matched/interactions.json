@@ -1,0 +1,1410 @@
+{
+  "trials": [
+    {
+      "kind": "linear",
+      "share": 0,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 6.5131026925902e-09
+          },
+          "score": 0.9851791133119914,
+          "correct": 420,
+          "by_class": {
+            "joke": 113,
+            "literal": 224,
+            "sarcasm": 83
+          },
+          "writers": {
+            "audio": [
+              135,
+              160
+            ],
+            "beacon": [
+              93,
+              128
+            ],
+            "compass": [
+              55,
+              60
+            ],
+            "ferns": [
+              80,
+              98
+            ],
+            "sketch": [
+              57,
+              60
+            ]
+          },
+          "pairs": 79,
+          "pair_count": 153,
+          "swaps": 5,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 1.421640583032513e-13
+          },
+          "score": 1.111991901763235,
+          "correct": 416,
+          "by_class": {
+            "joke": 135,
+            "literal": 200,
+            "sarcasm": 81
+          },
+          "writers": {
+            "barn": [
+              113,
+              134
+            ],
+            "hammock": [
+              56,
+              60
+            ],
+            "lotus": [
+              109,
+              128
+            ],
+            "plaza": [
+              82,
+              100
+            ],
+            "spoke": [
+              56,
+              59
+            ]
+          },
+          "pairs": 102,
+          "pair_count": 147,
+          "swaps": 15,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 2.7370772315293834e-11
+          },
+          "score": 1.0055197267361953,
+          "correct": 371,
+          "by_class": {
+            "joke": 69,
+            "literal": 193,
+            "sarcasm": 109
+          },
+          "writers": {
+            "mural": [
+              91,
+              124
+            ],
+            "queue": [
+              59,
+              59
+            ],
+            "sling": [
+              77,
+              100
+            ],
+            "tour": [
+              89,
+              95
+            ],
+            "yard": [
+              55,
+              60
+            ]
+          },
+          "pairs": 57,
+          "pair_count": 112,
+          "swaps": 5,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.0353667191796552,
+      "correct": 1207,
+      "by_class": {
+        "joke": 317,
+        "literal": 617,
+        "sarcasm": 273
+      },
+      "writers": {
+        "audio": [
+          135,
+          160
+        ],
+        "barn": [
+          113,
+          134
+        ],
+        "beacon": [
+          93,
+          128
+        ],
+        "compass": [
+          55,
+          60
+        ],
+        "ferns": [
+          80,
+          98
+        ],
+        "hammock": [
+          56,
+          60
+        ],
+        "lotus": [
+          109,
+          128
+        ],
+        "mural": [
+          91,
+          124
+        ],
+        "plaza": [
+          82,
+          100
+        ],
+        "queue": [
+          59,
+          59
+        ],
+        "sketch": [
+          57,
+          60
+        ],
+        "sling": [
+          77,
+          100
+        ],
+        "spoke": [
+          56,
+          59
+        ],
+        "tour": [
+          89,
+          95
+        ],
+        "yard": [
+          55,
+          60
+        ]
+      },
+      "pairs": 238,
+      "pair_count": 412,
+      "swaps": 25,
+      "swap_count": 95
+    },
+    {
+      "kind": "cross",
+      "share": 0.125,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 7.684408664943021e-13
+          },
+          "score": 0.9812252400960384,
+          "correct": 418,
+          "by_class": {
+            "joke": 111,
+            "literal": 226,
+            "sarcasm": 81
+          },
+          "writers": {
+            "audio": [
+              135,
+              160
+            ],
+            "beacon": [
+              90,
+              128
+            ],
+            "compass": [
+              55,
+              60
+            ],
+            "ferns": [
+              81,
+              98
+            ],
+            "sketch": [
+              57,
+              60
+            ]
+          },
+          "pairs": 78,
+          "pair_count": 153,
+          "swaps": 5,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 1.8434245796505877e-10
+          },
+          "score": 1.0950775513215658,
+          "correct": 413,
+          "by_class": {
+            "joke": 132,
+            "literal": 201,
+            "sarcasm": 80
+          },
+          "writers": {
+            "barn": [
+              114,
+              134
+            ],
+            "hammock": [
+              57,
+              60
+            ],
+            "lotus": [
+              106,
+              128
+            ],
+            "plaza": [
+              80,
+              100
+            ],
+            "spoke": [
+              56,
+              59
+            ]
+          },
+          "pairs": 97,
+          "pair_count": 147,
+          "swaps": 14,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 8.43769498715119e-15
+          },
+          "score": 0.993779286926995,
+          "correct": 371,
+          "by_class": {
+            "joke": 69,
+            "literal": 191,
+            "sarcasm": 111
+          },
+          "writers": {
+            "mural": [
+              90,
+              124
+            ],
+            "queue": [
+              59,
+              59
+            ],
+            "sling": [
+              77,
+              100
+            ],
+            "tour": [
+              88,
+              95
+            ],
+            "yard": [
+              57,
+              60
+            ]
+          },
+          "pairs": 56,
+          "pair_count": 112,
+          "swaps": 3,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.024466267205631,
+      "correct": 1202,
+      "by_class": {
+        "joke": 312,
+        "literal": 618,
+        "sarcasm": 272
+      },
+      "writers": {
+        "audio": [
+          135,
+          160
+        ],
+        "barn": [
+          114,
+          134
+        ],
+        "beacon": [
+          90,
+          128
+        ],
+        "compass": [
+          55,
+          60
+        ],
+        "ferns": [
+          81,
+          98
+        ],
+        "hammock": [
+          57,
+          60
+        ],
+        "lotus": [
+          106,
+          128
+        ],
+        "mural": [
+          90,
+          124
+        ],
+        "plaza": [
+          80,
+          100
+        ],
+        "queue": [
+          59,
+          59
+        ],
+        "sketch": [
+          57,
+          60
+        ],
+        "sling": [
+          77,
+          100
+        ],
+        "spoke": [
+          56,
+          59
+        ],
+        "tour": [
+          88,
+          95
+        ],
+        "yard": [
+          57,
+          60
+        ]
+      },
+      "pairs": 231,
+      "pair_count": 412,
+      "swaps": 22,
+      "swap_count": 95
+    },
+    {
+      "kind": "cross",
+      "share": 0.5,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 7.585390579545326e-10
+          },
+          "score": 0.9813323662798453,
+          "correct": 413,
+          "by_class": {
+            "joke": 111,
+            "literal": 225,
+            "sarcasm": 77
+          },
+          "writers": {
+            "audio": [
+              134,
+              160
+            ],
+            "beacon": [
+              88,
+              128
+            ],
+            "compass": [
+              56,
+              60
+            ],
+            "ferns": [
+              78,
+              98
+            ],
+            "sketch": [
+              57,
+              60
+            ]
+          },
+          "pairs": 74,
+          "pair_count": 153,
+          "swaps": 7,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 3.889596977835197e-14
+          },
+          "score": 1.0792671441521209,
+          "correct": 409,
+          "by_class": {
+            "joke": 129,
+            "literal": 202,
+            "sarcasm": 78
+          },
+          "writers": {
+            "barn": [
+              115,
+              134
+            ],
+            "hammock": [
+              55,
+              60
+            ],
+            "lotus": [
+              107,
+              128
+            ],
+            "plaza": [
+              80,
+              100
+            ],
+            "spoke": [
+              52,
+              59
+            ]
+          },
+          "pairs": 98,
+          "pair_count": 147,
+          "swaps": 14,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 1.4311606587324999e-11
+          },
+          "score": 0.9721268240311002,
+          "correct": 367,
+          "by_class": {
+            "joke": 68,
+            "literal": 191,
+            "sarcasm": 108
+          },
+          "writers": {
+            "mural": [
+              88,
+              124
+            ],
+            "queue": [
+              58,
+              59
+            ],
+            "sling": [
+              76,
+              100
+            ],
+            "tour": [
+              89,
+              95
+            ],
+            "yard": [
+              56,
+              60
+            ]
+          },
+          "pairs": 53,
+          "pair_count": 112,
+          "swaps": 2,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.0122659842813304,
+      "correct": 1189,
+      "by_class": {
+        "joke": 308,
+        "literal": 618,
+        "sarcasm": 263
+      },
+      "writers": {
+        "audio": [
+          134,
+          160
+        ],
+        "barn": [
+          115,
+          134
+        ],
+        "beacon": [
+          88,
+          128
+        ],
+        "compass": [
+          56,
+          60
+        ],
+        "ferns": [
+          78,
+          98
+        ],
+        "hammock": [
+          55,
+          60
+        ],
+        "lotus": [
+          107,
+          128
+        ],
+        "mural": [
+          88,
+          124
+        ],
+        "plaza": [
+          80,
+          100
+        ],
+        "queue": [
+          58,
+          59
+        ],
+        "sketch": [
+          57,
+          60
+        ],
+        "sling": [
+          76,
+          100
+        ],
+        "spoke": [
+          52,
+          59
+        ],
+        "tour": [
+          89,
+          95
+        ],
+        "yard": [
+          56,
+          60
+        ]
+      },
+      "pairs": 225,
+      "pair_count": 412,
+      "swaps": 23,
+      "swap_count": 95
+    },
+    {
+      "kind": "cross",
+      "share": 0.875,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 1.3800285324216954e-09
+          },
+          "score": 0.965843837535014,
+          "correct": 410,
+          "by_class": {
+            "joke": 108,
+            "literal": 224,
+            "sarcasm": 78
+          },
+          "writers": {
+            "audio": [
+              133,
+              160
+            ],
+            "beacon": [
+              88,
+              128
+            ],
+            "compass": [
+              56,
+              60
+            ],
+            "ferns": [
+              77,
+              98
+            ],
+            "sketch": [
+              56,
+              60
+            ]
+          },
+          "pairs": 72,
+          "pair_count": 153,
+          "swaps": 6,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 1.7951785891145988e-13
+          },
+          "score": 1.0707335557167468,
+          "correct": 409,
+          "by_class": {
+            "joke": 128,
+            "literal": 205,
+            "sarcasm": 76
+          },
+          "writers": {
+            "barn": [
+              115,
+              134
+            ],
+            "hammock": [
+              55,
+              60
+            ],
+            "lotus": [
+              106,
+              128
+            ],
+            "plaza": [
+              81,
+              100
+            ],
+            "spoke": [
+              52,
+              59
+            ]
+          },
+          "pairs": 96,
+          "pair_count": 147,
+          "swaps": 13,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 7.964066905952194e-12
+          },
+          "score": 0.947467676161426,
+          "correct": 358,
+          "by_class": {
+            "joke": 65,
+            "literal": 184,
+            "sarcasm": 109
+          },
+          "writers": {
+            "mural": [
+              88,
+              124
+            ],
+            "queue": [
+              58,
+              59
+            ],
+            "sling": [
+              73,
+              100
+            ],
+            "tour": [
+              85,
+              95
+            ],
+            "yard": [
+              54,
+              60
+            ]
+          },
+          "pairs": 51,
+          "pair_count": 112,
+          "swaps": 2,
+          "swap_count": 31
+        }
+      ],
+      "score": 0.996051380286948,
+      "correct": 1177,
+      "by_class": {
+        "joke": 301,
+        "literal": 613,
+        "sarcasm": 263
+      },
+      "writers": {
+        "audio": [
+          133,
+          160
+        ],
+        "barn": [
+          115,
+          134
+        ],
+        "beacon": [
+          88,
+          128
+        ],
+        "compass": [
+          56,
+          60
+        ],
+        "ferns": [
+          77,
+          98
+        ],
+        "hammock": [
+          55,
+          60
+        ],
+        "lotus": [
+          106,
+          128
+        ],
+        "mural": [
+          88,
+          124
+        ],
+        "plaza": [
+          81,
+          100
+        ],
+        "queue": [
+          58,
+          59
+        ],
+        "sketch": [
+          56,
+          60
+        ],
+        "sling": [
+          73,
+          100
+        ],
+        "spoke": [
+          52,
+          59
+        ],
+        "tour": [
+          85,
+          95
+        ],
+        "yard": [
+          54,
+          60
+        ]
+      },
+      "pairs": 219,
+      "pair_count": 412,
+      "swaps": 21,
+      "swap_count": 95
+    },
+    {
+      "kind": "within",
+      "share": 0.125,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 5.808548086960741e-13
+          },
+          "score": 0.9994323145925038,
+          "correct": 422,
+          "by_class": {
+            "joke": 114,
+            "literal": 227,
+            "sarcasm": 81
+          },
+          "writers": {
+            "audio": [
+              135,
+              160
+            ],
+            "beacon": [
+              93,
+              128
+            ],
+            "compass": [
+              55,
+              60
+            ],
+            "ferns": [
+              82,
+              98
+            ],
+            "sketch": [
+              57,
+              60
+            ]
+          },
+          "pairs": 82,
+          "pair_count": 153,
+          "swaps": 6,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 1.0746489115254221e-10
+          },
+          "score": 1.1149769763901007,
+          "correct": 418,
+          "by_class": {
+            "joke": 135,
+            "literal": 204,
+            "sarcasm": 79
+          },
+          "writers": {
+            "barn": [
+              115,
+              134
+            ],
+            "hammock": [
+              56,
+              60
+            ],
+            "lotus": [
+              109,
+              128
+            ],
+            "plaza": [
+              82,
+              100
+            ],
+            "spoke": [
+              56,
+              59
+            ]
+          },
+          "pairs": 102,
+          "pair_count": 147,
+          "swaps": 15,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 7,
+            "residual": 7.911631447199419e-09
+          },
+          "score": 1.0117992966286684,
+          "correct": 373,
+          "by_class": {
+            "joke": 69,
+            "literal": 195,
+            "sarcasm": 109
+          },
+          "writers": {
+            "mural": [
+              92,
+              124
+            ],
+            "queue": [
+              59,
+              59
+            ],
+            "sling": [
+              76,
+              100
+            ],
+            "tour": [
+              89,
+              95
+            ],
+            "yard": [
+              57,
+              60
+            ]
+          },
+          "pairs": 57,
+          "pair_count": 112,
+          "swaps": 5,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.0433770520746282,
+      "correct": 1213,
+      "by_class": {
+        "joke": 318,
+        "literal": 626,
+        "sarcasm": 269
+      },
+      "writers": {
+        "audio": [
+          135,
+          160
+        ],
+        "barn": [
+          115,
+          134
+        ],
+        "beacon": [
+          93,
+          128
+        ],
+        "compass": [
+          55,
+          60
+        ],
+        "ferns": [
+          82,
+          98
+        ],
+        "hammock": [
+          56,
+          60
+        ],
+        "lotus": [
+          109,
+          128
+        ],
+        "mural": [
+          92,
+          124
+        ],
+        "plaza": [
+          82,
+          100
+        ],
+        "queue": [
+          59,
+          59
+        ],
+        "sketch": [
+          57,
+          60
+        ],
+        "sling": [
+          76,
+          100
+        ],
+        "spoke": [
+          56,
+          59
+        ],
+        "tour": [
+          89,
+          95
+        ],
+        "yard": [
+          57,
+          60
+        ]
+      },
+      "pairs": 241,
+      "pair_count": 412,
+      "swaps": 26,
+      "swap_count": 95
+    },
+    {
+      "kind": "within",
+      "share": 0.5,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 1.2678107938479677e-09
+          },
+          "score": 0.9800030845671601,
+          "correct": 416,
+          "by_class": {
+            "joke": 112,
+            "literal": 224,
+            "sarcasm": 80
+          },
+          "writers": {
+            "audio": [
+              136,
+              160
+            ],
+            "beacon": [
+              90,
+              128
+            ],
+            "compass": [
+              55,
+              60
+            ],
+            "ferns": [
+              79,
+              98
+            ],
+            "sketch": [
+              56,
+              60
+            ]
+          },
+          "pairs": 77,
+          "pair_count": 153,
+          "swaps": 6,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 8.569187026630232e-14
+          },
+          "score": 1.0966929183639051,
+          "correct": 417,
+          "by_class": {
+            "joke": 128,
+            "literal": 210,
+            "sarcasm": 79
+          },
+          "writers": {
+            "barn": [
+              117,
+              134
+            ],
+            "hammock": [
+              56,
+              60
+            ],
+            "lotus": [
+              106,
+              128
+            ],
+            "plaza": [
+              82,
+              100
+            ],
+            "spoke": [
+              56,
+              59
+            ]
+          },
+          "pairs": 99,
+          "pair_count": 147,
+          "swaps": 13,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 6.743099134620678e-12
+          },
+          "score": 0.9713853181340448,
+          "correct": 365,
+          "by_class": {
+            "joke": 68,
+            "literal": 190,
+            "sarcasm": 107
+          },
+          "writers": {
+            "mural": [
+              86,
+              124
+            ],
+            "queue": [
+              59,
+              59
+            ],
+            "sling": [
+              75,
+              100
+            ],
+            "tour": [
+              89,
+              95
+            ],
+            "yard": [
+              56,
+              60
+            ]
+          },
+          "pairs": 50,
+          "pair_count": 112,
+          "swaps": 3,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.0178056259202473,
+      "correct": 1198,
+      "by_class": {
+        "joke": 308,
+        "literal": 624,
+        "sarcasm": 266
+      },
+      "writers": {
+        "audio": [
+          136,
+          160
+        ],
+        "barn": [
+          117,
+          134
+        ],
+        "beacon": [
+          90,
+          128
+        ],
+        "compass": [
+          55,
+          60
+        ],
+        "ferns": [
+          79,
+          98
+        ],
+        "hammock": [
+          56,
+          60
+        ],
+        "lotus": [
+          106,
+          128
+        ],
+        "mural": [
+          86,
+          124
+        ],
+        "plaza": [
+          82,
+          100
+        ],
+        "queue": [
+          59,
+          59
+        ],
+        "sketch": [
+          56,
+          60
+        ],
+        "sling": [
+          75,
+          100
+        ],
+        "spoke": [
+          56,
+          59
+        ],
+        "tour": [
+          89,
+          95
+        ],
+        "yard": [
+          56,
+          60
+        ]
+      },
+      "pairs": 226,
+      "pair_count": 412,
+      "swaps": 22,
+      "swap_count": 95
+    },
+    {
+      "kind": "within",
+      "share": 0.875,
+      "folds": [
+        {
+          "fold": 0,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 1.6178651369991304e-09
+          },
+          "score": 0.9816257336267841,
+          "correct": 414,
+          "by_class": {
+            "joke": 112,
+            "literal": 224,
+            "sarcasm": 78
+          },
+          "writers": {
+            "audio": [
+              135,
+              160
+            ],
+            "beacon": [
+              90,
+              128
+            ],
+            "compass": [
+              57,
+              60
+            ],
+            "ferns": [
+              76,
+              98
+            ],
+            "sketch": [
+              56,
+              60
+            ]
+          },
+          "pairs": 74,
+          "pair_count": 153,
+          "swaps": 7,
+          "swap_count": 32
+        },
+        {
+          "fold": 1,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 2.6845357534166503e-12
+          },
+          "score": 1.0847596814655533,
+          "correct": 412,
+          "by_class": {
+            "joke": 128,
+            "literal": 207,
+            "sarcasm": 77
+          },
+          "writers": {
+            "barn": [
+              116,
+              134
+            ],
+            "hammock": [
+              55,
+              60
+            ],
+            "lotus": [
+              107,
+              128
+            ],
+            "plaza": [
+              82,
+              100
+            ],
+            "spoke": [
+              52,
+              59
+            ]
+          },
+          "pairs": 98,
+          "pair_count": 147,
+          "swaps": 14,
+          "swap_count": 32
+        },
+        {
+          "fold": 2,
+          "diagnostic": {
+            "steps": 8,
+            "residual": 4.8618088721585906e-11
+          },
+          "score": 0.9597016228378492,
+          "correct": 360,
+          "by_class": {
+            "joke": 63,
+            "literal": 191,
+            "sarcasm": 106
+          },
+          "writers": {
+            "mural": [
+              88,
+              124
+            ],
+            "queue": [
+              57,
+              59
+            ],
+            "sling": [
+              69,
+              100
+            ],
+            "tour": [
+              88,
+              95
+            ],
+            "yard": [
+              58,
+              60
+            ]
+          },
+          "pairs": 46,
+          "pair_count": 112,
+          "swaps": 4,
+          "swap_count": 31
+        }
+      ],
+      "score": 1.0107309448982489,
+      "correct": 1186,
+      "by_class": {
+        "joke": 303,
+        "literal": 622,
+        "sarcasm": 261
+      },
+      "writers": {
+        "audio": [
+          135,
+          160
+        ],
+        "barn": [
+          116,
+          134
+        ],
+        "beacon": [
+          90,
+          128
+        ],
+        "compass": [
+          57,
+          60
+        ],
+        "ferns": [
+          76,
+          98
+        ],
+        "hammock": [
+          55,
+          60
+        ],
+        "lotus": [
+          107,
+          128
+        ],
+        "mural": [
+          88,
+          124
+        ],
+        "plaza": [
+          82,
+          100
+        ],
+        "queue": [
+          57,
+          59
+        ],
+        "sketch": [
+          56,
+          60
+        ],
+        "sling": [
+          69,
+          100
+        ],
+        "spoke": [
+          52,
+          59
+        ],
+        "tour": [
+          88,
+          95
+        ],
+        "yard": [
+          58,
+          60
+        ]
+      },
+      "pairs": 218,
+      "pair_count": 412,
+      "swaps": 25,
+      "swap_count": 95
+    }
+  ],
+  "best_cross": 0.125,
+  "best_within": 0.125,
+  "checks": {
+    "score": false,
+    "folds": false,
+    "serious": true,
+    "groups": false,
+    "within": false
+  },
+  "advance": false,
+  "training_states": "0ea60e4a8c9e310ea8b1476c3cfbae5e39255bd6eb8704a39d7387c1a324d6bc",
+  "script": "809f39551cef5cc5822700dc09f7b2bd0b9feba1999cfaca700e2a88cd535b9e",
+  "protocol": "b7b68c857b55aae7c9efb4740dac6ecfddbec596c25ec470152430b01b084ffe"
+}
