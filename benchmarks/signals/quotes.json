@@ -1,0 +1,1600 @@
+{
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "original_sha256": "da407c2552728cb9054d20ae937b23886859d84a7c4444962a0838f90b49fb92",
+  "split_sha256": "bae5cd94b43dc3f460110a426706a591ed718a7bc615df47835e31405f034496",
+  "limit": 192,
+  "passes": 141,
+  "input_tokens": 38280,
+  "lengths": [
+    262,
+    262,
+    262,
+    265,
+    265,
+    265,
+    273,
+    273,
+    273,
+    276,
+    276,
+    276,
+    276,
+    276,
+    276,
+    264,
+    264,
+    264,
+    266,
+    266,
+    266,
+    260,
+    260,
+    260,
+    263,
+    263,
+    263,
+    278,
+    278,
+    278,
+    281,
+    281,
+    281,
+    270,
+    270,
+    270,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    267,
+    267,
+    267,
+    268,
+    268,
+    268,
+    268,
+    268,
+    268,
+    273,
+    273,
+    273,
+    272,
+    272,
+    272,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    272,
+    272,
+    272,
+    266,
+    266,
+    266,
+    294,
+    294,
+    294,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    271,
+    273,
+    273,
+    273,
+    275,
+    275,
+    275,
+    277,
+    277,
+    277,
+    281,
+    281,
+    281,
+    277,
+    277,
+    277,
+    280,
+    280,
+    280,
+    276,
+    276,
+    276,
+    283,
+    283,
+    283,
+    267,
+    267,
+    267,
+    267,
+    267,
+    267,
+    289,
+    289,
+    289,
+    279,
+    279,
+    279,
+    270,
+    270,
+    270,
+    273,
+    273,
+    273,
+    275,
+    275,
+    275,
+    262,
+    262,
+    262,
+    262,
+    262,
+    262,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256
+  ],
+  "logits": {
+    "answers": {
+      "note01": [
+        [
+          [
+            22.875,
+            19.625,
+            22.0
+          ],
+          [
+            22.625,
+            22.75,
+            22.375
+          ],
+          [
+            23.625,
+            21.625,
+            21.375
+          ]
+        ],
+        [
+          [
+            23.75,
+            21.875,
+            22.375
+          ],
+          [
+            22.625,
+            22.375,
+            23.25
+          ],
+          [
+            22.5,
+            23.375,
+            22.625
+          ]
+        ]
+      ],
+      "note02": [
+        [
+          [
+            23.375,
+            20.125,
+            21.875
+          ],
+          [
+            22.875,
+            23.0,
+            22.25
+          ],
+          [
+            23.875,
+            22.375,
+            21.0
+          ]
+        ],
+        [
+          [
+            23.5,
+            22.125,
+            22.25
+          ],
+          [
+            23.0,
+            22.75,
+            23.0
+          ],
+          [
+            23.0,
+            23.125,
+            22.625
+          ]
+        ],
+        [
+          [
+            22.75,
+            20.75,
+            23.125
+          ],
+          [
+            22.25,
+            22.25,
+            23.25
+          ],
+          [
+            23.0,
+            22.25,
+            22.75
+          ]
+        ]
+      ],
+      "note03": [],
+      "note04": [],
+      "note05": [
+        [
+          [
+            22.375,
+            21.375,
+            22.625
+          ],
+          [
+            22.375,
+            23.125,
+            22.375
+          ],
+          [
+            23.125,
+            21.75,
+            22.0
+          ]
+        ],
+        [
+          [
+            22.875,
+            22.0,
+            22.5
+          ],
+          [
+            22.5,
+            22.375,
+            22.75
+          ],
+          [
+            22.375,
+            22.5,
+            22.875
+          ]
+        ]
+      ],
+      "note06": [
+        [
+          [
+            22.625,
+            21.625,
+            22.625
+          ],
+          [
+            22.875,
+            23.25,
+            22.375
+          ],
+          [
+            23.25,
+            21.875,
+            22.125
+          ]
+        ]
+      ],
+      "note07": [
+        [
+          [
+            22.5,
+            21.375,
+            22.75
+          ],
+          [
+            22.875,
+            22.625,
+            22.75
+          ],
+          [
+            23.25,
+            21.875,
+            22.375
+          ]
+        ]
+      ],
+      "note08": [],
+      "note09": [
+        [
+          [
+            23.125,
+            20.125,
+            22.5
+          ],
+          [
+            23.125,
+            22.5,
+            22.625
+          ],
+          [
+            23.5,
+            21.625,
+            22.125
+          ]
+        ],
+        [
+          [
+            22.0,
+            22.0,
+            23.0
+          ],
+          [
+            22.375,
+            23.25,
+            22.625
+          ],
+          [
+            22.875,
+            22.125,
+            22.625
+          ]
+        ]
+      ],
+      "note10": [
+        [
+          [
+            22.875,
+            20.375,
+            22.25
+          ],
+          [
+            22.875,
+            23.0,
+            22.25
+          ],
+          [
+            23.625,
+            22.0,
+            21.625
+          ]
+        ],
+        [
+          [
+            21.0,
+            20.5,
+            23.5
+          ],
+          [
+            21.625,
+            24.25,
+            21.75
+          ],
+          [
+            24.25,
+            21.125,
+            21.25
+          ]
+        ],
+        [
+          [
+            22.0,
+            21.375,
+            23.0
+          ],
+          [
+            22.125,
+            22.75,
+            23.0
+          ],
+          [
+            22.625,
+            21.875,
+            22.75
+          ]
+        ]
+      ],
+      "lane01": [
+        [
+          [
+            22.625,
+            20.625,
+            22.625
+          ],
+          [
+            22.375,
+            23.25,
+            22.25
+          ],
+          [
+            23.875,
+            21.5,
+            21.25
+          ]
+        ],
+        [
+          [
+            22.875,
+            22.0,
+            22.5
+          ],
+          [
+            22.125,
+            23.0,
+            22.5
+          ],
+          [
+            23.0,
+            22.625,
+            22.0
+          ]
+        ]
+      ],
+      "lane02": [
+        [
+          [
+            22.5,
+            20.625,
+            22.25
+          ],
+          [
+            22.375,
+            23.0,
+            21.875
+          ],
+          [
+            23.375,
+            21.375,
+            21.5
+          ]
+        ],
+        [
+          [
+            23.375,
+            22.25,
+            22.5
+          ],
+          [
+            22.625,
+            22.375,
+            23.0
+          ],
+          [
+            22.5,
+            23.125,
+            22.75
+          ]
+        ]
+      ],
+      "lane03": [
+        [
+          [
+            23.125,
+            20.25,
+            22.5
+          ],
+          [
+            23.25,
+            22.625,
+            22.75
+          ],
+          [
+            23.625,
+            22.125,
+            22.375
+          ]
+        ],
+        [
+          [
+            23.5,
+            21.625,
+            22.25
+          ],
+          [
+            22.625,
+            22.375,
+            23.0
+          ],
+          [
+            22.375,
+            23.0,
+            22.375
+          ]
+        ]
+      ],
+      "lane04": [
+        [
+          [
+            23.125,
+            20.0,
+            22.0
+          ],
+          [
+            22.875,
+            22.75,
+            22.125
+          ],
+          [
+            23.75,
+            21.625,
+            21.5
+          ]
+        ],
+        [
+          [
+            23.125,
+            21.625,
+            22.625
+          ],
+          [
+            22.875,
+            22.875,
+            23.0
+          ],
+          [
+            23.0,
+            22.625,
+            22.5
+          ]
+        ],
+        [
+          [
+            22.25,
+            21.375,
+            22.625
+          ],
+          [
+            22.25,
+            22.5,
+            22.75
+          ],
+          [
+            22.625,
+            22.0,
+            22.625
+          ]
+        ]
+      ],
+      "lane05": [
+        [
+          [
+            23.375,
+            21.25,
+            22.625
+          ],
+          [
+            22.5,
+            21.125,
+            23.375
+          ],
+          [
+            22.625,
+            22.5,
+            22.75
+          ]
+        ]
+      ],
+      "lane06": [],
+      "lane07": [],
+      "lane08": [
+        [
+          [
+            22.25,
+            21.625,
+            23.375
+          ],
+          [
+            23.125,
+            23.375,
+            22.75
+          ],
+          [
+            23.375,
+            21.625,
+            22.875
+          ]
+        ]
+      ],
+      "lane09": [],
+      "lane10": [],
+      "lane11": [
+        [
+          [
+            24.0,
+            22.375,
+            22.75
+          ],
+          [
+            23.375,
+            23.0,
+            23.625
+          ],
+          [
+            23.0,
+            23.5,
+            23.0
+          ]
+        ]
+      ],
+      "lane12": [
+        [
+          [
+            23.875,
+            22.75,
+            23.0
+          ],
+          [
+            23.125,
+            22.875,
+            23.625
+          ],
+          [
+            22.875,
+            23.625,
+            23.25
+          ]
+        ]
+      ],
+      "dock01": [
+        [
+          [
+            23.75,
+            19.625,
+            22.0
+          ],
+          [
+            23.5,
+            22.25,
+            22.75
+          ],
+          [
+            24.125,
+            22.125,
+            21.75
+          ]
+        ],
+        [
+          [
+            22.25,
+            21.875,
+            23.25
+          ],
+          [
+            22.25,
+            24.25,
+            22.25
+          ],
+          [
+            24.0,
+            22.0,
+            22.0
+          ]
+        ],
+        [
+          [
+            22.375,
+            19.875,
+            23.0
+          ],
+          [
+            22.25,
+            22.5,
+            23.25
+          ],
+          [
+            22.875,
+            22.25,
+            22.75
+          ]
+        ]
+      ],
+      "dock02": [
+        [
+          [
+            23.375,
+            19.5,
+            21.375
+          ],
+          [
+            23.0,
+            20.875,
+            22.5
+          ],
+          [
+            23.375,
+            21.875,
+            21.5
+          ]
+        ],
+        [
+          [
+            22.75,
+            21.5,
+            22.75
+          ],
+          [
+            23.0,
+            23.25,
+            22.375
+          ],
+          [
+            23.25,
+            22.125,
+            22.25
+          ]
+        ],
+        [
+          [
+            23.125,
+            21.5,
+            22.25
+          ],
+          [
+            22.5,
+            21.625,
+            23.0
+          ],
+          [
+            22.125,
+            22.5,
+            22.875
+          ]
+        ]
+      ],
+      "dock03": [
+        [
+          [
+            22.625,
+            20.0,
+            22.25
+          ],
+          [
+            22.5,
+            22.875,
+            22.0
+          ],
+          [
+            23.625,
+            21.0,
+            21.375
+          ]
+        ],
+        [
+          [
+            23.125,
+            21.625,
+            22.0
+          ],
+          [
+            22.625,
+            22.875,
+            22.375
+          ],
+          [
+            22.875,
+            22.625,
+            21.75
+          ]
+        ],
+        [
+          [
+            22.875,
+            21.375,
+            23.25
+          ],
+          [
+            22.625,
+            22.5,
+            23.375
+          ],
+          [
+            22.75,
+            22.5,
+            23.25
+          ]
+        ]
+      ],
+      "dock04": [
+        [
+          [
+            24.0,
+            20.875,
+            21.875
+          ],
+          [
+            22.75,
+            21.75,
+            23.125
+          ],
+          [
+            22.625,
+            23.375,
+            22.0
+          ]
+        ]
+      ],
+      "dock05": [
+        [
+          [
+            23.5,
+            19.875,
+            22.0
+          ],
+          [
+            23.0,
+            22.25,
+            23.0
+          ],
+          [
+            23.625,
+            22.75,
+            21.875
+          ]
+        ]
+      ],
+      "dock06": [
+        [
+          [
+            21.625,
+            20.875,
+            23.0
+          ],
+          [
+            22.125,
+            23.625,
+            22.125
+          ],
+          [
+            23.5,
+            21.25,
+            21.875
+          ]
+        ]
+      ],
+      "dock07": [
+        [
+          [
+            23.375,
+            20.875,
+            22.375
+          ],
+          [
+            23.125,
+            22.0,
+            22.875
+          ],
+          [
+            23.375,
+            22.375,
+            22.375
+          ]
+        ]
+      ],
+      "dock08": [
+        [
+          [
+            22.375,
+            21.0,
+            22.75
+          ],
+          [
+            22.375,
+            24.125,
+            21.875
+          ],
+          [
+            24.375,
+            21.125,
+            21.375
+          ]
+        ],
+        [
+          [
+            22.0,
+            20.75,
+            23.125
+          ],
+          [
+            22.0,
+            24.0,
+            22.0
+          ],
+          [
+            24.0,
+            21.5,
+            21.875
+          ]
+        ]
+      ],
+      "dock09": [],
+      "dock10": [],
+      "dock11": [
+        [
+          [
+            23.875,
+            20.875,
+            22.125
+          ],
+          [
+            22.875,
+            22.0,
+            23.25
+          ],
+          [
+            23.0,
+            23.25,
+            22.25
+          ]
+        ]
+      ],
+      "dock12": []
+    },
+    "repeated_without_previous": {
+      "note06": [],
+      "note07": [],
+      "note08": [],
+      "lane11": [
+        [
+          [
+            24.0,
+            21.75,
+            22.5
+          ],
+          [
+            22.875,
+            22.375,
+            23.25
+          ],
+          [
+            22.75,
+            23.5,
+            22.625
+          ]
+        ]
+      ],
+      "lane12": [
+        [
+          [
+            24.0,
+            21.75,
+            22.5
+          ],
+          [
+            22.875,
+            22.375,
+            23.25
+          ],
+          [
+            22.75,
+            23.5,
+            22.625
+          ]
+        ]
+      ],
+      "dock11": [
+        [
+          [
+            23.75,
+            21.0,
+            21.875
+          ],
+          [
+            22.625,
+            22.0,
+            23.0
+          ],
+          [
+            22.625,
+            23.25,
+            21.75
+          ]
+        ]
+      ],
+      "dock12": [
+        [
+          [
+            23.75,
+            21.0,
+            21.875
+          ],
+          [
+            22.625,
+            22.0,
+            23.0
+          ],
+          [
+            22.625,
+            23.25,
+            21.75
+          ]
+        ]
+      ]
+    }
+  },
+  "results": {
+    "passages": 34,
+    "correct": 18,
+    "empty": 9,
+    "empty_correct": 9,
+    "multiple": 12,
+    "multiple_correct": 2,
+    "pairs": 3,
+    "both_correct": 2,
+    "items": {
+      "emotion": {
+        "matched": 5,
+        "predicted": 6,
+        "expected": 13
+      },
+      "want": {
+        "matched": 11,
+        "predicted": 11,
+        "expected": 17
+      },
+      "need": {
+        "matched": 5,
+        "predicted": 5,
+        "expected": 12
+      },
+      "stated": {
+        "matched": 19,
+        "predicted": 19,
+        "expected": 33
+      },
+      "implied": {
+        "matched": 2,
+        "predicted": 3,
+        "expected": 9
+      }
+    },
+    "abstained": [
+      "lane06"
+    ],
+    "misses": [
+      "dock01",
+      "dock02",
+      "dock03",
+      "dock06",
+      "lane01",
+      "lane02",
+      "lane06",
+      "lane07",
+      "lane08",
+      "note01",
+      "note02",
+      "note05",
+      "note06",
+      "note07",
+      "note09",
+      "note10"
+    ]
+  },
+  "without_previous": {
+    "passages": 34,
+    "correct": 15,
+    "empty": 9,
+    "empty_correct": 8,
+    "multiple": 12,
+    "multiple_correct": 2,
+    "pairs": 3,
+    "both_correct": 0,
+    "items": {
+      "emotion": {
+        "matched": 5,
+        "predicted": 6,
+        "expected": 13
+      },
+      "want": {
+        "matched": 9,
+        "predicted": 12,
+        "expected": 17
+      },
+      "need": {
+        "matched": 5,
+        "predicted": 5,
+        "expected": 12
+      },
+      "stated": {
+        "matched": 17,
+        "predicted": 20,
+        "expected": 33
+      },
+      "implied": {
+        "matched": 2,
+        "predicted": 3,
+        "expected": 9
+      }
+    },
+    "abstained": [
+      "lane06"
+    ],
+    "misses": [
+      "dock01",
+      "dock02",
+      "dock03",
+      "dock06",
+      "dock12",
+      "lane01",
+      "lane02",
+      "lane06",
+      "lane07",
+      "lane08",
+      "lane11",
+      "lane12",
+      "note01",
+      "note02",
+      "note05",
+      "note06",
+      "note07",
+      "note09",
+      "note10"
+    ]
+  },
+  "checks": {
+    "teacher": false,
+    "passages": false,
+    "pairs": false,
+    "empty": true,
+    "multiple": false,
+    "unmatched": true,
+    "emotion": false,
+    "want": false,
+    "need": false,
+    "stated": false,
+    "implied": false
+  },
+  "corrected": [
+    "dock08",
+    "lane11",
+    "lane12"
+  ],
+  "spoiled": [
+    "dock02",
+    "dock03",
+    "dock06",
+    "lane01",
+    "lane02",
+    "lane08",
+    "note01",
+    "note02",
+    "note05",
+    "note06",
+    "note07",
+    "note09"
+  ],
+  "answers": {
+    "note01": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "English teacher",
+          "basis": "stated",
+          "evidence": "wants to play the saxophone",
+          "start": 37,
+          "end": 64,
+          "reading": "to play the saxophone"
+        }
+      ]
+    },
+    "note02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want to play the saxophone",
+          "start": 32,
+          "end": 60,
+          "reading": "to play the saxophone"
+        }
+      ]
+    },
+    "note03": {
+      "status": "ok",
+      "signals": []
+    },
+    "note04": {
+      "status": "ok",
+      "signals": []
+    },
+    "note05": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "wish I could give her one",
+          "start": 39,
+          "end": 64,
+          "reading": "to give Jo a ride home"
+        }
+      ]
+    },
+    "note06": {
+      "status": "ok",
+      "signals": []
+    },
+    "note07": {
+      "status": "ok",
+      "signals": []
+    },
+    "note08": {
+      "status": "ok",
+      "signals": []
+    },
+    "note09": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "implied",
+          "evidence": "knot in my stomach",
+          "start": 21,
+          "end": 39,
+          "reading": "anxiety about Monday's English class"
+        }
+      ]
+    },
+    "note10": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "need Thursdays off for rehearsal",
+          "start": 50,
+          "end": 82,
+          "reading": "Thursdays off for rehearsal"
+        }
+      ]
+    },
+    "lane01": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want a streetlight at the bend",
+          "start": 41,
+          "end": 71,
+          "reading": "a streetlight at the bend"
+        }
+      ]
+    },
+    "lane03": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "Nemi",
+          "basis": "stated",
+          "evidence": "needs a finer needle for the beadwork",
+          "start": 5,
+          "end": 42,
+          "reading": "a finer needle for beadwork"
+        },
+        {
+          "kind": "want",
+          "person": "Orla",
+          "basis": "stated",
+          "evidence": "wants to try a spiral pattern",
+          "start": 49,
+          "end": 78,
+          "reading": "to try a spiral pattern"
+        }
+      ]
+    },
+    "lane04": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "Rivo",
+          "basis": "stated",
+          "evidence": "makes Rivo nervous",
+          "start": 18,
+          "end": 36,
+          "reading": "nervousness about the patent review"
+        },
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I need the original sketches",
+          "start": 38,
+          "end": 66,
+          "reading": "the original sketches"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want to present the prototype myself",
+          "start": 74,
+          "end": 110,
+          "reading": "to present the prototype myself"
+        }
+      ]
+    },
+    "lane05": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "need a kiln that reaches cone six",
+          "start": 18,
+          "end": 51,
+          "reading": "a kiln reaching cone six"
+        }
+      ]
+    },
+    "lane06": {
+      "status": "abstained",
+      "signals": []
+    },
+    "lane07": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane08": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane09": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane10": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "Zella",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "lane12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "Pavi",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "dock01": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "implied",
+          "evidence": "anxious about boarding",
+          "start": 4,
+          "end": 26,
+          "reading": "anxiety about boarding"
+        }
+      ]
+    },
+    "dock02": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "delighted with the glaze",
+          "start": 4,
+          "end": 28,
+          "reading": "delight with the glaze"
+        },
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "want to make a matching bowl",
+          "start": 82,
+          "end": 110,
+          "reading": "to make a matching bowl"
+        }
+      ]
+    },
+    "dock03": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "need",
+          "person": "Arun",
+          "basis": "stated",
+          "evidence": "needs food without peanuts because he has a peanut allergy",
+          "start": 71,
+          "end": 129,
+          "reading": "food without peanuts"
+        }
+      ]
+    },
+    "dock04": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want to practice free throws",
+          "start": 0,
+          "end": 30,
+          "reading": "to practice free throws"
+        }
+      ]
+    },
+    "dock05": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I'm relieved that the soup is mild",
+          "start": 0,
+          "end": 34,
+          "reading": "relief about the mild soup"
+        }
+      ]
+    },
+    "dock06": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock07": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "emotion",
+          "person": "speaker",
+          "basis": "implied",
+          "evidence": "grin so widely my cheeks ache and bounce on my toes",
+          "start": 51,
+          "end": 102,
+          "reading": "joy at the vase"
+        }
+      ]
+    },
+    "dock08": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock09": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock10": {
+      "status": "ok",
+      "signals": []
+    },
+    "dock11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "the last dumpling"
+        }
+      ]
+    },
+    "dock12": {
+      "status": "ok",
+      "signals": []
+    }
+  },
+  "repeated_without_previous": {
+    "note06": {
+      "status": "ok",
+      "signals": []
+    },
+    "note07": {
+      "status": "ok",
+      "signals": []
+    },
+    "note08": {
+      "status": "ok",
+      "signals": []
+    },
+    "lane11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "She",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "lane12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "She",
+          "basis": "stated",
+          "evidence": "wants a parcel shelf beside the mailboxes",
+          "start": 4,
+          "end": 45,
+          "reading": "a parcel shelf beside the mailboxes"
+        }
+      ]
+    },
+    "dock11": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "the last dumpling"
+        }
+      ]
+    },
+    "dock12": {
+      "status": "ok",
+      "signals": [
+        {
+          "kind": "want",
+          "person": "speaker",
+          "basis": "stated",
+          "evidence": "I want the last dumpling",
+          "start": 0,
+          "end": 24,
+          "reading": "the last dumpling"
+        }
+      ]
+    }
+  }
+}
