@@ -57,6 +57,47 @@ The [new results](../benchmarks/replication/calls.json) also let you check what 
 
 The first and second 9B classifiers got 119 serious remarks right each, but they disagreed on 14 of them. The change caught two more jokes and one fewer sarcastic remark. Across all calls the paired gain was 0.35 percentage points (95% interval: −4.38 to +5.21). Removing one writing session at a time gave differences from −0.83 to +2.15 points. Neither comparison shows a consistent lead.
 
+### Measure the gap by type of remark
+
+On the [274 new calls](../benchmarks/replication/calls.json), Socialite got 119 serious remarks, 58 jokes and 48 sarcastic remarks right. The next table shows how many **more** each outside model got right in each category. These are net differences. For example, Claude Haiku 5.5 got 41 answers right that Socialite missed, but missed ten that Socialite got right.
+
+| Reader | Serious | Jokes | Sarcasm | Lead in points after omitting one writer |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra | 14 | 12 | 22 | 15.10 to 19.48 |
+| Kimi K3.1 Pro | 14 | 11 | 22 | 15.10 to 19.06 |
+| GLM 5.3 | 13 | 12 | 21 | 14.22 to 19.06 |
+| Claude Opus 5.5 | 14 | 9 | 22 | 14.25 to 18.20 |
+| MiMo V2.6 Pro | 13 | 6 | 21 | 12.10 to 16.92 |
+| GPT-6 Luna | 4 | 13 | 22 | 11.92 to 16.31 |
+| Claude Haiku 5.5 | 4 | 9 | 18 | 9.40 to 13.32 |
+
+No one writing session explains the gap. Remove each of the six sessions in turn, then recalculate both class rates on the remaining calls. The last column gives the smallest and largest differences in balanced accuracy. These ranges are not confidence intervals. All six writers used the same model family.
+
+```python
+import json
+from pathlib import Path
+from statistics import mean
+
+data = json.loads(Path("benchmarks/replication/calls.json").read_text())
+writers = [r["group"].split("-")[0] for r in data["cases"]]
+labels = [r["intent"] for r in data["cases"]]
+gold = ["S" if label == "literal" else "J" for label in labels]
+ours = data["models"]["socialite/full"]["decisions"]
+for name, model in data["models"].items():
+    if "/" in name:
+        continue
+    delta = [(a == g) - (b == g) for a, b, g in zip(model["decisions"], ours, gold, strict=True)]
+    net = [sum(d for d, label in zip(delta, labels) if label == kind)
+           for kind in ("literal", "joke", "sarcasm")]
+    gaps = []
+    for writer in set(writers):
+        kept = [(d, g) for d, g, w in zip(delta, gold, writers) if w != writer]
+        gaps.append(50 * sum(mean(d for d, g in kept if g == k) for k in "SJ"))
+    print(name, net, f"{min(gaps):.2f} to {max(gaps):.2f}")
+```
+
+Fixing only the 22 missed sarcastic remarks would give 128/141 playful and 119/133 serious, or 90.13%. Each serious correction is worth slightly more because there are fewer serious calls. Even the best 30 corrections, all 14 serious and 16 playful, would score 93.26%. Matching Haiku’s 93.40% takes at least 31 corrections. Four serious and 27 playful corrections would match its counts exactly. These are calculations with the answers in hand, not model runs.
+
 ### Check whether the probability moved in the right direction
 
 In the [first 80 pairs](../benchmarks/contrast/history.json), the first 9B reader always assigned a higher probability of play to the playful version. It still gave the same answer to both versions 18 times. Comparing the two probabilities after the fact gives the reader information it never has in a single conversation.
