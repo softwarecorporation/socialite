@@ -110,7 +110,7 @@ def score(split, rows, results, responses):
     primary = next(iter(results))
     selected = results[primary]["decisions"]
     units = None
-    if Path(split).name in ("history", "history_dev") or split == "replication/crossed":
+    if Path(split).name in ("history", "history_dev", "crossed"):
         positions = {}
         for i, row in enumerate(rows):
             positions.setdefault(row.group, []).append(i)

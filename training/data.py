@@ -17,6 +17,7 @@ TRAINING = ("train", "supplement", "crossed", "alternatives", "standalone", "dry
 CONTRAST_TRAINING = ("contrast/sessions", "contrast/voices", "contrast/shifts", "contrast/distance",
                      "contrast/frames", "contrast/crosscalls", "contrast/conversations")
 REPLICATION = ("replication/calls", "replication/history", "replication/crossed")
+FUSION_TESTS = ("fusion/calls", "fusion/history", "fusion/crossed")
 EVALUATION = ("dev", "test", "stress", "spoken", "dictated", "casual",
               "contrast/panel_dev", "contrast/panel", "contrast/call_dev", "contrast/calls",
               "contrast/history_dev", "contrast/history", "contrast/grid_dev", "contrast/call_grid_dev",
@@ -66,9 +67,9 @@ def check(include_references=False):
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     seen = {}
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
-    history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history"}
-    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed"}
-    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls", "matched/dev"}
+    history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history", "fusion/history"}
+    crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed", "fusion/crossed"}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls", "matched/dev", "fusion/calls"}
     calls = {"contrast/sessions", "matched/endings", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
@@ -81,7 +82,7 @@ def check(include_references=False):
         "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
         **{name: {"literal", "joke", "sarcasm"} for name in (*calls, "contrast/grid_dev")},
     }
-    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev"):
+    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev", *FUSION_TESTS):
         rows = load(split)
         units = groups(rows)
         labels = subsets.get(split, set(INTENTS))
@@ -94,9 +95,13 @@ def check(include_references=False):
                 if len(turns) not in lengths or any(not text.startswith("AB"[i % 2] + ": ") or not text[3:].strip()
                                                     for i, text in enumerate(turns)):
                     raise ValueError(f"Malformed conversation: {row.group}")
-        if split.endswith("/calls") and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
+        if split in FUSION_TESTS:
+            count = {"fusion/calls": 60, "fusion/history": 32, "fusion/crossed": 40}[split]
+            if [sum(r.intent == label for r in rows) for label in ("literal", "joke", "sarcasm")] != [2 * count, count, count]:
+                raise ValueError(f"Unexpected class counts in {split}")
+        elif split.endswith("/calls") and (len(rows) != 274 or sum(r.intent == "literal" for r in rows) != 133):
             raise ValueError("Expected 141 playful and 133 serious calls")
-        if split.endswith("/history") and len(units) != 80:
+        elif split.endswith("/history") and len(units) != 80:
             raise ValueError("Expected 80 pairs of calls")
         if split == "replication/crossed" and (len(units) != 48 or sum(r.intent == "joke" for r in rows) != 48):
             raise ValueError("Expected 24 joke and 24 sarcasm scenarios")
@@ -160,7 +165,7 @@ def check(include_references=False):
             texts = itertools.chain.from_iterable(itertools.chain.from_iterable(pairs))
             return {key for text in texts if text for key in keys(tokenizer, text) if key}
 
-        held_out = {k for k, (split, _) in seen.items() if split in (*EVALUATION, "matched/dev")}
+        held_out = {k for k, (split, _) in seen.items() if split in (*EVALUATION, "matched/dev", *FUSION_TESTS)}
         for name, _, pairs in materials():
             external = pair_keys(pairs)
             if shared := external.intersection(seen):

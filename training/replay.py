@@ -11,11 +11,12 @@ from socialite.assets import CACHE, verify
 from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities, render
 from training import calls, evaluate, transfer
 from training.data import REPLICATION, load
-from training.represent import grounding_digests, input_digests, replication_digests
+from training.represent import fusion_digests, grounding_digests, input_digests, replication_digests
 
 BENCH = Path("benchmarks/contrast")
 FOLLOWUP = Path("benchmarks/replication")
 GROUNDED = FOLLOWUP / "grounded"
+FUSION = Path("benchmarks/fusion")
 PANEL = "contrast/panel"
 DIALOGUE = (PANEL, "contrast/confirmation_dev", "test", "stress", "spoken", "dictated", "casual")
 CALLS = ("contrast/calls", "contrast/history")
@@ -27,7 +28,7 @@ def frozen(folder=BENCH):
     plan = selection["recipe"]
     if selection["revision"] != REVISIONS[plan["size"]] or selection["upstream_sha256"] != FILES[plan["size"]]:
         raise ValueError("Decoder revision differs from the selection record")
-    digests = {BENCH: input_digests, FOLLOWUP: replication_digests, GROUNDED: grounding_digests}
+    digests = {BENCH: input_digests, FOLLOWUP: replication_digests, GROUNDED: grounding_digests, FUSION: fusion_digests}
     if selection["inputs_sha256"] != digests[folder]():
         raise ValueError("Benchmark files differ from the selection record")
     if [run["seed"] for run in selection["fits"]] != [42, 43, 44, 45, 46]:
@@ -143,13 +144,17 @@ def write(path, result):
     print("Wrote", path, flush=True)
 
 
+def verify_controls():
+    original = json.loads(Path("benchmarks/selection.json").read_text())
+    verify(CONTROLS[0], original["reference"][0]["reader_sha256"])
+    verify(CONTROLS[1], original["finalists"][original["selected"]]["fits"][0]["reader_sha256"])
+
+
 def replay(directory, out, suites, replication):
     first = frozen()[42] if replication else None
     grounded = frozen(GROUNDED) if replication else None
     models = frozen(FOLLOWUP if replication else BENCH)
-    original = json.loads(Path("benchmarks/selection.json").read_text())
-    verify(CONTROLS[0], original["reference"][0]["reader_sha256"])
-    verify(CONTROLS[1], original["finalists"][original["selected"]]["fits"][0]["reader_sha256"])
+    verify_controls()
     controls = {}
     # Release the CPU sessions before loading the larger decoder.
     for split in suites:

@@ -12,9 +12,10 @@ import numpy as np
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
-from training.data import REPLICATION, Turn
+from training.data import FUSION_TESTS, REPLICATION, Turn
 from training.evaluate import compare, measure, summarize, utility
 from training.flips import contrasts
+from training.fusion import scenario_comparison
 from training.replay import BENCH, CALLS, DIALOGUE, FOLLOWUP, GROUNDED, frozen, responses
 from training.represent import FORMS, inputs
 
@@ -38,9 +39,15 @@ class BenchmarkTests(unittest.TestCase):
             rows, prompts, _ = inputs(split, "4B", form)
             self.assertEqual(len(prompts), len(rows))
             self.assertIn(rows[0].text, prompts[0])
-            for withheld in (*CALLS, *DIALOGUE, *REPLICATION):
+            for withheld in (*CALLS, *DIALOGUE, *REPLICATION, *FUSION_TESTS):
                 with self.subTest(form=form, split=withheld), self.assertRaises(ValueError):
                     inputs(withheld, "4B", form)
+
+    def test_complete_scenarios_count_gains_and_losses_separately(self):
+        earlier = np.array([True, False, False, True, False])
+        later = np.array([False, True, True, True, False])
+        self.assertEqual(scenario_comparison(later, earlier),
+                         dict(gained=2, lost=1, difference_pp=20.0, paired_95_pp=[-40.0, 80.0]))
 
     def test_replayed_question_order_matches_the_blind_sessions(self):
         # The answers contain numbers, not transcripts. Reordering the input would

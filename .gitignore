@@ -14,6 +14,7 @@ __pycache__/
 !benchmarks/contrast/seeds/*.npz
 !benchmarks/replication/seeds/*.npz
 !benchmarks/replication/grounded/seeds/*.npz
+!benchmarks/fusion/seeds/*.npz
 *.safetensors
 /node_modules/
 /dist/

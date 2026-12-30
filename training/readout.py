@@ -47,7 +47,7 @@ def targets(rows, task):
 
 
 def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, balance, joint, cross,
-        ranking=0, relative=None, interaction=0, penalty=None):
+        ranking=0, relative=None, interaction=0, penalty=None, caption_share=None):
     torch.manual_seed(seed)
     y = targets(rows, task)
     pairs = torch.from_numpy(switches(rows))
@@ -88,6 +88,12 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
             corrupted = F.cross_entropy(noisy @ w + b, y, reduction="none")
             clean = (clean + corrupted) / 2
         loss = (weights * clean).mean() + regularization * w.square().sum() / 2
+        if caption_share is not None:
+            # Split the L2 budget, not the prediction, between two equally wide representations.
+            direct, caption = w.chunk(2, dim=0)
+            a = caption_share
+            loss = loss + (regularization / 2) * (
+                (a / (1 - a)) * direct.square().sum() + ((1 - a) / a) * caption.square().sum())
         # Each row should prefer its own label to the other reading of exactly the same words.
         gaps = 1 + logits[pairs, pair_labels.flip(1)] - logits[pairs, pair_labels]
         if joint:

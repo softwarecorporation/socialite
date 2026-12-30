@@ -51,6 +51,12 @@ def grounding_digests():
     return {**replication_digests(), **{name: digest(Path(name)) for name in paths}}
 
 
+def fusion_digests():
+    paths = ("training/fusion.md", "data/matched/dev.tsv", "benchmarks/replication/grounded/selection.json",
+             "data/fusion/calls.tsv", "data/fusion/history.tsv", "data/fusion/crossed.tsv")
+    return {**grounding_digests(), **{name: digest(Path(name)) for name in paths}}
+
+
 def inputs(split, size, form):
     task = FORMS[form]
     if task == "intent" and split in RANKING:
@@ -77,7 +83,7 @@ def inputs(split, size, form):
                     break
             rows.extend(pool[i] for i in sorted(selected))
         prompts = [render(r.text, r.previous, form) for r in rows]
-    elif split in (*TRAIN[task], *DEV[task]):
+    elif split in (*TRAIN[task], *DEV[task]) or (form == "caption" and split == "matched/dev"):
         rows = load(split)
         prompts = [render(r.text, r.previous, form) for r in rows]
     else:
@@ -115,10 +121,12 @@ def extract(encoder, directory, size, form, layers, split):
     started = time.monotonic()
     width = encoder.text.norm.weight.shape[0]
     states = np.empty((len(prompts), width * len(missing)), dtype=np.float32)
-    for i in range(0, len(prompts), 256):
-        part = prompts[i:i + 256]
+    batch = 1 if split == "matched/dev" else 256
+    for i in range(0, len(prompts), batch):
+        part = prompts[i:i + batch]
         states[i:i + len(part)] = encoder.encode(part, missing, form=form)
-        print(form, split, i + len(part), "of", len(prompts), "seconds", round(time.monotonic() - started, 1), flush=True)
+        if batch > 1 or (i + 1) % 16 == 0:
+            print(form, split, i + len(part), "of", len(prompts), "seconds", round(time.monotonic() - started, 1), flush=True)
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for layer, x in zip(missing, np.split(states, len(missing), axis=1), strict=True):
             path = paths[layer]

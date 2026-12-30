@@ -91,6 +91,18 @@ Six separate sessions each wrote 32 training scenarios. `cairn`, `latch` and `li
 
 Four other sessions each wrote 40 [development calls](matched/dev.tsv) with unique endings. `banjo` and `cotton` used `openai/gpt-6.3-astra`. `ridge` and `ticket` used `openai/gpt-6.1-sol`. Each contributed 20 serious replies, ten jokes and ten sarcastic remarks. A writer replaced one repeated target before scoring. We kept all 160 calls. These calls help select a recipe. They never enter model fitting or temperature calibration and cannot measure performance on unseen conversations.
 
+## A separate test for the combined classifier
+
+Ten new sessions wrote the [528 calls](fusion) for the [combined reader study](../training/fusion.md). Each session worked from a brief and supplied the intended answers. No session received earlier scripts, model answers or scores. We used all submissions. We checked turn structure, length, normalized text, both tokenizations and repeated sequences of three turns against older scripts. These checks cannot rule out similar situations or a shared writing style. The labels did not receive independent human review.
+
+| Assignment | GPT-6.3 Astra | GPT-6.1 Sol | Per session |
+| --- | --- | --- | ---: |
+| [Individual calls](fusion/calls.tsv) | `citrus`, `gasket`, `quill` | `cedar`, `echo`, `velvet` | 40 calls |
+| [Change the facts](fusion/history.tsv) | `clay` | `straw` | 32 pairs |
+| [Swap replies](fusion/crossed.tsv) | `sprig` | `clasp` | 20 four-call scenarios |
+
+Every session supplied half serious replies, one quarter jokes and one quarter sarcastic replies. The final four turns of each pair or swap stay the same. We reserved these files before selecting the combined classifier. They contribute no features, calibration or labels to a fit. The original two rounds have already informed the research questions and now serve as regression checks.
+
 ## The labels describe a reading, not an action
 
 | Intent | Intended use |

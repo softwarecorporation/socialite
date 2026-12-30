@@ -42,10 +42,12 @@ def fetch(directory, size):
 
 
 def views(form, layers):
-    # One prompt can contribute several blocks. Paired prompts contribute one block each.
     if isinstance(form, str):
         return [(form, layers)]
-    return [(name, [layer]) for name, layer in zip(form, layers, strict=True)]
+    # Read consecutive blocks of the same prompt in one pass, including a single generated note.
+    pairs = zip(form, layers, strict=True)
+    return [(name, [layer for _, layer in group])
+            for name, group in itertools.groupby(pairs, key=lambda pair: pair[0])]
 
 
 def render(text, previous, form):

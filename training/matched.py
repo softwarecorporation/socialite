@@ -15,10 +15,11 @@ from socialite.context import Encoder, REVISIONS, probabilities, render
 from training.contrasts import references
 from training.data import CONTRAST_TRAINING, TRAINING, groups, load, switches
 from training.replay import FOLLOWUP, write
-from training.represent import DEV, STATES, TRAIN, read_states
+from training.represent import DEV, STATES, TRAIN, extract, read_states
 
 OUT = CACHE / "matched"
 SPEC = json.loads((FOLLOWUP / "selection.json").read_text())["recipe"]["call"]
+CAPTION = [20, 24]
 
 
 def examples(study):
@@ -45,6 +46,8 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
+    if study == "fusion":
+        return
     if study in ("endings", "strength"):
         yield "endings", [(r.text, r.previous) for r in load("matched/endings")]
     else:
@@ -83,7 +86,10 @@ def features(study, encoder=None):
 
 
 def settings(study):
-    if study == "pairs":
+    if study == "fusion":
+        for share in ("direct", "plain", 0.125, 0.25, 0.5, 0.75, 0.875, "caption"):
+            yield {"caption_share": share}
+    elif study == "pairs":
         yield {"sources": [], "ranking": 0}
         for sources in (["tone"], ["short"], ["tone", "short"]):
             for weight in (0.1, 0.35, 1.0):
@@ -156,16 +162,30 @@ def compare(study):
     extra = [] if study == "pairs" else load("matched/dev")
     endings = load("matched/endings") if study in ("endings", "strength") else []
     data = {k: torch.from_numpy(v) for k, v in features(study).items()}
+    if study == "fusion":
+        captions = []
+        for splits, expected in ((TRAIN["call"], rows), (DEV["call"], validation), (["matched/dev"], extra)):
+            states, turns = matrix(STATES, "9B", "caption", CAPTION, splits)
+            if turns != expected:
+                raise ValueError("The caption and direct views must describe the same calls")
+            captions.append(states)
+        combined = [torch.cat((direct, note), dim=1)
+                    for direct, note in zip((train, dev, data["full"]), captions, strict=True)]
     trials = []
     for recipe in settings(study):
         x, calibration, screen = train, dev, data.get("full")
+        loss = dict(SPEC["loss"], ranking=recipe.get("ranking", 0))
         if study == "subtract":
             full = torch.cat((train, dev, screen))
             adjusted = full - recipe["target"] * data["target"] - recipe["history"] * data["history"]
             x, calibration, screen = adjusted.split((len(rows), len(validation), len(extra)))
+        elif study == "fusion" and recipe["caption_share"] != "direct":
+            share = recipe["caption_share"]
+            x, calibration, screen = captions if share == "caption" else combined
+            if isinstance(share, float):
+                loss["caption_share"] = share
         relative = {s: data[s][::2] - data[s][1::2] for s in recipe.get("sources", [])}
         copies = recipe.get("copies", 0)
-        loss = dict(SPEC["loss"], ranking=recipe.get("ranking", 0))
         if "regularization" in recipe:
             loss["regularization"] = recipe["regularization"]
         if copies and loss["ranking"]:
@@ -221,10 +241,13 @@ def compare(study):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
-    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength"))
+    parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":
-        features(args.study, Encoder(args.directory, "9B"))
+        encoder = Encoder(args.directory, "9B")
+        features(args.study, encoder)
+        if args.study == "fusion":
+            extract(encoder, STATES, "9B", "caption", CAPTION, "matched/dev")
     else:
         write(OUT / f"{args.study}.json", compare(args.study))
