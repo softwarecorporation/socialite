@@ -55,6 +55,23 @@ In the first round, every reader took the request seriously when the speaker wan
 
 Separate [GPT-6.3 Astra sessions](data/README.md#a-second-set-of-calls-tests-changes-to-the-binary-reader) wrote and labeled the fictional calls. Other GPT models may recognize that writing style. The outside readers saw anonymous batches. Socialite processed one conversation at a time. The readers shared the same words and task, but their [instructions, file access and computing budgets differed](references.MD#which-models-read-the-same-calls). Nobody ran this comparison on private calls.
 
+## Did combining the conversation and the note help?
+
+We [froze one classifier](training/fusion.md) that uses both, then tested it on 528 different calls. **The gain was inconclusive.** No outside model took these tests, so the results below cannot measure the gap to those models. Each column uses different scripts. A pair requires both answers, and a swap requires all four.
+
+| Local reader | [Single calls](benchmarks/fusion/calls.json) | [Same reply, different facts](benchmarks/fusion/history.json) | [Reply swaps](benchmarks/fusion/crossed.json) |
+| --- | ---: | ---: | ---: |
+| Socialite (default) | 231/240 | 42/64 | 12/40 |
+| Note alone | 229/240 | 39/64 | 13/40 |
+| Combined | 233/240 | 42/64 | 13/40 |
+| First 9B reader | 231/240 | 38/64 | 9/40 |
+| Socialite v1 | 158/240 | 17/64 | 0/40 |
+| Simpler model | 167/240 | 13/64 | 0/40 |
+
+Combining the readings corrected four single calls and spoiled two (change: +0.83 percentage points, paired 95% interval: −1.25 to +2.92). It solved one more complete swap but missed eight more serious remarks within the swaps. [Inspect the tradeoffs by writer and training run](training/README.md#combine-the-conversation-and-the-note).
+
+When we [replayed both rankings](training/README.md#replay-the-outside-comparisons), the combined reader scored 86.62% and 80.86%, below the default’s 87.06% and 82.33%. We kept the default, which skips note generation.
+
 ## How much did context help?
 
 On a separate test of 882 replies and 110 standalone notes, Socialite got **833 of 992** meanings right. Removing the preceding line cost it 267 correct answers. The notes had no previous line in either run.
@@ -113,7 +130,7 @@ print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop
 `call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history and rejects prompts longer than 512 tokens, including the instructions.
 
 <details>
-<summary>Try Socialite + note on the same exchange</summary>
+<summary>Try the note alone or combined with the conversation</summary>
 
 This experiment uses the same decoder and a different call classifier. The decoder writes a short description of the situation before answering. The reader discards the description and returns the same two fields. Run this in a fresh Python process after setup:
 
@@ -125,7 +142,7 @@ reader = ContextReader(weights=Path("benchmarks/replication/grounded/seeds/42.np
 print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
 ```
 
-The eleven-way `read` classifier is identical in both versions. See the [selection rules](training/grounding.md) and [timing procedure](training/README.md#reproduce-the-separate-experiment-with-a-note).
+To try the [combined classifier](training/fusion.md) instead, change the path to `benchmarks/fusion/seeds/42.npz`. The eleven-way `read` classifier is identical in all three versions. The [timing comparison](training/README.md#reproduce-the-separate-experiment-with-a-note) covers only the default and the note alone.
 
 </details>
 

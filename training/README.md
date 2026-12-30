@@ -330,6 +330,85 @@ To time both versions on your machine, run `"$M" -m training.timing`. It loads t
 
 On one Apple M5 Pro, the median of the five per-call averages was 727 ms for Socialite (range 695–810 ms) and 1,524 ms with a note (1,485–1,546 ms). Every answer and probability matched the replay within the script’s tolerance. In a separate profile on the same twelve calls, the primary reader made 24 forward passes. The other reader wrote 306 tokens across twelve notes. Generating those notes took 14.3 of 18.6 seconds, including the initial prompt. We excluded that profiling run from the timings.
 
+## Combine the conversation and the note
+
+The [combined reader](fusion.md) gives one classifier both direct readings and two blocks from the same generated note. It uses the same 4-bit 9B model and 1,425 training calls. It does extra work on every call, including up to 48 generated tokens. The timings above do not cover this version. Its 494,074-byte file contains 122,893 fitted parameters, including the unchanged eleven-way classifier.
+
+After [setting up both environments](#replay-the-call-and-intent-comparisons), install `training/requirements.txt` in the CPU environment. If you already ran the [second selection](#refit-the-call-classifier), its three sets of states are reusable. Otherwise, extract them as follows:
+
+```sh
+for form in examples evidence; do
+  "$M" -m training.represent --size 9B --form "$form" --layers 27
+done
+"$M" -m training.represent --size 9B --form caption --layers 20 24
+"$M" -m training.matched extract fusion
+"$P" -m training.matched compare fusion
+"$P" -m training.fusion fit
+cmp .cache/matched/fusion.json benchmarks/matched/fusion.json
+cmp .cache/fusion/selection.json benchmarks/fusion/selection.json
+for seed in 42 43 44 45 46; do
+  cmp ".cache/fusion/context-$seed.npz" "benchmarks/fusion/seeds/$seed.npz"
+done
+```
+
+We repeated all [eight settings](../benchmarks/matched/fusion.json) with three seeds, each with and without six writers. The combined reader with a 7/8 caption share had the highest mean selection score, 0.89653 against 0.86338 for direct readings. The share sets a training penalty, not a voting weight. The five packaged fits reproduced byte for byte on the same machine. Other hardware or batch shapes can change the generated tokens. Compare the training and development state hashes before interpreting a difference.
+
+| Development counts across three fits | Individual calls, of 384 | Pairs, of 120 | Swaps, of 120 | Separate calls, of 480 |
+| --- | ---: | ---: | ---: | ---: |
+| Direct readings | 371 | 91 | 30 | 446 |
+| Note alone | 368 | 99 | 44 | 441 |
+| Combined | 376 | 101 | 50 | 453 |
+
+These counts repeat the same scripts three times. We [froze the procedure, data and five fits](https://github.com/softwarecorporation/socialite/commit/206e362ad835d3e7399e408608f3b6c86f5ab043) before scoring the ten new writing sessions. To skip training and run just the tests, use the packaged weights after setup. Each example runs alone. Both controls reuse their exact slices of the decoder output, never the combined prediction.
+
+```sh
+for test in fusion/calls fusion/history fusion/crossed; do
+  "$M" -m training.fusion "$test"
+done
+```
+
+Compare the three files in `.cache/fusion` with [the test reports](../benchmarks/fusion). `combined/full` is seed 42. `reader_minus_model` compares that reader with each alternative on individual calls. `complete_reader_minus_model` compares complete pairs or swaps. `writers` lists each session’s successes, the number of independent items and the success fraction without that session. The paired intervals describe these examples. They do not account for shared authorship or for trying several development approaches.
+
+### What changed on the 528 reserved calls?
+
+On [single calls](../benchmarks/fusion/calls.json), the combined reader caught 60 of 60 jokes and 58 of 60 sarcastic lines. Socialite caught 59 and 57. Each correctly recognized 115 of 120 serious remarks. The combined reader did not meet the [replacement rule](fusion.md): all three intervals include zero. The second and third rows count whole scenarios, even when just one answer differs.
+
+| Combined vs. Socialite | Corrected | Spoiled | Change in points | Paired 95% interval | Combined across five fits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Single calls | 4 | 2 | +0.83 | −1.25 to +2.92 | 233/240 every time |
+| [Both readings](../benchmarks/fusion/history.json) | 4 | 4 | 0.00 | −9.38 to +7.81 | 42/64 every time |
+| [All four readings](../benchmarks/fusion/crossed.json) | 5 | 4 | +2.50 | −12.50 to +17.50 | 13 to 14/40 |
+
+Counting individual decisions, the combined reader got 106 of 128 calls right on changed histories and 127 of 160 on swaps. Socialite got 105 and 129. On swaps, the combined reader caught six more playful remarks but lost eight serious ones. The note alone got 103 and 123 individual calls right and tied the combined reader on complete swaps (13 each). On that measure, adding the two direct readings gained one scenario and lost one.
+
+For single calls, the combined reader got 40, 39, 39, 40, 38 and 37 right out of 40 for `cedar`, `citrus`, `echo`, `gasket`, `quill` and `velvet` respectively. Leaving one writer out at a time gave 96.5% to 98.0%. It solved 22 of `clay`’s 32 pairs and 20 of `straw`’s 32. It solved five of `clasp`’s 20 swaps and eight of `sprig`’s 20. With two writers, omitting one leaves the other’s score.
+
+### Replay the outside comparisons
+
+The combined reader did worse than the default on both sets of 274 calls. On the [first scripts](../benchmarks/fusion/regression/contrast.json) it corrected 15 answers and spoiled 16, a change of −0.44 percentage points (paired 95% interval: −4.40 to +3.50). On the [second scripts](../benchmarks/fusion/regression/replication.json) it corrected 15 and spoiled 19, a change of −1.46 points (−5.74 to +2.59). Neither interval rules out a gain. Across five fits, balanced accuracy ranged from 86.62% to 87.00% and from 80.16% to 80.89%, respectively.
+
+The table shows how many percentage points each outside model led the combined reader by. We subtract the seed 42 score before rounding. The first column compares with 86.62% and the second with 80.86%. Neither uses the 528 new calls.
+
+| Outside model | First round lead | Second round lead |
+| --- | ---: | ---: |
+| GPT-6.2 Astra | 13.38 | 18.78 |
+| Kimi K3.1 Pro | 12.65 | 18.43 |
+| GLM 5.3 | 12.27 | 18.05 |
+| Claude Opus 5.5 | 12.62 | 17.72 |
+| MiMo V2.6 Pro | 12.29 | 15.92 |
+| GPT-6 Luna | 7.47 | 15.38 |
+| Claude Haiku 5.5 | 7.47 | 12.54 |
+| Gemini 4 Hydrogen | 13.38 | Not run |
+| Gemini 4 Neon | 13.38 | Not run |
+
+```sh
+for test in replication/calls contrast/calls; do
+  "$M" -m training.fusion "$test"
+done
+```
+
+Compare `.cache/fusion/regression` with the [saved replays](../benchmarks/fusion/regression). These rerun only the local reader, reuse the original anonymous answers and require the default and note-only probabilities to match the earlier reports exactly. Neither round tests a new hypothesis on unseen examples. The [CPU check](#check-the-external-comparisons-on-a-cpu) reconstructs all five reports from the frozen answers and probabilities.
+
 ## Score the original ONNX readers
 
 For this comparison alone, you don't need a GPU, a text generation server or the training dependencies.

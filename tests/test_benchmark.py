@@ -12,11 +12,11 @@ import numpy as np
 from socialite import INTENTS
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
 from training.calls import answers, binary, conditions, metrics, ordered, score
-from training.data import FUSION_TESTS, REPLICATION, Turn
+from training.data import FUSION_TESTS, REPLICATION, Turn, load
 from training.evaluate import compare, measure, summarize, utility
 from training.flips import contrasts
-from training.fusion import scenario_comparison
-from training.replay import BENCH, CALLS, DIALOGUE, FOLLOWUP, GROUNDED, frozen, responses
+from training.fusion import report, scenario_comparison
+from training.replay import BENCH, CALLS, DIALOGUE, FOLLOWUP, FUSION, GROUNDED, frozen, responses
 from training.represent import FORMS, inputs
 
 
@@ -121,6 +121,47 @@ class BenchmarkTests(unittest.TestCase):
                     if "brier" in run:
                         self.assertAlmostEqual(run.pop("brier"), saved[key].pop("brier"))
                 self.assertEqual(replay, expected, str(path))
+
+    def test_call_scores_replay_for_combined_reader_on_fresh_and_prior_scripts(self):
+        selected = json.loads((FUSION / "selection.json").read_text())
+        screen = FUSION.parent / "matched/fusion.json"
+        self.assertEqual(selected["screen_sha256"], digest(screen))
+        self.assertEqual(selected["recipe"]["call"]["loss"]["caption_share"],
+                         json.loads(screen.read_text())["best"]["caption_share"])
+        previous = frozen(FOLLOWUP)
+        hashes = {}
+        for seed, (sha, weights) in frozen(FUSION).items():
+            hashes["combined/full" if seed == 42 else f"combined/seed-{seed}"] = sha
+            for key in ("intent_form", "intent_layers", "intent_weight", "intent_bias"):
+                np.testing.assert_array_equal(weights[key], previous[seed][1][key])
+        hashes.update({"socialite/full": previous[42][0], "grounded/full": frozen(GROUNDED)[42][0]})
+        first = frozen()[42][0]
+        controls = json.loads((FOLLOWUP / "calls.json").read_text())["models"]
+        for split in (*FUSION_TESTS, "replication/calls", "contrast/calls"):
+            fresh = split in FUSION_TESTS
+            path = (FUSION / f"{Path(split).name}.json" if fresh else
+                    FUSION / "regression" / f"{Path(split).parent.name}.json")
+            expected = json.loads(path.read_text())
+            saved = expected["models"]
+            results = {}
+            readers = hashes | {"first-9b/full": first} if fresh else hashes
+            for key, sha in readers.items():
+                p = saved[key]["playful_probability"]
+                results[key] = dict(sha256=sha, decisions=np.array(p) > 0.5, playful_probability=p)
+            if fresh:
+                for key in ("reader/full", "mean/full"):
+                    results[key] = dict(sha256=controls[key]["sha256"],
+                                        decisions=np.array(list(saved[key]["decisions"])) == "J")
+                replay = report(split, load(split), results)
+            else:
+                folder = FOLLOWUP if split == "replication/calls" else FOLLOWUP / "regression"
+                earlier = json.loads((folder / "calls.json").read_text())
+                for key in ("socialite/full", "grounded/full"):
+                    self.assertEqual(saved[key]["playful_probability"], earlier["models"][key]["playful_probability"])
+                replay = score(split, ordered(split), results, responses(split))
+            for key in readers:
+                self.assertAlmostEqual(results[key].pop("brier"), saved[key].pop("brier"))
+            self.assertEqual(replay, expected, split)
 
     def test_binary_call_comparison_weights_classes_equally_and_requires_every_answer(self):
         gold = np.array([True, False, False, False])

@@ -26,6 +26,8 @@ The [follow-up experiment](training/replication.md) held the intent weights fixe
 
 The [primary classifier](benchmarks/replication/selection.json) reads block 27 twice, once with two examples of changing context and once with a request to check the facts. One classifier reads the two sets of features together. The [separate experiment with a note](training/grounding.md) lets the same decoder write a short description of how the reply fits the conversation. The model discards the text after each reading. We froze both sets of weights before scoring the second round.
 
+The [combined experiment](training/fusion.md) trains one classifier on both direct readings and blocks 20 and 24 from that same local description. It uses no other decoder or outside answers. We [froze the weights and inputs](https://github.com/softwarecorporation/socialite/commit/206e362ad835d3e7399e408608f3b6c86f5ab043) before evaluating [528 new calls from ten writing sessions](data/README.md#a-separate-test-for-the-combined-classifier). No outside model judged those calls. We knew both sets of outside results by then, so comparisons with them are replays.
+
 The selected intent classifier also learned from 575 Tone pairs with the same reply and 575 Fig-QA comparisons chosen by a fixed hash order. These examples teach the model which side is more sarcastic or more figurative, without assigning a label to the other side. The [development score](training/contrast.md) went from 0.72872 to 0.72985 with that extra training signal. Both variants solved the same number of complete switches on `panel_dev` across three runs. The [small difference](benchmarks/contrast/tune.json) does not establish an advantage on new examples.
 
 ## The original ONNX experiment
