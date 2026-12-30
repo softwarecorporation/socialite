@@ -11,10 +11,11 @@ from socialite.assets import CACHE, verify
 from socialite.context import FILES, REVISIONS, WEIGHTS, ContextReader, decisions, probabilities, render
 from training import calls, evaluate, transfer
 from training.data import REPLICATION, load
-from training.represent import input_digests, replication_digests
+from training.represent import grounding_digests, input_digests, replication_digests
 
 BENCH = Path("benchmarks/contrast")
 FOLLOWUP = Path("benchmarks/replication")
+GROUNDED = FOLLOWUP / "grounded"
 PANEL = "contrast/panel"
 DIALOGUE = (PANEL, "contrast/confirmation_dev", "test", "stress", "spoken", "dictated", "casual")
 CALLS = ("contrast/calls", "contrast/history")
@@ -26,7 +27,8 @@ def frozen(folder=BENCH):
     plan = selection["recipe"]
     if selection["revision"] != REVISIONS[plan["size"]] or selection["upstream_sha256"] != FILES[plan["size"]]:
         raise ValueError("Decoder revision differs from the selection record")
-    if selection["inputs_sha256"] != (replication_digests() if folder == FOLLOWUP else input_digests()):
+    digests = {BENCH: input_digests, FOLLOWUP: replication_digests, GROUNDED: grounding_digests}
+    if selection["inputs_sha256"] != digests[folder]():
         raise ValueError("Benchmark files differ from the selection record")
     if [run["seed"] for run in selection["fits"]] != [42, 43, 44, 45, 46]:
         raise ValueError("Expected the five frozen fits in seed order")
@@ -102,7 +104,7 @@ def matched_judge(encoder, turns):
     }
 
 
-def conversations(reader, split, rows, models, controls, first=None):
+def conversations(reader, split, rows, models, controls, first=None, grounded=None):
     classify = predict(reader, "call")
     results = {}
     for mode, turns in calls.conditions(rows):
@@ -125,6 +127,13 @@ def conversations(reader, split, rows, models, controls, first=None):
         selected, scores, _ = predict(reader, "call")(full, weights)
         results["first-9b/full"] = {"sha256": sha, "decisions": selected, "playful_probability": scores[:, 1].tolist()}
         results.update(matched_judge(reader.encoder, full))
+    if grounded is not None:
+        classify = predict(reader, "call")
+        for seed, (sha, weights) in grounded.items():
+            selected, scores, _ = classify(full, weights)
+            name = "full" if seed == 42 else f"seed-{seed}"
+            results[f"grounded/{name}"] = {"sha256": sha, "decisions": selected,
+                                         "playful_probability": scores[:, 1].tolist()}
     return calls.score(split, rows, {**results, **controls}, responses(split))
 
 
@@ -136,6 +145,7 @@ def write(path, result):
 
 def replay(directory, out, suites, replication):
     first = frozen()[42] if replication else None
+    grounded = frozen(GROUNDED) if replication else None
     models = frozen(FOLLOWUP if replication else BENCH)
     original = json.loads(Path("benchmarks/selection.json").read_text())
     verify(CONTROLS[0], original["reference"][0]["reader_sha256"])
@@ -158,7 +168,7 @@ def replay(directory, out, suites, replication):
         destination = folder / f"{Path(split).name}.json"
         print("Reading", split, flush=True)
         if split in (*CALLS, *REPLICATION):
-            write(destination, conversations(reader, split, calls.ordered(split), models, controls[split], first))
+            write(destination, conversations(reader, split, calls.ordered(split), models, controls[split], first, grounded))
             continue
         classify = predict(reader, "intent")
         if split == "transfer":

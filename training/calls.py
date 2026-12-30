@@ -125,6 +125,7 @@ def score(split, rows, results, responses):
         if not np.isfinite(margins).all() or not np.array_equal(margins > 0, native["decisions"]):
             raise ValueError("Qwen's next-letter scores disagree with its decisions")
         fitted["fitted_minus_native"] = metrics(gold, fitted["decisions"], native["decisions"], units)
+    grounded = results["grounded/full"]["decisions"] if "grounded/full" in results else None
     for name, run in results.items():
         calls = run["decisions"]
         run.update(metrics(gold, calls, units=units), decisions="".join(np.where(calls, "J", "S")))
@@ -142,6 +143,8 @@ def score(split, rows, results, responses):
                        correct_at_least_90=int((confident & (calls == gold)).sum()))
         if name != primary:
             run["reader_minus_model"] = metrics(gold, selected, calls, units)
+        if grounded is not None and not name.startswith("grounded/"):
+            run["grounded_minus_model"] = metrics(gold, grounded, calls, units)
     return {"split": split, "split_sha256": digest(Path(f"data/{split}.tsv")),
             "question": QUESTION, "jokes": int(gold.sum()), "serious": int((~gold).sum()),
             "cases": [vars(r) for r in rows], "primary": primary, "models": results}
