@@ -1,0 +1,45 @@
+div filters
+  label passage-choice
+    "Read"
+    picker #signal-set aria-label="Passage set" bind=group @change=choose
+      option value="teacher" "Teaching and music"
+      option value="test" "All test passages"
+      option value="implied" "Implied meanings"
+      option value="pairs" "Same reply"
+      option value="misses" "Misses only"
+  if multiple
+    div pager
+      button #signal-prev aria-label="Previous passage" @click=prev "←"
+      span #signal-position "{position}"
+      button #signal-next aria-label="Next passage" @click=next "→"
+div #signal-result
+  if available
+    if previous
+      div signal-before "Before: {previous}"
+    div signal-text "“{text}”"
+    div signal-readings
+      for reading in readings
+        div signal-reading
+          if reading.before
+            div signal-before "Before: {reading.before}"
+          if reading.found
+            for item in reading.items
+              div finding
+                div finding-label
+                  strong "{item.label}"
+                  span "{item.basis}"
+                div finding-content
+                  div
+                    strong "{item.owner}: "
+                    span "{item.reading}"
+                  span evidence "“{item.evidence}”"
+          else
+            div finding-empty "{reading.outcome}"
+          if reading.missed
+            div signal-reference
+              strong missed "Missed. "
+              span "Writer expected: {reading.expected}"
+          else
+            div signal-reference "{reading.credit}"
+  else
+    div empty "No passages match this filter."

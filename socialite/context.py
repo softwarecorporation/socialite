@@ -1,4 +1,4 @@
-"""Read an intent or make a forced playful/serious choice with one local text model."""
+"""Read intent, feelings, wants and needs or judge playfulness with one local text model."""
 
 import argparse
 import itertools
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from . import INTENTS
+from . import INTENTS, signals
 from .assets import CACHE, download, verify
 
 WEIGHTS = Path(__file__).with_name("context.npz")
@@ -155,11 +155,28 @@ class Encoder:
         self.text = model.model
         mx.eval(self.text.parameters())
 
-    def caption(self, tokens, form):
-        """Greedily ground the remark in the scene without returning or saving generated text."""
+    def complete(self, batch, limit):
+        """Extend equal-length prompts in place. Return False if any answer hit the token cap."""
         import mlx.core as mx
 
         stops = {self.tokenizer.token_to_id(name) for name in ("<|im_end|>", "<|endoftext|>", "<|im_start|>")}
+        cache = self.language.make_cache()
+        ids = mx.array(batch)
+        done = set()
+        for _ in range(limit):
+            last = self.text(ids, cache=cache)[:, -1:, :]
+            ids = mx.argmax(self.language.lm_head(last), axis=-1)
+            for i, token in enumerate(ids[:, 0].tolist()):
+                if token in stops:
+                    done.add(i)
+                elif i not in done:
+                    batch[i].append(token)
+            if len(done) == len(batch):
+                return True
+        return False
+
+    def caption(self, tokens, form):
+        """Greedily ground the remark in the scene without returning or saving generated text."""
         suffix = self.tokenizer.encode(CAPTION_END, add_special_tokens=False).ids
         order = sorted(range(len(tokens)), key=lambda i: len(tokens[i]))
         # Keep the original caption batches reproducible. On the longer task, even an
@@ -167,19 +184,7 @@ class Encoder:
         for length, group in itertools.groupby(order, key=lambda i: len(tokens[i])):
             batch = 512 // length if form == "caption" else 1
             for ix in itertools.batched(group, batch):
-                cache = self.language.make_cache()
-                ids = mx.array([tokens[i] for i in ix])
-                done = set()
-                for _ in range(CAPTION_TOKENS[form]):
-                    last = self.text(ids, cache=cache)[:, -1:, :]
-                    ids = mx.argmax(self.language.lm_head(last), axis=-1)
-                    for i, token in zip(ix, ids[:, 0].tolist(), strict=True):
-                        if token in stops:
-                            done.add(i)
-                        if i not in done:
-                            tokens[i].append(token)
-                    if len(done) == len(ix):
-                        break
+                self.complete([tokens[i] for i in ix], CAPTION_TOKENS[form])
                 for i in ix:
                     tokens[i].extend(suffix)
 
@@ -261,13 +266,25 @@ class ContextReader:
         serious, playful = probabilities(self.features(text, previous, "call"), self.weights, "call")[0].tolist()
         return {"choice": "playful" if playful > serious else "serious", "playful_probability": playful}
 
+    def signals(self, text, previous=""):
+        """Return tentative readings with exact evidence from this turn, never a stored profile."""
+        tokenizer = self.encoder.tokenizer
+        tokens = tokenizer.encode(signals.prompt(text, previous), add_special_tokens=False).ids
+        start = len(tokens)
+        if start > 512:
+            raise ValueError("The rendered exchange exceeds 512 tokens; supply a shorter exchange")
+        finished = self.encoder.complete([tokens], signals.LIMIT)
+        answer = tokenizer.decode(tokens[start:], skip_special_tokens=False) if finished else ""
+        return signals.parse(answer, text, previous)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Download and verify the text model once")
-    for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious")):
+    for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
+                            ("signals", "Find feelings, wants and needs with quotes from the text")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("text")
         command.add_argument("--previous", default="")
@@ -278,7 +295,7 @@ def main():
                 fetch(args.directory, str(data["size"]))
             return
         model = ContextReader(args.directory)
-        read = model.read if args.command == "read" else model.call
+        read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]
         print(json.dumps(read(args.text, args.previous), indent=2))
     except (ValueError, OSError) as err:
         parser.error(str(err))

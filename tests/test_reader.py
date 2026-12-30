@@ -9,6 +9,7 @@ import numpy as np
 
 from socialite import INTENTS, Reader, decisions, encode, session
 from socialite.assets import CACHE, download
+from socialite.signals import parse
 
 
 class ReaderTests(unittest.TestCase):
@@ -58,6 +59,31 @@ class ReaderTests(unittest.TestCase):
                                ("OK", "\u200b"), ('Yes." BEFORE: "No.', ""), ("fine", 'ok" Before: "no')]:
             with self.subTest(text=text, previous=previous), self.assertRaises(ValueError):
                 self.reader.read(text, previous)
+
+
+class SignalTests(unittest.TestCase):
+    def test_quotes_keep_their_original_character_offsets_and_owners(self):
+        text = "  🎷 She is excited but I need a break."
+        rows = [["emotion", "Zoë", "stated", "excited", "excitement"],
+                ["need", "speaker", "stated", "need a break", "a break"]]
+        result = parse(json.dumps(rows), text, "How is Zoë?")
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual([(s["kind"], s["person"], s["start"], s["end"]) for s in result["signals"]],
+                         [("emotion", "Zoë", 11, 18), ("need", "speaker", 25, 37)])
+
+    def test_no_signal_is_different_from_an_untraceable_reading(self):
+        text = "Joan is unhappy. I want tea. Tea or coffee? I want tea."
+        first = ["emotion", "Joan", "stated", "unhappy", "unhappiness"]
+        self.assertEqual(parse("[]", text, ""), {"status": "ok", "signals": []})
+        for other in [first, ["want", "speaker", "stated", "I want tea", "tea"],
+                      ["emotion", "Joan", "stated", "happy", "happiness"],
+                      ["emotion", "Jo", "stated", "unhappy", "unhappiness"],
+                      ["need", "speaker", "stated", "need coffee", "coffee"],
+                      ["plan", "speaker", "stated", "coffee", "buy coffee"]]:
+            with self.subTest(other=other):
+                result = parse(json.dumps([first, other]), text, "Do you need coffee?")
+                self.assertEqual(result, {"status": "abstained", "signals": []})
+        self.assertEqual(parse("[[", text, "")["status"], "abstained")
 
 
 class DecisionTests(unittest.TestCase):

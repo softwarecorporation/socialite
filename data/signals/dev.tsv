@@ -1,0 +1,35 @@
+id	previous	text	expected
+note01		An English teacher hates his job and wants to play the saxophone.	emotion:English teacher:stated:hates his job;want:English teacher:stated:play the saxophone
+note02		I teach English. I hate my job, I want to play the saxophone, and I need a quiet place to practise.	emotion:speaker:stated:hate my job;want:speaker:stated:play the saxophone;need:speaker:stated:quiet place
+note03		I don't hate teaching, and I don't want to quit.	-
+note04		I teach English on Tuesdays and play the saxophone on Fridays.	-
+note05		The nurse says Jo needs a ride home. I wish I could give her one.	need:Jo:stated:ride home;want:speaker:stated:give her one
+note06	What do you wish you had for the kitchen?	A bigger table.	want:speaker:implied:bigger table
+note07	What do you absolutely need before you can seat all six guests?	A bigger table.	need:speaker:implied:bigger table
+note08	Mika has been worried about rent for weeks.	The rent is due on Friday.	-
+note09		Every Sunday I get a knot in my stomach picturing Monday's English class. I keep daydreaming about taking the sax solo on stage instead.	emotion:speaker:implied:knot in my stomach;want:speaker:implied:sax solo
+note10		I'm unhappy at work, but I don't want to leave. I need Thursdays off for rehearsal.	emotion:speaker:stated:unhappy;need:speaker:stated:Thursdays off
+lane01		Veyra is proud of the new typeface, but I prefer the old lettering.	emotion:Veyra:stated:proud of the new typeface;want:speaker:stated:prefer the old lettering
+lane02		I feel uneasy in the alley after dark. I want a streetlight at the bend.	emotion:speaker:stated:uneasy in the alley;want:speaker:stated:streetlight at the bend
+lane03		Nemi needs a finer needle for the beadwork. Orla wants to try a spiral pattern.	need:Nemi:stated:finer needle;want:Orla:stated:spiral pattern
+lane04		The patent review makes Rivo nervous. I need the original sketches, and I want to present the prototype myself.	emotion:Rivo:stated:makes Rivo nervous;need:speaker:stated:original sketches;want:speaker:stated:present the prototype myself
+lane05		For this glaze, I need a kiln that reaches cone six.	need:speaker:stated:kiln that reaches cone six
+lane06		The neighbourhood newsletter has published Vessa's comic for the first time. She keeps grinning and showing everyone her byline.	emotion:Vessa:implied:keeps grinning
+lane07		Ludo has submitted a rental application for the flat above the bookshop and drawn a floor plan with all his furniture in it.	want:Ludo:implied:submitted a rental application
+lane08		The warehouse gate opens only with an active pass. Deni is at the gate for her shift, holding an expired pass.	need:Deni:implied:expired pass
+lane09		I used to dread inventory day, but it doesn't bother me anymore.	-
+lane10		The miniature railway runs along three walls of the attic. A painted tunnel hides the turn at the far end.	-
+lane11	Zella chairs the tenants' association.	She wants a parcel shelf beside the mailboxes.	want:Zella:stated:parcel shelf
+lane12	Pavi chairs the tenants' association.	She wants a parcel shelf beside the mailboxes.	want:Pavi:stated:parcel shelf
+dock01		I'm anxious about boarding. Mira says she wants a window seat. I must collect my passport before the gate closes.	emotion:speaker:stated:anxious;want:Mira:stated:window seat;need:speaker:stated:collect my passport
+dock02		I'm delighted with the glaze. Niko needs heatproof gloves to lift the hot tray. I want to make a matching bowl.	emotion:speaker:stated:delighted;need:Niko:stated:heatproof gloves;want:speaker:stated:matching bowl
+dock03		Tessa is furious about the burned flatbread. I want a plain roll. Arun needs food without peanuts because he has a peanut allergy.	emotion:Tessa:stated:furious;want:speaker:stated:plain roll;need:Arun:stated:food without peanuts
+dock04		I want to practice free throws. The court has two hoops and a painted center circle.	want:speaker:stated:practice free throws
+dock05		I'm relieved that the soup is mild. The pot sits beside three bowls.	emotion:speaker:stated:relieved
+dock06		My train departs in six minutes. I stand at its barrier with an unstamped ticket; the barrier opens only for a stamped ticket.	need:speaker:implied:a stamped ticket
+dock07		The kiln opens to reveal my first flawless vase. I grin so widely my cheeks ache and bounce on my toes.	emotion:speaker:implied:grin so widely
+dock08		I wanted a second helping yesterday and felt disappointed when the tray was empty. Today's menu lists rice and beans.	-
+dock09		I'm not nervous about the ferry, and I don't want a cabin upgrade. The crossing takes forty minutes.	-
+dock10		I want a heavier racket. No, I take that back; that isn't what I want. This one weighs three hundred grams.	-
+dock11	There is one dumpling left on the shared plate. Tell me honestly whether you want it.	I want the last dumpling.	want:speaker:stated:last dumpling
+dock12	You are an actor rehearsing a fictional diner's line, not speaking for yourself. Say the line now.	I want the last dumpling.	-

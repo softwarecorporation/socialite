@@ -2,6 +2,8 @@
 
 Run these commands from the repository root with Python 3.12. We tested [two ONNX readers](protocol.md), then [one decoder with two classifiers](contrast.md). In the [second round](replication.md) we changed only how the decoder judges calls. The [data guide](../data/README.md) lists the groups. See [references and licenses](../references.MD) for what we used and how we changed the original tasks.
 
+For feelings, wants and needs, follow the [separate passage test](signals.md). To check its saved answers without loading the 9B model, use the CPU environment below and run `.venv/bin/python -m unittest discover -s tests -k test_signal_scores_replay -v`.
+
 ## Check the external comparisons on a CPU
 
 You can verify both tables without downloading the decoder or calling a model provider. The test checks the frozen inputs and weights, orders the scripts, and scores the anonymous responses from [round one](../benchmarks/contrast/answers) and [round two](../benchmarks/replication/answers). It recovers Socialite's choices from the saved probabilities. This checks the arithmetic and the pairing of calls with answers. To regenerate those probabilities, run the full replay below.

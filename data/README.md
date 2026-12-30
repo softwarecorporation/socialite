@@ -1,8 +1,18 @@
 # Fictional English exchanges
 
-Each row asks what the speaker means by `text`, given the context in `previous`. An empty `previous` marks a standalone note. The writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
+Each row asks how to read `text`, given the context in `previous`. An empty `previous` marks a standalone note. In the intent and call files the writer supplied one `intent` even when several interpretations could fit. The reader never sees the label or the `group` identifier.
 
 The examples are original model-generated writing. No calls, account histories, audio, or private notes went into these files. Separate sessions wrote training, development, and test scenarios without seeing other splits or predictions. The same model family wrote most of them, so style and subject matter can carry across splits. A second family (GLM-5.3-Flash) wrote `dictated` and `casual`. All three speech-like challenges use written text, without a speech recognizer or a recording.
+
+## Feelings, wants and needs
+
+The [signal files](signals/) allow several answers or none. Each `expected` item gives a kind, a person, `stated` or `implied`, and a cue copied from the current text. A dash means the writer intended no current signal. The [protocol](../training/signals.md) explains what counts as a match and how the reader uses a previous line.
+
+The [34 development passages](signals/dev.tsv) include ten author examples (`note`) and two sets of twelve from separate AI writing sessions (`lane` and `dock`). The English teacher is a fictional example. We used these passages to choose the instructions and kept them out of the test.
+
+Four other sessions wrote [80 test passages](signals/test.tsv) after we froze the instructions and scoring rules. We requested GPT-6.3 Astra for `reed` and `tide`, and GPT-6.1 Sol for `vale` and `arch`. These sessions had previously written fictional calls for a different task. They received neither the signal prompts nor Socialite’s responses. Before running the reader, we asked the writers to clarify six past-tense scenes and replace one physical reaction that resembled a development example. We kept all 80 passages.
+
+Each set of 20 contains six direct accounts with several signals, four situations with implied signals, four controls and three pairs. In each pair the same reply follows two different lines. The groups change who the reply describes, whether an item is wanted or required, and whether someone speaks for themselves or plays a part. These deliberately similar situations test specific distinctions. They do not represent how often people express them in conversation.
 
 ## Splits and sampling units
 

@@ -2,6 +2,12 @@
 
 The context reader and the two original ONNX readers use different pretrained models. The [training sets](data/README.md) contain fictional English exchanges and notes. No source below provides an eleven-way ground truth for real conversations.
 
+## Who feels, wants or needs what?
+
+The [signal reader](socialite/signals.py) uses the same pinned Qwen3.5-9B text decoder as `read` and `call`. It generates several short readings directly. We chose the first reader from six sets of instructions on [fictional development passages](data/signals/dev.tsv). A [follow-up](training/signal_followup.md) tested six other instructions and three ways of checking agreement on those same passages. We added no weights or external training corpus for this task.
+
+The [signal test](training/signals.md) asks who a feeling, wish or requirement belongs to and which words support it. The writer’s labels describe a fictional situation. They are not observations about a real person. Neither the earlier Tone emotion predictions nor the outside models’ playful/serious answers supplied these labels.
+
 ## Which models read the same calls?
 
 We collected [nine sets of answers in the first round](benchmarks/contrast/answers) and [seven on the new calls](benchmarks/replication/answers). The records list the requested model IDs, instructions, input checksums and missing runs. All the outside models saw the same twelve turns and final remark for each call. Their answers are for evaluation only. We trained on the writers’ labels for separate scripts.

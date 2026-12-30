@@ -9,8 +9,10 @@ from pathlib import Path
 
 import numpy as np
 
-from socialite import INTENTS
+from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
+from training import quotes, signal_comparison
+from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
 from training.evaluate import compare, measure, summarize, utility
@@ -21,6 +23,56 @@ from training.represent import FORMS, inputs
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_signal_scores_replay_from_quotes_and_the_writers_labels(self):
+        records = Path("benchmarks/signals")
+        followup = records / "followup"
+        names = (*signal_comparison.PRIMARY, *signal_comparison.EXPLORATORY)
+        versions = {name: followup / f"{name}.json" for name in names}
+        for record in (records / "dev.json", records / "test.json", *sorted((records / "variants").glob("*.json")),
+                       *versions.values()):
+            with self.subTest(record=record):
+                path = Path("data/signals") / ("test.tsv" if record.name == "test.json" else "dev.tsv")
+                saved = json.loads(record.read_text(encoding="utf-8"))
+                self.assertEqual(saved["revision"], context.REVISIONS["9B"])
+                self.assertEqual(saved["upstream_sha256"], context.FILES["9B"])
+                self.assertEqual(saved["limit"], signals.LIMIT)
+                self.assertEqual(saved["instructions"] == signals.INSTRUCTIONS, record.parent == records)
+                self.assertEqual(saved["split_sha256"], digest(path))
+                scores = attributed.compare(attributed.cases(path), saved["answers"], saved["repeated_without_previous"])
+                self.assertEqual(scores["results"], saved["results"])
+                self.assertEqual(scores["without_previous"], saved["without_previous"])
+                self.assertEqual(scores["without_previous"]["both_correct"], 0)
+
+        original = json.loads((records / "dev.json").read_bytes())
+        trial = {name: json.loads(path.read_bytes()) for name, path in versions.items()}
+        instructions = "\n".join(run["instructions"].strip() for run in trial.values())
+        self.assertIn(hashlib.sha256(instructions.encode()).hexdigest(), Path("training/signal_followup.md").read_text())
+        study = json.loads((followup / "selection.json").read_bytes())
+        selected, candidates = signal_comparison.select(attributed.cases(Path("data/signals/dev.tsv")),
+                                                       original, trial, study["excluded"])
+        self.assertEqual(selected, study["selected"])
+        self.assertEqual({name: {k: r[k] for k in ("results", "without_previous")}
+                          for name, r in candidates.items() if "+" in name}, study["pairs"])
+        for name, counts in study["agreement"].items():
+            left, right = (trial[n] for n in name.split("+"))
+            for key, field in (("with_context", "answers"), ("repeated_alone", "repeated_without_previous")):
+                n = sum(signal_comparison.agree(answer, right[field][i]) for i, answer in left[field].items())
+                self.assertEqual(n, counts[key])
+
+    def test_quote_review_replays_from_all_three_choice_orders(self):
+        saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())
+        original = json.loads(quotes.BASELINE.read_bytes())
+        self.assertEqual(saved["original_sha256"], digest(quotes.BASELINE))
+        self.assertEqual(saved["split_sha256"], digest(quotes.INPUT))
+        self.assertEqual(saved["revision"], original["revision"])
+        count = sum(len(answer["signals"]) for field in quotes.FIELDS for answer in original[field].values())
+        self.assertEqual(saved["passes"], 3 * count)
+        self.assertEqual(len(saved["lengths"]), saved["passes"])
+        self.assertEqual(sum(saved["lengths"]), saved["input_tokens"])
+        replay = quotes.review(attributed.cases(quotes.INPUT), original, saved["logits"])
+        for key in ("answers", "repeated_without_previous", "results", "without_previous", "checks", "corrected", "spoiled"):
+            self.assertEqual(replay[key], saved[key], key)
+
     def test_praise_needs_both_readings_not_just_a_higher_score(self):
         primary = np.array([[.9, .2], [.5, .4], [.15, .98], [.6, .5], [.6, .6]])
         other = np.array([[.8, .6], [.8, .5], [.55, .2], [.7, .5], [.5, .4]])
