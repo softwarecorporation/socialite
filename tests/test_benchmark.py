@@ -9,8 +9,9 @@ from pathlib import Path
 
 import numpy as np
 
-from socialite import INTENTS
+from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
+from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
 from training.evaluate import compare, measure, summarize, utility
@@ -21,6 +22,22 @@ from training.represent import FORMS, inputs
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_signal_scores_replay_from_quotes_and_the_writers_labels(self):
+        records = Path("benchmarks/signals")
+        for record in (records / "dev.json", *sorted((records / "variants").glob("*.json"))):
+            with self.subTest(record=record):
+                path = Path("data/signals/dev.tsv")
+                saved = json.loads(record.read_text(encoding="utf-8"))
+                self.assertEqual(saved["revision"], context.REVISIONS["9B"])
+                self.assertEqual(saved["upstream_sha256"], context.FILES["9B"])
+                self.assertEqual(saved["limit"], signals.LIMIT)
+                self.assertEqual(saved["instructions"] == signals.INSTRUCTIONS, record.parent == records)
+                self.assertEqual(saved["split_sha256"], digest(path))
+                scores = attributed.compare(attributed.cases(path), saved["answers"], saved["repeated_without_previous"])
+                self.assertEqual(scores["results"], saved["results"])
+                self.assertEqual(scores["without_previous"], saved["without_previous"])
+                self.assertEqual(scores["without_previous"]["both_correct"], 0)
+
     def test_praise_needs_both_readings_not_just_a_higher_score(self):
         primary = np.array([[.9, .2], [.5, .4], [.15, .98], [.6, .5], [.6, .6]])
         other = np.array([[.8, .6], [.8, .5], [.55, .2], [.7, .5], [.5, .4]])
