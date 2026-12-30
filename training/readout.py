@@ -60,7 +60,7 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
     mean = train.mean(0)
     std = train.std(0).clamp_min(1e-7)
     x = (train - mean) / std
-    differences = {}
+    differences = []
     if interaction:
         grids = torch.tensor([g for g in groups(rows) if len(g) == 4])
         if task != "call" or not len(grids) or not (y[grids].sum(1) == 2).all():
@@ -68,9 +68,12 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
         # A history-only or reply-only feature cancels in this signed contrast.
         contrasts = (x[grids] * (2 * y[grids] - 1).unsqueeze(2)).mean(1)
     if ranking:
-        if task != "intent" or not relative:
-            raise ValueError("Ranking needs the supplementary intent comparisons")
-        differences = {INTENTS.index(name): delta / std for name, delta in relative.items()}
+        if not relative:
+            raise ValueError("Ranking needs supplementary comparisons")
+        # Two sources can both supervise the playful column. Each gets equal weight.
+        for name, delta in relative.items():
+            column = INTENTS.index(name) if task == "intent" else 1
+            differences.append((column, delta / std))
     # L-BFGS reevaluates each step. Reuse the same corrupted copy for the whole fit.
     noisy = F.dropout(x, p=dropout)
     w = torch.zeros(x.shape[1], classes, requires_grad=True)
@@ -93,7 +96,7 @@ def fit(task, train, rows, dev, dev_rows, seed, *, regularization, dropout, bala
             loss = loss + cross * F.softplus(gaps.sum(1)).mean()
         if interaction:
             loss = loss + interaction * F.softplus(1 - contrasts @ (w[:, 1] - w[:, 0])).mean()
-        for column, delta in differences.items():
+        for column, delta in differences:
             # Rank one centered logit. A non-sarcastic turn is not necessarily literal.
             margin = delta @ (w[:, column] - w.mean(1))
             loss = loss + ranking * F.softplus(1 - margin).mean() / len(differences)

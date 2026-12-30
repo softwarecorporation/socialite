@@ -83,6 +83,14 @@ Four independent sessions wrote 12 scenarios each. `loom` and `peel` used `opena
 
 The first commit included a draft of `peel` in which the clue always appeared on turn four. Before screening or scoring, we replaced it with the writer's final version. The clue now varies from turn one to turn eight. All group IDs and labels stayed the same. The other writers still have patterns: for example, the first change in `reed` always comes on turn two.
 
+## Two endings after the same conversation
+
+The [matched experiments](../training/matched.md) came after both test rounds. The [training file](matched/endings.tsv) gives 192 conversations two endings each. The first is sincere. The second is sarcastic in 96 conversations and a joke in 96. The `switches` count is zero because it counts identical replies after different histories. These pairs change the reply instead.
+
+Six separate sessions each wrote 32 training scenarios. `cairn`, `latch` and `lilt` used `openai/gpt-6.3-astra`. `pleat`, `saucer` and `tote` used `openai/gpt-6.1-sol`. Both endings had to fit the last turn. Writers varied the delivery, what went right or wrong and where the relevant detail appeared. Some sessions used a narrow range of sentence lengths. Training on these scripts can teach the reader the writer's habits.
+
+Four other sessions each wrote 40 [development calls](matched/dev.tsv) with unique endings. `banjo` and `cotton` used `openai/gpt-6.3-astra`. `ridge` and `ticket` used `openai/gpt-6.1-sol`. Each contributed 20 serious replies, ten jokes and ten sarcastic remarks. A writer replaced one repeated target before scoring. We kept all 160 calls. These calls help select a recipe. They never enter model fitting or temperature calibration and cannot measure performance on unseen conversations.
+
 ## The labels describe a reading, not an action
 
 | Intent | Intended use |

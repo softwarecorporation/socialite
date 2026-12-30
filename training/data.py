@@ -68,8 +68,8 @@ def check(include_references=False):
     meanings = {"literal", "joke", "sarcasm", "indirect", "figurative"}
     history = {"contrast/distance", "contrast/history_dev", "contrast/history", "replication/history"}
     crossed_calls = {"contrast/crosscalls", "contrast/call_grid_dev", "replication/crossed"}
-    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls"}
-    calls = {"contrast/sessions", *singles, *crossed_calls, *history}
+    singles = {"contrast/conversations", "contrast/call_dev", "contrast/calls", "replication/calls", "matched/dev"}
+    calls = {"contrast/sessions", "matched/endings", *singles, *crossed_calls, *history}
     subsets = {
         "alternatives": meanings,
         "dry": meanings,
@@ -81,7 +81,7 @@ def check(include_references=False):
         "contrast/voices": set(INTENTS) - {"joke", "sarcasm"},
         **{name: {"literal", "joke", "sarcasm"} for name in (*calls, "contrast/grid_dev")},
     }
-    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION):
+    for split in (*TRAINING, *CONTRAST_TRAINING, *EVALUATION, "matched/endings", "matched/dev"):
         rows = load(split)
         units = groups(rows)
         labels = subsets.get(split, set(INTENTS))
@@ -100,10 +100,17 @@ def check(include_references=False):
             raise ValueError("Expected 80 pairs of calls")
         if split == "replication/crossed" and (len(units) != 48 or sum(r.intent == "joke" for r in rows) != 48):
             raise ValueError("Expected 24 joke and 24 sarcasm scenarios")
+        if split in ("matched/endings", "matched/dev"):
+            count = 96 if split == "matched/endings" else 40
+            if [sum(r.intent == label for r in rows) for label in ("literal", "joke", "sarcasm")] != [2 * count, count, count]:
+                raise ValueError(f"Unexpected class counts in {split}")
         for unit in units:
             a, b = rows[unit[0]], rows[unit[-1]]
             if split in singles and len(unit) != 1:
                 raise ValueError(f"Expected a single target per call: {a.group}")
+            if split == "matched/endings" and (len(unit) != 2 or a.previous != b.previous or a.text == b.text
+                                                or a.intent != "literal" or b.intent == "literal"):
+                raise ValueError(f"Expected a sincere reply followed by a playful alternative: {a.group}")
             if split == "contrast/grid_dev" and (len(unit) != 4 or any(not rows[i].previous for i in unit)
                                                   or not any(rows[i].intent == "literal" for i in unit)):
                 raise ValueError(f"Invalid short exchange grid: {a.group}")
@@ -153,7 +160,7 @@ def check(include_references=False):
             texts = itertools.chain.from_iterable(itertools.chain.from_iterable(pairs))
             return {key for text in texts if text for key in keys(tokenizer, text) if key}
 
-        held_out = {k for k, (split, _) in seen.items() if split in EVALUATION}
+        held_out = {k for k, (split, _) in seen.items() if split in (*EVALUATION, "matched/dev")}
         for name, _, pairs in materials():
             external = pair_keys(pairs)
             if shared := external.intersection(seen):

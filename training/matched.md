@@ -1,0 +1,55 @@
+# Can the reader tell which reply fits?
+
+In the second round Socialite missed 22 sarcastic remarks and gave the same answer to all four calls in 17 of 48 reply swaps. A reader can often tell whether a story is funny without checking what the last speaker said. These three experiments test ways to make that shortcut less useful.
+
+Both published rounds are now regression tests. None of their answers, the human studies or the source tests can select a model. The experiments use the [second 9B classifier](../benchmarks/replication/selection.json) as a control. They keep the decoder, both prompts, block 27, the eleven-way classifier and the optimizer settings fixed. Each prediction uses one exchange. The classifier cannot compare it with another example at inference.
+
+## Score each change against the same control
+
+Use seeds 42, 43 and 44. For each seed fit the classifier on 1,425 calls, then fit it again without the 358 calls from six writers. Calibrate the temperature on the same 368 development calls for both fits. The [previous score](replication.md#choose-on-development-and-training-calls-only) gives 65% weight to the full fit on development calls and 35% to the reduced fit on the omitted writers.
+
+The first experiment uses that score. The other two add a [separate screen](../data/matched/dev.tsv) of 160 calls from four more writers. These examples never supply training labels, feature statistics or calibration data. Give 60% weight to the previous score and 40% to accuracy on the screen minus 0.1 times its log loss. Scores using different screens are not comparable.
+
+Choose the highest three-seed mean within each experiment, keeping the first exact tie. Require a gain of at least 0.005 and a higher score in at least two of three seeds. Apply the additional requirements below to counts averaged over seeds. A complete pair requires both readings. A complete swap requires all four. Count each complete pair or swap once when combining the two tasks.
+
+### Keep the reply and change the history
+
+Try 575 [Tone training pairs](contrasts.py) with identical replies and opposite unanimous sarcasm votes. Then try 1,103 short pairs from Socialite’s intent training files outside the call training set. These switch between a literal reading and a joke (688) or sarcasm (415). Both sides have a preceding line. Finally, combine the two sources with equal weight.
+
+After the unmodified control, try each source choice in order with ranking weights 0.1, 0.35 and 1.0. The [ranking loss](readout.py) rewards a higher centered playful logit for the sarcastic or joking side. A negative sarcasm vote alone does not establish a literal reading.
+
+Require higher sarcasm recall on the omitted writers and at most a one percentage point drop in their serious recall. Allow at most one lost answer on each development measure: correct singles, complete pairs and complete swaps.
+
+### Remove what the reply or the history predicts alone
+
+For each prompt, start with the normalized state of the full call. Subtract `a` times the state of the reply without history and `b` times the state of the history with “I see.” in place of the reply. Try all combinations of 0, 0.25, 0.5 and 1 in that order, varying `b` first. Use the same coefficients for both prompts. Standardize after subtraction. The zero setting must reproduce the original fit.
+
+Require at least two more complete pairs and swaps combined, no drop in accuracy on the separate screen and at most one additional serious error there. A nonzero coefficient costs two more decoder passes per call.
+
+### Keep the history and change the reply
+
+Add [192 conversations with two endings each](../data/matched/endings.tsv) to both fits. One ending is sincere. The other is sarcastic in 96 conversations and a joke in 96. After the control, append one, two or four copies of these rows. Repeat those three settings with an extra loss of 0.3 times the mean `softplus(1 − gap)`. The gap is the playful ending’s log odds of play minus the sincere ending’s log odds, before dropout or calibration. Each conversation contributes once to this term.
+
+Require two more correct answers on the separate screen, at most one additional serious error there and at least one more complete pair or swap overall.
+
+## Reserve new tests for a change that passes
+
+If several changes pass, prefer one with unchanged inference cost. Between the two training-only changes, prefer the higher mean on the previous score. Break remaining ties by cost, then experiment order. A failed change gets no test score.
+
+Freeze the winning recipe and seeds 42 through 46 before evaluating new scripts from separate writing sessions. Use seed 42 as primary. Report the two class rates, their mean, complete pairs, complete swaps and both directions of disagreement. Draw 10,000 paired bootstrap samples within class for single calls and resample intact scenarios for the other tasks. An interval spanning zero leaves the direction uncertain. Keep comparisons with existing outside answers separate from new evidence.
+
+## Repeat the experiments
+
+Prepare the [two environments and source files](README.md#replay-the-call-and-intent-comparisons). Install `training/requirements.txt` in the CPU environment. From the repository root, run:
+
+```sh
+for form in examples evidence; do
+  "$M" -m training.represent --size 9B --form "$form" --layers 27
+done
+for study in pairs subtract endings; do
+  "$M" -m training.matched extract "$study"
+  "$P" -m training.matched compare "$study"
+done
+```
+
+The first loop reproduces the original training batches. The second processes each additional input alone. Different batch shapes can change the decoder states. The reports in `.cache/matched` include every recipe, its three scores and the decision for each requirement. For `pairs`, the sarcasm and serious counts refer to the omitted writers. For the other two experiments they refer to the separate screen.
