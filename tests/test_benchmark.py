@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import attribution, quotes, signal_comparison
+from training import attribution, components, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -62,6 +62,18 @@ class BenchmarkTests(unittest.TestCase):
     def test_signal_adapter_selection_replays_from_every_development_reading(self):
         records = Path("benchmarks/affect/attribution")
         self.assertEqual(attribution.replay(records), json.loads((records / "selection.json").read_bytes()))
+
+    def test_evidence_checks_replay_without_changing_the_original_quotes(self):
+        records = Path("benchmarks/affect")
+        original = records / "attribution/dev/original.json"
+        answers = json.loads(original.read_bytes())["answers"]
+        saved = json.loads((records / "components/selection.json").read_bytes())["development"]
+        self.assertEqual(saved["original_sha256"], digest(original))
+        rows = attributed.cases(Path("data/affect/dev.tsv"))
+        for policy in components.TRIALS:
+            scores = components.revise(rows, answers, saved["margins"], policy)
+            self.assertEqual(scores, saved["results"][policy])
+        self.assertEqual(answers, json.loads(original.read_bytes())["answers"])
 
     def test_quote_review_replays_from_all_three_choice_orders(self):
         saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())
