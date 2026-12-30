@@ -27,6 +27,8 @@ The reader quotes each signal in the original text. `stated` means the words exp
 
 On [80 new fictional passages](data/signals/test.tsv), Socialite matched every label and cue on **49**, including **19 of 25** with several signals. It solved both versions of just **1 of 12** context pairs. It mistook all four acted lines for the speakers’ own feelings. Check the quotes before trusting an interpretation. [Browse the mistakes](https://socialite.tsc.hk/#signals) or [repeat the test](training/signals.md).
 
+In a [separate development study](training/signal_followup.md), two readings agreed on every passage by returning nothing every time. Even the best agreement rule missed the teacher’s feeling and wish. We kept the single reading.
+
 ## Was the last remark playful or serious?
 
 On [274 new calls](benchmarks/replication/calls.json), Socialite caught **106 of 141 playful remarks** and recognized **119 of 133 serious ones**. Its balanced accuracy was **82.33%**, above both older CPU readers. It trailed the seven outside models by **11.08 to 17.32 percentage points**, from Claude Haiku 5.5 to GPT-6.2 Astra. We calculate gaps before rounding the scores.

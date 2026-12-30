@@ -358,6 +358,17 @@ const signals = heldOut.scores;
 assert.equal(heldOut.rows.filter(row => row.previous).length, 2 * signals.pairs);
 assert.equal(heldOut.alone.both_correct, 0);
 
+const followupSignals = await Bun.file("benchmarks/signals/followup/selection.json").json();
+assert.equal(followupSignals.selected, null);
+const agreements = Object.keys(followupSignals.pairs).map(key => {
+  const result = followupSignals.pairs[key].results;
+  assert.equal(result.passages, demonstrations.scores.passages);
+  assert(result.misses.includes("note01"));
+  return result.correct;
+});
+const bestAgreement = Math.max(...agreements);
+assert(bestAgreement < demonstrations.scores.correct);
+
 const initialCall = firstCall(pairs);
 assert.equal(timing.split_sha256, binary.split_sha256);
 assert.deepEqual(timing.case_numbers, Array.from({ length: 12 }, (_, i) => 1 + 23 * i));
@@ -426,6 +437,8 @@ const fields = new Map<string, string>([
   ["emptyPassages", fraction(signals.empty_correct, signals.empty)],
   ["impliedSignals", fraction(signals.items.implied.matched, signals.items.implied.expected)],
   ["signalPairs", fraction(signals.both_correct, signals.pairs)],
+  ["agreementPassages", fraction(bestAgreement, demonstrations.scores.passages)],
+  ["originalPassages", String(demonstrations.scores.correct)],
   ["total", report.total.toLocaleString("en-US")], ["notes", String(report.notes)],
   ["literalErrors", fraction(report.full.falseLiteral, reader.by_label.literal.correct + report.full.falseLiteral)],
   ["dialogue", String(reader.dialogue.rows)], ["rightNotes", String(reader.notes.correct)],

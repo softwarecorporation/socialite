@@ -133,6 +133,7 @@
         <p>We check the person, the kind of signal, whether it’s stated or implied, and whether the quote contains the writer’s chosen words. One extra or missing signal means the whole passage fails. We don’t score the paraphrase. Even an exact quote can lead to the wrong interpretation.</p>
         <p>Socialite got {{multiplePassages}} passages with several signals right. It correctly returned no signals on {{emptyPassages}} controls. If the reader couldn’t verify a quote, the whole passage counted as a miss.</p>
         <p>Choose “Same reply” to see how the preceding line changes the reading. Socialite got both sides right in {{signalPairs}} pairs. Without the preceding line, the inputs are identical and the reader can’t get both right.</p>
+        <p>In a <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/signal_followup.md">separate development study</a>, we asked the same model for two readings and used the original as a fallback when they disagreed. The best combination got {{agreementPassages}} passages right, down from {{originalPassages}} with one reading. Both new readings missed the teacher’s frustration and his wish to play music.</p>
       </details>
       <div class="links">
         <a href="signals.json" download="socialite-signals.json">Passages and predictions ↓</a>
