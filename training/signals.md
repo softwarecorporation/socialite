@@ -41,6 +41,28 @@ Only the third version qualified. It matched 10 emotions, 14 wants and 11 needs.
 
 The separate test uses four more AI writing sessions. Each supplies six passages with multiple stated signals, four with strong clues, four controls and three pairs. The pairs change who the words refer to, whether something is wanted or required, or whether someone means a line as their own. We score the selected version once, then compare the same replies without context. We do not revise the prompts or the labels after seeing the test results.
 
+## Socialite matched 49 of 80 new passages
+
+The [test](../data/signals/test.tsv) contains 94 signals. The [saved readings](../benchmarks/signals/test.json) match 69 of them. Socialite got every signal right on 19 of the 25 passages with more than one, and returned an empty answer on 14 of the 20 passages that called for one. It abstained on five passages, all with a signal. The four writing sessions scored 10, 12, 15 and 12 complete passages out of 20 respectively.
+
+| Group | Matched | Predicted | Expected |
+| --- | ---: | ---: | ---: |
+| Emotion | 29 | 44 | 36 |
+| Want | 22 | 26 | 28 |
+| Need | 18 | 26 | 30 |
+| Stated | 55 | 60 | 69 |
+| Implied | 14 | 36 | 25 |
+
+The last two rows regroup the same signals. A wrong basis counts as both a missed reference and an unmatched prediction. In 13 of the 31 failed passages, the person, kind and evidence were right but Socialite confused a statement with an inference. Two more failed on the exact cue alone, including `arch05`, where it quoted “prefer a smaller survey grid” without the writer’s “would”.
+
+The previous line helped on five passages and hurt on one. Without it, Socialite got 45 of 80 right. With it, Socialite matched both halves of **one of 12 pairs**, compared with zero without it. Identical inputs cannot produce different answers under greedy decoding. The zero is a check on the experiment, not a competitive baseline.
+
+* For “A covered berth.”, the reader distinguished an insurance requirement from a personal preference. It missed at least one side of the other three want/need pairs.
+* It assigned all eight pronouns to the right people, but marked seven directly expressed signals as implied. None of those four pairs passed.
+* It treated all four lines performed as fiction as the speakers’ own feelings. On `reed12` it also carried a past requirement into the present and inferred pride from memorizing a pattern.
+
+We checked the interpretations against the passages separately. Even a passing answer can lose meaning: in `tide01`, “the first run upstream” became “to run upstream first”, losing the ferry context. Treat each reading as a suggestion to check against the original. Do not turn it into a personal fact without confirmation.
+
 ## Repeat locally
 
 After [preparing the 9B model](../README.md#read-an-exchange-locally), run:

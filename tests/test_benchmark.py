@@ -24,9 +24,9 @@ from training.represent import FORMS, inputs
 class BenchmarkTests(unittest.TestCase):
     def test_signal_scores_replay_from_quotes_and_the_writers_labels(self):
         records = Path("benchmarks/signals")
-        for record in (records / "dev.json", *sorted((records / "variants").glob("*.json"))):
+        for record in (records / "dev.json", records / "test.json", *sorted((records / "variants").glob("*.json"))):
             with self.subTest(record=record):
-                path = Path("data/signals/dev.tsv")
+                path = Path("data/signals") / ("test.tsv" if record.name == "test.json" else "dev.tsv")
                 saved = json.loads(record.read_text(encoding="utf-8"))
                 self.assertEqual(saved["revision"], context.REVISIONS["9B"])
                 self.assertEqual(saved["upstream_sha256"], context.FILES["9B"])
