@@ -378,6 +378,20 @@ All three [writing-session classifiers](sessions.md) gave the playful version a 
 
 Counts come from nine fits, each of which omitted five writing sessions. A swap contributes two pairs. The last column comes from 18 separate fits on the [matched development screen](matched.md#score-each-change-against-the-same-control). We kept the original classifier. To repeat the comparison with the original states and the separate screen already extracted, run `"$P" -m training.matched compare sessions`.
 
+### Did the reply point to the right earlier turn?
+
+We [used attention at block 24](routing.md) to give more weight to earlier turns that the final remark picked out. The classifier did worse than the original. It also scored below a control that kept the transcript fixed but moved each turn’s values to a different turn by the same speaker, wherever possible.
+
+| [Inputs](../benchmarks/matched/routing.json) | Selection score | Complete pairs / 120 | Complete swaps / 120 | Separate calls / 480 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.86338 | 91 | 30 | 446 |
+| Add rotated turn values | 0.86033 | 90 | 23 | 448 |
+| Add matched turn values | 0.84939 | 89 | 27 | 437 |
+
+Counts add three runs of the same development examples. In a separate check, disturbing turns where the histories differed hurt the classifier more than disturbing unchanged turns in only **19 of 40** scenarios. Only one of the three seeds showed the expected effect on average. This test measures the extra features, not everything the decoder knows about earlier turns.
+
+To repeat all 18 fits, first extract the [original two prompt states](matched.md#repeat-the-experiments). Run `"$M" -m training.matched extract routing`, then `"$P" -m training.matched compare routing`. The extraction saves batches of 64 individual calls. It checks each saved batch against the prompt digest before reusing it.
+
 ### Does the fact check help more when the other prompt disagrees?
 
 We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.

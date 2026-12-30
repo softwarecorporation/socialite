@@ -12,7 +12,7 @@ from tokenizers import Tokenizer
 
 from socialite.assets import CACHE
 from socialite.context import Encoder, REVISIONS, probabilities, render
-from training import readings, sessions
+from training import readings, routing, sessions
 from training.contrasts import references
 from training.data import CONTRAST_TRAINING, TRAINING, groups, load, mirror_sources, switches
 from training.replay import FOLLOWUP, write
@@ -47,7 +47,7 @@ def examples(study):
 
     extra = load("matched/dev")
     yield "full", [(r.text, r.previous) for r in extra]
-    if study in ("fusion", "readings", "sessions"):
+    if study in ("fusion", "readings", "sessions", "routing"):
         return
     if study in ("endings", "strength", "mirrors"):
         source = "endings" if study == "strength" else study
@@ -94,6 +94,9 @@ def settings(study):
     elif study == "sessions":
         for kind in sessions.CONDITIONS:
             yield {"offsets": kind}
+    elif study == "routing":
+        for kind in routing.CONDITIONS:
+            yield {"retrieval": kind}
     elif study == "fusion":
         for share in ("direct", "plain", 0.125, 0.25, 0.5, 0.75, 0.875, "caption"):
             yield {"caption_share": share}
@@ -180,6 +183,8 @@ def compare(study):
     if study == "sessions":
         heldout, predictions["folds"] = sessions.heldout(train, rows, dev, validation, SPEC["loss"])
         offsets = {n: sessions.bases(train[:n], rows[:n]) for n in (len(rows), cut)}
+    if study == "routing":
+        routes = routing.states()
     if study == "fusion":
         captions = []
         for splits, expected in ((TRAIN["call"], rows), (DEV["call"], validation), (["matched/dev"], extra)):
@@ -205,6 +210,11 @@ def compare(study):
         elif study == "readings" and recipe["reading"] != "direct":
             full = torch.from_numpy(readings.design(recipe["reading"], serious, playful))
             x, calibration, screen = full.split((len(rows), len(validation), len(extra)))
+        elif study == "routing" and recipe["retrieval"] != "direct":
+            supplement = torch.from_numpy(routes[recipe["retrieval"]])
+            parts = supplement.split((len(rows), len(validation), len(extra)))
+            x, calibration, screen = (torch.cat((original, part), dim=1)
+                                      for original, part in zip((train, dev, screen), parts, strict=True))
         relative = {s: data[s][::2] - data[s][1::2] for s in recipe.get("sources", [])}
         copies = recipe.get("copies", 0)
         if "regularization" in recipe:
@@ -248,13 +258,15 @@ def compare(study):
                 scores = probabilities(screen.numpy(), params, "call")
                 panel = summarize("call", extra, scores)
                 score = 0.6 * base + 0.4 * (panel["correct"] / len(extra) - 0.1 * panel["log_loss"])
-            if study in ("readings", "sessions"):
-                kind = recipe["reading"] if study == "readings" else recipe["offsets"]
+            if study in ("readings", "sessions", "routing"):
+                kind, = recipe.values()
                 for split, values in (("dev", probs), ("omitted", omitted_scores), ("screen", scores)):
                     predictions[f"{kind}-{seed}-{split}"] = values
                 if kind in ("shared", "change"):
                     for start, fit_params in ((len(rows), params), (cut, reduced)):
                         readings.check_projection(kind, serious[start:], playful[start:], fit_params)
+                if kind == "routed":
+                    routing.intervene(predictions, seed, params, routes, dev, validation)
             caught = sum(int(p[1] > p[0]) for p, r in zip(scores, extra or omitted, strict=True) if r.intent == "sarcasm")
             single, pair, grid = (dev_stats[k] for k in DEV["call"])
             fits.append(dict(seed=seed, score=score, original=base, singles=single["correct"],
@@ -268,8 +280,8 @@ def compare(study):
                 raise ValueError("The direct control did not reproduce the published fits")
 
     baseline = trials[0]
-    if study == "sessions":
-        _, shuffled, best = trials  # Only the actual sessions can qualify for a new test.
+    if study in ("sessions", "routing"):
+        _, shuffled, best = trials  # The middle fit is a negative control, never a candidate.
     else:
         best = max(trials[1:] if study == "readings" else trials, key=lambda t: t["mean"])
     matched = list(zip(best["fits"], baseline["fits"], strict=True))
@@ -292,6 +304,10 @@ def compare(study):
         checks.update(heldout["checks"], shuffled=best["mean"] > shuffled["mean"])
         return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
                     omitted_writers=heldout)
+    if study == "routing":
+        effects = routing.interventions(predictions, trials, checks)
+        return dict(candidate=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials,
+                    interventions=effects)
     return dict(best=best["recipe"], advance=all(checks.values()), checks=checks, trials=trials)
 
 
@@ -299,7 +315,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("extract", "compare"))
     parser.add_argument("study", choices=("pairs", "subtract", "endings", "bias", "strength", "fusion", "mirrors",
-                                          "readings", "sessions"))
+                                          "readings", "sessions", "routing"))
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     args = parser.parse_args()
     if args.step == "extract":
@@ -309,5 +325,7 @@ if __name__ == "__main__":
             extract(encoder, STATES, "9B", "caption", CAPTION, "matched/dev")
         elif args.study == "readings":
             readings.states(encoder)
+        elif args.study == "routing":
+            routing.states(encoder)
     else:
         write(OUT / f"{args.study}.json", compare(args.study))
