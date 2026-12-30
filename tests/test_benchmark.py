@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import signal_comparison
+from training import quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -58,6 +58,20 @@ class BenchmarkTests(unittest.TestCase):
             for key, field in (("with_context", "answers"), ("repeated_alone", "repeated_without_previous")):
                 n = sum(signal_comparison.agree(answer, right[field][i]) for i, answer in left[field].items())
                 self.assertEqual(n, counts[key])
+
+    def test_quote_review_replays_from_all_three_choice_orders(self):
+        saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())
+        original = json.loads(quotes.BASELINE.read_bytes())
+        self.assertEqual(saved["original_sha256"], digest(quotes.BASELINE))
+        self.assertEqual(saved["split_sha256"], digest(quotes.INPUT))
+        self.assertEqual(saved["revision"], original["revision"])
+        count = sum(len(answer["signals"]) for field in quotes.FIELDS for answer in original[field].values())
+        self.assertEqual(saved["passes"], 3 * count)
+        self.assertEqual(len(saved["lengths"]), saved["passes"])
+        self.assertEqual(sum(saved["lengths"]), saved["input_tokens"])
+        replay = quotes.review(attributed.cases(quotes.INPUT), original, saved["logits"])
+        for key in ("answers", "repeated_without_previous", "results", "without_previous", "checks", "corrected", "spoiled"):
+            self.assertEqual(replay[key], saved[key], key)
 
     def test_praise_needs_both_readings_not_just_a_higher_score(self):
         primary = np.array([[.9, .2], [.5, .4], [.15, .98], [.6, .5], [.6, .6]])

@@ -1,8 +1,17 @@
 # Does the quote support the reading?
 
-“She wants a parcel shelf” states a wish. Finding out who “she” is may take another sentence. The [original reader](../benchmarks/signals/dev.json) found the right person in both versions of that exchange but called the wish implied. It also reported a past disappointment as current and turned a denial into a wish.
+**We kept the original reader.** Checking each quote a second time fixed three development passages and spoiled twelve. The check kept the teacher’s wish to play the saxophone but rejected “hates his job.” When the speaker explicitly needed a quiet place to practise, it dropped that need too.
 
-This exploratory comparison uses only the [34 development passages](../data/signals/dev.tsv). We designed it after seeing examples of those mistakes. We keep the original 80 test passages out of the experiment. No result here can revise their score.
+| [Development results](../benchmarks/signals/quotes.json) | Complete passages / 34 | Multiple signals / 12 | Empty controls / 9 | Both sides / 3 | Matched signals / 42 | Unmatched predictions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Original](../benchmarks/signals/dev.json) | 27 | 10 | 8 | 2 | 35 | 8 |
+| Check each quote | 18 | 2 | 9 | 2 | 21 | 1 |
+
+“She wants a parcel shelf” states a wish. Finding out who “she” is may take another sentence. The check corrected the stated or implied label for both versions of that exchange and removed yesterday’s disappointment. But it rejected both readings of “A bigger table.” The context made that a preference in one case and a requirement in the other. Without context the original matched 24 passages and the second pass matched 15. Neither solved a pair.
+
+We designed this exploratory comparison after seeing mistakes on the [34 development passages](../data/signals/dev.tsv). The original already returned no signals for the one line performed as fiction, so the check had no quote to judge there. We cannot tell whether it would fix that mistake on new material. We did not run it on the original 80 test passages or request a new test.
+
+We inspected the retained readings separately. A quote can support a paraphrase while the stated or implied label is still wrong. For example, the check kept “anxiety about boarding” for “I’m anxious about boarding” but still treated the feeling as implied. The 141 additional passes used 38,280 input tokens. They exclude the original extraction.
 
 ## Check one quote at a time
 
@@ -27,5 +36,7 @@ Use the [original whole-passage score](signals.md#score-the-complete-reading) an
 To qualify, the second pass must keep all four teacher controls, improve from 27 to at least 29 complete passages and solve all three pairs. It must preserve at least eight empty controls and ten complete multi-signal passages. It must match at least 10 emotions, 14 wants, 11 needs, 28 stated signals and seven implied signals, with at most eight unmatched predictions. Stop if any check fails. A pass still requires a separate frozen test on new passages before changing the reader.
 
 ## Repeat the comparison
+
+To replay the saved scores, decisions and passage counts without loading the decoder, run `python -m unittest discover -s tests -k test_quote_review -v` in the [CPU environment](README.md).
 
 After [preparing the decoder](../README.md#read-an-exchange-locally), run `python -m training.quotes` from the repository root. The command reads the saved first pass and writes `.cache/signals/quotes.json`. The record lists input lengths and the three letter scores for every pass, first with context and then for replies alone. It excludes the cost of the original extraction.
