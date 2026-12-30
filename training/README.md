@@ -256,6 +256,22 @@ Repeat the [full fit and omitted-writer check](refine.py) on seeds 42, 43 and 44
 
 Both fits ranked highest at 0.60. We required a gain of at least 0.005 in the development score, higher sarcasm recall and at most a one-point drop in serious recall. The three-label fit caught 78 of 82 sarcastic lines on each seed, compared with 80, 79 and 79. The six writers supplied training data for the full fit. These counts come from the separate fits that left those writers out.
 
+### Did extra time before the answer help?
+
+We gave the same 9B decoder up to 256 tokens before it had to choose J or S. All 108 calls reached the cap. It got four more single calls right but still solved none of the ten reply swaps.
+
+| Pilot, separate from both test rounds | Immediate choice | After 256 tokens |
+| --- | ---: | ---: |
+| Training calls, correct out of 48 | 32 | 36 |
+| Development pairs, both right out of 10 | 3 | 4 |
+| Development swaps, all four right out of 10 | 0 | 0 |
+
+To repeat the pilot, sort groups in each split by the SHA-256 digest of `budget:` followed by the group ID, encoded as UTF-8. Take the first 48 groups in `contrast/conversations` and the first ten each in `contrast/history_dev` and `contrast/call_grid_dev`. Keep each group intact.
+
+For each call, compare the [immediate J/S choice](replay.py) with the same `judge` prompt ending just after the opening `<think>` and one newline. Start with an empty cache. Choose the highest-scoring token at each step. Stop at a chat boundary, the closing tag or 256 tokens. At the cap, append one newline. Finish with `</think>` and two newlines. Choose J only if its next-token score exceeds S's. Keep the difference and token count, and discard the generated text.
+
+We required the two playful replies to outrank both serious ones in at least three swaps. The immediate choice did that twice. The longer run never did, so we stopped before calibration or test scoring. This rules out this particular cap and prompt, not longer inference in general.
+
 ## Reproduce the separate experiment with a note
 
 Keep the `caption`, `examples` and `evidence` states from the preceding loop. The [second selection rule](grounding.md) compares the strongest caption with nine other recipes. The longer `consequence` input generates up to 96 tokens before the classifier reads the result. It runs one conversation at a time because a batch can break a tie between next tokens differently.
