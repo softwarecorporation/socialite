@@ -208,8 +208,8 @@ button.category::before { content: ""; position: absolute; inset: -20px 0 -42px;
 .leaderboard meter::-webkit-meter-optimum-value { background: var(--gray); border-radius: 2px; }
 .leaderboard meter::-moz-meter-bar { background: var(--gray); border-radius: 2px; }
 .intro .differences { margin-top: 12px; }
-.round details table { margin-bottom: 22px; }
-.round details :is(td, th) { padding-block: 8px; }
+.intro details table { margin-bottom: 22px; }
+.intro details :is(td, th) { padding-block: 8px; }
 .differences .rounds { margin-top: 0; justify-content: start; }
 .differences:has([value="note"]:checked) .primary-gaps,
 .differences:has([value="primary"]:checked) .note-gaps { display: none; }

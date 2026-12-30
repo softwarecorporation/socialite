@@ -54,6 +54,18 @@
         <p>On one {{chip}}, Socialite took {{primaryTime}} per call. The version with a note took {{noteTime}}. We timed the same twelve calls five times with the model already loaded. The figures show the median and range of the five per-call averages. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/replication/timing.json">See the timings ↗</a></p>
         <p>We chose both versions before scoring the new calls. The note is a separate experiment. Choose either reader in the <a href="#calls">call browser</a> to see where it disagreed with other models.</p>
       </details>
+      <details id="combined">
+        <summary>What if the reader uses both the conversation and the note?</summary>
+        <p>We trained one classifier to read the conversation alongside the model’s own short note. We then gave the local readers 528 previously unseen calls. <strong>No outside model took these tests.</strong> We scored them separately from both rankings above.</p>
+        <table aria-label="Correct on separate tests of the local readers">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Single<br>calls</th><th scope="col">Both<br>right</th><th scope="col">All four<br>right</th></tr></thead>
+          <tbody>{{localRows}}</tbody>
+        </table>
+        <p>For “Both right” we kept the reply and changed the facts. For “All four right” we also swapped in a different reply. The combined reader solved one more swap, but it took 22 of the 80 serious remarks in those swaps as jokes. Socialite made that mistake 14 times.</p>
+        <p>On single calls, combining the readings fixed four answers and spoiled two. The 95% interval for the change was {{combinedInterval}} percentage points. That leaves room for a small loss as well as a gain, so we kept Socialite’s default.</p>
+        <p>We also replayed the two sets of calls that outside models read. The combined reader scored {{combinedFirst}} in the first round and {{combinedSecond}} in the second, below the default both times. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#replay-the-outside-comparisons">See each model’s lead ↗</a></p>
+        <p><a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#combine-the-conversation-and-the-note">Reproduce the tests ↗</a></p>
+      </details>
       <details>
         <summary>Who took the test?</summary>
         <p>Nine outside models finished the first round. Seven finished the second. Both Gemini routes hit a usage limit. DeepSeek V4.1 Flash, Grok 4.7 and Muse Wonder didn’t return complete runs in either round. Missing results have no score.</p>
@@ -209,7 +221,7 @@
       </details>
       <details id="model">
         <summary>How big is Socialite?</summary>
-        <p>Socialite uses one local Qwen3.5-{{size}} text model with 8.95 billion parameters. Two classifiers share it. One chooses between playful and serious. The other estimates eleven possible meanings. Together they add 428 KB.</p>
+        <p>Socialite’s local base model, Qwen3.5-{{size}}, has 8.95 billion parameters in its text decoder. Two classifiers share it. One chooses between playful and serious. The other estimates eleven possible meanings. Their 106,509 fitted parameters and settings add 428 KB.</p>
         <p>The one-time download is 5.97 GB (5.56 GiB) for the 4-bit model, tokenizer and settings. The files include vision weights that Socialite skips. This measures the files, not the memory needed to run them. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-the-model-size">Check the sizes ↗</a></p>
       </details>
       <details>

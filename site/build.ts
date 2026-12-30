@@ -304,6 +304,31 @@ const swaps = calls(await trial("crossed", "replication"));
 assert.deepEqual([swaps.jokes, swaps.serious, swaps.groups.length], [96, 96, 48]);
 const swappedRows = swaps.ranks.map(row => `<tr><th scope="row">${row.name}</th>`
   + `<td>${row.caught + row.direct}/192</td><td>${row.both}/96</td><td>${row.complete}/48</td><td>${row.constant}/48</td></tr>`);
+const combined = "benchmarks/fusion";
+const combinedHash = new Bun.CryptoHasher("sha256").update(await Bun.file(`${combined}/seeds/42.npz`).bytes()).digest("hex");
+const [combinedFirst, combinedSecond] = await Promise.all([previous.binary, binary].map(async round => {
+  const replay = await Bun.file(`${combined}/regression/${round.split.split("/")[0]}.json`).json();
+  assert.equal(replay.split_sha256, round.split_sha256);
+  assert.deepEqual(replay.cases, round.cases);
+  assert.equal(replay.models["combined/full"].sha256, combinedHash);
+  assert.deepEqual(replay.models["socialite/full"].decisions, round.models["socialite/full"].decisions);
+  return callScore(replay.models["combined/full"].balanced);
+}));
+const reserved = [["calls", 240, 1], ["history", 64, 2], ["crossed", 40, 4]] as const;
+const localTests = await Promise.all(reserved.map(async ([name, total, width]) => {
+  const result = await Bun.file(`${combined}/${name}.json`).json();
+  const data = await Bun.file(`data/fusion/${name}.tsv`).bytes();
+  assert.equal(result.split_sha256, new Bun.CryptoHasher("sha256").update(data).digest("hex"));
+  assert.equal(result.primary, "combined/full");
+  assert.equal(result.models[result.primary].sha256, combinedHash);
+  assert.equal(result.models["socialite/full"].sha256, current.fits[0].reader_sha256);
+  assert.equal(result.models["grounded/full"].sha256, grounded.fits[0].reader_sha256);
+  assert.equal(result.cases.length, total * width);
+  return { total, models: result.models };
+}));
+const localRows = [["Socialite", "socialite/full"], ["Note alone", "grounded/full"], ["Combined", "combined/full"]]
+  .map(([label, key]) => `<tr><th scope="row">${label}</th>`
+    + localTests.map(({ total, models }) => `<td>${models[key].complete}/${total}</td>`).join("") + "</tr>");
 const initialCall = firstCall(pairs);
 assert.equal(timing.split_sha256, binary.split_sha256);
 assert.deepEqual(timing.case_numbers, Array.from({ length: 12 }, (_, i) => 1 + 23 * i));
@@ -337,6 +362,9 @@ const fields = new Map<string, string>([
   ["freshBoard", freshBoard], ["previousBoard", previous.html],
   ["callAverage", callScore(singles.primary.average)], ["bothCalls", String(pairs.primary.both)],
   ["shiftRows", shifts.join("")],
+  ["localRows", localRows.join("")],
+  ["combinedFirst", combinedFirst], ["combinedSecond", combinedSecond],
+  ["combinedInterval", localTests[0].models["socialite/full"].reader_minus_model.paired_95_pp.join(" to ")],
   ["swappedRows", swappedRows.join("")], ["swappedComplete", String(swaps.primary.complete)],
   ["beforeCalls", callScore(before.balanced)],
   ["beforePairs", String(history.models["first-9b/full"].both_correct)],
