@@ -351,6 +351,21 @@ The fit also repeats one fixed screening condition: `judge`, block 32, seed 42, 
 
 The [matched-call experiments](matched.md) change either the history or the final remark while holding the other fixed. They include 575 pairs from Tone, 1,103 short exchanges, 192 conversations with two endings and 198 new settings for existing replies. We compare each change with the same two-view classifier on development data. These scores do not enter either call leaderboard.
 
+### Does it help to ask about each reading separately?
+
+We [changed one word](readings.md) in the proposed interpretation of each call: “A is being serious” or “A is being playful.” All 1,953 exchanges produced different states for the two words. Subtracting those states gave the lowest selection score. The best alternative, asking only about the serious reading, solved ten fewer pairs and two fewer swaps than the default.
+
+| [Input to the classifier](../benchmarks/matched/readings.json) | Selection score | Complete pairs / 120 | Complete swaps / 120 | Separate calls / 480 | Sarcasm / 120 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original examples and fact check | 0.86338 | 91 | 30 | 446 | 114 |
+| Serious | 0.84238 | 81 | 28 | 437 | 106 |
+| Playful | 0.83305 | 82 | 22 | 438 | 109 |
+| Average | 0.83161 | 85 | 22 | 430 | 107 |
+| Playful minus serious | 0.81565 | 81 | 28 | 428 | 113 |
+| Both, side by side | 0.82730 | 83 | 27 | 430 | 107 |
+
+The scores average three seeds. Counts add the three predictions on each development example. The last column counts the sarcastic subset of the separate calls. Each seed also has a second fit that omits six writing sessions, for 36 fits in total. The original six fits reproduced the [published control](../benchmarks/matched/fusion.json) exactly. No alternative qualified for an independent test.
+
 ### Does the fact check help more when the other prompt disagrees?
 
 We let [one prompt change how much the classifier trusts the other](interactions.md). We trained on ten writing sessions at a time and scored the other five. Each of the 1,425 training calls received one prediction per setting from a classifier that had never seen that writer. We disabled dropout for all 21 fits, including the linear control. These are development results, not scores on the 274-call tests.
