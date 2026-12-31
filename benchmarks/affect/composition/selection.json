@@ -1,0 +1,1674 @@
+{
+  "seed": 42,
+  "study_sha256": "b782fadf8afbd446b42c04421a1c111468a4df6b5a90494b2ee88b5f046f51d1",
+  "evidence_sha256": "50f1da4b8270b4aa7e8990e14d822e4da399dda55ccdef0ebc9408eef901349d",
+  "adapter_sha256": "b888a21c5c4ab639a3d3089c88b86db2c246509e24d582afa517f232663513a9",
+  "dev": {
+    "record": {
+      "original_sha256": "6cf0ec0b3b704a7083b0aa3ee7cf0eac2eae26bd0bd755b33e0070bcba104bae",
+      "changed": {
+        "rail01": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "want",
+              "person": "brother",
+              "basis": "stated",
+              "evidence": "wants to keep our family name on the shop",
+              "start": 11,
+              "end": 52,
+              "reading": "to keep family name on shop"
+            },
+            {
+              "kind": "emotion",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "embarrassed by the fuss over it",
+              "start": 58,
+              "end": 89,
+              "reading": "embarrassment about family name on shop"
+            }
+          ]
+        },
+        "rail02": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "He",
+              "basis": "stated",
+              "evidence": "proud of the new waiting room",
+              "start": 5,
+              "end": 34,
+              "reading": "Feels proud of the new waiting room."
+            }
+          ]
+        },
+        "rail03": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "want",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "I'd like the little plot beside the railway",
+              "start": 0,
+              "end": 43,
+              "reading": "Wants the little plot beside the railway"
+            }
+          ]
+        },
+        "rail04": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "want",
+              "person": "speaker",
+              "basis": "implied",
+              "evidence": "Privacy",
+              "start": 0,
+              "end": 7,
+              "reading": "a sense of privacy"
+            }
+          ]
+        },
+        "rail05": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "I hate that name",
+              "start": 0,
+              "end": 16,
+              "reading": "dislike of the name 'the foreign quarter'"
+            }
+          ]
+        },
+        "rail06": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "Idris",
+              "basis": "stated",
+              "evidence": "frustrated",
+              "start": 5,
+              "end": 15,
+              "reading": "frustration about his emigration papers"
+            },
+            {
+              "kind": "want",
+              "person": "Idris",
+              "basis": "stated",
+              "evidence": "wants to leave by June",
+              "start": 20,
+              "end": 42,
+              "reading": "to leave by June"
+            },
+            {
+              "kind": "need",
+              "person": "Idris",
+              "basis": "implied",
+              "evidence": "consulate requires him to get his birth certificate translated first",
+              "start": 52,
+              "end": 120,
+              "reading": "a translated birth certificate to proceed with emigration"
+            }
+          ]
+        },
+        "rail07": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "Nell",
+              "basis": "stated",
+              "evidence": "furious",
+              "start": 6,
+              "end": 13,
+              "reading": "anger about the plan to close our station"
+            }
+          ]
+        },
+        "rail10": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "scared I'll forget what home sounds like",
+              "start": 4,
+              "end": 44,
+              "reading": "fear of forgetting home"
+            }
+          ]
+        },
+        "rail14": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "stationmaster",
+              "basis": "stated",
+              "evidence": "proud of the new waiting room",
+              "start": 5,
+              "end": 34,
+              "reading": "Feels proud of the new waiting room"
+            }
+          ]
+        },
+        "rail15": {
+          "status": "abstained",
+          "signals": []
+        },
+        "rail16": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "need",
+              "person": "speaker",
+              "basis": "implied",
+              "evidence": "Privacy",
+              "start": 0,
+              "end": 7,
+              "reading": "a private space to change the dressing on the sleeper"
+            }
+          ]
+        },
+        "rail19": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "want",
+              "person": "Sal",
+              "basis": "stated",
+              "evidence": "prefers 'neighbour' to 'newcomer'",
+              "start": 4,
+              "end": 37,
+              "reading": "to be introduced as 'neighbour' instead of 'newcomer'"
+            }
+          ]
+        },
+        "rail21": {
+          "status": "ok",
+          "signals": []
+        },
+        "rail23": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "postmistress",
+              "basis": "stated",
+              "evidence": "furious",
+              "start": 6,
+              "end": 13,
+              "reading": "anger about the plan to close the station"
+            }
+          ]
+        },
+        "rail24": {
+          "status": "ok",
+          "signals": [
+            {
+              "kind": "emotion",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "fond of this street",
+              "start": 4,
+              "end": 23,
+              "reading": "fondness for the street"
+            },
+            {
+              "kind": "want",
+              "person": "speaker",
+              "basis": "stated",
+              "evidence": "want to be buried in my old village",
+              "start": 37,
+              "end": 72,
+              "reading": "a burial in the old village"
+            }
+          ]
+        },
+        "stage02": {
+          "status": "ok",
+          "signals": []
+        },
+        "stage14": {
+          "status": "abstained",
+          "signals": []
+        }
+      },
+      "plain": {
+        "fair01": [
+          -7.14102572925403,
+          7.258879681908428
+        ],
+        "fair02": [
+          -10.099977308663362,
+          3.008918893168115,
+          3.422181903178931,
+          3.254118600844885
+        ],
+        "fair04": [
+          -6.557279755279327,
+          -4.456893598444951
+        ],
+        "fair05": [
+          -6.602889364964472,
+          5.860171694815855,
+          7.135390474944658
+        ],
+        "fair06": [
+          -8.79853016912077,
+          0.6840462608018377
+        ],
+        "fair07": [
+          -6.7999528543837,
+          1.5660548385236128
+        ],
+        "fair09": [
+          -6.66520514744029,
+          6.057778399243456,
+          1.9431591155706067
+        ],
+        "fair10": [
+          -6.1558035713894315,
+          3.593933703487261
+        ],
+        "fair11": [
+          -6.752275850106746,
+          5.108159879399103
+        ],
+        "fair12": [
+          -7.645965860696463,
+          3.7963058861493035
+        ],
+        "fair14": [
+          -7.796678586975538,
+          7.6234703041067355
+        ],
+        "fair15": [
+          -8.815947975781492,
+          6.228634405565995,
+          4.255108748179463,
+          3.9084375019650412
+        ],
+        "fair16": [
+          -5.477501764563517,
+          1.0040871556137998
+        ],
+        "fair17": [
+          -5.048679660596986,
+          0.40188329742967843
+        ],
+        "fair18": [
+          -4.776253692934927,
+          -4.400758032613183
+        ],
+        "fair19": [
+          -7.429587395026291,
+          5.457649924012037,
+          4.3794347888664396
+        ],
+        "fair20": [
+          -6.8672193033580555,
+          -0.6046641354140638
+        ],
+        "fair21": [
+          -7.467984310650758,
+          2.3851923428783213
+        ],
+        "fair22": [
+          -8.647680791989586,
+          7.309540924661645
+        ],
+        "fair23": [
+          -8.58888506584976,
+          4.236369215365965,
+          6.015471579537584
+        ],
+        "rail01": [
+          -3.7480734716857316,
+          8.62449726254862,
+          3.447083131445001
+        ],
+        "rail02": [
+          1.105569652976567,
+          3.4856792322279953
+        ],
+        "rail04": [
+          -2.8475841082656066,
+          -2.5299343502914393
+        ],
+        "rail05": [
+          -4.716470264098712,
+          2.7323640320069966
+        ],
+        "rail06": [
+          -11.816047667675939,
+          7.653239632167017,
+          9.042859852934612,
+          2.3487224637627557
+        ],
+        "rail07": [
+          -7.507840055846171,
+          7.363460678130926
+        ],
+        "rail08": [
+          -7.848380414771089,
+          -5.67095364806066
+        ],
+        "rail09": [
+          -8.49435416980833,
+          5.104339720605262,
+          5.532695777815827
+        ],
+        "rail11": [
+          -4.47880016970488,
+          -4.881281854233398
+        ],
+        "rail13": [
+          -10.709385518069254,
+          6.707729649497828,
+          6.582361904302269
+        ],
+        "rail14": [
+          -0.2245295314489697,
+          1.450116532403538
+        ],
+        "rail15": [
+          -3.747045466434963,
+          2.5678789658166457
+        ],
+        "rail16": [
+          -8.17270911100675,
+          -3.0615066330984595
+        ],
+        "rail17": [
+          -8.188970569852126,
+          2.906866987005184,
+          2.5108026075495236,
+          2.2382124099855796
+        ],
+        "rail20": [
+          -4.8618283192126315,
+          -1.5844087188026796
+        ],
+        "rail22": [
+          -2.87734112769206,
+          2.1907334276583352
+        ],
+        "rail23": [
+          -6.435425255523178,
+          7.710301031090049
+        ],
+        "rail24": [
+          -5.758594476997037,
+          2.8280444819470896,
+          5.955309513071927
+        ],
+        "sky01": [
+          -8.34193174251041,
+          5.364791131935288,
+          3.7731970368879786,
+          2.995476605363498
+        ],
+        "sky02": [
+          -10.010916064185185,
+          6.956922683745422
+        ],
+        "sky06": [
+          -7.704762732933601,
+          6.806506690078654,
+          7.0171332929545205
+        ],
+        "sky07": [
+          -9.215466113337339,
+          5.1821282533714195
+        ],
+        "sky08": [
+          -6.5091236046817915,
+          0.5116162301787824
+        ],
+        "sky09": [
+          -7.194366358722404,
+          7.543792028033852
+        ],
+        "sky10": [
+          -8.347599085447891,
+          6.143104307228228,
+          3.5569874651555686,
+          2.774396187436089
+        ],
+        "sky11": [
+          -10.558339167694331,
+          7.157785112825787
+        ],
+        "sky12": [
+          -10.821739588404007,
+          -4.285128855708583,
+          -8.100075235685761
+        ],
+        "sky13": [
+          -4.559359733112847,
+          -6.034709625545682
+        ],
+        "sky14": [
+          -8.834904093351941,
+          7.096606189045715,
+          6.548706476348713
+        ],
+        "sky17": [
+          -9.508775910599237,
+          6.525657945601411
+        ],
+        "sky18": [
+          -6.736360045576509,
+          4.016698306955295,
+          2.9253775917496876
+        ],
+        "sky19": [
+          -8.396154785081011,
+          2.465562313313052,
+          -2.4808437951536
+        ],
+        "sky21": [
+          -9.719007499470614,
+          4.045438976032271,
+          3.745012654942724
+        ],
+        "sky22": [
+          -6.091957899008843,
+          -1.2020319443567462,
+          -3.2032023267333765
+        ],
+        "sky23": [
+          -8.008865742452569,
+          -1.3684908039744286
+        ],
+        "sky24": [
+          -7.343958336568694,
+          3.813682587676584
+        ],
+        "stage01": [
+          -4.304362527603487,
+          2.189529363594696
+        ],
+        "stage03": [
+          -10.010957280540572,
+          6.046819671849055,
+          3.6835713692791083,
+          1.9005586829174659
+        ],
+        "stage04": [
+          -9.12014044347968,
+          -2.1837108265552274
+        ],
+        "stage06": [
+          -5.701112150417302,
+          5.858844422914638,
+          2.363000767339782
+        ],
+        "stage08": [
+          -8.853316979440317,
+          -2.4936297418078937
+        ],
+        "stage09": [
+          -6.8942733980186945,
+          5.218362362260884
+        ],
+        "stage10": [
+          -5.82259561979213,
+          3.947867092291892,
+          2.1565408075645185
+        ],
+        "stage11": [
+          -9.256556667358085,
+          4.902132432324706,
+          2.8726309759268123
+        ],
+        "stage12": [
+          -4.818997191264808,
+          2.6067153010516755
+        ],
+        "stage13": [
+          -8.987999034304597,
+          -0.8985315238279097
+        ],
+        "stage14": [
+          -7.257035748036976,
+          4.673436492466184,
+          2.7541509752763265
+        ],
+        "stage17": [
+          -3.123337640250088,
+          5.421534934596579
+        ],
+        "stage19": [
+          -2.999648866196921,
+          1.5604650789558558
+        ],
+        "stage20": [
+          -7.715846620121351,
+          -4.801040776724691
+        ],
+        "stage23": [
+          -8.50770272094892,
+          3.6006538405634663,
+          2.702661293151669
+        ],
+        "stage24": [
+          -7.770560448089414,
+          -4.970447036654647,
+          4.458876644021792
+        ]
+      },
+      "projected": {
+        "rail01": [
+          -3.7480734716857316,
+          8.62449726254862,
+          3.447083131445001
+        ],
+        "rail02": [
+          1.105569652976567,
+          3.4856792322279953
+        ],
+        "rail03": [
+          -9.212685777258617,
+          6.447700687055843
+        ],
+        "rail04": [
+          -2.8475841082656066,
+          -2.5299343502914393
+        ],
+        "rail05": [
+          -4.716470264098712,
+          2.7323640320069966
+        ],
+        "rail06": [
+          -11.816047667675939,
+          7.653239632167017,
+          9.042859852934612,
+          2.3487224637627557
+        ],
+        "rail07": [
+          -7.507840055846171,
+          7.363460678130926
+        ],
+        "rail10": [
+          -8.757548425622652,
+          1.7818981622144685
+        ],
+        "rail14": [
+          -0.2245295314489697,
+          1.450116532403538
+        ],
+        "rail16": [
+          -8.17270911100675,
+          -3.0615066330984595
+        ],
+        "rail19": [
+          -8.379653342451226,
+          1.7364775684411897
+        ],
+        "rail23": [
+          -6.435425255523178,
+          7.710301031090049
+        ],
+        "rail24": [
+          -5.758594476997037,
+          2.8280444819470896,
+          5.955309513071927
+        ]
+      }
+    },
+    "results": {
+      "original-none": {
+        "passages": 96,
+        "correct": 73,
+        "empty": 16,
+        "empty_correct": 15,
+        "multiple": 24,
+        "multiple_correct": 20,
+        "pairs": 20,
+        "both_correct": 15,
+        "items": {
+          "emotion": {
+            "matched": 43,
+            "predicted": 47,
+            "expected": 47
+          },
+          "want": {
+            "matched": 31,
+            "predicted": 36,
+            "expected": 38
+          },
+          "need": {
+            "matched": 19,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 81,
+            "predicted": 89,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 12,
+            "predicted": 18,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail03",
+          "rail10",
+          "rail19",
+          "sky03",
+          "sky16",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "fair20",
+          "rail01",
+          "rail02",
+          "rail03",
+          "rail06",
+          "rail10",
+          "rail11",
+          "rail19",
+          "rail22",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "original-passage": {
+        "passages": 96,
+        "correct": 74,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 20,
+        "pairs": 20,
+        "both_correct": 16,
+        "items": {
+          "emotion": {
+            "matched": 43,
+            "predicted": 46,
+            "expected": 47
+          },
+          "want": {
+            "matched": 31,
+            "predicted": 36,
+            "expected": 38
+          },
+          "need": {
+            "matched": 19,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 81,
+            "predicted": 88,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 12,
+            "predicted": 18,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail03",
+          "rail10",
+          "rail19",
+          "sky03",
+          "sky16",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "fair20",
+          "rail01",
+          "rail03",
+          "rail06",
+          "rail10",
+          "rail11",
+          "rail19",
+          "rail22",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "original-both": {
+        "passages": 96,
+        "correct": 76,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 21,
+        "pairs": 20,
+        "both_correct": 16,
+        "items": {
+          "emotion": {
+            "matched": 43,
+            "predicted": 46,
+            "expected": 47
+          },
+          "want": {
+            "matched": 32,
+            "predicted": 36,
+            "expected": 38
+          },
+          "need": {
+            "matched": 20,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 82,
+            "predicted": 86,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 13,
+            "predicted": 20,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail03",
+          "rail10",
+          "rail19",
+          "sky03",
+          "sky16",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "rail01",
+          "rail03",
+          "rail10",
+          "rail11",
+          "rail19",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "original-conservative": {
+        "passages": 96,
+        "correct": 76,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 21,
+        "pairs": 20,
+        "both_correct": 16,
+        "items": {
+          "emotion": {
+            "matched": 43,
+            "predicted": 46,
+            "expected": 47
+          },
+          "want": {
+            "matched": 32,
+            "predicted": 36,
+            "expected": 38
+          },
+          "need": {
+            "matched": 20,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 82,
+            "predicted": 86,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 13,
+            "predicted": 20,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail03",
+          "rail10",
+          "rail19",
+          "sky03",
+          "sky16",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "rail01",
+          "rail03",
+          "rail10",
+          "rail11",
+          "rail19",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "projected-none": {
+        "passages": 96,
+        "correct": 75,
+        "empty": 16,
+        "empty_correct": 15,
+        "multiple": 24,
+        "multiple_correct": 20,
+        "pairs": 20,
+        "both_correct": 16,
+        "items": {
+          "emotion": {
+            "matched": 42,
+            "predicted": 46,
+            "expected": 47
+          },
+          "want": {
+            "matched": 33,
+            "predicted": 37,
+            "expected": 38
+          },
+          "need": {
+            "matched": 19,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 82,
+            "predicted": 89,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 12,
+            "predicted": 18,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail15",
+          "sky03",
+          "sky16",
+          "stage14",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "fair20",
+          "rail01",
+          "rail02",
+          "rail06",
+          "rail11",
+          "rail15",
+          "rail22",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "projected-passage": {
+        "passages": 96,
+        "correct": 76,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 20,
+        "pairs": 20,
+        "both_correct": 17,
+        "items": {
+          "emotion": {
+            "matched": 42,
+            "predicted": 45,
+            "expected": 47
+          },
+          "want": {
+            "matched": 33,
+            "predicted": 37,
+            "expected": 38
+          },
+          "need": {
+            "matched": 19,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 82,
+            "predicted": 88,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 12,
+            "predicted": 18,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail15",
+          "sky03",
+          "sky16",
+          "stage14",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "fair20",
+          "rail01",
+          "rail06",
+          "rail11",
+          "rail15",
+          "rail22",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "projected-both": {
+        "passages": 96,
+        "correct": 78,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 21,
+        "pairs": 20,
+        "both_correct": 17,
+        "items": {
+          "emotion": {
+            "matched": 42,
+            "predicted": 45,
+            "expected": 47
+          },
+          "want": {
+            "matched": 34,
+            "predicted": 37,
+            "expected": 38
+          },
+          "need": {
+            "matched": 20,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 83,
+            "predicted": 86,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 13,
+            "predicted": 20,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail15",
+          "sky03",
+          "sky16",
+          "stage14",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "rail01",
+          "rail11",
+          "rail15",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      },
+      "projected-conservative": {
+        "passages": 96,
+        "correct": 78,
+        "empty": 16,
+        "empty_correct": 16,
+        "multiple": 24,
+        "multiple_correct": 21,
+        "pairs": 20,
+        "both_correct": 17,
+        "items": {
+          "emotion": {
+            "matched": 42,
+            "predicted": 45,
+            "expected": 47
+          },
+          "want": {
+            "matched": 34,
+            "predicted": 37,
+            "expected": 38
+          },
+          "need": {
+            "matched": 20,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 83,
+            "predicted": 86,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 13,
+            "predicted": 20,
+            "expected": 16
+          }
+        },
+        "abstained": [
+          "rail15",
+          "sky03",
+          "sky16",
+          "stage14",
+          "stage21"
+        ],
+        "misses": [
+          "fair06",
+          "rail01",
+          "rail11",
+          "rail15",
+          "sky03",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ]
+      }
+    }
+  },
+  "control": {
+    "record": {
+      "original_sha256": "7143d48670aadd53b71ff524bfba4b75b359fa1e786bef527f608974d34adf3d",
+      "changed": {},
+      "plain": {
+        "note01": [
+          -2.578096138403664,
+          3.360532598964409,
+          5.291116944748785
+        ],
+        "note02": [
+          -9.629713887409299,
+          2.8045095733208925,
+          4.8478257673176515,
+          3.9205405390719044
+        ],
+        "note05": [
+          -3.873641669410542,
+          1.2128481710313384,
+          2.094198994982514
+        ],
+        "note06": [
+          -6.184162879002015,
+          -2.4208190546217496
+        ],
+        "note07": [
+          -4.818237594943151,
+          -3.296366109492837
+        ],
+        "note09": [
+          -8.541504932174286,
+          -3.7421491329711145,
+          -6.252438053361377
+        ],
+        "note10": [
+          -8.222952782963574,
+          3.0414656536493627,
+          2.019910540148083,
+          2.5080304808808824
+        ],
+        "lane01": [
+          -3.3544906010957343,
+          7.071925727642293,
+          3.848374819838564
+        ],
+        "lane02": [
+          -8.066602949190763,
+          5.531618852426838,
+          5.450755982080484
+        ],
+        "lane03": [
+          -9.005078812873165,
+          6.847451057280326,
+          7.3444368755673874
+        ],
+        "lane04": [
+          -11.270247708960145,
+          4.256673520404398,
+          4.956876678022877,
+          4.442650821016534
+        ],
+        "lane05": [
+          -8.240942552203956,
+          2.214113166482079
+        ],
+        "lane06": [
+          -12.918166713796086,
+          -3.946468201172477
+        ],
+        "lane07": [
+          -5.944431551018498,
+          -4.669546027610945,
+          -8.771437057002991
+        ],
+        "lane08": [
+          -6.78707481841769,
+          -10.116219114581526
+        ],
+        "lane11": [
+          -12.03895202280455,
+          6.95840054149377
+        ],
+        "lane12": [
+          -11.253075964375396,
+          5.687804317532972
+        ],
+        "dock01": [
+          -9.931911219050718,
+          3.2248807603075305,
+          7.425514154077403,
+          0.8295230730764657
+        ],
+        "dock02": [
+          -10.73771621072056,
+          6.301251316453772,
+          4.3260681410261235,
+          4.421136294358691
+        ],
+        "dock03": [
+          -4.235637130965422,
+          5.796713792882503,
+          7.654062227677596,
+          5.8064147685185725
+        ],
+        "dock04": [
+          -7.859478456649216,
+          3.408482423464566
+        ],
+        "dock05": [
+          -5.452611780912207,
+          6.257238770003974
+        ],
+        "dock06": [
+          -8.98659142292745,
+          -7.590969929970997
+        ],
+        "dock07": [
+          -3.6581530160401723,
+          -2.442966955209994,
+          -4.9222995433357815
+        ],
+        "dock11": [
+          -4.5198281662774065,
+          6.235351757799194
+        ]
+      },
+      "projected": {}
+    },
+    "results": {
+      "original-none": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 35,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 10,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "original-passage": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 35,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 10,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "original-both": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 34,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 11,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "original-conservative": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 34,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 11,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "projected-none": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 35,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 10,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "projected-passage": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 35,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 10,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "projected-both": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 34,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 11,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      },
+      "projected-conservative": {
+        "passages": 34,
+        "correct": 27,
+        "empty": 9,
+        "empty_correct": 9,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "pairs": 3,
+        "both_correct": 2,
+        "items": {
+          "emotion": {
+            "matched": 12,
+            "predicted": 14,
+            "expected": 13
+          },
+          "want": {
+            "matched": 16,
+            "predicted": 19,
+            "expected": 17
+          },
+          "need": {
+            "matched": 10,
+            "predicted": 12,
+            "expected": 12
+          },
+          "stated": {
+            "matched": 32,
+            "predicted": 34,
+            "expected": 33
+          },
+          "implied": {
+            "matched": 6,
+            "predicted": 11,
+            "expected": 9
+          }
+        },
+        "abstained": [],
+        "misses": [
+          "dock06",
+          "dock07",
+          "lane06",
+          "lane07",
+          "lane08",
+          "lane12",
+          "note10"
+        ]
+      }
+    }
+  },
+  "qualifies": false
+}

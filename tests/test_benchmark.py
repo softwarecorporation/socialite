@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import attribution, components, projection, quotes, signal_comparison
+from training import attribution, components, composition, directness, joint, projection, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -93,6 +93,57 @@ class BenchmarkTests(unittest.TestCase):
         checks = {name: controls[name] for name, score in scores.items() if attribution.improves(baseline, score)}
         self.assertEqual(checks, study["checks"])
         self.assertEqual(attribution.choose(baseline, scores, checks), study["selected"])
+
+        update = records / "composition"
+        saved = json.loads((update / "selection.json").read_bytes())
+        readings = {k: saved[k]["record"] for k in ("dev", "control")}
+        self.assertEqual(composition.evaluate(update, readings), saved)
+
+    def test_reply_only_check_reproduces_the_selected_readings_and_training_repeats(self):
+        study = json.loads(composition.STUDY.read_bytes())
+        combined = json.loads((directness.ROOT / "composition/selection.json").read_bytes())
+        folder = directness.ROOT / "directness"
+        fit = json.loads((folder / "fit.json").read_bytes())
+        saved = json.loads((folder / "selection.json").read_bytes())
+        self.assertEqual(projection.protection(fit), saved["guard"])
+        selected = saved["results"]["retain"]
+        self.assertEqual(directness.qualifies(study, **selected), saved["qualifies"])
+        adapters = set()
+        for seed in (42, 43, 44):
+            train = json.loads((folder / str(seed) / "training.json").read_bytes())
+            self.assertEqual(train["train_sha256"], digest(attribution.DATA / "train.tsv"))
+            self.assertEqual(train["seed"], seed)
+            adapter = train["epochs"][3]["sha256"]
+            adapters.add(adapter)
+            for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+                rows = attributed.cases(path)
+                record = json.loads((folder / str(seed) / f"{split}.json").read_bytes())
+                self.assertEqual(record["adapter_sha256"], adapter)
+                self.assertEqual(record["evidence_sha256"], fit["reader_sha256"])
+                self.assertEqual(record["split_sha256"], digest(path))
+                self.assertEqual(attributed.score(rows, record["answers"]), record["results"])
+                if seed == 42:
+                    source = composition.DEVELOPMENT if split == "dev" else directness.ROOT / "composition/control.json"
+                    proposed, old = directness.proposed(rows, source, combined[split]["record"])
+                    margins = selected[split]["margins"]
+                    self.assertEqual({k: v[0] for k, v in old.items()}, {k: v[0] for k, v in margins.items()})
+                    self.assertEqual(directness.apply(proposed, margins, saved["guard"]), record["answers"])
+                    self.assertEqual(selected[split]["results"], record["results"])
+        self.assertEqual(len(adapters), 3)
+
+    def test_passage_comparison_replays_from_first_answers_and_blind_judgments(self):
+        study = json.loads((joint.PUBLISHED.parent / "projection.json").read_bytes())
+        candidate = json.loads((joint.PUBLISHED / "socialite.json").read_bytes())
+        self.assertEqual(candidate["evidence_sha256"], study["reader_sha256"])
+        self.assertEqual(candidate["guard"], study["guard"])
+        order = json.loads((joint.PUBLISHED / "order.json").read_bytes())
+        self.assertEqual(order, list(joint.exam.batches(attributed.cases(joint.PASSAGES))))
+        saved = json.loads((joint.PUBLISHED / "comparison.json").read_bytes())
+        self.assertEqual(joint.replay(joint.PUBLISHED), saved)
+        for result in saved["without_previous"].values():
+            self.assertEqual(result["both_correct"], 0)
+        if saved["interpretation_review"]["added"]:
+            self.assertFalse(saved["qualifies"])
 
     def test_quote_review_replays_from_all_three_choice_orders(self):
         saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())
