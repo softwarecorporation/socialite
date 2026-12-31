@@ -198,7 +198,7 @@
     <section class="story" id="emotions" aria-labelledby="emotions-title">
       <h2 id="emotions-title">Can a comment sound happy and nervous?</h2>
       <p>“I'm <em>delighted we sold out</em> and <em>nervous about tomorrow's orders</em>.” Socialite quoted both phrases when we asked how the baker felt. When we asked the same model to pick from 28 labels, it returned <strong>none</strong>.</p>
-      <p>We tried the 28 labels on 5,427 comments that people had already rated. All seven specialists scored higher than Socialite. On a different collection, BRIGHTER, Socialite came second. The gap there was too small to call. We also tested <a href="#writer">whose feeling it picked</a> when two people reacted differently.</p>
+      <p>All seven specialists scored higher on 5,427 human-rated comments. With the same cutoffs on BRIGHTER, Socialite came second. We also tested <a href="#writer">whose feeling it picked</a> when two people reacted differently.</p>
       <div class="leaderboard">
         <table aria-label="Macro F1 out of 100 on human-rated emotion tests" aria-describedby="emotion-scoring">
           <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions</th><th scope="col">BRIGHTER</th></tr></thead>
@@ -206,6 +206,8 @@
         </table>
         <p class="note" id="emotion-scoring">Both columns show macro F1 out of 100. Missed and extra labels lower the score. Socialite scored <strong>{{emotionF1}}</strong> across 28 equally weighted labels on GoEmotions. BRIGHTER uses five broader groups.</p>
       </div>
+      <p>What if we set a cutoff for each group instead? We gave all eight readers <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect#five-new-cutoffs-caught-more-feelings">the same second try</a> on BRIGHTER. Socialite rose from 38.47 to <strong>56.21</strong>. It beat six specialists. The gap to VvG-1 at 55.44 was too small to call.</p>
+      <p>The new rule missed 2,571 fewer labels but added 1,756 false alarms. For the baker, it picked joy and sadness. The score for disappointment pushed sadness over the line, even though the baker never said they were disappointed.</p>
       <p id="mixed-feelings">The raters gave {{mixedTotal}} comments at least two emotions, excluding neutral. Socialite matched the <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/affect/mixed.json">whole set on {{mixedExact}}</a>. It also picked several emotions on {{mixedExtra}} of the {{mixedOther}} other comments.</p>
       <details>
         <summary>How did we compare the classifiers?</summary>
