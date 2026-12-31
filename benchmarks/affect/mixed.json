@@ -1,0 +1,63 @@
+{
+  "test_sha256": "c55a96625e05ce6437449b73e11ad7802cb9d2d8497b788968f1873b6aa9af52",
+  "rows": 5427,
+  "mixed": 667,
+  "readers": {
+    "roberta": {
+      "exact": 122,
+      "extra": 33,
+      "partial": 376,
+      "missed": 136,
+      "overcalled": 828
+    },
+    "modern-base": {
+      "exact": 126,
+      "extra": 11,
+      "partial": 391,
+      "missed": 139,
+      "overcalled": 623
+    },
+    "modern-large": {
+      "exact": 136,
+      "extra": 21,
+      "partial": 380,
+      "missed": 130,
+      "overcalled": 756
+    },
+    "modern-english": {
+      "exact": 134,
+      "extra": 33,
+      "partial": 368,
+      "missed": 132,
+      "overcalled": 979
+    },
+    "vvg": {
+      "exact": 137,
+      "extra": 29,
+      "partial": 378,
+      "missed": 123,
+      "overcalled": 831
+    },
+    "ultra": {
+      "exact": 151,
+      "extra": 18,
+      "partial": 372,
+      "missed": 126,
+      "overcalled": 789
+    },
+    "emoaxis": {
+      "exact": 119,
+      "extra": 14,
+      "partial": 401,
+      "missed": 133,
+      "overcalled": 636
+    },
+    "socialite": {
+      "exact": 120,
+      "extra": 33,
+      "partial": 355,
+      "missed": 159,
+      "overcalled": 944
+    }
+  }
+}

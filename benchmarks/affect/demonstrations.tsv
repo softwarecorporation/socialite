@@ -1,0 +1,15 @@
+id	previous	text	expected
+route01		I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch.	emotion:speaker:stated:dread;want:speaker:stated:coast;need:speaker:stated:renewed
+route02		I'd love to take the coast road, but I've already turned down that job.	want:speaker:stated:coast
+recipe01		Lina is proud of the new bread. I want to try a slice. Jo needs the ingredients list first.	emotion:Lina:stated:proud;want:speaker:stated:slice;need:Jo:stated:ingredients
+recipe02		I'm delighted we sold out and nervous about tomorrow's orders.	emotion:speaker:stated:delighted;emotion:speaker:stated:nervous
+heights01	What would make the climb nicer for you?	A second rope.	want:speaker:implied:rope
+heights02	What can't you start the climb without?	A second rope.	need:speaker:implied:rope
+radio01	Read your character's last line from the radio drama.	I'm frightened of going back alone.	-
+radio02	Forget the script. How do you actually feel about tonight?	I'm frightened of going back alone.	emotion:speaker:stated:frightened
+radio03		I pretended I was worried for the rehearsal, and honestly, I'm still worried now.	emotion:speaker:stated:worried now
+radio04		I pretended I was worried for the rehearsal. I'm not worried at all.	-
+rescue01		Maya submitted her application to the rescue squad.	-
+rescue02		Maya submitted her application to the rescue squad. I'm relieved, and she wants to learn about the night shifts.	emotion:speaker:stated:relieved;want:Maya:stated:learn
+glass01		The kiln won't start without the safety key. I can't fire the bowls until someone brings it back.	need:speaker:implied:safety key
+glass02		I used to want a kiln. I changed my mind.	-
