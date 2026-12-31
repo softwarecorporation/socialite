@@ -45,12 +45,11 @@ def validation():
     return [s for s, use in zip(texts, keep, strict=True) if use], labels
 
 
-def states(split, texts, encoder=None):
+def state_blocks(split, texts, encoder=None):
     """Only keep prompt digests and features locally. A partial shard is never a checkpoint."""
     directory = OUTPUT / split
     if encoder is not None:
         directory.mkdir(parents=True, exist_ok=True)
-    blocks = []
     for start in range(0, len(texts), 64):
         prompts = [question(t) for t in texts[start:start + 64]]
         source = json.dumps([REVISIONS["9B"], query.LAYER, ANSWERS, prompts])
@@ -71,8 +70,11 @@ def states(split, texts, encoder=None):
                     or x.dtype != np.float32 or not np.isfinite(x).all()
                     or str(data["checksum"]) != sha256(x.tobytes()).hexdigest()):
                 raise ValueError(f"Invalid question checkpoint: {path}")
-            blocks.append(x)
-    return np.concatenate(blocks).astype(np.float64)
+        yield x
+
+
+def states(split, texts, encoder=None):
+    return np.concatenate(list(state_blocks(split, texts, encoder)), dtype=np.float64)
 
 
 def fit(x, labels, base, widths):

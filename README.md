@@ -117,6 +117,8 @@ We went back to those same messages with `writer`. It got **246 of 256**, includ
 
 In a [separate experiment](benchmarks/affect/choice-fusion/), we adjusted the scores using 2,312 validation comments. The classifier got 200 messages right after adjustment. Combining its scores with the same decoder’s answer got 212. The adjusted direct question alone got 233. The order changed on human comments, where neutral answers were more common. We kept the original classifier for `emotions`, which can return several feelings or none.
 
+We also [trained a switch between the original classifier and the writer question](benchmarks/affect/focus/#even-a-perfect-switch-missed-six-messages). The switch solved 22 of 64 role swaps. Even with the answer key, choosing between those two answers could score at most 250 of 256 messages. The six outside readers scored 254 to 256.
+
 ## What if only one person's situation changes?
 
 Bess looks down from the scaffolding and her knees shake. Hari has found the sign from his grandparents' shop. In one version he grins and traces the family name. In the other, the letters crumble under his thumb. Hari's reaction changes. Bess's doesn't.

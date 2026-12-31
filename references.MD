@@ -91,6 +91,8 @@ For the [withholding experiment](training/caution.md), we used the competing-lab
 
 [Sun et al.](https://proceedings.mlr.press/v162/sun22d.html) estimated how unfamiliar an image was using its nearest neighbors. We [compared a message with training comments](training/nearness.md) to choose between two readings. This lost to a word-count rule on average. We used no images, code or weights from the paper.
 
+[Mao et al.](https://papers.neurips.cc/paper_files/paper/2023/file/0b17d256cf1fe1cc084922a8c6b565b7-Paper-Conference.pdf) studied how to choose between a fixed classifier and an expert. We trained a [choice between two readings](training/assignment.md) on GoEmotions comments where only one answer matched the raters. [Reuel et al., section 6.2](https://aclanthology.org/2022.findings-acl.83/) motivated a comparison with and without pronouns. Saying “I” can accompany a personal disclosure. It doesn't establish which emotion the writer felt.
+
 For comments with several labels, [Dembczyński et al.](https://doi.org/10.1007/s10994-012-5285-8) describe using one label’s score to correct another. Following the distinction in [Senge et al.](https://arxiv.org/abs/1906.02915), our [corrections](training/other_scores.md) used predictions only on writing the base classifier had not trained on.
 
 ### How do two people react to the same event?

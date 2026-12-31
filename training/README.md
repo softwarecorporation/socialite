@@ -141,6 +141,13 @@ Keep the cached training and development states for the [distance comparison](ne
 cmp .cache/goemotions/focus/nearness.json benchmarks/affect/focus/nearness.json
 ```
 
+The [disagreement study](assignment.md) asks when to choose the original classifier over the writer question. Keep the same cached predictions and question states. The script verifies the digests and reads 64 messages at a time. It needs no decoder or network access. It prints aggregate counts, confusion matrices and the coefficients for every fold. No comment text or individual answer appears in the report.
+
+```sh
+"$M" -m training.assignment > .cache/goemotions/focus/assignment.json
+shasum -a 256 .cache/goemotions/focus/assignment.json
+```
+
 ### Check accounts with the emotion words hidden
 
 The [crowd-enVENT test](accounts.md) needs the MLX environment, the 9B decoder, the two CPU controls assembled above, and the GoEmotions and BRIGHTER files. Prepare the CaSiNo and CHIARO sources to check for repeated texts. No training on these accounts is necessary. `read` saves batches of 24 locally. `compare` checks the batches, runs the CPU readers and repeats the paired draws.
