@@ -61,6 +61,8 @@ The selected classifier has **344,092 trainable parameters**: 28 weights for eac
 
 The difference between the two leading recipes is smaller than the variation between [repeat fits](../benchmarks/affect/repeats). On the same validation batches, seeds 42, 43 and 44 scored 52.24, 52.21 and 52.12 macro F1, and 51.49, 51.28 and 51.05 mean average precision. This comparison does not establish an advantage for the ranking loss. We kept seed 42 as planned.
 
+With one comment per call, the [packaged classifier](../socialite/emotions.npz) scored **51.92 macro F1 and 51.58 mean average precision** on the same 5,414 validation comments. Its weights, label names, decoder revision, block numbers and [28 cutoffs](../benchmarks/affect/calibration.json) occupy 1,379,950 bytes. This is the version used in the test, including when the input contains more than one feeling.
+
 The four least frequent training labels were grief, pride, relief and nervousness. Only 13, 15, 18 and 21 validation comments carried those labels. Their average F1 was 42.35 for the selected batch reader and 44.76 for ModernBERT large. The gap extends to common labels. For example, on the 488 validation comments labeled admiration and the other comments where that label would be an error, the two F1 scores were 66.32 and 75.28.
 
 ## Will the same decisions travel?
