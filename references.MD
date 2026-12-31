@@ -117,6 +117,12 @@ The authors also [archived eleven readers’ predictions](https://github.com/cin
 
 [Guo et al., Appendix C.7](https://arxiv.org/html/2609.33179v1) found that a space before the answer could change how much probability goes to the allowed choices while leaving most decisions unchanged. [Cappelletti et al., sections 4.2 and 4.4](https://arxiv.org/html/2505.15323v2) found that starting the answer for the model could help on some tasks. We check how often the first token is a valid choice separately from how often the reader gets a person's reaction right. We use neither paper's examples or model predictions.
 
+### What does a speaker feel behind an indirect remark?
+
+Jon Chun and colleagues wrote [CEI: A Benchmark for Evaluating Pragmatic Reasoning in Language Models](https://doi.org/10.5281/zenodo.18528705). We use the [split assignments](https://huggingface.co/datasets/jonc/cei-benchmark/tree/251afdb2eb98147fd3bb3fd97d0217c5be9a5c70) with the [five original scenario files](https://github.com/jon-chun/cei-tom-dataset-base/tree/ef39daebccc0012cef7fc6970c96fbaac7808050/data/human-gold). The [authors' license](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/LICENSE) covers the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under MIT. We turn each set of three ratings into vote shares, fit a classifier on 211 scenarios, and remove parts of the input for two [controls](training/cei.md). We don't publish the text or identify the raters.
+
+The [authors' reanalysis](https://github.com/jon-chun/cei-tom-dataset-base/blob/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/REPORT_ANALYSIS_V2.md) explains how the original run lost answers. We use the corrected base question and [seven saved runs with structured answers](https://github.com/jon-chun/cei-tom-dataset-base/tree/ef39daebccc0012cef7fc6970c96fbaac7808050/reports/v2/rerun_constrained/schema) for evaluation only. The replay reads the template as text. It never executes downloaded code, trains on another reader's answer or republishes those answers.
+
 ## Which models read the same calls?
 
 We collected [nine sets of answers in the first round](benchmarks/contrast/answers) and [seven on the new calls](benchmarks/replication/answers). The records list the requested model IDs, instructions, input checksums and missing runs. All the outside models saw the same twelve turns and final remark for each call. Their answers are for evaluation only. We trained on the writers’ labels for separate scripts.

@@ -10,7 +10,7 @@ from socialite import affect, writer
 from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
-from training import choice_fusion, choice_replay, eight, events, focus_exam, scene_score, together
+from training import cei_score, choice_fusion, choice_replay, eight, events, focus_exam, scene_score, together
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
 from training.group_cutoffs import balanced
@@ -115,6 +115,20 @@ class EmotionTests(unittest.TestCase):
         self.assertAlmostEqual(result["macro"], (1 + 2 / 3) / 10)
         with self.assertRaises(ValueError):
             scene_score.archived(scenes, [first, first])
+
+    def test_speaker_ratings_are_not_the_final_label_or_a_missing_answer(self):
+        rows = [dict(ann1_emotion="joy", ann2_emotion="anger", ann3_emotion="fear", gold_standard="fear"),
+                dict(ann1_emotion="fear", ann2_emotion="fear", ann3_emotion="joy", gold_standard="fear"),
+                dict.fromkeys(("ann1_emotion", "ann2_emotion", "ann3_emotion", "gold_standard"), "anticipation")]
+        gold, counts = cei_score.targets(rows)
+        choices = [cei_score.LABELS.index(name) for name in ("joy", "fear")]
+        result = cei_score.measure(gold, counts, np.array(["a", "a", "b"]), np.array([*choices, -1]))
+        self.assertEqual(result["missing"], 1)
+        self.assertEqual(result["correct"], 1)
+        self.assertEqual(result["votes"], 3)
+        self.assertAlmostEqual(result["agreement"], 3 / 9)
+        self.assertAlmostEqual(result["macro"], (2 / 3) / 8)
+        self.assertEqual(result["distinct"]["3"], dict(rows=1, correct=0))
 
     def test_changing_one_outcome_replays_all_four_decisions(self):
         root = Path("benchmarks/affect")

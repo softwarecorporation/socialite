@@ -1,0 +1,1154 @@
+{
+  "inputs": {
+    "sources": "6b3e5cee74d0c29d53b7ceb9317d23ba00704fef80008bdc6229a56f9c9c7c04",
+    "protocol": "f24acc499b1496201e3b1c3fe5ac5a79853906c6b29f599b653ff84e4dd02e88",
+    "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+    "layer": 26,
+    "features": {
+      "train": {
+        "full": "c7a11b3b5ae9f6ac25212cf733510c26d65d455cdb9648a8f34c244fbd098e29",
+        "words": "27e3106bf2cc2bc11f2b6be4cf255ea741f9f3b3448616f8c2154084fbde23d2",
+        "situation": "6c4b23923c97e21d703f762c601f77968559be9da9dab4c2fc760aac3b1b8ad2"
+      },
+      "validation": {
+        "full": "957a0c51d6410bc1164bfed0cc5c282e35a52e76ec9e6ca05af1b8843eaea43f",
+        "words": "26e5cbf387f9662c577d7c06b7ec4e23203c99d618c3a7ff499b05ab83efd6cf",
+        "situation": "415875f20cdbbb781f04345f95b5ef0ea1adbe6d2eefc7a6a4a615b953132c3f"
+      }
+    }
+  },
+  "weights": "3aa781e8c06d09ed3d4766ad94f4d4d677c9b111ced3d4e49be493195cb6733a",
+  "objectives": {
+    "votes": {
+      "loss": 373.0058288458672,
+      "residual": 9.119418897807208e-08
+    },
+    "final": {
+      "loss": 343.02063618331215,
+      "residual": 1.4650174268160399e-07
+    },
+    "scores": {
+      "loss": 387.1174217319989,
+      "residual": 3.917765419476915e-07
+    },
+    "words": {
+      "loss": 381.00581993099996,
+      "residual": 1.451937972352102e-07
+    }
+  },
+  "validation": {
+    "rows": 48,
+    "candidate": "votes",
+    "labels": [
+      "joy",
+      "trust",
+      "fear",
+      "surprise",
+      "sadness",
+      "disgust",
+      "anger",
+      "anticipation"
+    ],
+    "results": {
+      "untrained": {
+        "correct": 8,
+        "missing": 0,
+        "accuracy": 0.16666666666666666,
+        "macro": 0.14777777777777779,
+        "votes": 29,
+        "agreement": 0.2013888888888889,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 3
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 1
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 1
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 1
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 2
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 2
+          },
+          "2": {
+            "rows": 24,
+            "correct": 4
+          },
+          "3": {
+            "rows": 14,
+            "correct": 2
+          }
+        },
+        "confusion": [
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            2,
+            1,
+            1,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            3,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        "split_label_correct": 8,
+        "vote_error": 0.7678251801165592
+      },
+      "mean": {
+        "correct": 13,
+        "missing": 0,
+        "accuracy": 0.2708333333333333,
+        "macro": 0.05327868852459016,
+        "votes": 28,
+        "agreement": 0.19444444444444445,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 4
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 2
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 2
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 5
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 0
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 2
+          },
+          "2": {
+            "rows": 24,
+            "correct": 5
+          },
+          "3": {
+            "rows": 14,
+            "correct": 6
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 13,
+        "vote_error": 0.4361412467025548
+      },
+      "votes": {
+        "correct": 17,
+        "missing": 0,
+        "accuracy": 0.3541666666666667,
+        "macro": 0.2785515873015873,
+        "votes": 48,
+        "agreement": 0.3333333333333333,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 2
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 3
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 3
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 6
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 3
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 6
+          },
+          "2": {
+            "rows": 24,
+            "correct": 7
+          },
+          "3": {
+            "rows": 14,
+            "correct": 4
+          }
+        },
+        "confusion": [
+          [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6,
+            2,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 17,
+        "vote_error": 0.3913413719999002
+      },
+      "final": {
+        "correct": 16,
+        "missing": 0,
+        "accuracy": 0.3333333333333333,
+        "macro": 0.19047619047619047,
+        "votes": 42,
+        "agreement": 0.2916666666666667,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 2
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 1
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 3
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 8
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 2
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 5
+          },
+          "2": {
+            "rows": 24,
+            "correct": 6
+          },
+          "3": {
+            "rows": 14,
+            "correct": 5
+          }
+        },
+        "confusion": [
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            8,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 16,
+        "vote_error": 0.39628601196244845
+      },
+      "scores": {
+        "correct": 17,
+        "missing": 0,
+        "accuracy": 0.3541666666666667,
+        "macro": 0.26761904761904765,
+        "votes": 45,
+        "agreement": 0.3125,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 1
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 3
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 3
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 7
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 3
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 6
+          },
+          "2": {
+            "rows": 24,
+            "correct": 6
+          },
+          "3": {
+            "rows": 14,
+            "correct": 5
+          }
+        },
+        "confusion": [
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            7,
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 17,
+        "vote_error": 0.4073502177697343
+      },
+      "words": {
+        "correct": 13,
+        "missing": 0,
+        "accuracy": 0.2708333333333333,
+        "macro": 0.20898268398268394,
+        "votes": 43,
+        "agreement": 0.2986111111111111,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 3
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 1
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 3
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 3
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 3
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 6
+          },
+          "2": {
+            "rows": 24,
+            "correct": 6
+          },
+          "3": {
+            "rows": 14,
+            "correct": 1
+          }
+        },
+        "confusion": [
+          [
+            3,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            3,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 13,
+        "vote_error": 0.39264073810680195
+      },
+      "frequent": {
+        "correct": 13,
+        "missing": 0,
+        "accuracy": 0.2708333333333333,
+        "macro": 0.05327868852459016,
+        "votes": 28,
+        "agreement": 0.19444444444444445,
+        "subtype": {
+          "deflection-misdirection": {
+            "rows": 9,
+            "correct": 4
+          },
+          "mixed-signals": {
+            "rows": 10,
+            "correct": 2
+          },
+          "passive-aggression": {
+            "rows": 9,
+            "correct": 2
+          },
+          "sarcasm-irony": {
+            "rows": 10,
+            "correct": 5
+          },
+          "strategic-politeness": {
+            "rows": 10,
+            "correct": 0
+          }
+        },
+        "distinct": {
+          "1": {
+            "rows": 10,
+            "correct": 2
+          },
+          "2": {
+            "rows": 24,
+            "correct": 5
+          },
+          "3": {
+            "rows": 14,
+            "correct": 6
+          }
+        },
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "split_label_correct": 13
+      }
+    },
+    "accuracy_gaps": {
+      "untrained": {
+        "gap": 0.1875,
+        "interval": [
+          0.041666666666666664,
+          0.3333333333333333
+        ],
+        "simultaneous": [
+          0.0,
+          0.375
+        ],
+        "wins": 12,
+        "losses": 3,
+        "exact_p": 0.03515625
+      },
+      "mean": {
+        "gap": 0.08333333333333333,
+        "interval": [
+          -0.08333333333333333,
+          0.25
+        ],
+        "simultaneous": [
+          -0.14583333333333334,
+          0.305642361111192
+        ],
+        "wins": 11,
+        "losses": 7,
+        "exact_p": 0.480682373046875
+      },
+      "final": {
+        "gap": 0.020833333333333332,
+        "interval": [
+          -0.0625,
+          0.10416666666666667
+        ],
+        "simultaneous": [
+          -0.08333333333333333,
+          0.125
+        ],
+        "wins": 3,
+        "losses": 2,
+        "exact_p": 1.0
+      },
+      "scores": {
+        "gap": 0.0,
+        "interval": [
+          -0.08333333333333333,
+          0.08333333333333333
+        ],
+        "simultaneous": [
+          -0.10416666666666667,
+          0.10416666666666667
+        ],
+        "wins": 2,
+        "losses": 2,
+        "exact_p": 1.0
+      },
+      "words": {
+        "gap": 0.08333333333333333,
+        "interval": [
+          -0.041666666666666664,
+          0.20833333333333334
+        ],
+        "simultaneous": [
+          -0.08333333333333333,
+          0.2708333333333333
+        ],
+        "wins": 8,
+        "losses": 4,
+        "exact_p": 0.3876953125
+      },
+      "frequent": {
+        "gap": 0.08333333333333333,
+        "interval": [
+          -0.08333333333333333,
+          0.25
+        ],
+        "simultaneous": [
+          -0.14583333333333334,
+          0.305642361111192
+        ],
+        "wins": 11,
+        "losses": 7,
+        "exact_p": 0.480682373046875
+      }
+    },
+    "distinct_votes": {
+      "1": 10,
+      "2": 24,
+      "3": 14
+    },
+    "error_reductions": {
+      "untrained": {
+        "gap": 0.3764838081166588,
+        "interval": [
+          0.2623257983699266,
+          0.4915106358464438
+        ],
+        "simultaneous": [
+          0.22818077167746262,
+          0.5291738065672992
+        ]
+      },
+      "mean": {
+        "gap": 0.04479987470265454,
+        "interval": [
+          0.006139153095630624,
+          0.08585205648580313
+        ],
+        "simultaneous": [
+          -0.005105103616292132,
+          0.0997523144061921
+        ]
+      },
+      "final": {
+        "gap": 0.004944639962548126,
+        "interval": [
+          -0.011250209776818874,
+          0.022882819183329718
+        ],
+        "simultaneous": [
+          -0.015552152098289486,
+          0.029010247680387177
+        ]
+      },
+      "scores": {
+        "gap": 0.016008845769833968,
+        "interval": [
+          0.004309393451543071,
+          0.028744481487982355
+        ],
+        "simultaneous": [
+          0.0010891259869623693,
+          0.03306058553435268
+        ]
+      },
+      "words": {
+        "gap": 0.0012993661069016487,
+        "interval": [
+          -0.024166206133960484,
+          0.025813636083978773
+        ],
+        "simultaneous": [
+          -0.03227179940612056,
+          0.03312127320442059
+        ]
+      }
+    }
+  }
+}

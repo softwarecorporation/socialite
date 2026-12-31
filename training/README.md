@@ -10,6 +10,7 @@ The emotion tests answer different questions. Use the same test for both models 
 | Which feelings does one comment express? | [28 labels, human votes and transfer to a second dataset](emotions.md) |
 | What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
 | Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
+| Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
 | Who benefits from a request? | [People negotiating for themselves or someone else](beneficiaries.md) |
 | Does a wish or requirement belong to the speaker? | [Six questions about the speaker and other people](presence.md) |
 | How do two people react to one event? | [Two roles in CHIARO](scene.md) and [a change to one person's circumstances](together.md) |
@@ -163,6 +164,29 @@ cmp .cache/affect/crowd/comparison.json benchmarks/affect/focus/accounts.json
 ```
 
 Only the [aggregate report](../benchmarks/affect/focus/accounts.json) is for publication. In each matrix rows give the writer’s label and columns give the prediction. The last column counts rejections. Amusement has no reference examples, so its recall is undefined.
+
+### Check the speaker's emotion in context
+
+Use the [MLX environment and 9B decoder](emotions.md#repeat-the-comparison-on-apple-silicon). You don't need the specialist checkpoints. `fetch` downloads the [CEI files](../references.MD#what-does-a-speaker-feel-behind-an-indirect-remark), checks all 2,100 archived questions against the original text and compares both releases' votes. The remaining steps run offline. `extract` saves batches of 16. You can resume it after an interruption.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.cei fetch
+"$M" -m training.cei extract
+"$M" -m training.cei fit
+cmp .cache/affect/cei/fit.json benchmarks/affect/cei/fit.json
+```
+
+Review the [validation results](../benchmarks/affect/cei/fit.json) before reading the test results. If your record differs, compare input digests and fit residuals. Freeze your own run and label it separately. `test` checks the fit, weights and all earlier input digests before reading the last 41 cases.
+
+```sh
+fit=$(shasum -a 256 .cache/affect/cei/fit.json | cut -d ' ' -f 1)
+"$M" -m training.cei test --fit "$fit"
+"$M" -m training.cei compare --fit "$fit"
+cmp .cache/affect/cei/comparison.json benchmarks/affect/cei/comparison.json
+```
+
+Keep the texts, individual votes and model answers local. The [comparison](../benchmarks/affect/cei/) separates 300 questions without training from 41 held-out questions after training. The matrices put the reference label on the rows and predictions on the columns. The final column counts missing answers. `split_label_correct` scores the same predictions against the alternate answer key.
 
 ### Check whom a request is for
 
