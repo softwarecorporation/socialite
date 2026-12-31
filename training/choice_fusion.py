@@ -135,11 +135,10 @@ def measure(gold, choice):
                 balanced=float(recall.mean()), recall=recall.tolist(), confusion=matrix.tolist())
 
 
-def development():
-    scores, predictions, gold, groups, _, manifest = inputs("dev")
+def cross_fit(rules, gold, groups):
     fold = np.array([int.from_bytes(key[:4], "big") % 5 for key in groups])
-    fits = {}
-    for name, x, balanced in conditions(scores):
+    fits, predictions = {}, {}
+    for name, x, balanced in rules:
         out = np.full(len(gold), -1, dtype=int)
         held = []
         for i in range(5):
@@ -149,6 +148,13 @@ def development():
             out[test] = apply(x[test], fit)
         predictions[name] = out
         fits[name] = dict(folds=held, full=optimize(x, gold, balanced))
+    return fits, predictions
+
+
+def development():
+    scores, predictions, gold, groups, _, manifest = inputs("dev")
+    fits, held = cross_fit(conditions(scores), gold, groups)
+    predictions.update(held)
     results = {k: measure(gold, v) for k, v in predictions.items()}
     candidate = results["combined"]
     own = [results[f"balanced-{key}"] for key in VIEWS]

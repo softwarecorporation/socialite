@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from . import INTENTS, affect, signals
+from . import INTENTS, affect, query, signals, writer
 from .assets import CACHE, download, verify
 
 WEIGHTS = Path(__file__).with_name("context.npz")
@@ -248,6 +248,7 @@ class ContextReader:
             self.weights = dict(data)
         self.encoder = Encoder(directory, str(self.weights["size"]))
         self.emotion_head = None
+        self.writer_head = None
 
     def features(self, text, previous, task, weights=None):
         weights = self.weights if weights is None else weights
@@ -276,6 +277,15 @@ class ContextReader:
         return {"emotions": [label for label, keep in zip(affect.LABELS, chosen, strict=True) if keep],
                 "scores": dict(zip(affect.LABELS, values.tolist(), strict=True))}
 
+    def writer(self, text):
+        """Force one of eight reactions for the writer. A choice is not evidence of a claim."""
+        if self.writer_head is None:
+            self.writer_head = writer.load(writer.WEIGHTS, REVISIONS[str(self.weights["size"])])
+        state, logits = query.features(self.encoder, writer.question(text), writer.ANSWERS)
+        index = writer.scores(np.concatenate((state, logits)), self.writer_head).argmax()
+        return {"choice": writer.CHOICES[index], "question_choice": writer.CHOICES[logits.argmax()],
+                "forced_choice": True}
+
     def signals(self, text, previous=""):
         """Return tentative readings with exact evidence from this turn, never a stored profile."""
         tokenizer = self.encoder.tokenizer
@@ -294,6 +304,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Download and verify the text model once")
     commands.add_parser("emotions", help="Label the feelings expressed in one comment").add_argument("text")
+    commands.add_parser("writer", help="Choose one of eight reactions for the writer").add_argument("text")
     for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
                             ("signals", "Find feelings, wants and needs with quotes from the text")):
         command = commands.add_parser(name, help=help_text)
@@ -306,8 +317,8 @@ def main():
                 fetch(args.directory, str(data["size"]))
             return
         model = ContextReader(args.directory)
-        if args.command == "emotions":
-            result = model.emotions(args.text)
+        if args.command in ("emotions", "writer"):
+            result = {"emotions": model.emotions, "writer": model.writer}[args.command](args.text)
         else:
             read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]
             result = read(args.text, args.previous)

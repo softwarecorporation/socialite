@@ -12,10 +12,10 @@ import numpy as np
 
 from socialite.affect import LABELS, WEIGHTS
 from socialite.assets import CACHE, digest, verify
+from socialite.writer import CHOICES
 from training.goemotions import ROOT, examples, fingerprint
 from training.replay import write
 
-CHOICES = ("neutral", "joy", "amusement", "anger", "sadness", "fear", "surprise", "disgust")
 FORMS = ("direct", "indirect", "contrast", "casual")
 LETTERS = "ABCDEFGH"
 FICTION = Path("data/affect/eight.tsv")
@@ -35,8 +35,8 @@ def writing():
     return sorted(rows, key=lambda r: hashlib.sha256(f"eight:{r['id']}".encode()).digest())
 
 
-def questions(texts):
-    return QUESTION + "\n\n" + "".join(f"{i:03} {json.dumps(text, ensure_ascii=False)}\n" for i, text in enumerate(texts, 1))
+def questions(texts, question=QUESTION):
+    return question + "\n\n" + "".join(f"{i:03} {json.dumps(text, ensure_ascii=False)}\n" for i, text in enumerate(texts, 1))
 
 
 def answers(raw, count):
@@ -76,23 +76,25 @@ def tone(texts):
     return np.concatenate(scores)
 
 
-def qwen(texts, directory):
+def qwen(texts, directory, question=QUESTION, options=LETTERS):
     import mlx.core as mx
     from socialite.context import Encoder
 
     encoder = Encoder(directory, "9B")
     tokenize = lambda text: encoder.tokenizer.encode(text, add_special_tokens=False).ids
-    # Include the space before the answer letter: the tokenizer can merge them.
+    # Include the space before each answer: the tokenizer can merge them.
     prefix = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n001"
     columns = []
-    for letter in LETTERS:
-        ids = tokenize(f"{prefix} {letter}")
+    for option in options:
+        ids = tokenize(f"{prefix} {option}")
         if ids[:-1] != tokenize(prefix):
-            raise ValueError("Answer letter is not one independent token")
+            raise ValueError("Answer is not one independent token")
         columns.append(ids[-1])
+    if len(set(columns)) != len(columns):
+        raise ValueError("Two answers have the same token")
     output = []
     for text in texts:
-        ids = tokenize("<|im_start|>user\n" + questions([text]).rstrip() + prefix)
+        ids = tokenize("<|im_start|>user\n" + questions([text], question).rstrip() + prefix)
         if "<|" in text or "|>" in text or len(ids) > 512:
             raise ValueError("Invalid message or too many tokens")
         last = encoder.text(mx.array([ids]))[:, -1:, :]
@@ -105,7 +107,7 @@ def qwen(texts, directory):
     return np.stack(output)
 
 
-def summarize(gold, groups, predictions, forms=None, draws=10000):
+def summarize(gold, groups, predictions, forms=None, draws=10000, *, reference="socialite"):
     """Keep a writer's messages or copies of a normalized human comment together."""
     names = list(predictions)
     labels = np.arange(len(CHOICES))
@@ -113,7 +115,7 @@ def summarize(gold, groups, predictions, forms=None, draws=10000):
             or any(v.shape != gold.shape or not np.isin(v, labels).all() for v in predictions.values())):
         raise ValueError("Expected all eight classes and one choice per row and reader")
     hits = np.stack([gold == v for v in predictions.values()], axis=1)
-    delta = hits[:, [names.index("socialite")]].astype(int) - hits
+    delta = hits[:, [names.index(reference)]].astype(int) - hits
     unique, unit, size = np.unique(groups, return_inverse=True, return_counts=True)
     totals = np.zeros((len(unique), len(names)), dtype=int)
     np.add.at(totals, unit, delta)
@@ -135,7 +137,7 @@ def summarize(gold, groups, predictions, forms=None, draws=10000):
             report["forms"] = {form: int(hits[forms == form, i].sum()) for form in FORMS}
             report["decisions"] = "".join(LETTERS[index] for index in chosen)
         reports[name] = report
-        if name == "socialite":
+        if name == reference:
             continue
         gap = dict(delta=float(delta[:, i].mean()), gained=int((delta[:, i] > 0).sum()),
                    lost=int((delta[:, i] < 0).sum()), interval=intervals[:2, i].tolist(),

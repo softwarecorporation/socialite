@@ -13,9 +13,9 @@ from training.goemotions import ROOT
 from training.replay import write
 
 
-def paired(gold, groups, predictions, draws=10_000):
-    names = [name for name in predictions if name != "combined"]
-    correct = (predictions["combined"] == gold).astype(float)
+def paired(gold, groups, predictions, draws=10_000, *, reference="combined"):
+    names = [name for name in predictions if name != reference]
+    correct = (predictions[reference] == gold).astype(float)
     delta = np.column_stack([correct - (predictions[k] == gold) for k in names])
     units, group = np.unique(groups, return_inverse=True)
     # The first column counts examples. The remaining columns count paired gains minus losses.
