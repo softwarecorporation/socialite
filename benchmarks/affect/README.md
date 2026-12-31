@@ -1,6 +1,6 @@
 # Which feelings did the readers recognize?
 
-All seven specialists scored higher than Socialite on the 28-label GoEmotions test. On a different source, BRIGHTER English, Socialite placed second. The difference from first place there was too small to call.
+All seven specialists scored higher than Socialite on the 28-label GoEmotions test. On BRIGHTER English, Socialite placed second with its original cutoffs and first by macro F1 in a [five-group replay](#five-new-cutoffs-caught-more-feelings). Neither result separated the top two readers with confidence.
 
 Each reader saw the same English text on each test. The labels describe what people perceived in the writing. They don't identify who feels something or establish whether that person needs help. The [exchange comparison](passages/) tests those questions separately.
 
@@ -76,6 +76,37 @@ We applied the same cutoffs to BRIGHTER English without fitting on it. Google's 
 The [pinned release](../../references.MD#what-emotions-do-readers-hear-in-a-comment) contains 5,528 test rows but only 2,762 distinct normalized texts. Two repeated texts have conflicting labels. We retained all rows and kept repeats together when resampling. The gaps refer to grouped macro F1. Socialite had the highest grouped mean AP, a secondary measure. This [transfer test](brighter.json) differs from the original shared task.
 
 The [replay instructions](../../training/emotions.md#repeat-the-comparison-on-apple-silicon) cover the seven Hugging Face checkpoints and Socialite. The source comments, votes and individual predictions stay local.
+
+## Five new cutoffs caught more feelings
+
+The original rule found **426 of 3,088 fear labels**. It made just five false calls for fear. A lower cutoff on the larger of fear and nervousness caught 1,630 of those labels, with 271 false calls. The model ranked the same messages in the same order both times. The change was how often it answered yes.
+
+We [fixed three rules](../../training/group_cutoffs.md) for all eight readers. The first column repeats the original result above. For the next two, we took the highest score in each group and fitted one cutoff per group on **5,414 GoEmotions validation comments**. One rule maximized F1. The other balanced the fraction of positives missed against the fraction of negatives called positive. We tested the balanced rule against the seven equally adjusted specialists and both local alternatives. We had already seen the original results on this writing.
+
+| Reader | Original F1 | Group F1 fit | Balanced fit | Balanced micro F1 | Exact sets | Socialite gap (95%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Socialite | 38.47 | 41.78 | **56.21** | 58.98 | 1,536 | Reference |
+| VvG-1 | 35.96 | 39.84 | 55.44 | 58.28 | 1,562 | +0.77 (−1.04 to +2.51) |
+| Fyaronskiy ModernBERT large | 39.11 | 40.07 | 51.65 | 54.96 | 1,478 | +4.56 (+2.66 to +6.58) |
+| Cirimus ModernBERT base | 32.13 | 36.14 | 51.62 | 53.84 | 1,347 | +4.59 (+2.64 to +6.45) |
+| SamLowe RoBERTa | 36.93 | 38.82 | 50.54 | 51.74 | 1,307 | +5.67 (+3.83 to +7.63) |
+| Cirimus UltraBERT | 37.41 | 38.83 | 50.12 | 51.79 | 1,188 | +6.09 (+4.31 to +7.90) |
+| EmoAxis | 34.61 | 34.94 | 48.91 | 49.35 | 1,204 | +7.30 (+5.42 to +9.20) |
+| Cirimus ModernBERT large | 35.99 | 36.71 | 47.90 | 48.52 | 1,271 | +8.31 (+6.41 to +10.24) |
+
+The first three scores are macro F1. The gaps compare balanced fits, with simultaneous 95% intervals across nine comparisons. We drew 10,000 samples of the 2,762 normalized texts and kept duplicate rows together. Socialite gained 17.74 points over its original rule (+15.71 to +19.87) and 14.43 over the group F1 fit (+12.57 to +16.35). **The lead over VvG-1 is inconclusive.** VvG-1 matched 26 more complete sets.
+
+| Socialite group | Human labels | Original matches | Balanced matches | Balanced false calls | Original F1 | Balanced F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Anger | 641 | 236 | 418 | 653 | 47.15 | 48.83 |
+| Fear | 3,088 | 426 | 1,630 | 271 | 24.21 | 65.34 |
+| Joy | 1,339 | 526 | 640 | 290 | 49.98 | 56.41 |
+| Sadness | 1,758 | 491 | 1,341 | 652 | 42.02 | 71.50 |
+| Surprise | 1,597 | 320 | 541 | 639 | 28.97 | 38.96 |
+
+Across 8,423 positive labels, misses fell from 6,424 to 3,853. False calls rose from 749 to 2,505. Precision fell from 72.74% to 64.59%. `emotions --broad` opts into these five decisions. It leaves the original 28 labels and scores intact. A group match does not identify the person who felt something or establish a need.
+
+The [replay command](../../training/emotions.md#replay-the-five-broad-decisions) writes the fitted cutoffs, counts and intervals. Our `group_cutoffs.json` SHA-256 was `4db3dc339cbc672d31dca382286d43975dfe4b674e0958277114c5f4b7dfbd46`. We read the pinned Parquet file with a local Snappy decoder for this run. The published command uses PyArrow. Every reader reproduced its original counts and average precision. A separate calculation reproduced all 80 new cutoffs, 120 binary confusion matrices and all nine intervals.
 
 ## One feeling from eight choices
 

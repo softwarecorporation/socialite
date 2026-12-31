@@ -116,6 +116,15 @@ done
 
 The last command downloads the original rating files again, checks each digest and deletes each temporary copy after counting the test votes. Compare `test.json`, [mixed.json](mixed.md), `brighter.json` and `raters.json` under `.cache/goemotions/` with the published reports. The [eight-choice test](eight.md) also needs the original CPU readers.
 
+### Replay the five broad decisions
+
+Keep the eight sets of development and BRIGHTER scores from the comparison above. The [group cutoff study](group_cutoffs.md) fits the new cutoffs on GoEmotions before opening the transfer panel. It checks every reader's original cutoffs, prediction counts and ranking. The report contains aggregate counts and paired intervals. The script uses NumPy and PyArrow and makes no model calls.
+
+```sh
+"$M" -m training.group_cutoffs > .cache/goemotions/group_cutoffs.json
+shasum -a 256 .cache/goemotions/group_cutoffs.json
+```
+
 ## Retrain the readout
 
 Use a separate checkout. The final command below writes `socialite/emotions.npz`. You can restart the encoder after an interruption. It checks each completed batch against the exact input, decoder revision and block numbers before reusing it.

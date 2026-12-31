@@ -109,6 +109,14 @@ The [28-label classifier](training/emotions.md) adds 344,092 trained parameters 
 
 Socialite matched the complete set on [120 of 667 comments with several feelings](benchmarks/affect/#when-a-comment-carries-several-feelings). On BRIGHTER English, the same cutoffs put it second for five broader feelings, at 38.47 versus 39.11. That gap was inconclusive. [Compare the eight readers and their uncertainty intervals](benchmarks/affect/).
 
+Use `emotions --broad` to also report anger, fear, joy, sadness and surprise. The new rule [raised macro F1 from 38.47 to 56.21](benchmarks/affect/#five-new-cutoffs-caught-more-feelings) on the same BRIGHTER test. All seven specialists got the same adjustment. Socialite beat six, but its 0.77-point lead over VvG-1 was inconclusive. It missed 2,571 fewer labels and made 1,756 more false calls. That's why the option is off by default.
+
+```sh
+python -m socialite.context emotions --broad "They chose my design. I have to present it tomorrow and my hands won't stop shaking."
+```
+
+`broad_emotions` comes from the same 28 scores, with no extra model pass. Several groups can pass at once. A group can pass even when no individual label does. An empty list means none of these five groups passed. It does not imply neutral.
+
 ## What if the writer only hints at a feeling?
 
 On the [earlier 256 fictional messages](https://socialite.tsc.hk/#eight), the original classifier got 62 of 64 direct statements right and only 21 of 64 indirect clues. It matched 170 messages overall. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See the first answers](benchmarks/affect/#one-feeling-from-eight-choices).

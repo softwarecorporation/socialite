@@ -303,7 +303,9 @@ def main():
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Download and verify the text model once")
-    commands.add_parser("emotions", help="Label the feelings expressed in one comment").add_argument("text")
+    emotions = commands.add_parser("emotions", help="Label the feelings expressed in one comment")
+    emotions.add_argument("text")
+    emotions.add_argument("--broad", action="store_true", help="Also report five experimental groups with higher recall")
     commands.add_parser("writer", help="Choose one of eight reactions for the writer").add_argument("text")
     for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
                             ("signals", "Find feelings, wants and needs with quotes from the text")):
@@ -319,6 +321,8 @@ def main():
         model = ContextReader(args.directory)
         if args.command in ("emotions", "writer"):
             result = {"emotions": model.emotions, "writer": model.writer}[args.command](args.text)
+            if args.command == "emotions" and args.broad:
+                result["broad_emotions"] = affect.broad_emotions(result["scores"])
         else:
             read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]
             result = read(args.text, args.previous)

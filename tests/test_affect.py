@@ -13,6 +13,7 @@ from socialite.context import REVISIONS
 from training import choice_fusion, choice_replay, eight, events, focus_exam, scene_score, together
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
+from training.group_cutoffs import balanced
 from training.specialists import MODELS, load, save
 
 
@@ -169,6 +170,22 @@ class EmotionTests(unittest.TestCase):
         names = ["sadness", "anger", "joy"]
         np.testing.assert_array_equal(collapse(scores, names), [[0, 0, 0], [0.7, 0.45, 0]])
         np.testing.assert_array_equal(collapse(scores >= 0.5, names), [[0, 0, 0], [1, 0, 0]])
+        self.assertEqual(affect.broad_emotions(dict(zip(LABELS, scores[0]))), [])
+        self.assertEqual(affect.broad_emotions(dict(zip(LABELS, scores[1]))), ["anger", "sadness"])
+        row = dict.fromkeys(LABELS, 0.0)
+        row.update(disgust=1, nervousness=0.022, approval=0.30, realization=0.12)
+        self.assertEqual(affect.broad_emotions(row), ["fear", "surprise"])
+
+    def test_balanced_cutoffs_keep_ties_and_ignore_an_uninformative_score(self):
+        truth = np.array([1, 0, 0, 1, 0, 0, 0, 0], dtype=bool)
+        values = np.array([0.9, 0.8, 0.7, 0.7, 0.5, 0.4, 0.3, 0.2])
+        scores = np.column_stack([values, np.full(8, 0.6)])
+        gold = np.column_stack([truth, truth])
+        # F1 ties at one and four calls. The latter recovers both positives at two false alarms in six.
+        np.testing.assert_array_equal(scores[:, 0] >= calibrate(gold, scores)[0], [1, 0, 0, 0, 0, 0, 0, 0])
+        choices = scores >= balanced(gold, scores)
+        np.testing.assert_array_equal(choices[:, 0], [1, 1, 1, 1, 0, 0, 0, 0])
+        self.assertFalse(choices[:, 1].any())
 
     def test_tied_scores_keep_both_comments_at_the_cutoff(self):
         truth = np.array([[1, 0], [0, 1], [1, 1], [0, 0]], dtype=bool)

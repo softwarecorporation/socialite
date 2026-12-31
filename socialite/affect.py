@@ -13,6 +13,26 @@ LABELS = (
     "grief", "joy", "love", "nervousness", "optimism", "pride", "realization", "relief", "remorse", "sadness",
     "surprise", "neutral",
 )
+# Google's GoEmotions ekman_mapping.json, excluding neutral.
+GROUPS = {
+    "anger": ("anger", "annoyance", "disapproval"),
+    "disgust": ("disgust",),
+    "fear": ("fear", "nervousness"),
+    "joy": ("joy", "amusement", "approval", "excitement", "gratitude", "love", "optimism", "relief", "pride",
+            "admiration", "desire", "caring"),
+    "sadness": ("sadness", "disappointment", "embarrassment", "grief", "remorse"),
+    "surprise": ("surprise", "realization", "confusion", "curiosity"),
+}
+# Fitted on GoEmotions development by training.group_cutoffs. BRIGHTER English omits disgust.
+BROAD_CUTOFFS = {
+    "anger": 0.11534692347049713, "fear": 0.02131341490894556, "joy": 0.3096630573272705,
+    "sadness": 0.07777558639645576, "surprise": 0.11713063344359398,
+}
+
+
+def broad_emotions(scores):
+    """Apply the experimental five-group rule to the original comment scores."""
+    return [name for name, cutoff in BROAD_CUTOFFS.items() if max(scores[k] for k in GROUPS[name]) >= cutoff]
 
 
 def prompt(text):

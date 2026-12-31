@@ -4,7 +4,7 @@ from collections import Counter
 
 import numpy as np
 
-from socialite.affect import LABELS
+from socialite.affect import GROUPS, LABELS
 from socialite.assets import download, verify
 from training.goemotions import ROOT, SPLITS, disputed, fingerprint, rows
 
@@ -14,16 +14,6 @@ FILES = {
     "train": (2764, "b6d668f4bc0081c22e5b4be0679498709676acbf6288a2d81037ab01ac1e28f8"),
     "dev": (230, "82e6a08eebef0c1cf2b6fc30497b746b38566686e1468e1ff03c052c52c037ca"),
     "test": (5528, "d2ffa29d9f55227c4630a6287f1ac76325047abf2c21d7431e04190cc22c3548"),
-}
-# Google's GoEmotions ekman_mapping.json, excluding neutral.
-GROUPS = {
-    "anger": ("anger", "annoyance", "disapproval"),
-    "disgust": ("disgust",),
-    "fear": ("fear", "nervousness"),
-    "joy": ("joy", "amusement", "approval", "excitement", "gratitude", "love", "optimism", "relief", "pride",
-            "admiration", "desire", "caring"),
-    "sadness": ("sadness", "disappointment", "embarrassment", "grief", "remorse"),
-    "surprise": ("surprise", "realization", "confusion", "curiosity"),
 }
 
 
