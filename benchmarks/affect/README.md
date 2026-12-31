@@ -106,7 +106,7 @@ The first three scores are macro F1. The gaps compare balanced fits, with simult
 
 Across 8,423 positive labels, misses fell from 6,424 to 3,853. False calls rose from 749 to 2,505. Precision fell from 72.74% to 64.59%. `emotions --broad` opts into these five decisions. It leaves the original 28 labels and scores intact. A group match does not identify the person who felt something or establish a need.
 
-The [replay command](../../training/emotions.md#replay-the-five-broad-decisions) writes the fitted cutoffs, counts and intervals. Our `group_cutoffs.json` SHA-256 was `4db3dc339cbc672d31dca382286d43975dfe4b674e0958277114c5f4b7dfbd46`. We read the pinned Parquet file with a local Snappy decoder for this run. The published command uses PyArrow. Every reader reproduced its original counts and average precision. A separate calculation reproduced all 80 new cutoffs, 120 binary confusion matrices and all nine intervals.
+The [replay command](../../training/emotions.md#replay-the-five-broad-decisions) writes the [fitted cutoffs, counts and intervals](group_cutoffs.json). Our `group_cutoffs.json` SHA-256 was `4db3dc339cbc672d31dca382286d43975dfe4b674e0958277114c5f4b7dfbd46`. PyArrow and a local Snappy decoder produced identical reports from the pinned Parquet file. Every reader reproduced its original counts and average precision. A separate calculation reproduced all 80 new cutoffs, 120 binary confusion matrices and all nine intervals.
 
 ## One feeling from eight choices
 
