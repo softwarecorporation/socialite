@@ -180,6 +180,13 @@
         <p>The revision changed {{exchangeAdded}} unsupported claims, all in passages the original reader already got wrong. It promoted Mum’s joy and a hypothetical family outing from implied to stated. It weakened a third claim from stated to implied: the rider says they’ll fetch a helmet, without saying they want to.</p>
         <p>We didn’t review outside readers’ paraphrases. No reading establishes what a real person feels or gives permission to save a memory.</p>
       </details>
+      <details id="beneficiaries">
+        <summary>What if I’m asking for someone else?</summary>
+        <p>In a separate test, people role-played a camping trip. They bargained for supplies for themselves or for someone else. We compared the person in the original reader’s answer with the reason the negotiator gave.</p>
+        <p>Counting wishes and requirements together, Socialite <strong>missed all {{otherRequests}} requests on someone else’s behalf</strong>. It matched {{rolesWithContext}} of {{roleTurns}} messages with the previous turn and {{rolesAlone}} without it. With context, it rejected {{rolesRejected}} inputs and couldn’t give a valid answer on {{rolesAbstained}} more.</p>
+        <p>We asked a second question on those unanswered turns: who would benefit? The trained reader got 31 of 62 right, the same as always choosing the speaker. It found only 3 of 31 requests for someone else. We kept the original abstentions.</p>
+        <p>A speaker can want supplies because someone else needs them. The labels describe the argument, not anyone’s private priorities. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/beneficiaries">See the CaSiNo counts and limits ↗</a></p>
+      </details>
       <div class="links">
         <a href="#signal-browser" data-set="revised" data-all>Compare all nine readers ↑</a>
         <a href="exchanges.json" download="socialite-exchanges.json">160 exchanges ↓</a>
@@ -191,7 +198,7 @@
     <section class="story" id="emotions" aria-labelledby="emotions-title">
       <h2 id="emotions-title">Can a comment sound happy and nervous?</h2>
       <p>“I'm <em>delighted we sold out</em> and <em>nervous about tomorrow's orders</em>.” Socialite quoted both phrases when we asked how the baker felt. When we asked the same model to pick from 28 labels, it returned <strong>none</strong>.</p>
-      <p>We tried the 28 labels on 5,427 comments that people had already rated. All seven specialists scored higher than Socialite. On a different collection, BRIGHTER, Socialite came second. The gap there was too small to call.</p>
+      <p>We tried the 28 labels on 5,427 comments that people had already rated. All seven specialists scored higher than Socialite. On a different collection, BRIGHTER, Socialite came second. The gap there was too small to call. We also tested <a href="#writer">whose feeling it picked</a> when two people reacted differently.</p>
       <div class="leaderboard">
         <table aria-label="Macro F1 out of 100 on human-rated emotion tests" aria-describedby="emotion-scoring">
           <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions</th><th scope="col">BRIGHTER</th></tr></thead>
@@ -253,6 +260,104 @@
         <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/emotions.md">Human ratings ↗</a>
         <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/eight.md">Eight choices ↗</a>
       </div>
+    </section>
+
+    <section class="story" id="writer" aria-labelledby="writer-title">
+      <h2 id="writer-title">Whose reaction is it?</h2>
+      <p>Two people hear the same news and feel differently. We swapped their roles in 64 pairs of fictional messages. A pair counts only if the reader gets the writer’s feeling right both times. We kept the two versions apart during the test.</p>
+      <p>We trained a new reader on 1,024 human-rated comments and asked it to focus on the writer. It got <strong>{{focusPairs}} of 64 pairs</strong> right. The original Socialite classifier got {{focusOldPairs}}.</p>
+      <div id="focus-browser">{{focusBrowser}}</div>
+      <p id="focus-unavailable" role="alert" hidden>The other reactions couldn’t load. <button type="button">Try again</button></p>
+      <p>Including 128 single messages, the new reader matched {{focusCorrect}} of 256 answers. The original matched {{focusOriginal}}. {{focusBest}} matched {{focusBestCorrect}} and got {{focusBestPairs}} pairs right.</p>
+      <p><strong>Asking the question alone did better here.</strong> Without the trained correction, the model got {{focusNames}} messages and {{focusNamePairs}} pairs right. The gap was too small to establish a winner. The local <code>writer</code> command returns both answers from the same pass.</p>
+      <details id="writer-scores">
+        <summary>Compare all {{focusSettings}} readers and settings</summary>
+        <p id="writer-scoring">All 256 messages are new. Readers chose from the <a href="#eight">same eight labels</a>. Accuracy counts individual answers. Pairs require two correct answers. Singles counts messages without a partner.</p>
+        <div class="leaderboard">
+          <table aria-label="Writer’s reaction on new fiction" aria-describedby="writer-scoring">
+            <thead><tr><th scope="col">Reader or setting</th><th scope="col">Accuracy</th><th scope="col">Pairs</th><th scope="col">Singles</th></tr></thead>
+            <tbody>{{focusRows}}</tbody>
+          </table>
+        </div>
+        <p>The new reader combines Qwen’s eight answer scores with the way it represents the message internally. Training on the scores alone got {{focusOutput}} right. The earlier direct question with balanced training got {{focusDirect}}. Balanced settings give each feeling equal weight during training.</p>
+      </details>
+      <details class="differences">
+        <summary>How reliable are the differences?</summary>
+        <p>Positive differences favor the new reader. We drew whole writing sessions 10,000 times and adjusted the intervals for all comparisons. If an interval crosses zero, we can’t tell which reader leads.</p>
+        <table aria-label="Writer test minus each reader, simultaneous 95% intervals">
+          <thead><tr><th scope="col">Compared with</th><th scope="col">Percentage points</th></tr></thead>
+          <tbody>{{focusGaps}}</tbody>
+        </table>
+        <p>Eight separate GPT-6.3 Astra sessions wrote the messages. Related models may recognize the style. Outside readers saw batches of 128. Four returned identical answers. MiMo’s provider filtered a batch, so we have no score for it. Local readers saw one message at a time. We sent no human comments to outside models.</p>
+      </details>
+      <p id="writer-risk"><strong>The new reader often sees a feeling where people don’t.</strong> On the {{writerNeutral}} comments people marked neutral, it named an emotion {{writerFalse}} times. The original did so {{oldFalse}} times.</p>
+      <details id="writer-transfer">
+        <summary>Compare the same choices on human comments</summary>
+        <p id="transfer-scoring">We reused {{subsetCount}} GoEmotions comments. Mean recall gives every label equal weight. Accuracy gives every comment equal weight. The last column counts emotions assigned to neutral comments. Lower is better there.</p>
+        <div class="leaderboard">
+          <table aria-label="Writer test on human comments" aria-describedby="transfer-scoring">
+            <thead><tr><th scope="col">Reader or setting</th><th scope="col">Mean<br>recall</th><th scope="col">Accuracy</th><th scope="col">Neutral<br>errors</th></tr></thead>
+            <tbody>{{writerComments}}</tbody>
+          </table>
+        </div>
+        <p>The question and the trained correction agreed on {{writerAgree}} comments. Both were wrong on {{writerBothWrong}} of those. They share a model, so agreement isn’t independent confirmation.</p>
+      </details>
+      <details id="masked">
+        <summary>Can a reader recognize a feeling with its name hidden?</summary>
+        <p id="masked-rule">People described something that happened to them. With the emotion words hidden, the trained reader matched the writer’s label {{maskedWriter}} times out of 336. The question alone matched {{maskedQuestion}}. We picked the average of the question and original classifier before this test. It got only {{maskedAverage}} right.</p>
+        <div class="leaderboard">
+          <table aria-label="Masked first-person accounts" aria-describedby="masked-rule masked-limits">
+            <thead><tr><th scope="col">Reader or setting</th><th scope="col">Accuracy</th><th scope="col">Right<br>of 330</th><th scope="col">Neutral<br>errors</th></tr></thead>
+            <tbody>{{maskedRows}}</tbody>
+          </table>
+        </div>
+        <p id="masked-limits">Each of seven labels appears 48 times. Readers could also pick amusement. Accuracy counts all 336 accounts, including six too long for Tone. The next column counts correct answers on the 330 everyone could read. The last counts feelings assigned to neutral accounts.</p>
+        <p>The correction caught 21 surprises instead of five, but only 12 cases of anger instead of 28. Four more correct answers overall don’t establish a lead. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/accounts.md">How we sampled crowd-enVENT ↗</a></p>
+      </details>
+      <div class="links">
+        <a href="focus.json" download="socialite-reactions.json">Messages and answers ↓</a>
+        <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/focus">Writer test ↗</a>
+      </div>
+
+      <h3 id="both">What if only one person’s day gets worse?</h3>
+      <p>Bess looks down from the scaffolding. Her knees shake. Hari spots the old sign from his grandparents’ shop. In one version he grins and traces the family name. In the other the letters crumble under his thumb. Hari’s reaction changes. Bess’s doesn’t.</p>
+      <p>We trained a separate reader on 800 scenes where one person had a positive reaction and the other a negative one. In new stories where both people felt good or both felt bad, it still picked opposite reactions <strong>{{forcedOpposites}} times out of 40</strong>.</p>
+      <details id="changed-scores">
+        <summary>Compare all four reactions across 40 pairs</summary>
+        <p id="changed-scoring">Each pair has two versions. In one, both reactions are positive or both are negative. In the other, they’re opposites. We give credit for a version only when both people’s emotions match the writer’s labels. The paired reader got all four right in {{changedPairs}} pairs.</p>
+        <div class="leaderboard">
+          <table aria-label="Two people across two versions" aria-describedby="changed-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">Whole pair</th><th scope="col">Same sign</th><th scope="col">Opposite</th></tr></thead>
+            <tbody>{{changedRows}}</tbody>
+          </table>
+        </div>
+        <p>Eight writing sessions supplied these stories after training. Six outside readers answered both sets separately. The difference between the paired reader and local Qwen was too small to call. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/together">See the stories, answers and intervals ↗</a></p>
+      </details>
+      <p>So we changed the training partners. We took 240 comments and paired each happy writer with an unhappy one. Then we rearranged half the pairs so that two people could both have a good day or both have a bad one. On 80 pairs of other comments, the mixed training got <strong>both reactions right {{mixedComments}} times</strong>, compared with {{oppositeComments}} for opposite partners alone.</p>
+      <details id="event-scores">
+        <summary>Does that help when two people share an event?</summary>
+        <p id="event-scoring">The comments were unrelated, so we commissioned 40 new pairs of stories. With mixed partners, Socialite got all four reactions right in {{mixedPairs}} pairs. Training on the same comments with opposite partners got {{oppositePairs}}. The earlier paired reader got {{pairedPairs}}.</p>
+        <div class="leaderboard">
+          <table aria-label="Two people after changing the training partners" aria-describedby="event-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">Whole pair</th><th scope="col">Same sign</th><th scope="col">Opposite</th></tr></thead>
+            <tbody>{{eventRows}}</tbody>
+          </table>
+        </div>
+        <p>Each reader had to choose one of ten feelings per person, even if more than one would fit. The writers chose the answers before the test. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/events">Check the stories and comparisons ↗</a></p>
+      </details>
+      <details id="scene-scores">
+        <summary>How much does a hint help?</summary>
+        <p id="scene-scoring">In 100 other scenes from CHIARO, a hint cuts ten choices to five by giving each person only positive or only negative options. Socialite’s paired reader got both people right in {{bothHint}} scenes with the hint and {{bothUnaided}} without. F1 gives each emotion equal weight, out of 100.</p>
+        <div class="leaderboard">
+          <table aria-label="CHIARO scores with and without a hint" aria-describedby="scene-scoring scene-coverage">
+            <thead><tr><th scope="col">Reader</th><th scope="col">Hint F1</th><th scope="col">Both right</th><th scope="col">Answered</th><th scope="col">No hint F1</th></tr></thead>
+            <tbody>{{sceneRows}}</tbody>
+          </table>
+        </div>
+        <p id="scene-coverage">Only the last column removes the hint. Missing answers count as misses. In {{sceneMissing}} of 200 cases, the five options left out the label the human reviewers chose.</p>
+        <p>We tried naming the person just before the model answered. The trained “Person first” reader got both people right in {{personHint}} scenes with the hint and {{personUnaided}} without. We reused the same 100 scenes for this follow-up.</p>
+        <p>“Not run” marks eleven readers whose answers came from the CHIARO archive. Those language models answered for both people at once. Our local models got one question per person. The paired reader used both responses to assign each feeling. Both that reader and the trained “Person first” reader learned from CHIARO’s training scenes. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/chiaro">Compare the methods and gaps ↗</a></p>
+      </details>
     </section>
 
     <section class="story" id="intent" aria-labelledby="meaning-title">
@@ -356,7 +461,7 @@
       </details>
       <details id="model">
         <summary>How big is Socialite?</summary>
-        <p>Socialite uses one copy of Qwen3.5-{{size}}. Its text decoder has 8.95 billion parameters. The intent and playfulness classifiers add 106,509 fitted parameters (428 KB). The emotion classifier adds 344,092 fitted parameters. Its file takes {{emotionBytes}} bytes, including all 28 cutoffs. All three classifiers come with the code.</p>
+        <p>Socialite uses one copy of Qwen3.5-{{size}}. Its text decoder has 8.95 billion parameters. The intent and playfulness classifiers add 106,509 fitted parameters (428 KB). The emotion classifier adds 344,092 fitted parameters. Its file takes {{emotionBytes}} bytes, including all 28 cutoffs. The writer classifier adds 32,840 parameters ({{writerBytes}} bytes). All four come with the code.</p>
         <p>The one-time download is 5.97 GB (5.56 GiB) for the 4-bit model, tokenizer and settings. The files include vision weights that Socialite skips. This measures the files, not the memory needed to run them. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/README.md#check-the-model-size">Check the sizes ↗</a></p>
       </details>
       <details>
