@@ -2,7 +2,76 @@
 
 Run these commands from the repository root with Python 3.12. We tested [two ONNX readers](protocol.md), then [one decoder with two classifiers](contrast.md). In the [second round](replication.md) we changed only how the decoder judges calls. The [data guide](../data/README.md) lists the groups. See [references and licenses](../references.MD) for what we used and how we changed the original tasks.
 
-For feelings, wants and needs, follow the [separate passage test](signals.md). To check its saved answers without loading the 9B model, use the CPU environment below and run `.venv/bin/python -m unittest discover -s tests -k test_signal_scores_replay -v`.
+The emotion tests answer different questions. Use the same test for both models you want to compare.
+
+| Question | What to reproduce |
+| --- | --- |
+| What does each person feel, want or need? | [Labels, exact quotes and complete passages](signals.md), [training on different contexts](attribution.md) and [the independent exchange test](exam.md) |
+| Which feelings does one comment express? | [28 labels, human votes and transfer to a second dataset](emotions.md) |
+| What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
+| Who benefits from a request? | [People negotiating for themselves or someone else](beneficiaries.md) |
+
+## Check the emotion comparisons
+
+The [CPU environment below](#check-the-external-comparisons-on-a-cpu) can replay the passage scores, training decisions and eight-choice results on new writing. No model download or account is needed. The eight-choice check reads the original labels, anonymous question order, outside replies and saved local decisions. It recomputes the confusion matrices and paired intervals.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -k test_signal_scores_replay -k test_signal_adapter_selection \
+    -k test_projected_quotes -k test_passage_comparison -k test_eight_choices_replay -v
+.venv/bin/python -m training.joint replay
+cmp .cache/affect/passages/comparison.json benchmarks/affect/passages/comparison.json
+```
+
+The [exchange replay](exam.md) scores the saved answers against the eight writers’ labels for 160 exchanges. It keeps the two versions of each reply together for uncertainty estimates and checks the [blind reviews](interpretations.md). It repeats the arithmetic, not the reviewers’ judgments. To [regenerate both local readers’ answers](../benchmarks/affect/passages/README.md#reproduce-the-decisions), use the pinned decoder on Apple silicon.
+
+To rerun the models, first follow the [28-label comparison](emotions.md#repeat-the-comparison-on-apple-silicon) through the prediction steps. Keep that MLX environment. Prepare the earlier CPU readers separately because the two environments need different tokenizer versions. Run from the repository root:
+
+```sh
+.venv/bin/python -m socialite prepare
+.venv/bin/python - <<'PY'
+from pathlib import Path
+from socialite.assets import CACHE, assemble
+assemble(CACHE, Path('benchmarks/mean.onnx'), CACHE / 'mean.onnx')
+PY
+```
+
+Before scoring either eight-choice test, [fit the two readings together](choice_fusion.md) using only the validation comments. This also fits each reader separately so we can distinguish the benefit of combining readings from the effect of giving rare feelings more weight.
+
+```sh
+.cache/mlx/bin/python -m training.choice_fusion extract
+.cache/mlx/bin/python -m training.choice_fusion fit
+```
+
+The `criteria` in `.cache/goemotions/choice-fusion/selection.json` record whether the combination qualifies for another test. Keep that file unchanged. Run the original, unadjusted comparison whatever the decision:
+
+```sh
+.cache/mlx/bin/python -m training.eight test
+.cache/mlx/bin/python -m training.eight eight
+```
+
+Compare `.cache/goemotions/eight-test.json` (single-label comments) and `eight-eight.json` (fiction) with the [published reports](../benchmarks/affect). Only the fictional messages have public per-message decisions. Neither command contacts outside readers. To see what they received, run `.venv/bin/python -m training.eight questions`.
+
+The combined reading passed the validation checks. These commands use the digest we recorded before either eight-choice test. They verify the validation fit again and reuse the original test scores without fitting on them.
+
+```sh
+selection=114ce15b6634761c9fb8002ddf249452a2473781437a228af017d83e70bcca3f
+.cache/mlx/bin/python -m training.choice_replay test --selection-sha256 "$selection"
+.cache/mlx/bin/python -m training.choice_replay eight --selection-sha256 "$selection"
+```
+
+Compare the reports under `.cache/goemotions/choice-fusion/` with the [combined results](../benchmarks/affect/choice-fusion/). If your fit gives a different digest, check the validation inputs, coefficients and decisions before proceeding. A new fit should have its own recorded digest and be reported as a separate run.
+
+### Check whom a request is for
+
+The [CaSiNo comparison](beneficiaries.md) uses the published `signals` reader. It needs the MLX environment, decoder, GoEmotions and BRIGHTER files from the [setup above](emotions.md#repeat-the-comparison-on-apple-silicon). It doesn't need the seven specialist checkpoints. `prepare` downloads the pinned source and selects the sample. The next two commands run offline. You can resume `read` after an interruption.
+
+```sh
+.cache/mlx/bin/python -m training.beneficiaries prepare
+.cache/mlx/bin/python -m training.beneficiaries read
+.cache/mlx/bin/python -m training.beneficiaries compare
+```
+
+Keep the turns and answers under `.cache/affect/beneficiaries/` on your machine. Only `comparison.json` contains aggregate results. The two reference groups describe negotiating strategies. They do not establish a person's actual needs.
 
 ## Check the external comparisons on a CPU
 
@@ -217,13 +286,17 @@ After `socialite.context prepare`, count only the four files that the [loader](.
 "$M" - <<'PY'
 import json, math
 import numpy as np
+from socialite import affect
 from socialite.context import CACHE, FILES, WEIGHTS
 
 with np.load(WEIGHTS) as head:
     files = [CACHE / 'context' / name for name in FILES[str(head['size'])]]
     fitted = sum(head[k].size for k in head.files if k.endswith(('_weight', '_bias')))
 print('Download bytes:', sum(p.stat().st_size for p in files))
-print('Classifier file bytes:', WEIGHTS.stat().st_size, 'parameters:', fitted)
+print('Intent and playfulness bytes:', WEIGHTS.stat().st_size, 'parameters:', fitted)
+with np.load(affect.WEIGHTS) as head:
+    fitted = sum(head[k].size for k in ('weight', 'bias', 'hidden', 'offset') if k in head)
+    print('Emotion bytes:', affect.WEIGHTS.stat().st_size, 'parameters:', fitted, 'cutoffs:', head['thresholds'].size)
 bits = json.loads((CACHE / 'context' / 'config.json').read_text())['quantization']['bits']
 text = vision = 0
 for path in files:
@@ -244,7 +317,9 @@ print('Bits:', bits, 'text parameters:', text, 'vision parameters:', vision)
 PY
 ```
 
-The download totals 5,970,213,746 bytes. Qwen’s text model has 8,953,803,264 parameters including the output projection. The same files contain 456,010,480 vision parameters that Socialite never uses. The default call classifier stops at text block 27 and the intent classifier at block 30. Neither needs the output projection. The classifiers together have 106,509 coefficients and biases in a 428,458-byte file. Counting the text model once describes the shared checkpoint, not the work or peak memory of one inference.
+The download totals 5,970,213,746 bytes. Qwen’s text model has 8,953,803,264 parameters including the output projection. The same files contain 456,010,480 vision parameters that Socialite never uses. Counting the text model once describes the shared checkpoint, not the work or peak memory of one inference.
+
+The default call classifier stops at text block 27 and the intent classifier at block 30. Together they have 106,509 coefficients and biases in a 428,458-byte file. The emotion classifier stops at block 31. Its 344,092 coefficients and biases, 28 cutoffs and metadata occupy 1,379,950 bytes. None of these classifiers uses the output projection. The reader that quotes the speaker generates text and does use that projection.
 
 ### How often did a confident reading go wrong?
 

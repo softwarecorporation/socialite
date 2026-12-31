@@ -7,27 +7,83 @@
 | What time are you travelling tomorrow? | `literal` |
 | Are you staying for another round? | `indirect` |
 
-Socialite reads English conversations and notes on your machine. It runs on one Qwen3.5 model with **9B parameters** and **4-bit weights**. After a **[5.97 GB download](#read-an-exchange-locally)**, all three tasks work offline. `read` picks one of eleven meanings or abstains. `call` chooses between playful and serious. `signals` finds several feelings, wants and needs in the same passage.
+Socialite reads English conversations and notes on your machine. One Qwen3.5 model with **9B parameters** and **4-bit weights** runs offline after a **[5.97 GB download](#read-an-exchange-locally)**.
 
-[Compare the models](https://socialite.tsc.hk/) · [Read the calls](https://socialite.tsc.hk/#calls) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+| Ask | Use | Inspect the answers |
+| --- | --- | --- |
+| Who feels, wants or needs what? | `signals` | [Read the evidence](https://socialite.tsc.hk/#signals) and [compare the readers](https://socialite.tsc.hk/#exchanges) |
+| Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
+| Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
+| What does the speaker mean? | `read` | [Compare eleven possible readings](https://socialite.tsc.hk/#intent) |
 
-## What does the teacher want?
+[Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
 
-[![Socialite reads “An English teacher hates his job and wants to play the saxophone” as one emotion and one wish](benchmarks/signals/teacher.png)](https://socialite.tsc.hk/#signals)
+## What does the driver want to change?
 
-The teacher can dislike his job and want to play music without needing to quit. `signals` returns separate readings for each person. A requirement needs evidence of its own, such as “I need a quiet place to practise.”
+“I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch.”
+
+| Words in the note | What `signals` returned | How Socialite classified the evidence |
+| --- | --- | --- |
+| I dread the overnight route | Feeling: dread of the overnight route | Stated |
+| I'd rather drive the coast | Want: to drive the coast | Implied |
+| I need my licence renewed | Need: a renewed licence | Stated |
+
+Socialite found all three, but “I'd rather” states the preference directly. The [emotion classifier](#can-a-comment-express-more-than-one-feeling) returns just `fear` for this note. It doesn't try to identify the driver's goal or what stands in the way.
+
+```sh
+python -m socialite.context signals "I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch."
+```
+
+## Who needs a hand with the printing press?
+
+[![Socialite attributes the excitement to Mirela, the need for help to Angus and the wish to print the first bookmark to the speaker](benchmarks/signals/press.png)](https://socialite.tsc.hk/#signals)
+
+Mirela is thrilled about the new press. Angus needs help moving it. The writer wants to print the first bookmark. `signals` keeps the three people separate and quotes the words behind each reading.
 
 After [setup](#read-an-exchange-locally), try the example locally:
 
 ```sh
-python -m socialite.context signals 'An English teacher hates his job and wants to play the saxophone.'
+python -m socialite.context signals "Mirela is thrilled about the library's new printing press. Angus needs help moving it, and I want to print the first bookmark."
 ```
 
-The reader quotes each signal in the original text. `stated` means the words express it directly. `implied` means Socialite inferred it from the situation. For example, it read “a knot in my stomach” before Monday’s class as anxiety and daydreaming about a sax solo as a wish to perform.
+When an overdue boat finally comes into view, the narrator lets out a breath and feels their shoulders drop. Socialite reads that as `implied` relief. Compare the tugboat passage under **Several people**. The narrator says “I'm anxious about the overlap.” Socialite recognizes the anxiety but calls it `implied` even though the narrator `stated` it.
 
 On [80 new fictional passages](data/signals/test.tsv), Socialite matched every label and cue on **49**, including **19 of 25** with several signals. It solved both versions of just **1 of 12** context pairs. It mistook all four acted lines for the speakers’ own feelings. Check the quotes before trusting an interpretation. [Browse the mistakes](https://socialite.tsc.hk/#signals) or [repeat the test](training/signals.md).
 
-We kept the single reading. On 34 separate development passages, it got 27 right. [Requiring agreement](training/signal_followup.md) got at most 20. [Checking each quote again](training/quotes.md) got 18: it kept the teacher’s wish but dropped his feeling about work.
+We kept the single reading. On 34 separate development passages, it got 27 right. [Requiring agreement](training/signal_followup.md) got at most 20. [Checking each quote again](training/quotes.md) got 18.
+
+## Is it a wish or a requirement?
+
+“The chest waders.” The speaker would like them for a portrait. When the water is waist-deep and the safety rules forbid ordinary boots, the same words express a need. A revised reader got both right. It checked whether each claim still applied and whether the speaker said it outright.
+
+On [160 new exchanges](benchmarks/affect/passages/), the revision matched **100**, up from **82** for `signals`. It solved both versions of 14 of 40 pairs, up from 11. Seven outside readers matched 136 to 154 exchanges. [Compare their answers](https://socialite.tsc.hk/#exchanges).
+
+**Needs were the hardest to recognize.** The revision caught 16 of 31, just one more than the original. It caught 11 more feelings and six more wishes. The seven outside readers caught 24 to 29 needs. [Compare matches and extra predictions](benchmarks/affect/passages/#which-signals-did-each-reader-catch).
+
+**The revision didn’t replace `signals`.** It corrected 18 readings without losing any matches, but the score checks labels and quotes, not the paraphrase. In two exchanges the revision made an unsupported claim sound more certain. For example, when someone read Mum’s message aloud, the revision said the speaker had stated a feeling of joy. The joy was Mum’s. [See the blind review](benchmarks/affect/passages/#fewer-passages-raised-concerns-but-two-errors-sounded-more-certain).
+
+## Can a comment express more than one feeling?
+
+“I'm delighted we sold out and nervous about tomorrow's orders.” The two ways of reading the same sentence disagree. `signals` quotes both “delighted we sold out” and “nervous about tomorrow's orders.” **`emotions` misses both.** None of its 28 scores passes the cutoff for that label, so it returns `[]`. That differs from choosing `neutral`.
+
+```sh
+python -m socialite.context signals "I'm delighted we sold out and nervous about tomorrow's orders."
+python -m socialite.context emotions "I'm delighted we sold out and nervous about tomorrow's orders."
+```
+
+Now try “Lina is proud of the new bread. I want to try a slice. Jo needs the ingredients list first.” `emotions` returns `pride`. `signals` attributes the pride to Lina, the wish to taste the bread to the writer and the need for a list to Jo. Neither reading establishes consent.
+
+The [14 examples](benchmarks/affect/demonstrations.tsv) and [actual outputs](benchmarks/affect/demonstrations.json) include a climber who answers “A second rope.” Asked what would make the climb nicer, Socialite heard a wish. Asked what the climber couldn’t start without, it abstained. The classifier saw just the reply and picked `neutral` both times. These examples illustrate the two commands. They don’t count toward any benchmark.
+
+The [28-label classifier](training/emotions.md) adds 344,092 trained parameters (1.38 MB) to the same 9B model. On 5,427 GoEmotions comments, **all seven specialists scored higher**. Socialite scored 51.39 macro F1 and Cirimus UltraBERT scored 55.75. We gave each feeling equal weight and chose each reader's cutoffs on validation comments only.
+
+Socialite matched the complete set on [120 of 667 comments with several feelings](benchmarks/affect/#when-a-comment-carries-several-feelings). On BRIGHTER English, the same cutoffs put it second for five broader feelings, at 38.47 versus 39.11. That gap was inconclusive. [Compare the eight readers and their uncertainty intervals](benchmarks/affect/).
+
+## What if the writer only hints at a feeling?
+
+We asked each reader to pick one of eight feelings in [256 new fictional messages](https://socialite.tsc.hk/#eight). Socialite got **62 of 64 direct statements** right and **21 of 64 indirect ones**. Overall it matched 170 messages. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See every reader’s first answer](benchmarks/affect/#one-feeling-from-eight-choices).
+
+In a [separate experiment](benchmarks/affect/choice-fusion/), we adjusted the scores using 2,312 validation comments. The classifier got 200 messages right after adjustment. Combining its scores with the same decoder’s answer got 212. The adjusted direct question alone got 233. The order changed on human comments, where neutral answers were more common. We kept the original classifier for `emotions`, which can return several feelings or none.
 
 ## Was the last remark playful or serious?
 
@@ -125,7 +181,9 @@ On those same 63 irony pairs, [asking only whether the remark was playful or ser
 
 ## Read an exchange locally
 
-On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. The two classifiers share the same 8.95-billion-parameter text model. Their 428 KB of weights and settings come with this checkout. [Check the sizes yourself](training/README.md#check-the-model-size). Download size excludes Python dependencies and does not measure memory use.
+On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. Download size excludes Python dependencies and does not measure memory use.
+
+All four commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together and 1,379,950 bytes for the emotion classifier and its 28 cutoffs. [Check the sizes yourself](training/README.md#check-the-model-size).
 
 ```sh
 python3.12 -m venv .cache/mlx
@@ -146,16 +204,21 @@ print(reader.read(reply, "What time are you travelling tomorrow?")["intent"])  #
 print(reader.read(reply, "Are you staying for another round?")["intent"])  # indirect
 print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
 
-text = "I teach English. I hate my job, I want to play the saxophone, and I need a quiet place to practise."
+text = "Mara feels uneasy beside the trench. She prefers the ridge campsite and requires a safety harness for the descent."
 result = reader.signals(text)
 for item in result["signals"]:
     print(item["person"], item["kind"], item["basis"], item["reading"])
     assert text[item["start"]:item["end"]] == item["evidence"]
+
+comment = reader.emotions("I'm delighted we sold out and nervous about tomorrow's orders.")
+print(comment["emotions"])
 ```
 
 `signals(text, previous="")` uses the previous turn only to interpret the current text. It calls the writer `speaker` and quotes other people’s names or descriptions. A valid empty result has `status: ok`. If the model stops mid-answer or a quote is missing or ambiguous, the reader returns `status: abstained` and no partial claims. A quote proves the words appeared, not that the interpretation is true. The reader saves nothing.
 
-`call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history and rejects prompts longer than 512 tokens, including the instructions.
+`emotions(text)` takes one comment without a previous turn. It returns the selected labels in `emotions` and all 28 raw scores in `scores`. A score is neither a diagnosis nor the probability that somebody feels that way. The [training comparison](training/emotions.md) explains whose judgments the classifier learned from.
+
+`call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history. The prompt limit, including instructions, is 1,024 tokens for `emotions` and 512 for the other tasks. The reader rejects longer inputs rather than cutting off the end.
 
 <details>
 <summary>Try the note alone or combined with the conversation</summary>
@@ -228,4 +291,4 @@ bun run check
 bun run dev
 ```
 
-Crepuscularity compiles the transcripts, chart and example browsers for Moonshine. Both scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. Under **Feelings**, choose **Misses only** to compare Socialite’s quotes with the writer’s clues. The arrow keys move between bars, pairs and passages when those controls have focus.
+Crepuscularity compiles the transcripts, chart and example browsers for Moonshine. The scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. Under **Needs**, choose **Revised: same reply** and **Show all nine readers** to see how each answer changed with context. The arrow keys move between bars, pairs and passages when those controls have focus.

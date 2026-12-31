@@ -4,18 +4,21 @@ import { existsSync } from "node:fs";
 import { cp, mkdir } from "node:fs/promises";
 import { renderToString } from "@tschk/moonshine-dom/ssr";
 import { calls, conversation, firstCall } from "./calls";
+import { emotionReport, exchangeReport } from "./emotion-report";
+import { emotionView } from "./emotions";
 import { chart, detail, example, initial, rate, results } from "./readings";
 import { passages, passageView } from "./signals";
 
 const crepus = process.env.CREPUS ?? "crepus";
 const version = (await $`${crepus} --version`.text()).trim();
 assert.equal(version, "crepus 0.16.5", "Set CREPUS to the 0.16.5 binary");
-for (const view of ["chart", "examples", "call", "passages"]) {
+for (const view of ["chart", "examples", "call", "passages", "emotions"]) {
   for (const target of ["moonshine-ssr", "moonshine-dom"]) {
     await $`${crepus} web build --site site --entry ${view}.crepus --emit ${target} --out-dir .cache/${view}`;
   }
 }
 const { default: Chart } = await import("../.cache/chart/CrepusEmit.moonshine-ssr");
+const { default: Emotions } = await import("../.cache/emotions/CrepusEmit.moonshine-ssr");
 const { default: Examples } = await import("../.cache/examples/CrepusEmit.moonshine-ssr");
 const { default: Call } = await import("../.cache/call/CrepusEmit.moonshine-ssr");
 const { default: Passages } = await import("../.cache/passages/CrepusEmit.moonshine-ssr");
@@ -297,6 +300,8 @@ async function scoreboard(round: "replication" | "contrast") {
 }
 const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("replication");
 const previous = await scoreboard("contrast");
+const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
+const [feelings, exchanges] = await Promise.all([emotionReport(outsideReaders), exchangeReport(outsideReaders)]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
   assert(row && row.ordered !== undefined && row.ordered >= row.both);
@@ -397,6 +402,9 @@ const { gained, lost, paired_95_pp } = reader.context_effect;
 // Keep the live report linked to the code and data it was built from.
 const revision = existsSync(".git") ? (await $`git rev-parse HEAD`.text()).trim() : "main";
 const fields = new Map<string, string>([
+  ...feelings.fields,
+  ...exchanges.fields,
+  ["emotionBrowser", renderToString(() => Emotions({ scope: emotionView(feelings.examples) }))],
   ["revision", revision],
   ["size", current.recipe.size],
   ["freshBoard", freshBoard], ["previousBoard", previous.html],
@@ -486,6 +494,8 @@ await Bun.write(`${out}/report.js`, bundle.outputs[0]);
 await Bun.write(`${out}/readings.json`, readings);
 await Bun.write(`${out}/results.json`, summary);
 await Bun.write(`${out}/signals.json`, JSON.stringify(signalRows));
+await Bun.write(`${out}/exchanges.json`, JSON.stringify(exchanges.data));
+await Bun.write(`${out}/emotions.json`, JSON.stringify(feelings.data));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);
 for (const name of ["calls", "history"]) {

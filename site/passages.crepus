@@ -2,44 +2,83 @@ div filters
   label passage-choice
     "Read"
     picker #signal-set aria-label="Passage set" bind=group @change=choose
+      option value="people" "Several people"
+      option value="revised" "Revised: all 160"
+      option value="switches" "Revised: same reply"
+      option value="changes" "Revised: gains and losses"
+      option value="flagged" "Revised: questioned"
+      option value="test" "Original: all 80"
+      option value="implied" "Original: implied"
+      option value="pairs" "Original: same reply"
+      option value="misses" "Original: misses"
       option value="teacher" "Teaching and music"
-      option value="test" "All test passages"
-      option value="implied" "Implied meanings"
-      option value="pairs" "Same reply"
-      option value="misses" "Misses only"
   if multiple
     div pager
       button #signal-prev aria-label="Previous passage" @click=prev "←"
       span #signal-position "{position}"
       button #signal-next aria-label="Next passage" @click=next "→"
+if comparison
+  div readers-toggle
+    checkbox #signal-all bind=expanded @change=expand
+      "Show all nine readers"
 div #signal-result
   if available
     if previous
       div signal-before "Before: {previous}"
     div signal-text "“{text}”"
+    if expanded
+      div signal-guide "“Matched” means the labels and quotes fit the writer’s answer. We checked the meaning of the paraphrases separately for the two Socialite readers."
     div signal-readings
       for reading in readings
         div signal-reading
           if reading.before
             div signal-before "Before: {reading.before}"
-          if reading.found
-            for item in reading.items
-              div finding
-                div finding-label
-                  strong "{item.label}"
-                  span "{item.basis}"
-                div finding-content
+          div signal-local
+            if comparison
+              strong "Revised Socialite"
+            if reading.found
+              for item in reading.items
+                div finding
+                  div finding-label
+                    strong "{item.label}"
+                    span "{item.basis}"
+                  div finding-content
+                    div
+                      strong "{item.owner}: "
+                      span "{item.reading}"
+                    span evidence "“{item.evidence}”"
+            else
+              div finding-empty "{reading.outcome}"
+            if reading.missed
+              div signal-reference
+                strong missed "Missed. "
+                span "Writer expected: {reading.expected}"
+            else
+              div signal-reference "{reading.credit}"
+            if reading.flagged
+              div signal-reference
+                strong missed "The review found an unsupported interpretation."
+          if expanded
+            div signal-others
+              for answer in reading.others
+                div signal-answer
                   div
-                    strong "{item.owner}: "
-                    span "{item.reading}"
-                  span evidence "“{item.evidence}”"
+                    strong "{answer.name} "
+                    if answer.missed
+                      span missed "Missed"
+                    else
+                      span correct "Matched"
+                  if answer.found
+                    for claim in answer.claims
+                      div signal-claim
+                        span "{claim.description}"
+                        span evidence "{claim.quote}"
+                  else
+                    span "{answer.empty}"
+                  if answer.flagged
+                    strong missed "The review found an unsupported interpretation."
           else
-            div finding-empty "{reading.outcome}"
-          if reading.missed
-            div signal-reference
-              strong missed "Missed. "
-              span "Writer expected: {reading.expected}"
-          else
-            div signal-reference "{reading.credit}"
+            if reading.original
+              div signal-reference "{reading.original}"
   else
     div empty "No passages match this filter."

@@ -25,6 +25,36 @@ The first test is now a regression check. For the next reader, eight sessions wr
 
 Four separate reviews covered all 320 training rows. Before fitting we clarified 14, mostly to remove assumptions in paraphrases. For example, someone who wants to run a half marathon might already have entered it. The development references stayed unchanged. No turn appears in both splits, even after removing case, spaces and punctuation. The writing sessions shared a labeling guide and model families, so this separation does not remove stylistic similarities.
 
+### The same words can belong to different people
+
+“He's the worried one, not me.” In `roof01` the speaker means Omar. In `roof10` the same words refer to Mr. Kwan. A reader that detects worry but assigns it to the speaker misses both.
+
+We fixed the [reader and scoring rules](../training/exam.md) before eight new sessions wrote [160 exchanges](affect/test.tsv). Each session wrote five pairs with identical replies and ten single examples. Of the 160 exchanges, 45 call for no current signal and 32 contain several. The 159 intended signals include 79 feelings, 49 wishes and 31 requirements. The writers marked 62 as implied.
+
+| Requested writer | Session IDs |
+| --- | --- |
+| Grok 4.6 | `clay`, `night` |
+| GLM 5.3 Flash | `pantry`, `roof` |
+| GPT-6.1 Sol | `gear`, `tide` |
+| GPT-6.3 Astra | `clerk`, `porchlight` |
+
+Before any reader saw the exchanges, writers corrected an overlapping reply, two owner spellings and ambiguous scenes. We clarified the context in `pantry03`, `pantry05` and `pantry19`, and made the physical cues in `roof04` and `roof16` explicit in the text. We kept the intended people, kinds and stated or implied labels. Neither turn matched any of 90,125 earlier strings after removing case, accents, spaces and punctuation. This check cannot catch paraphrases.
+
+All 160 count. The references describe what the writers meant. The [separate review](../training/interpretations.md) asks whether the local readers' paraphrases have support in the text. Neither exercise asks a person about their own feelings.
+
+### One feeling per message
+
+Eight other sessions wrote [256 fictional messages](affect/eight.tsv) for the [eight-choice test](../training/eight.md). Each session contributed one direct statement, one indirect example, one contrast and one casual message for each label. In a contrast, a person might mention a friend’s reaction or deny a feeling. The reader has to find the writer’s own response. The `neutral` label covers ordinary information and questions without a clear emotional stance.
+
+| Requested writer | Subjects |
+| --- | --- |
+| Grok 4.6 | `brick`: sharing a home, `booth`: convention exhibits |
+| GLM 5.3 Flash | `till`: small businesses, `paw`: fostering pets |
+| GPT-6.1 Sol | `dune`: an outdoor club, `cable`: broken devices |
+| GPT-6.3 Astra | `post`: long-distance friendships, `ladle`: a community kitchen |
+
+These names record the requested routes. We can’t verify which checkpoint handled each session. A reader from the same family may recognize a writer’s style. The labels reflect what the writers intended. For judgments by human readers, see the [separate GoEmotions and BRIGHTER tests](../training/emotions.md). This repository contains neither dataset’s comments.
+
 ## Splits and sampling units
 
 Keep each `(file, group)` together. A switch is two different setups for exactly the same reply with different intended meanings. A scenario can contain two switches, so the number of switches can exceed the number of groups.

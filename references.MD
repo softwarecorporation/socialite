@@ -10,6 +10,18 @@ The [signal test](training/signals.md) asks who a feeling, wish or requirement b
 
 We considered [REMAN](https://aclanthology.org/C18-1114/) for who experiences an emotion, [FrameNet](https://framenet.icsi.berkeley.edu/full-text) for the roles in a desire or requirement, and [job-offer attributes](https://huggingface.co/datasets/acmg/job-offers-attributes/tree/a2f95ced574ca3f65d65736a632b2e15df00376d) for the distinction between preferred and required qualifications. None supplies all the judgments this test needs. A job requirement, for instance, doesn't tell us what an applicant needs. We used no examples from these sources. We still lack a human-labeled test of all three signals together.
 
+### Who is the speaker negotiating for?
+
+[CaSiNo](https://aclanthology.org/2021.naacl-main.254/) by Chawla, Ramirez, Clever, Lucas, May and Gratch (NAACL 2021) contains conversations between people role-playing a camping trip. The [Hugging Face release](https://huggingface.co/datasets/kchawla123/casino/tree/290898d2d08b6591db17005504e40ce00ac1028e) uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Section 8 of the paper describes consent and anonymization.
+
+For a [local evaluation](training/beneficiaries.md), we matched the strategy annotations to the dialogue. We sampled 96 turns where someone argued for themselves and 96 where they argued for others. A persuasive argument doesn't establish a real need. We don't use the profiles, train on the dialogue or publish turns or individual predictions.
+
+### What changes when we repeat training?
+
+The [directness study](training/directness.md) held the evidence checks fixed. Different training seeds lost different claims before the checks could help. [SeedLoRA](https://proceedings.mlr.press/v267/liu25o.html) compared several ways to combine low-rank updates. Its plain averaging baseline improved some tasks and hurt others, including TyDiQA in Table 4. We chose [weighted concatenation](https://huggingface.co/blog/peft_merging#concatenation-cat) to test a uniform average of the actual updates. We didn't use SeedLoRA’s filtering method, its weights or its training data.
+
+We also considered [constraining the decoder to copy from the source](https://arxiv.org/html/2609.10046v2). That paper measures whether a quote appears in the source separately from whether it answers the question. A perfectly copied line can still belong to a character in a play. We kept the option to abstain and [reviewed what the claims meant](training/interpretations.md) separately from checking their quotes.
+
 ### A likely reaction isn't a supported reading
 
 “Maya submitted her application” doesn't say whether she feels relieved. [COMET's ATOMIC relations](https://aclanthology.org/P19-1470/) predict a possible reaction, a wish after an event or a prerequisite before it. Treating those predictions as labels would reward the reader for guessing. The [ATOMIC 2020 release](https://github.com/allenai/comet-atomic-2020#license) also distinguishes the code license from the data license.
@@ -25,6 +37,8 @@ In [enISEAR](https://aclanthology.org/P19-1391/) and [crowd-enVENT](https://acla
 [Wegge et al.](https://aclanthology.org/2022.nlpcss-1.3/) mark the person whose feelings the model should identify. Socialite has to find that person too. [Singh et al.](https://aclanthology.org/2024.naacl-short.51/) compare the words that influence an emotion prediction with the events people say caused the feeling. Our quotes serve a narrower purpose. “I’m worried” supports a reading of worry. It doesn’t tell us why.
 
 The [BamNLP perspective model](https://huggingface.co/bamnlp/emotionhub-xlmr-base-general-dims-perspective) takes a token telling it whose emotion to predict. Its [training method](https://arxiv.org/abs/2611.38303v2) shares an encoder across tasks and trains each output only where its annotations exist. Its nine categories omit amusement, and its weights allow noncommercial use only. We studied the approach without importing its weights or pooling its scores with our eight choices.
+
+We looked for another independent test of the same 28 labels. [EduAffect](https://doi.org/10.1007/s44217-026-02098-1) uses those names but keeps just one dominant feeling. Its survey consent covers academic research only, and its [release terms](https://www.kaggle.com/datasets/adomaacheampong/the-eduaffect-dataset) differ from the paper’s data availability statement. [EmoBench](https://huggingface.co/datasets/SahandSab/EmoBench) asks about a specified character’s emotion and its cause in [handwritten scenarios](https://aclanthology.org/2024.acl-long.326/). Neither supplies another test of all the feelings a writer expresses. We used no examples from either collection.
 
 ## What emotions do readers hear in a comment?
 
@@ -48,6 +62,8 @@ Seven Hugging Face checkpoints provide comparisons for the [28-label task](train
 For the secondary test we use [BRIGHTER](https://arxiv.org/abs/2502.11926) by Shamsuddeen Hassan Muhammad et al. (2025), [English category files](https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories/tree/419566ac8f46f951b51584be36c13e5363008144/eng), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [shared task paper](https://arxiv.org/abs/2503.07269) describes a different release. We check for overlapping text and [group predictions](training/brighter.py) using [Google’s Ekman mapping](https://github.com/google-research/google-research/blob/7951440944924ac61b6e2f9a2a3c715834005c40/goemotions/data/ekman_mapping.json). This measures transfer from another dataset without training on BRIGHTER. It does not reproduce a shared task submission.
 
 The [eight-choice exercise](training/eight.md) gives the original CPU readers and general language models a common task. Only new fictional writing goes to outside readers. An eight-choice accuracy cannot be compared with 28-label F1, and neither tells us how well a reader can attribute a wish to the right person.
+
+For a [separate experiment](training/choice_fusion.md), we combined the classifier’s eight scores with the same decoder’s scores for a direct question. [Carne et al.](https://www.isca-archive.org/interspeech_2022/carne22_interspeech.pdf) motivated the comparison against each reading calibrated on its own. We used [inverse-frequency weighting](https://arxiv.org/abs/2007.07314) to give each feeling equal influence. We didn't assume that only the frequency of each label changes between comments and fictional writing, a condition of [label shift](https://proceedings.mlr.press/v80/lipton18a.html). These studies supplied methods, not training examples or weights.
 
 ## Which models read the same calls?
 

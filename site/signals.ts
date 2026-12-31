@@ -59,16 +59,78 @@ export function passages(data: unknown) {
   return data;
 }
 
-export function passageView(rows: Passage[], group = "teacher", index = 0) {
+function people(row: Passage) {
+  return row.expected === "-" ? 0 : new Set(row.expected.split(";").map(label => label.split(":")[1])).size;
+}
+
+type Claim = [Finding["kind"], string, Finding["basis"], string, string];
+type Other = { name: string; missed: boolean; flagged: boolean | null; claims: Claim[] | null };
+
+function other(value: unknown): value is Other {
+  return typeof value === "object" && value !== null
+    && "name" in value && typeof value.name === "string" && value.name.length > 0
+    && "missed" in value && typeof value.missed === "boolean"
+    && "flagged" in value && (value.flagged === null || typeof value.flagged === "boolean")
+    && "claims" in value && (value.claims === null ? value.missed : Array.isArray(value.claims)
+      && value.claims.every(c => Array.isArray(c) && c.length === 5 && c.every(s => typeof s === "string" && s.trim())
+        && Object.hasOwn(labels, c[0]) && (c[2] === "stated" || c[2] === "implied")));
+}
+
+export function exchanges(data: unknown) {
+  const rows = passages(data).map(row => {
+    if (row.development || !("flagged" in row) || typeof row.flagged !== "boolean"
+        || !("others" in row) || !Array.isArray(row.others) || !row.others.every(other)) {
+      throw new Error("Missing comparison readings");
+    }
+    const others = row.others;
+    if (others.length !== 8 || new Set(others.map(r => r.name)).size !== 8
+        || others[0].name !== "Original Socialite" || others.some((r, i) => (r.flagged === null) !== (i > 0)
+          || r.claims?.some(c => !row.text.includes(c[3])))) {
+      throw new Error(`Incomplete or ungrounded comparison in ${row.id}`);
+    }
+    return { ...row, flagged: row.flagged, others };
+  });
+  const groups = [...Map.groupBy(rows, row => row.text).values()];
+  if (rows.length !== 160 || new Set(rows.map(row => row.id)).size !== rows.length
+      || groups.length !== 120 || groups.some(group => group.length > 2)) {
+    throw new Error("Incomplete exchange comparison");
+  }
+  return rows;
+}
+
+type Exchange = ReturnType<typeof exchanges>[number];
+
+function paired(rows: Passage[]) {
+  return [...Map.groupBy(rows, row => row.text).values()].filter(group => group.length === 2);
+}
+
+export function passageView(rows: Passage[], group = "people", index = 0) {
   const subset = rows.filter(row => {
     if (group === "teacher") return row.development;
     if (row.development) return false;
+    if (group === "people") return people(row) > 1;
     if (group === "misses") return row.missed;
     if (group === "implied") return row.expected.includes(":implied:");
-    if (group === "pairs") return Boolean(row.previous);
     return true;
   });
-  const pages = group === "pairs" ? [...Map.groupBy(subset, row => row.text).values()] : subset.map(row => [row]);
+  if (group === "people") subset.sort((a, b) => people(b) - people(a));
+  const pages = group === "pairs" ? paired(subset) : subset.map(row => [row]);
+  return show(pages, group, index);
+}
+
+export function signalView(data: { first: Passage[]; revised: Exchange[] }, group = "people", index = 0, expanded = false) {
+  const { first, revised } = data;
+  if (!["switches", "revised", "flagged", "changes"].includes(group)) return passageView(first, group, index);
+  const subset = revised.filter(row => {
+    if (group === "flagged") return row.flagged;
+    if (group === "changes") return row.others[0].missed !== row.missed;
+    return true;
+  });
+  const pages = group === "switches" ? paired(subset) : subset.map(row => [row]);
+  return { ...show(pages, group, index), comparison: true, expanded };
+}
+
+function show(pages: (Passage | Exchange)[][], group: string, index: number) {
   if (!pages.length) return { group, available: false, multiple: false };
   const i = (index % pages.length + pages.length) % pages.length;
   const page = pages[i];
@@ -78,6 +140,16 @@ export function passageView(rows: Passage[], group = "teacher", index = 0) {
     readings: page.map(row => ({
       before: page.length > 1 ? row.previous : "",
       found: row.signals.length > 0, missed: row.missed,
+      flagged: "flagged" in row && row.flagged,
+      original: "others" in row ? (row.others[0].missed ? "Original reader missed." : "Original reader matched.") : "",
+      others: "others" in row ? row.others.map(r => ({
+        name: r.name, missed: r.missed, flagged: r.flagged, found: !!r.claims?.length,
+        empty: r.claims === null ? "Abstained: the answer failed the evidence or format check." : "No current signals.",
+        claims: r.claims?.map(([kind, person, basis, evidence, reading]) => ({
+          description: `${person === "speaker" ? "Speaker" : person}, ${basis} ${kind}: ${reading}`,
+          quote: `“${evidence}”`,
+        })) ?? [],
+      })) : [],
       items: row.signals.map(item => ({
         ...item, label: labels[item.kind], owner: item.person === "speaker" ? "Speaker" : item.person,
       })),
