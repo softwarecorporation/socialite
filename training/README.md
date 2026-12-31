@@ -188,6 +188,17 @@ cmp .cache/affect/cei/comparison.json benchmarks/affect/cei/comparison.json
 
 Keep the texts, individual votes and model answers local. The [comparison](../benchmarks/affect/cei/) separates 300 questions without training from 41 held-out questions after training. The matrices put the reference label on the rows and predictions on the columns. The final column counts missing answers. `split_label_correct` scores the same predictions against the alternate answer key.
 
+### Does removing a common answer bias help?
+
+First prepare the [writer](#check-the-writers-own-reaction), [speaker](#check-the-speakers-emotion-in-context) and [two-person](#check-the-reactions-of-two-people) training and validation scores. The [correction](priors.md) subtracts each answer’s average training score. It needs no new decoder calls.
+
+```sh
+.cache/mlx/bin/python -m training.priors
+cmp .cache/affect/priors.json benchmarks/affect/priors.json
+```
+
+On validation, the correction raised correct answers from 8 to 9 of 48 speakers and from 38 to 53 of 200 roles. Both adjusted intervals included zero. On 2,312 comments the count fell from 1,371 to 1,034. The reader assigned a feeling to **1,053 of 1,591 neutral comments**, up from 680. We [rejected the correction](../benchmarks/affect/priors.json) before testing it on any further examples.
+
 ### Check whom a request is for
 
 The [CaSiNo comparison](beneficiaries.md) uses the published `signals` reader. It needs the MLX environment, decoder, GoEmotions and BRIGHTER files from the [setup above](emotions.md#repeat-the-comparison-on-apple-silicon). It doesn't need the seven specialist checkpoints. `prepare` downloads the pinned source and selects the sample. The next two commands run offline. You can resume `read` after an interruption.
