@@ -1,0 +1,17 @@
+# Does the person’s reaction change when only the other person’s situation changes?
+
+Every CHIARO scene pairs a positive reaction with a negative one. If the reader has learned that shortcut, changing one person's outcome can make it change its answer for both people. The [x-enVENT analysis, §5.2.2](https://aclanthology.org/2022.lrec-1.146/) reports that people can share a reaction or have different negative reactions. We use the finding, not its self-reports. [Gardner et al.](https://aclanthology.org/2020.findings-emnlp.117/) motivate small, meaningful changes and [Ribeiro et al.](https://aclanthology.org/2020.acl-main.442/) distinguish what must change from what should stay fixed.
+
+Keep the [CHIARO study](scene.md) unchanged. Freeze all four fits and the selection on its validation split before requesting new writing. None of these stories can change a fit, threshold, question or selected method. Run this check even if the selected method does poorly. Do not give any reader the two options lists, an indication of either person's mood, a second version of a scene or the writer's answer.
+
+## Change one person's circumstances
+
+Eight writing sessions each supply five pairs of short fictional scenes. Both people are adults. In each pair, the same event leaves one person's outcome intact while changing what happens to the other. One version supports two different positive reactions or two different negative reactions. In the other, one person has a positive reaction and the other a negative one. No character names a feeling. Limit the text to the situation and evidence of the reactions. A separate editor checks the intended readings before any predictions. Resolve ambiguities before sealing the input. Use every sealed pair, even when another interpretation seems plausible after scoring.
+
+Each of the ten feelings appears four times as the fixed answer and eight times as the changing answer. The fixed answer repeats across both versions, so every feeling occurs 16 times in the 160 decisions. This is a controlled test of a known limitation, not a sample of how frequently different emotions occur. These are writer intentions. Readers can disagree.
+
+## Count what changes and what stays fixed
+
+Apply the exact ten-choice questions, feature extraction and saved fits from CHIARO without the five-choice hint. The primary outcome is the number of pairs with all four decisions right. Also count people, complete scenes by condition, fixed reactions right both times, changed reactions right both times, fixed reactions that changed incorrectly, and cases where the predictions had opposite signs despite two same-sign references. Show results for the original classifier, direct answer, four fits and any blinded outside readers separately. Compare the validation-selected fit to the direct answer using 10,000 paired draws of eight entire writing sessions with replacement, seed 1776. Repeat while leaving out each session. Use Bonferroni intervals over comparisons for claims about any other reader.
+
+A positive effect requires a positive lower 95% bound for the four-decision gain over the direct answer, a gain with any one session left out, and no drop on complete scenes for either condition. It is not sufficient to win only on scenes like those in the training set. A failure leaves the fit specific to the original diagnostic. This check does not detect absent reactions, several reactions per person or intentions. No reading can add a fact to memory or authorize an action.

@@ -7,6 +7,8 @@ training/grounding.md text eol=lf
 training/fusion.md text eol=lf
 training/interactions.md text eol=lf
 training/interactions.py text eol=lf
+training/accounts.md text eol=lf
+training/caution.md text eol=lf
 benchmarks/**/*.json text eol=lf
 benchmarks/**/answers/**/*.txt text eol=lf
 *.onnx binary

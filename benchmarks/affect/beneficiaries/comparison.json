@@ -1,0 +1,116 @@
+{
+  "source": {
+    "revision": "290898d2d08b6591db17005504e40ce00ac1028e",
+    "sha256": "1fb8a0da5097d2b6564090021d9d72bd43c214e95a872f4abf9626730067fd72",
+    "counts": {
+      "annotated_dialogues": 396,
+      "shifted": 96,
+      "same_speaker": 30,
+      "turns": 4615,
+      "neither": 3484,
+      "other": 167,
+      "self": 722,
+      "both": 242,
+      "dialogues": 1030
+    },
+    "sample": {
+      "self": 96,
+      "other": 96
+    },
+    "groups": 148,
+    "previous": 180,
+    "inputs": "cb4f953c2b9d401b331a90f800b400d55a344cce7d67a5789ee7f2206d8a6540",
+    "decoder": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+    "instructions": "cf921ecc3326a3bd9526026325193044f77958ad85e567d08e464b4353a0260e"
+  },
+  "results": {
+    "preferences_and_requirements": {
+      "gained": 1,
+      "lost": 30,
+      "full": {
+        "counts": {
+          "self": {
+            "self": 53,
+            "none": 7,
+            "abstained": 31,
+            "rejected": 5
+          },
+          "other": {
+            "self": 51,
+            "abstained": 31,
+            "rejected": 10,
+            "none": 4
+          }
+        },
+        "correct": 53,
+        "balanced": 0.2760416666666667
+      },
+      "alone": {
+        "counts": {
+          "self": {
+            "self": 82,
+            "none": 8,
+            "abstained": 5,
+            "rejected": 1
+          },
+          "other": {
+            "self": 68,
+            "none": 15,
+            "abstained": 9,
+            "rejected": 3,
+            "both": 1
+          }
+        },
+        "correct": 82,
+        "balanced": 0.4270833333333333
+      },
+      "difference": -0.15104166666666663,
+      "interval": [
+        -0.2,
+        -0.10454545454545454
+      ]
+    },
+    "requirements": {
+      "gained": 3,
+      "lost": 24,
+      "full": {
+        "counts": {
+          "self": {
+            "self": 35,
+            "none": 25,
+            "abstained": 31,
+            "rejected": 5
+          },
+          "other": {
+            "self": 27,
+            "abstained": 31,
+            "none": 28,
+            "rejected": 10
+          }
+        },
+        "correct": 35,
+        "balanced": 0.18229166666666666
+      },
+      "alone": {
+        "counts": {
+          "self": {
+            "self": 55,
+            "none": 35,
+            "abstained": 5,
+            "rejected": 1
+          },
+          "other": {
+            "self": 43,
+            "none": 40,
+            "abstained": 9,
+            "rejected": 3,
+            "other": 1
+          }
+        },
+        "correct": 56,
+        "balanced": 0.29166666666666663
+      },
+      "difference": -0.10937499999999997
+    }
+  }
+}

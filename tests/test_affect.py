@@ -6,11 +6,11 @@ from pathlib import Path
 
 import numpy as np
 
-from socialite import affect
+from socialite import affect, writer
 from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
-from training import choice_fusion, choice_replay, eight
+from training import choice_fusion, choice_replay, eight, events, focus_exam, scene_score, together
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
 from training.specialists import MODELS, load, save
@@ -56,6 +56,95 @@ class EmotionTests(unittest.TestCase):
             choices[name] = np.array([eight.LETTERS.index(c) for c in trial["readers"][name]["decisions"]])
         self.assertEqual(eight.summarize(expected, writers, choices, forms)["readers"], trial["readers"])
         self.assertEqual(choice_replay.paired(expected, writers, choices), trial["gaps"])
+
+    def test_writer_file_matches_the_published_reader_and_rejects_a_different_decoder(self):
+        transfer = json.loads((focus_exam.BENCH / "transfer.json").read_bytes())
+        self.assertEqual(digest(writer.WEIGHTS), transfer["writer"])
+        head = writer.load(writer.WEIGHTS, REVISIONS["9B"])
+        self.assertEqual(list(writer.CHOICES), transfer["labels"])
+        with self.assertRaises(ValueError):
+            writer.load(writer.WEIGHTS, REVISIONS["4B"])
+        for text in ("  ", "An unfinished <|im_start|> turn", "|>end"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                writer.question(text)
+        with self.assertRaises(ValueError):
+            writer.scores(np.full(4104, np.nan), head)
+
+    def test_writer_comparison_replays_both_anonymous_batches(self):
+        directory = Path("benchmarks/affect/focus")
+        report = json.loads((directory / "comparison.json").read_bytes())
+        dev = json.loads((directory / "development.json").read_bytes())
+        source = report.pop("sha256")
+        batches = focus_exam.writing()
+        self.assertEqual(source["writing"], digest(focus_exam.WRITING))
+        self.assertEqual(source["development"], digest(directory / "development.json"))
+        self.assertEqual(dev["fit"], digest(directory / "fit.json"))
+        requests = [eight.questions([r["text"] for r in batch]) for batch in batches]
+        self.assertEqual(source["requests"], [hashlib.sha256(q.encode()).hexdigest() for q in requests])
+        local = {"joint", "output", "hidden", "names", "calibrated", "qwen", "tone", "socialite"}
+        missing = set(report.pop("absent_specialists"))
+        self.assertLessEqual(missing, MODELS.keys())
+        local.update(json.loads(focus_exam.SELECTION.read_bytes())["fits"].keys() - {f"balanced-{k}" for k in missing})
+        local.update(MODELS.keys() - missing)
+        choices = {name: np.array([eight.LETTERS.index(c) for c in report["readers"][name]["decisions"]])
+                   for name in local}
+        for name in report["readers"].keys() - local:
+            paths = [directory / "answers" / name / f"{i}.txt" for i in (1, 2)]
+            self.assertEqual(source[name], [digest(p) for p in paths])
+            choices[name] = np.concatenate([eight.answers(p.read_text(), len(batch))
+                                            for p, batch in zip(paths, batches, strict=True)])
+        self.assertEqual(focus_exam.score(batches[0] + batches[1], choices, dev["results"]), report)
+
+    def test_archived_emotions_follow_the_person_and_count_missing_answers(self):
+        scenes = [dict(sentence="The last train left.", agent_a_role="driver", agent_b_role="passenger",
+                       human_gold_a="relief", human_gold_b="sadness"),
+                  dict(sentence="The ferry arrived.", agent_a_role="driver", agent_b_role="passenger",
+                       human_gold_a="joy", human_gold_b="relief")]
+        first = dict(sentence="the last train left.", agent_a_role="Passenger", agent_b_role=" Driver ",
+                     llm_emotion_A="sadness", llm_emotion_B="relief")
+        second = dict(sentence="The ferry arrived.", agent_a_role="driver", agent_b_role="crew",
+                      llm_emotion_A=None, llm_emotion_B="relief")
+        answers, unmatched = scene_score.archived(scenes, [second, first])
+        result = scene_score.measure(scene_score.targets(scenes), answers)
+        self.assertEqual(unmatched, 1)
+        self.assertEqual(result["missing"], 2)
+        self.assertEqual(result["complete"], 1)
+        self.assertEqual(result["accuracy"], .5)
+        self.assertEqual(result["answered_accuracy"], 1)
+        self.assertAlmostEqual(result["macro"], (1 + 2 / 3) / 10)
+        with self.assertRaises(ValueError):
+            scene_score.archived(scenes, [first, first])
+
+    def test_changing_one_outcome_replays_all_four_decisions(self):
+        root = Path("benchmarks/affect")
+        selection = root / "chiaro" / "selection.json"
+        selected = json.loads(selection.read_bytes())["selected"]
+        for writing in (together.WRITING, events.WRITING):
+            with self.subTest(writing=writing):
+                directory = root / writing.stem
+                report = json.loads((directory / "comparison.json").read_bytes())
+                source = report.pop("sha256")
+                self.assertEqual(source["selection"], digest(selection))
+                self.assertEqual(source["writing"], digest(writing))
+                rows = together.writing(writing)
+                requests = [together.questions(rows, i) for i in range(2)]
+                self.assertEqual(source["requests"], [hashlib.sha256(q.encode()).hexdigest() for q in requests])
+                local = {"direct", "one", "paired"}
+                if writing == events.WRITING:
+                    self.assertEqual(source["fit"], digest(root / "writers" / "fit.json"))
+                    local.update(("opposite", "mixed"))
+                else:
+                    local.update(("original", "answers", "shared"))
+                self.assertEqual(set(report["readers"]) - local, set(events.OUTSIDE))
+                choices = {k: np.array([together.LETTERS.index(c) for c in report["readers"][k]["decisions"]])
+                           for k in local}
+                for name in events.OUTSIDE:
+                    folder = directory / "answers" / name
+                    self.assertEqual(source[name], [digest(folder / f"{i}.txt") for i in (1, 2)])
+                    choices[name] = together.outside(rows, folder)
+                replay = (events.compare(rows, choices) if writing == events.WRITING
+                          else together.compare(rows, choices, selected))
+                self.assertEqual(replay, report)
 
     def test_choice_calibration_can_combine_weak_clues_despite_a_frequent_answer(self):
         # One reading identifies a pair of labels. The other picks a side of each pair.

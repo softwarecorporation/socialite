@@ -17,14 +17,14 @@ ORIGINAL = Path("data/signals/dev.tsv")
 CHECKPOINTS = (2, 4)
 
 
-def checkpoint(base, recipe, seed, epoch):
+def checkpoint(base, recipe, seed, epoch, *, source=DATA / "train.tsv", output=OUTPUT):
     import mlx.core as mx
     from socialite.signal_adapter import adapt, install
 
-    folder = OUTPUT / f"{recipe}-{seed}"
+    folder = output / f"{recipe}-{seed}"
     log = json.loads((folder / "training.json").read_text())
     if (log["recipe"] != recipe or log["seed"] != seed or log["revision"] != REVISIONS["9B"]
-            or log["train_sha256"] != digest(DATA / "train.tsv")):
+            or log["train_sha256"] != digest(source)):
         raise ValueError("Training inputs changed")
     entry = log["epochs"][epoch - 1]
     path = verify(folder / f"{epoch}.safetensors", entry["sha256"])

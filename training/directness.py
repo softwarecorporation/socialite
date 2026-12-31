@@ -217,8 +217,8 @@ def select(encoder):
 class DirectReader:
     """Generate with context and ask about each quote without the prior turn."""
 
-    def __init__(self, base, seed):
-        self.reader, self.adapter = attribution.checkpoint(base, "retain", seed, 4)
+    def __init__(self, reader, adapter):
+        self.reader, self.adapter = reader, adapter
         fit = json.loads((DIRECT / "fit.json").read_bytes())
         self.guard = projection.protection(fit)
         self.digest = fit["reader_sha256"]
@@ -246,7 +246,7 @@ def repeat(base, seed):
     study = json.loads(composition.STUDY.read_bytes())
     if not selection["qualifies"] or not qualifies(study, **selection["results"]["retain"]):
         raise ValueError("No qualifying update")
-    reader = DirectReader(base, seed)
+    reader = DirectReader(*attribution.checkpoint(base, "retain", seed, 4))
     if reader.guard != selection["guard"]:
         raise ValueError("The boundary changed after selection")
     results = {}

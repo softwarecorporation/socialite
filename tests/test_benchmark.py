@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import attribution, components, composition, directness, joint, projection, quotes, signal_comparison
+from training import attribution, components, composition, directness, joint, mean_update, projection, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -130,6 +130,47 @@ class BenchmarkTests(unittest.TestCase):
                     self.assertEqual(directness.apply(proposed, margins, saved["guard"]), record["answers"])
                     self.assertEqual(selected[split]["results"], record["results"])
         self.assertEqual(len(adapters), 3)
+
+        merged = directness.ROOT / "mean-update/42"
+        model = json.loads((merged / "model.json").read_bytes())
+        self.assertEqual({entry["sha256"] for entry in model["inputs"]}, adapters)
+        reports = {}
+        for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+            reports[split] = json.loads((merged / f"{split}.json").read_bytes())
+            self.assertEqual(reports[split]["adapter_sha256"], model["sha256"])
+            self.assertEqual(reports[split]["split_sha256"], digest(path))
+            self.assertEqual(reports[split]["evidence_sha256"], fit["reader_sha256"])
+        self.assertEqual(mean_update.summarize(**reports), json.loads((merged / "selection.json").read_bytes()))
+
+    def test_additional_writing_uses_the_same_training_budget_as_repetition(self):
+        folder = directness.ROOT / "additional"
+        original = (attribution.DATA / "train.tsv").read_bytes()
+        extra = (attribution.DATA / "additional.tsv").read_bytes().split(b"\n", 1)[1]
+        earlier = json.loads((directness.ROOT / "directness/42/training.json").read_bytes())
+        report = json.loads((folder / "primary.json").read_bytes())
+        results = report["results"]["42"]
+        for arm, source in (("passes", original), ("writing", original.rstrip(b"\n") + b"\n" + extra)):
+            run = folder / arm / "retain-42"
+            log = json.loads((run / "training.json").read_bytes())
+            self.assertEqual(log["train_sha256"], hashlib.sha256(source).hexdigest())
+            if arm == "passes":
+                self.assertEqual(log["epochs"][:4], earlier["epochs"])
+            budget = json.loads((run / "budget.json").read_bytes())
+            self.assertEqual(len(log["epochs"]) * (len(source.splitlines()) - 1), budget["passages"])
+            self.assertEqual((budget["passages"], budget["updates"]), (2560, 320))
+            for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+                record = json.loads((folder / arm / "42" / f"{split}.json").read_bytes())
+                self.assertEqual(record["adapter_sha256"], log["epochs"][-1]["sha256"])
+                self.assertEqual(record["split_sha256"], digest(path))
+                result = attributed.score(attributed.cases(path), record["answers"])
+                self.assertEqual(result, record["results"])
+                self.assertEqual(result["correct"], results[arm]["complete" if split == "dev" else "controls"])
+                if split == "dev":
+                    self.assertEqual(result["both_correct"], results[arm]["pairs"])
+                    self.assertEqual(result["items"]["implied"]["matched"], results[arm]["implied"])
+        differences = [results["writing"][k] - results["passes"][k] for k in ("complete", "pairs", "implied")]
+        self.assertEqual(report["checks"]["matched"], min(differences) >= 0 and max(differences) > 0)
+        self.assertEqual(report["qualifies"], all(report["checks"].values()))
 
     def test_passage_comparison_replays_from_first_answers_and_blind_judgments(self):
         study = json.loads((joint.PUBLISHED.parent / "projection.json").read_bytes())

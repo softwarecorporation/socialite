@@ -1,0 +1,71 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "stated_needs": 18,
+  "unmatched": 11,
+  "criteria": {
+    "improves": false,
+    "controls": true,
+    "complete": false,
+    "pairs": false,
+    "implied": false,
+    "stated_needs": true,
+    "unmatched": false,
+    "typical_passages": false,
+    "typical_pairs": false
+  },
+  "changes": {
+    "42": {
+      "fixes": [
+        "rail15",
+        "sky19",
+        "stage16",
+        "stage18"
+      ],
+      "losses": [
+        "rail08",
+        "rail14",
+        "rail22",
+        "sky24",
+        "stage05",
+        "stage12",
+        "stage20"
+      ]
+    },
+    "43": {
+      "fixes": [
+        "rail15",
+        "sky17"
+      ],
+      "losses": [
+        "rail01",
+        "rail08",
+        "sky12",
+        "sky24",
+        "stage05",
+        "stage10",
+        "stage12"
+      ]
+    },
+    "44": {
+      "fixes": [
+        "rail21",
+        "stage22"
+      ],
+      "losses": [
+        "rail01",
+        "rail08",
+        "sky03",
+        "sky22",
+        "sky23",
+        "sky24",
+        "stage10",
+        "stage15"
+      ]
+    }
+  },
+  "qualifies": false
+}

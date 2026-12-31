@@ -1,0 +1,4444 @@
+{
+  "sha256": {
+    "direct": "3a6a372ee7d82c7784e80ca94a0843a21b52790f2fd57619477f25f9f383bb30",
+    "selection": "114ce15b6634761c9fb8002ddf249452a2473781437a228af017d83e70bcca3f",
+    "fit": "7e584c42fb149ffa0080b536523e0f566663a9af852b4813f313a241119759f7",
+    "development": "04d4831d3813ee46dd676a08b613e18c32d68c9a65bb09cc476dac73e5b70e29",
+    "writing": "da8d490159a50e5ad3e2176736efb1f45aaa5db5c924fab5dfd553d5698c471c",
+    "states": "7a488d02827e12138458d80e2d44016bc446bbbd1c34332839a6a9e082dad32a",
+    "socialite": "a108afa4110f2bc5032cc507b0212be9fcf678f287d4c21ccd0eb73bb2a7d17f",
+    "roberta": "6fc4ab015cbcf97530d387eb96035ca4d1b18861fa7a0e27b542cf5f8e5fcee7",
+    "modern-base": "be5abace2656906205418aeb2b13c9f6561d5f670059d0381142628df462451a",
+    "modern-large": "482441450457dc8a576d71fc1a67b56a5522a994bbce74bb544bbd6cbeab566f",
+    "modern-english": "983bcc5c882a2ff904f9725d3a205814c4b36ab79b577c76b2488a4f3b338a47",
+    "vvg": "ac3a8553f971750e55ec609ff5cdbd0ba7f18bdd3b4970b49be13bab7231f594",
+    "ultra": "81b94279be572b4e9b8e8f5e96825fbed4536edc593f109a000a3fd1104b3c56",
+    "emoaxis": "a03ef09f2128eebad9ea4d71c49dec0845b55d7856c6b6b0168669b3ba307b89",
+    "requests": [
+      "7bf5275eb99422b82291e244b18412701f47bf229680a9c80e140060040f11b9",
+      "948d2b3dea1a898792048c33a84845ccad323d445096c7b8ea1969c842415a0f"
+    ],
+    "glm-5.3": [
+      "18c7ffe7071abdc4098435f78de12833a7df25b7ab87a178549e9eb5a0ebb030",
+      "b03f3841e9732691707de46885649e1334d86fa018b1d28a082c36352e7f7426"
+    ],
+    "gpt-6-luna": [
+      "97f76b7757cd87f17201c2f1015eb13d227ffbfa92997df02078a1a80b75f862",
+      "08b2176190c4f445ca85c7cd2bd278a675b6231047ad92d9fdf34137266e7c32"
+    ],
+    "gpt-6.2-astra": [
+      "18c7ffe7071abdc4098435f78de12833a7df25b7ab87a178549e9eb5a0ebb030",
+      "08b2176190c4f445ca85c7cd2bd278a675b6231047ad92d9fdf34137266e7c32"
+    ],
+    "haiku-5.5": [
+      "18c7ffe7071abdc4098435f78de12833a7df25b7ab87a178549e9eb5a0ebb030",
+      "08b2176190c4f445ca85c7cd2bd278a675b6231047ad92d9fdf34137266e7c32"
+    ],
+    "kimi-k3.1-pro": [
+      "18c7ffe7071abdc4098435f78de12833a7df25b7ab87a178549e9eb5a0ebb030",
+      "08b2176190c4f445ca85c7cd2bd278a675b6231047ad92d9fdf34137266e7c32"
+    ],
+    "opus-5.5": [
+      "18c7ffe7071abdc4098435f78de12833a7df25b7ab87a178549e9eb5a0ebb030",
+      "08b2176190c4f445ca85c7cd2bd278a675b6231047ad92d9fdf34137266e7c32"
+    ]
+  },
+  "absent_specialists": [],
+  "rows": 256,
+  "groups": 8,
+  "labels": [
+    "neutral",
+    "joy",
+    "amusement",
+    "anger",
+    "sadness",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "readers": {
+    "names": {
+      "correct": 247,
+      "accuracy": 0.96484375,
+      "balanced": 0.96484375,
+      "recall": [
+        0.90625,
+        1.0,
+        0.9375,
+        1.0,
+        1.0,
+        1.0,
+        0.875,
+        1.0
+      ],
+      "confusion": [
+        [
+          29,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          28,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 41,
+        "contrast": 122,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDDBHFABDHCHFCGBHAFCBFHABHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAFFABACCEGFCBACEFHFHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEHADAGDCFEDBAFHCCHFGBEDGHBHHCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 125,
+      "pairs": 58,
+      "writers": {
+        "clay": 31,
+        "copy": 29,
+        "dusk": 31,
+        "dye": 31,
+        "gate": 32,
+        "loft": 30,
+        "moss": 32,
+        "rim": 31
+      }
+    },
+    "calibrated": {
+      "correct": 241,
+      "accuracy": 0.94140625,
+      "balanced": 0.94140625,
+      "recall": [
+        0.8125,
+        1.0,
+        0.78125,
+        0.96875,
+        1.0,
+        1.0,
+        0.96875,
+        1.0
+      ],
+      "confusion": [
+        [
+          26,
+          0,
+          0,
+          0,
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          25,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 39,
+        "contrast": 119,
+        "casual": 39
+      },
+      "decisions": "AECBEFAHGEAEFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHHBHCCEEHDBFGFBDGDDGDGBGGGGAHEHBEFHADDACGEDDEBGFAFFABACGEGFCBACEFHFHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBFEDGBCFAEHDAHBBEFGDFCHDAGCHCEEDEBBEAFHDAAHFFEGHDAGDCFEFBAFHCCHFGBEDGHBHFCGGAFGDDHFGGEGFABECDFHADEGCAFEDFEGB",
+      "singles": 122,
+      "pairs": 55,
+      "writers": {
+        "clay": 31,
+        "copy": 30,
+        "dusk": 28,
+        "dye": 31,
+        "gate": 32,
+        "loft": 30,
+        "moss": 30,
+        "rim": 29
+      }
+    },
+    "output": {
+      "correct": 240,
+      "accuracy": 0.9375,
+      "balanced": 0.9375,
+      "recall": [
+        0.71875,
+        0.96875,
+        0.875,
+        0.96875,
+        1.0,
+        1.0,
+        0.96875,
+        1.0
+      ],
+      "confusion": [
+        [
+          23,
+          1,
+          0,
+          0,
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 40,
+        "contrast": 117,
+        "casual": 39
+      },
+      "decisions": "AECBEFAHGEAEFGEEEFCBDHDHDGBHFABDHCHFCGBHEFCBFHHBHCCEEHDBFGFBDCDDGDGBGGGGAHEHBEFHADDACGEDDEBGFBFFABACGEGFCBACEFHFHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBFEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGHDAGDCFEFBFFHCCHFGHEDGHBHFCGGAFGDDHFGGEGFHBECDFHADEGCAFEDFCGG",
+      "singles": 123,
+      "pairs": 53,
+      "writers": {
+        "clay": 31,
+        "copy": 30,
+        "dusk": 29,
+        "dye": 31,
+        "gate": 31,
+        "loft": 29,
+        "moss": 30,
+        "rim": 29
+      }
+    },
+    "hidden": {
+      "correct": 241,
+      "accuracy": 0.94140625,
+      "balanced": 0.94140625,
+      "recall": [
+        0.65625,
+        1.0,
+        0.9375,
+        1.0,
+        1.0,
+        0.96875,
+        0.96875,
+        1.0
+      ],
+      "confusion": [
+        [
+          21,
+          0,
+          0,
+          0,
+          4,
+          3,
+          2,
+          2
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 42,
+        "contrast": 117,
+        "casual": 39
+      },
+      "decisions": "AECBEFAHGEAEFGEEEFCBDHDHDGBHFABDHCHFCGBHEACBFHFBHCCEEHDBFGFBDCDDGDGBGGGGAHEHBEFHADDACGEDDEBGFEFFABACGEGFCBACEFHFHBCDFDFCEBGDEGHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDFCHDAGCHCEEDEBBEAFHDAAHFFEGHDAGDCFEDBEFHCCHFGCEDGHBHFCGGAFGDDHFGGEGFHBECDFHADEGCAFEDFCGB",
+      "singles": 124,
+      "pairs": 53,
+      "writers": {
+        "clay": 31,
+        "copy": 30,
+        "dusk": 29,
+        "dye": 30,
+        "gate": 31,
+        "loft": 30,
+        "moss": 31,
+        "rim": 29
+      }
+    },
+    "joint": {
+      "correct": 242,
+      "accuracy": 0.9453125,
+      "balanced": 0.9453125,
+      "recall": [
+        0.6875,
+        1.0,
+        0.9375,
+        0.96875,
+        1.0,
+        1.0,
+        0.96875,
+        1.0
+      ],
+      "confusion": [
+        [
+          22,
+          1,
+          0,
+          0,
+          3,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 42,
+        "contrast": 117,
+        "casual": 39
+      },
+      "decisions": "AECBEFAHGEAEFGEEEFCBDHDHDGBHFABDHCHFCGBHEFCBFHFBHCCEEHDBFGFBDCDDGDGBGGGGAHEHBEFHADDACGEDDEBGFBFFABACGEGFCBACEFHFHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDFCHDAGCHCEEDEBBEAFHDAAHFFEGHDAGDCFEFBEFHCCHFGCEDGHBHFCGGAFGDDHFGGEGFHBECDFHADEGCAFEDFCGB",
+      "singles": 125,
+      "pairs": 53,
+      "writers": {
+        "clay": 32,
+        "copy": 30,
+        "dusk": 29,
+        "dye": 31,
+        "gate": 31,
+        "loft": 29,
+        "moss": 31,
+        "rim": 29
+      }
+    },
+    "tone": {
+      "correct": 167,
+      "accuracy": 0.65234375,
+      "balanced": 0.65234375,
+      "recall": [
+        0.65625,
+        0.28125,
+        0.75,
+        0.875,
+        0.71875,
+        0.78125,
+        0.6875,
+        0.46875
+      ],
+      "confusion": [
+        [
+          21,
+          0,
+          0,
+          3,
+          2,
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          9,
+          13,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          24,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          28,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          23,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          2,
+          0,
+          25,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          3,
+          22,
+          0
+        ],
+        [
+          3,
+          2,
+          6,
+          2,
+          1,
+          1,
+          2,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 18,
+        "contrast": 76,
+        "casual": 32
+      },
+      "decisions": "DADBEFAHFEAEFGAAEACCDGDDDGCAFACDFCHFCGCHADCDFBCCHDCEEHDAFGCCDCCDEDCGCGGGAHEHAEFHADDABGADDFCGHEFFABACEAGFCFACCFCFHEBEFDFCEBGDEAAGFGHABHGABAEECGCECDCCBCEDCECFAECDADCBEFGDFCHDAGDHCBEDECBEAFHDAAGDCEDHDAGDCFEDCFFHCBBFGCEDGHACGCDGDFFDDAFAGEFFDBECDFCADEECAFAFFCGC",
+      "singles": 91,
+      "pairs": 16,
+      "writers": {
+        "clay": 23,
+        "copy": 21,
+        "dusk": 22,
+        "dye": 22,
+        "gate": 19,
+        "loft": 17,
+        "moss": 21,
+        "rim": 22
+      }
+    },
+    "qwen": {
+      "correct": 198,
+      "accuracy": 0.7734375,
+      "balanced": 0.7734375,
+      "recall": [
+        0.4375,
+        0.71875,
+        0.96875,
+        1.0,
+        0.96875,
+        0.84375,
+        0.4375,
+        0.8125
+      ],
+      "confusion": [
+        [
+          14,
+          1,
+          3,
+          3,
+          4,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          23,
+          8,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          1,
+          27,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          4,
+          0,
+          2,
+          14,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "forms": {
+        "direct": 42,
+        "indirect": 36,
+        "contrast": 86,
+        "casual": 34
+      },
+      "decisions": "DECBEFDHFCAEFGEEEFCCDHDHDDBHFACDHCHFCCCHEDCCFHCBHCCEEDDBFGEBDCDDCDCBCCGGCHEHCEFHADDACGEDDEBCFEFDACBCCEHFCBACECDFHBCDFDFCEBGDEAHGFCDDBBGABBEEDCBCCCHCECEDCBCFCEHDAHBBEFCDFCHDAGCHCEEDEBCEAFHDAAHFFEDHDAGDCFEDBFFHCCHFCCEDGHBHDCGCDFGDDHFGCEFFHBECDFCCDEDCEFEDFEGB",
+      "singles": 112,
+      "pairs": 23,
+      "writers": {
+        "clay": 24,
+        "copy": 23,
+        "dusk": 24,
+        "dye": 24,
+        "gate": 28,
+        "loft": 25,
+        "moss": 27,
+        "rim": 23
+      }
+    },
+    "socialite": {
+      "correct": 142,
+      "accuracy": 0.5546875,
+      "balanced": 0.5546875,
+      "recall": [
+        0.78125,
+        0.46875,
+        0.5,
+        0.53125,
+        0.78125,
+        0.53125,
+        0.59375,
+        0.25
+      ],
+      "confusion": [
+        [
+          25,
+          0,
+          0,
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          13,
+          15,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          2,
+          16,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          2,
+          17,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          1,
+          1,
+          17,
+          2,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          1,
+          19,
+          2
+        ],
+        [
+          19,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          8
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 11,
+        "contrast": 60,
+        "casual": 30
+      },
+      "decisions": "DEAEEAAHACAEFGAAAACADGDHDABDAABDFCAFCHAAEAAAFAABAACEEAAAGGABAFCDAAAGAAGGAAEHAEFHAFDABGADDEBAAAADAAAAGEGGCAACAAAFHEAAFAFCEAGCBAAGFGDABAGABAEEACAAAAABBAEDAECFAECDAAABEFAHFBADAGAHCEEEEBBEAFHDAAAAFEGADAGACFEABAAHCCAFAAEDGAAAHCAGDEFDDAFGGEGFABECDAAAAEGCAFEAFEAB",
+      "singles": 82,
+      "pairs": 10,
+      "writers": {
+        "clay": 19,
+        "copy": 20,
+        "dusk": 17,
+        "dye": 17,
+        "gate": 20,
+        "loft": 12,
+        "moss": 19,
+        "rim": 18
+      }
+    },
+    "roberta": {
+      "correct": 141,
+      "accuracy": 0.55078125,
+      "balanced": 0.55078125,
+      "recall": [
+        0.8125,
+        0.59375,
+        0.65625,
+        0.5,
+        0.625,
+        0.65625,
+        0.375,
+        0.1875
+      ],
+      "confusion": [
+        [
+          26,
+          0,
+          0,
+          0,
+          1,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          19,
+          1,
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          9,
+          1,
+          21,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          2,
+          16,
+          1,
+          3,
+          0,
+          1
+        ],
+        [
+          7,
+          1,
+          2,
+          0,
+          20,
+          1,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          2,
+          1,
+          2,
+          3,
+          12,
+          0
+        ],
+        [
+          19,
+          2,
+          3,
+          0,
+          0,
+          1,
+          1,
+          6
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 8,
+        "contrast": 67,
+        "casual": 25
+      },
+      "decisions": "AACBEAAAACAAFGAAEACBDGAHDABAFABAFCAFCGAAAAACFBABAACEBHAAFEABDCCAGDAGCAGGAAEHACFHAFDABAADDFBAAEFFABAAEAAFCFACAFCFAEAEAAFCHAGDEAAGFGAABBAABAEEACFACAABBAAFCBCFAECDAAGBEFADFCADAACACEEHEBBEAFHDAAAACEDADAGDCFEABFFACCBFAAEAGHAAGCAFAFFDDAEGCEFFABECAAAACEGCAFEFFEAA",
+      "singles": 74,
+      "pairs": 9,
+      "writers": {
+        "clay": 19,
+        "copy": 19,
+        "dusk": 21,
+        "dye": 16,
+        "gate": 21,
+        "loft": 13,
+        "moss": 18,
+        "rim": 14
+      }
+    },
+    "modern-base": {
+      "correct": 129,
+      "accuracy": 0.50390625,
+      "balanced": 0.50390625,
+      "recall": [
+        0.75,
+        0.375,
+        0.53125,
+        0.46875,
+        0.625,
+        0.71875,
+        0.5,
+        0.0625
+      ],
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          2,
+          1,
+          4,
+          1,
+          0
+        ],
+        [
+          12,
+          12,
+          4,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          12,
+          1,
+          17,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          15,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          8,
+          1,
+          2,
+          0,
+          20,
+          1,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          1,
+          23,
+          1,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          1,
+          1,
+          2,
+          16,
+          0
+        ],
+        [
+          21,
+          1,
+          4,
+          2,
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "forms": {
+        "direct": 37,
+        "indirect": 3,
+        "contrast": 69,
+        "casual": 20
+      },
+      "decisions": "DAABEADAGCAAFGAAEACCDGDAAAADFACDFCAFCGACAAACFAABAACEBAAAFGACACCAGAAGCAGGAAEHACFAAFDABAADDFAAAEFFABAAEAAFCFAGAFCFAEAEFAFCEAGDEAAGFGDAEAAABAAEAABACAABBAADCBCFAECDAAABEFAAFCADAACACEEHEABEAFADAAAAFEDADAGACFEABFFHCABFAAEDGAAAGCAFAFFDDAEGGEGFABECAGAAAEGCAFEFFEAA",
+      "singles": 60,
+      "pairs": 11,
+      "writers": {
+        "clay": 19,
+        "copy": 17,
+        "dusk": 20,
+        "dye": 15,
+        "gate": 16,
+        "loft": 11,
+        "moss": 15,
+        "rim": 16
+      }
+    },
+    "modern-large": {
+      "correct": 138,
+      "accuracy": 0.5390625,
+      "balanced": 0.5390625,
+      "recall": [
+        0.78125,
+        0.40625,
+        0.65625,
+        0.5625,
+        0.6875,
+        0.6875,
+        0.46875,
+        0.0625
+      ],
+      "confusion": [
+        [
+          25,
+          0,
+          0,
+          2,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          11,
+          13,
+          4,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          9,
+          1,
+          21,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          2,
+          18,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          22,
+          1,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          22,
+          1,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          1,
+          1,
+          3,
+          15,
+          0
+        ],
+        [
+          21,
+          1,
+          3,
+          2,
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "forms": {
+        "direct": 40,
+        "indirect": 4,
+        "contrast": 71,
+        "casual": 23
+      },
+      "decisions": "DACBEADAGCAAFGAAEACCDGDADACDFACDFCAFCGAAAAACFAABAACEAAAAFGAAACCAAAAGCAGGAAEHAEFAAFDABAAADFBAAEFFABAAEAAFCFACAFCFAEAEAAFCEAGDEAAGFGDAEBGABAEEACAACAAABAADCBCFAECDAABBEFAAFCADAGCACEEDEABEAFHDAAAAFEDADAGDCFEABFFGCCBFAAEDAAAAGCAFAFFDDAAGGEFFABECDGAACEACAFEFFEAA",
+      "singles": 67,
+      "pairs": 12,
+      "writers": {
+        "clay": 16,
+        "copy": 19,
+        "dusk": 20,
+        "dye": 15,
+        "gate": 21,
+        "loft": 13,
+        "moss": 16,
+        "rim": 18
+      }
+    },
+    "modern-english": {
+      "correct": 148,
+      "accuracy": 0.578125,
+      "balanced": 0.578125,
+      "recall": [
+        0.78125,
+        0.4375,
+        0.59375,
+        0.5,
+        0.71875,
+        0.78125,
+        0.5625,
+        0.25
+      ],
+      "confusion": [
+        [
+          25,
+          0,
+          0,
+          3,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          11,
+          14,
+          5,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          19,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          16,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          23,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          25,
+          1,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          1,
+          0,
+          1,
+          18,
+          0
+        ],
+        [
+          18,
+          0,
+          3,
+          0,
+          1,
+          1,
+          1,
+          8
+        ]
+      ],
+      "forms": {
+        "direct": 39,
+        "indirect": 10,
+        "contrast": 76,
+        "casual": 23
+      },
+      "decisions": "DEABEADAGEAAFGAAEACBDGDAAACAFACDFCAFCGCAAAAAFHABAACEAAAAFGACACCDGAAACAGGAEEHACFHADDACAAADFBAFAFFABAAAAAFCAACAFCAAEEEFAFCEAGDEAAGFGAAEAAABBEEAABACAACBAADCBCFAECDAAABEFGAFCHDAACHCEEHEABEAFHAAAAAFEDADAGACFEABFFACAAFAAEDGHAHGCAFDFGDDAFGGEGFABECDGAAAEGCAFEFFEAA",
+      "singles": 72,
+      "pairs": 17,
+      "writers": {
+        "clay": 20,
+        "copy": 19,
+        "dusk": 22,
+        "dye": 19,
+        "gate": 20,
+        "loft": 14,
+        "moss": 16,
+        "rim": 18
+      }
+    },
+    "vvg": {
+      "correct": 160,
+      "accuracy": 0.625,
+      "balanced": 0.625,
+      "recall": [
+        0.75,
+        0.625,
+        0.59375,
+        0.6875,
+        0.75,
+        0.65625,
+        0.65625,
+        0.28125
+      ],
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          1,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          9,
+          20,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          11,
+          1,
+          19,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1,
+          22,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          24,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          1,
+          21,
+          1,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          1,
+          2,
+          2,
+          21,
+          0
+        ],
+        [
+          16,
+          1,
+          3,
+          1,
+          0,
+          1,
+          1,
+          9
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 8,
+        "contrast": 79,
+        "casual": 30
+      },
+      "decisions": "DEABEAAHGCAEFGAAEACBDGDADABDFABDFCAFCGAAAAABFAABAACEBHAAFEAADCCAGAAGCGGGAAEHAEFHAFDABGADDFBAAEFFABAAEAGFCFACAFCFABAEAAFCEAGDEAAGFGHABAGABAEEACFACAABBAEDCBCFAECDAABBEFGDFCADAGCHCEEDEBBEAFHDAAAACEDADAGDCFEABFFHCABFAAEDGHAAGCAFAFGDDAEGGEFFABECDGAADEGCAFEFFEAA",
+      "singles": 81,
+      "pairs": 18,
+      "writers": {
+        "clay": 21,
+        "copy": 20,
+        "dusk": 22,
+        "dye": 18,
+        "gate": 24,
+        "loft": 15,
+        "moss": 20,
+        "rim": 20
+      }
+    },
+    "ultra": {
+      "correct": 141,
+      "accuracy": 0.55078125,
+      "balanced": 0.55078125,
+      "recall": [
+        0.78125,
+        0.46875,
+        0.53125,
+        0.5,
+        0.65625,
+        0.71875,
+        0.46875,
+        0.28125
+      ],
+      "confusion": [
+        [
+          25,
+          0,
+          0,
+          2,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          13,
+          15,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          11,
+          2,
+          17,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          0,
+          3,
+          16,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          1,
+          0,
+          21,
+          1,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          2,
+          0,
+          2,
+          15,
+          0
+        ],
+        [
+          16,
+          1,
+          3,
+          1,
+          0,
+          1,
+          1,
+          9
+        ]
+      ],
+      "forms": {
+        "direct": 40,
+        "indirect": 5,
+        "contrast": 75,
+        "casual": 21
+      },
+      "decisions": "DACBEADHGCAAFGAAEACBDGDHADCDFABAFCAFCGAAAAAAFAABAACEBAAAFGAAACCCGAAGCAGGAAEHAEFHADDABAADDFBAAAFFABAAAAAFCFAGAFCFHEAAAAFCEAGDEAAGFGHAABAABAEEACBACAAABAADCBCFAECDAAABEFAAFBADAACAAEEDEABEAFHDAAAAFEDADAGACFEABFFHCABFAAADGHAAGCAFAFFDDAAAGEGFABECAFAACEGCAFEFFEAA",
+      "singles": 66,
+      "pairs": 15,
+      "writers": {
+        "clay": 19,
+        "copy": 19,
+        "dusk": 22,
+        "dye": 16,
+        "gate": 18,
+        "loft": 12,
+        "moss": 17,
+        "rim": 18
+      }
+    },
+    "emoaxis": {
+      "correct": 142,
+      "accuracy": 0.5546875,
+      "balanced": 0.5546875,
+      "recall": [
+        0.6875,
+        0.4375,
+        0.65625,
+        0.65625,
+        0.71875,
+        0.65625,
+        0.46875,
+        0.15625
+      ],
+      "confusion": [
+        [
+          22,
+          0,
+          0,
+          2,
+          3,
+          4,
+          1,
+          0
+        ],
+        [
+          8,
+          14,
+          6,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          9,
+          0,
+          21,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          21,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          23,
+          1,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          2,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          2,
+          1,
+          1,
+          15,
+          0
+        ],
+        [
+          18,
+          1,
+          3,
+          2,
+          0,
+          1,
+          2,
+          5
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 9,
+        "contrast": 69,
+        "casual": 23
+      },
+      "decisions": "DACBEADAGCAEFGAAEACBDGDHDACDFABDFCAFCGCAEAACFAABAACEBDAAFGABDCCAADAGCAGGAAEHAEFHADDACAADDFCAAEFFABAAEAAFCFACACCFAEAEAAFCEAGDEAAGFGHAEAGABAEEACCACAACBAEFCBCFAECDAAABEFADFCADAACAEEEHEBBEAFHDAAAACEDADAGDCFEABFFGCCBFAAEDGAAAGCAFAFGDDAAGAEGFABECDFAACEDCAFEFFEAA",
+      "singles": 73,
+      "pairs": 11,
+      "writers": {
+        "clay": 15,
+        "copy": 19,
+        "dusk": 23,
+        "dye": 15,
+        "gate": 19,
+        "loft": 14,
+        "moss": 18,
+        "rim": 19
+      }
+    },
+    "balanced-tone": {
+      "correct": 165,
+      "accuracy": 0.64453125,
+      "balanced": 0.64453125,
+      "recall": [
+        0.65625,
+        0.40625,
+        0.625,
+        0.875,
+        0.6875,
+        0.78125,
+        0.65625,
+        0.46875
+      ],
+      "confusion": [
+        [
+          21,
+          1,
+          0,
+          3,
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          13,
+          8,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          5,
+          20,
+          4,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          28,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          1,
+          1,
+          22,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          2,
+          0,
+          25,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          21,
+          0
+        ],
+        [
+          3,
+          2,
+          6,
+          2,
+          1,
+          1,
+          2,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 16,
+        "contrast": 74,
+        "casual": 34
+      },
+      "decisions": "DADBEFAHFDAEFGAAEACCDGDDDGCAFACDFCHFCGDHADCDFBCBHDCEEHDAFGCCDCCDEDCGCGGGAHEHAEFHADDABGADDFBGAEFFABACEAGFCFAGCFCFHEBEFDFCEBGDEAAGFGHABBGABAEECGCECDCCBCEDCECFAECDADCBEFGDFCHDAGDHCBEDEABEAFHDAAGDCEDHDAGDCFEDBFFHBBBFGAEDBHACGCDFDFFDDAFAGEFFDBECDFCADEECAFAFFBGC",
+      "singles": 91,
+      "pairs": 14,
+      "writers": {
+        "clay": 21,
+        "copy": 21,
+        "dusk": 23,
+        "dye": 21,
+        "gate": 21,
+        "loft": 17,
+        "moss": 21,
+        "rim": 20
+      }
+    },
+    "balanced-qwen": {
+      "correct": 218,
+      "accuracy": 0.8515625,
+      "balanced": 0.8515625,
+      "recall": [
+        0.5,
+        0.84375,
+        0.90625,
+        0.875,
+        1.0,
+        0.90625,
+        0.8125,
+        0.96875
+      ],
+      "confusion": [
+        [
+          16,
+          0,
+          1,
+          3,
+          4,
+          4,
+          2,
+          2
+        ],
+        [
+          1,
+          27,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          29,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          28,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          29,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          0,
+          0,
+          26,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 37,
+        "contrast": 100,
+        "casual": 38
+      },
+      "decisions": "DECBEFDHGEAEFGEEEFCBDHDHDHBHFABDHCHFCGCHEFCCFHABHCCEEHDBFGEBDCDDGDCBGGGGAHEHCEFHADDACGEDDEBCFEFFAAACAEGFCBACEFHFHBCDFDGCEBGDEGHGFBHFBBGABBEEHCBCHCHBECEDCBCFCEHDAHBBEFGDFCHDAGCHCEEEEBBEAFHDAAHFGEGHDAGDCFEFBFFHCCHFGGEDGHBHHCGGDFGDDHFGCEGFHBECDFHACEGCEFEDFEGB",
+      "singles": 118,
+      "pairs": 37,
+      "writers": {
+        "clay": 27,
+        "copy": 27,
+        "dusk": 26,
+        "dye": 28,
+        "gate": 29,
+        "loft": 25,
+        "moss": 30,
+        "rim": 26
+      }
+    },
+    "balanced-socialite": {
+      "correct": 191,
+      "accuracy": 0.74609375,
+      "balanced": 0.74609375,
+      "recall": [
+        0.625,
+        0.84375,
+        0.59375,
+        0.6875,
+        0.90625,
+        0.78125,
+        0.90625,
+        0.625
+      ],
+      "confusion": [
+        [
+          20,
+          1,
+          0,
+          3,
+          3,
+          4,
+          1,
+          0
+        ],
+        [
+          2,
+          27,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          7,
+          3,
+          19,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          22,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          1,
+          25,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          29,
+          2
+        ],
+        [
+          3,
+          3,
+          1,
+          2,
+          0,
+          1,
+          2,
+          20
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 32,
+        "contrast": 77,
+        "casual": 38
+      },
+      "decisions": "DECEEFDHGEAEFGEEBFCBDGDHDGBDFABDFCHFCHBHEAABFBABACCEEHABGGFBDFCDGDAGGGGGAHEHAEFHAFDABGADDEBGFEFDABAAGEGGCBBCEFHFHEADFDFCEBGCBAHGFGDABBGABAEEACBABCHBBAEDGBCFAECDAHBBEFGHFBHDAGBHCEEEEBBEAFHDAAGFFEGADAGDCFEABFBHCCBFGAEDGHBHHCGGDEFDDHFGGEGFABECDFAAAEGCAFEFFEGB",
+      "singles": 114,
+      "pairs": 15,
+      "writers": {
+        "clay": 24,
+        "copy": 24,
+        "dusk": 24,
+        "dye": 25,
+        "gate": 23,
+        "loft": 24,
+        "moss": 25,
+        "rim": 22
+      }
+    },
+    "balanced-roberta": {
+      "correct": 163,
+      "accuracy": 0.63671875,
+      "balanced": 0.63671875,
+      "recall": [
+        0.625,
+        0.625,
+        0.65625,
+        0.53125,
+        0.8125,
+        0.78125,
+        0.65625,
+        0.40625
+      ],
+      "confusion": [
+        [
+          20,
+          0,
+          1,
+          2,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          6,
+          20,
+          0,
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          6,
+          1,
+          21,
+          0,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          2,
+          17,
+          1,
+          3,
+          2,
+          2
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          26,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          2,
+          25,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          2,
+          3,
+          21,
+          1
+        ],
+        [
+          7,
+          2,
+          4,
+          1,
+          2,
+          1,
+          2,
+          13
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 15,
+        "contrast": 72,
+        "casual": 33
+      },
+      "decisions": "DECBEEDEGEAEFGEAEACBDGDHDGBDFABDFCHFCGACEAABFBABAHCEBHAAFEABDFCGGGCGCAGGAHEHAEFHAFDABGADDFBGAEFFABAAEEHFCFACAFCFHEAEFAFCHAGDEAAGFGHABBGABAEEACFACEABBAEFCBCFAECDAAGBEFGHFCADAGCECEEHEBBEAFHDAAHFFEDADAGDCFEABFFGCCBFGAEDGHAHGCAFGFFDDAEGGEFFCBECAFHACEGCAFEFFEAG",
+      "singles": 91,
+      "pairs": 12,
+      "writers": {
+        "clay": 22,
+        "copy": 23,
+        "dusk": 23,
+        "dye": 20,
+        "gate": 21,
+        "loft": 15,
+        "moss": 21,
+        "rim": 18
+      }
+    },
+    "balanced-modern-base": {
+      "correct": 150,
+      "accuracy": 0.5859375,
+      "balanced": 0.5859375,
+      "recall": [
+        0.625,
+        0.5,
+        0.5,
+        0.5625,
+        0.75,
+        0.71875,
+        0.65625,
+        0.375
+      ],
+      "confusion": [
+        [
+          20,
+          0,
+          1,
+          2,
+          2,
+          4,
+          3,
+          0
+        ],
+        [
+          7,
+          16,
+          3,
+          0,
+          2,
+          1,
+          3,
+          0
+        ],
+        [
+          9,
+          2,
+          16,
+          0,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          18,
+          1,
+          3,
+          2,
+          1
+        ],
+        [
+          6,
+          1,
+          0,
+          0,
+          24,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          1,
+          2,
+          23,
+          1,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          1,
+          1,
+          2,
+          21,
+          1
+        ],
+        [
+          8,
+          1,
+          4,
+          4,
+          0,
+          2,
+          1,
+          12
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 9,
+        "contrast": 70,
+        "casual": 30
+      },
+      "decisions": "DEEBEEDHGEAAFGAAEACCDGDHDGBDFACDFCHFCGACEAACFHABAACEBDAAFGABAFCGGGAGCAGGAFEHAEFHAFDABGADDFBAAEFFABAAEAHFCFGGAFCFHEAEFAFCEAGDEAAGFGDAEBGABAEEBGBACAABBAAFCBCFAECDADGBEFGDFBADAGCACEEHEABEAFHDAAHDFEDADAGACFEABFFHCCBFAAEDGHAHGCAFGFFDDAEGGEGFCBECDGAADEGCAFEFFEAG",
+      "singles": 80,
+      "pairs": 11,
+      "writers": {
+        "clay": 21,
+        "copy": 20,
+        "dusk": 23,
+        "dye": 21,
+        "gate": 17,
+        "loft": 12,
+        "moss": 18,
+        "rim": 18
+      }
+    },
+    "balanced-modern-large": {
+      "correct": 171,
+      "accuracy": 0.66796875,
+      "balanced": 0.66796875,
+      "recall": [
+        0.625,
+        0.59375,
+        0.625,
+        0.6875,
+        0.8125,
+        0.75,
+        0.78125,
+        0.46875
+      ],
+      "confusion": [
+        [
+          20,
+          0,
+          0,
+          2,
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          5,
+          19,
+          3,
+          0,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          6,
+          1,
+          20,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          22,
+          1,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          26,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          2,
+          24,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          3,
+          25,
+          0
+        ],
+        [
+          6,
+          2,
+          3,
+          2,
+          1,
+          1,
+          2,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 19,
+        "contrast": 75,
+        "casual": 34
+      },
+      "decisions": "DECBEADAGCAEFGAAEACBDGDHDGCDFABDFCHFCGCHEAACFBABAHCEEHDBFGEBDFCDGGDGCGGGAHEHAEFHAFDABGAHDFBGAEFFABAAEEGFCFACAFCFHEEEFDFCEAGDEAAGFGDAEBGABAEEHCFACAABBAEDCBCFAECDAABBEFGHFCHDAGCHCEEDEBBEAFHDAAEFFEDADAGDCFEABFFGCCBFGAEDGHAHGCAFGFFDDHEGGEFFHBECDGHACEGCAFEFFEGA",
+      "singles": 96,
+      "pairs": 12,
+      "writers": {
+        "clay": 24,
+        "copy": 27,
+        "dusk": 24,
+        "dye": 20,
+        "gate": 23,
+        "loft": 15,
+        "moss": 19,
+        "rim": 19
+      }
+    },
+    "balanced-modern-english": {
+      "correct": 169,
+      "accuracy": 0.66015625,
+      "balanced": 0.66015625,
+      "recall": [
+        0.71875,
+        0.5625,
+        0.625,
+        0.625,
+        0.75,
+        0.8125,
+        0.75,
+        0.4375
+      ],
+      "confusion": [
+        [
+          23,
+          0,
+          0,
+          3,
+          1,
+          4,
+          1,
+          0
+        ],
+        [
+          6,
+          18,
+          3,
+          0,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          8,
+          0,
+          20,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          20,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          0,
+          1,
+          0,
+          24,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          26,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          1,
+          1,
+          1,
+          24,
+          0
+        ],
+        [
+          7,
+          1,
+          3,
+          0,
+          3,
+          2,
+          2,
+          14
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 17,
+        "contrast": 79,
+        "casual": 32
+      },
+      "decisions": "DECBEADEGEAAFGEAEACBDGDADGCAFABDFCHFCGCHAAABFHABAACEAHDAFGABEFCDGAAGCGGGAEEHACFHADDACGADDFBAFEFFABAAAAEFCFACAFCFHEEEFAFCEAGDEAFGFGHAEHGABBEEBCBACAACBAADCBCFAECDAHBBEFGAFCHDAGCHCEEHEABEAFHDAAEFFEDADAGGCFEABFFGECBFGAEDGHAHGCAFDFGDDAFGGEGFABECDGAAAEGCAFEFFEAA",
+      "singles": 90,
+      "pairs": 18,
+      "writers": {
+        "clay": 21,
+        "copy": 24,
+        "dusk": 25,
+        "dye": 19,
+        "gate": 24,
+        "loft": 17,
+        "moss": 19,
+        "rim": 20
+      }
+    },
+    "balanced-vvg": {
+      "correct": 177,
+      "accuracy": 0.69140625,
+      "balanced": 0.69140625,
+      "recall": [
+        0.65625,
+        0.75,
+        0.53125,
+        0.71875,
+        0.75,
+        0.8125,
+        0.84375,
+        0.46875
+      ],
+      "confusion": [
+        [
+          21,
+          0,
+          0,
+          3,
+          3,
+          4,
+          1,
+          0
+        ],
+        [
+          3,
+          24,
+          1,
+          0,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          8,
+          3,
+          17,
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          23,
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          0,
+          24,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          26,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          27,
+          0
+        ],
+        [
+          7,
+          1,
+          3,
+          1,
+          0,
+          2,
+          3,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 43,
+        "indirect": 21,
+        "contrast": 77,
+        "casual": 36
+      },
+      "decisions": "DEDBEFDHGCAEFGEAEACBDGDHDGBDFABDFCAFCGCHEAABFHABAACEBHDBFGABDCCGGGDGCGGGAFEHAEFHAFDABGADDFBGAEFFABAAEAGFCFAGAFCFHBAEFAFCHBGDEAAGFGHABBGABAEEACFACAABBAEDCBCFAECDAAGBEFGDFBHDAGBHCEEDEBBEAFHDAAGFFEDADAGDCFEABFFGCCBFGAEDGHAHGCGFDFGDDAFGGEFFABECDGHADEGCAFEFFEGB",
+      "singles": 100,
+      "pairs": 15,
+      "writers": {
+        "clay": 21,
+        "copy": 26,
+        "dusk": 22,
+        "dye": 24,
+        "gate": 22,
+        "loft": 17,
+        "moss": 25,
+        "rim": 20
+      }
+    },
+    "balanced-ultra": {
+      "correct": 169,
+      "accuracy": 0.66015625,
+      "balanced": 0.66015625,
+      "recall": [
+        0.6875,
+        0.75,
+        0.5625,
+        0.59375,
+        0.71875,
+        0.78125,
+        0.71875,
+        0.46875
+      ],
+      "confusion": [
+        [
+          22,
+          0,
+          0,
+          2,
+          2,
+          4,
+          2,
+          0
+        ],
+        [
+          3,
+          24,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          7,
+          2,
+          18,
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          19,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          23,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          3,
+          25,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          1,
+          2,
+          23,
+          1
+        ],
+        [
+          8,
+          2,
+          3,
+          1,
+          0,
+          2,
+          1,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 42,
+        "indirect": 20,
+        "contrast": 75,
+        "casual": 32
+      },
+      "decisions": "DACBEFDHGCAAFGEAEACBDGDHDDCDFABHFCAFCGAAEAABFBABHACEBHDBFGEBAFCGGGDGCGGGAFEHAEFHADDABGADDFBAAEFFABAAEAHFCFAGAFCFHECEEAFCEBGDEAAGFGHABBGABBEEACFACAABBAADCBCFAECDAABBEFGHFBHDAGCHEEEDEBBEAFHDAAHFFEDADAGACFEABFFHCCBFGAEDGHBHGCAFGFFDDAEGGEGFABECDFAACEGCAFEFFEGA",
+      "singles": 94,
+      "pairs": 14,
+      "writers": {
+        "clay": 21,
+        "copy": 24,
+        "dusk": 24,
+        "dye": 20,
+        "gate": 21,
+        "loft": 17,
+        "moss": 22,
+        "rim": 20
+      }
+    },
+    "balanced-emoaxis": {
+      "correct": 174,
+      "accuracy": 0.6796875,
+      "balanced": 0.6796875,
+      "recall": [
+        0.65625,
+        0.6875,
+        0.5625,
+        0.71875,
+        0.8125,
+        0.78125,
+        0.71875,
+        0.5
+      ],
+      "confusion": [
+        [
+          21,
+          0,
+          0,
+          3,
+          3,
+          4,
+          1,
+          0
+        ],
+        [
+          5,
+          22,
+          0,
+          0,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          9,
+          1,
+          18,
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          23,
+          1,
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          26,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          2,
+          25,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          2,
+          1,
+          1,
+          23,
+          1
+        ],
+        [
+          8,
+          1,
+          3,
+          1,
+          0,
+          1,
+          2,
+          16
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 16,
+        "contrast": 80,
+        "casual": 34
+      },
+      "decisions": "DECBEEDHGEAEFGEAEAEBDGDHDGBDFABDFCHFCGBAEAABFHABHACEBHDAFGABDCCDGDAGCGGGAHEHAEFHAFDABGADDEBAAEFFABAAEAHFCFAGAFCFHEAEFAFCHAGDEAAGFGHAEBGABAEEACBACAABBAEFCBCFAECDAAGBEFGDFCHDAGCHEEEHEBBEAFHDAAHFFEDADAGDCFEABFFGCCBFGAEDGHAAGCAFDFGDDAEGGEGFABECDFAADEDCAFEFFEAB",
+      "singles": 94,
+      "pairs": 19,
+      "writers": {
+        "clay": 21,
+        "copy": 23,
+        "dusk": 25,
+        "dye": 24,
+        "gate": 24,
+        "loft": 16,
+        "moss": 22,
+        "rim": 19
+      }
+    },
+    "ordinary": {
+      "correct": 139,
+      "accuracy": 0.54296875,
+      "balanced": 0.54296875,
+      "recall": [
+        0.8125,
+        0.46875,
+        0.40625,
+        0.53125,
+        0.78125,
+        0.53125,
+        0.5625,
+        0.25
+      ],
+      "confusion": [
+        [
+          26,
+          0,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          16,
+          15,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          15,
+          2,
+          13,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          2,
+          17,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          1,
+          1,
+          17,
+          2,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          1,
+          18,
+          1
+        ],
+        [
+          19,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          8
+        ]
+      ],
+      "forms": {
+        "direct": 41,
+        "indirect": 11,
+        "contrast": 60,
+        "casual": 27
+      },
+      "decisions": "AEAAEAAHACAEFGAAAACADGDHAABDAABDFCAFCGAAEAAAFAABAAAEEAAAGGABAFCDAAAGAAGGAAEHAEFHADDABGADDEBAAAADAAAAGEGGCAAAAAAFHAAAFAFCEAGCBAAGFGDABAGABAEEACAAAAAABAEDABCFAECDAAABEFAAFBADAGAHCEEEEBBEAFHDAAAAFEAADAGACFEABAAHCAAFAAEDGAAAHCAGDEFDDAFGGEGFABECDAAAAEACAFEAFEAB",
+      "singles": 79,
+      "pairs": 12,
+      "writers": {
+        "clay": 18,
+        "copy": 19,
+        "dusk": 18,
+        "dye": 17,
+        "gate": 19,
+        "loft": 11,
+        "moss": 19,
+        "rim": 18
+      }
+    },
+    "combined": {
+      "correct": 200,
+      "accuracy": 0.78125,
+      "balanced": 0.78125,
+      "recall": [
+        0.65625,
+        0.84375,
+        0.59375,
+        0.75,
+        0.90625,
+        0.875,
+        0.9375,
+        0.6875
+      ],
+      "confusion": [
+        [
+          21,
+          0,
+          0,
+          3,
+          3,
+          4,
+          1,
+          0
+        ],
+        [
+          2,
+          27,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          7,
+          3,
+          19,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          24,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          28,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          30,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          2,
+          0,
+          1,
+          2,
+          22
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 35,
+        "contrast": 83,
+        "casual": 38
+      },
+      "decisions": "DECEEFDHGEAEFGEEBFCBDGDHDGBDFABDFCHFCGBHEAABFHABHCCEEHDBGGFBDFDDGDAGGGGGAHEHAEFHAFDABGADDEBGFEFDABAAGEGFCBACEFHFHEADFDFCEBGCBAHGFGDFBBGABAEEACBABCHBBAEDGBCFAECDAHBBEFGHFBHDAGBHCEEEEBBEAFHDAAGFFEGADAGDCFEABFFHCCBFGAEDGHBHHCGGDEFDDHFGGEGFABECDFAAAEGCAFEFFEGB",
+      "singles": 117,
+      "pairs": 21,
+      "writers": {
+        "clay": 27,
+        "copy": 25,
+        "dusk": 25,
+        "dye": 26,
+        "gate": 24,
+        "loft": 24,
+        "moss": 26,
+        "rim": 23
+      }
+    },
+    "glm-5.3": {
+      "correct": 255,
+      "accuracy": 0.99609375,
+      "balanced": 0.99609375,
+      "recall": [
+        0.96875,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          31,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 127,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAAFABACGEGFCBACEFHAHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFDBECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 63,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 31,
+        "moss": 32,
+        "rim": 32
+      }
+    },
+    "gpt-6-luna": {
+      "correct": 254,
+      "accuracy": 0.9921875,
+      "balanced": 0.9921875,
+      "recall": [
+        0.9375,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          30,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 126,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFEAFABACGEGFCBACEFHFHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 62,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 31,
+        "moss": 32,
+        "rim": 31
+      }
+    },
+    "gpt-6.2-astra": {
+      "correct": 256,
+      "accuracy": 1.0,
+      "balanced": 1.0,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 128,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAAFABACGEGFCBACEFHAHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 64,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 32,
+        "moss": 32,
+        "rim": 32
+      }
+    },
+    "haiku-5.5": {
+      "correct": 256,
+      "accuracy": 1.0,
+      "balanced": 1.0,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 128,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAAFABACGEGFCBACEFHAHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 64,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 32,
+        "moss": 32,
+        "rim": 32
+      }
+    },
+    "kimi-k3.1-pro": {
+      "correct": 256,
+      "accuracy": 1.0,
+      "balanced": 1.0,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 128,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAAFABACGEGFCBACEFHAHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 64,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 32,
+        "moss": 32,
+        "rim": 32
+      }
+    },
+    "opus-5.5": {
+      "correct": 256,
+      "accuracy": 1.0,
+      "balanced": 1.0,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "forms": {
+        "direct": 44,
+        "indirect": 44,
+        "contrast": 128,
+        "casual": 40
+      },
+      "decisions": "AECBEFAHGEAAFGEEEFCBDHDHDGBHFABDHCHFCGBHAFCBFHCBHCCEEHDBFGFBDCDDGDCBGGGGAHEHBEFHADDACGEDDEBGFAAFABACGEGFCBACEFHAHBCDFDFCEBGDEAHGFGHFBBGABBEEDCBHHCHBBCEDCBCFAEHDAHBBEFGDACHDAGCHCEEDEBBEAFHDAAHFFEGADAGDCFEDBAFHCCHFGCEDAHBHGCGGAFGDDHFGGEGFABECDFHADEGCAFEDFCGB",
+      "singles": 128,
+      "pairs": 64,
+      "writers": {
+        "clay": 32,
+        "copy": 32,
+        "dusk": 32,
+        "dye": 32,
+        "gate": 32,
+        "loft": 32,
+        "moss": 32,
+        "rim": 32
+      }
+    }
+  },
+  "gaps": {
+    "names": {
+      "delta": -0.01953125,
+      "gained": 4,
+      "lost": 9,
+      "interval": [
+        -0.04296875,
+        0.00390625
+      ],
+      "simultaneous": [
+        -0.0546875,
+        0.01953125
+      ],
+      "omit_writer": [
+        -0.026785714285714284,
+        -0.013392857142857142
+      ]
+    },
+    "calibrated": {
+      "delta": 0.00390625,
+      "gained": 5,
+      "lost": 4,
+      "interval": [
+        -0.01171875,
+        0.01953125
+      ],
+      "simultaneous": [
+        -0.020266723632812497,
+        0.02734375
+      ],
+      "omit_writer": [
+        0.0,
+        0.008928571428571428
+      ]
+    },
+    "output": {
+      "delta": 0.0078125,
+      "gained": 3,
+      "lost": 1,
+      "interval": [
+        0.0,
+        0.01953125
+      ],
+      "simultaneous": [
+        0.0,
+        0.0234375
+      ],
+      "omit_writer": [
+        0.004464285714285714,
+        0.008928571428571428
+      ]
+    },
+    "hidden": {
+      "delta": 0.00390625,
+      "gained": 2,
+      "lost": 1,
+      "interval": [
+        -0.0078125,
+        0.015625
+      ],
+      "simultaneous": [
+        -0.015625,
+        0.0234375
+      ],
+      "omit_writer": [
+        0.0,
+        0.008928571428571428
+      ]
+    },
+    "tone": {
+      "delta": 0.29296875,
+      "gained": 80,
+      "lost": 5,
+      "interval": [
+        0.25390625,
+        0.33203125
+      ],
+      "simultaneous": [
+        0.234375,
+        0.35546875
+      ],
+      "omit_writer": [
+        0.28125,
+        0.30357142857142855
+      ]
+    },
+    "qwen": {
+      "delta": 0.171875,
+      "gained": 47,
+      "lost": 3,
+      "interval": [
+        0.13671875,
+        0.20703125
+      ],
+      "simultaneous": [
+        0.1171875,
+        0.2265625
+      ],
+      "omit_writer": [
+        0.16071428571428573,
+        0.18303571428571427
+      ]
+    },
+    "socialite": {
+      "delta": 0.390625,
+      "gained": 105,
+      "lost": 5,
+      "interval": [
+        0.3515625,
+        0.4375
+      ],
+      "simultaneous": [
+        0.3359375,
+        0.47265625
+      ],
+      "omit_writer": [
+        0.3705357142857143,
+        0.4017857142857143
+      ]
+    },
+    "roberta": {
+      "delta": 0.39453125,
+      "gained": 106,
+      "lost": 5,
+      "interval": [
+        0.3359375,
+        0.44921875
+      ],
+      "simultaneous": [
+        0.30078125,
+        0.47265625
+      ],
+      "omit_writer": [
+        0.3794642857142857,
+        0.41517857142857145
+      ]
+    },
+    "modern-base": {
+      "delta": 0.44140625,
+      "gained": 118,
+      "lost": 5,
+      "interval": [
+        0.3828125,
+        0.49609375
+      ],
+      "simultaneous": [
+        0.3469207763671875,
+        0.5234375
+      ],
+      "omit_writer": [
+        0.42410714285714285,
+        0.4642857142857143
+      ]
+    },
+    "modern-large": {
+      "delta": 0.40625,
+      "gained": 110,
+      "lost": 6,
+      "interval": [
+        0.34375,
+        0.46875
+      ],
+      "simultaneous": [
+        0.31640625,
+        0.49609375
+      ],
+      "omit_writer": [
+        0.39285714285714285,
+        0.42410714285714285
+      ]
+    },
+    "modern-english": {
+      "delta": 0.3671875,
+      "gained": 101,
+      "lost": 7,
+      "interval": [
+        0.31640625,
+        0.41796875
+      ],
+      "simultaneous": [
+        0.28125,
+        0.4453125
+      ],
+      "omit_writer": [
+        0.35267857142857145,
+        0.38839285714285715
+      ]
+    },
+    "vvg": {
+      "delta": 0.3203125,
+      "gained": 86,
+      "lost": 4,
+      "interval": [
+        0.26953125,
+        0.37109375
+      ],
+      "simultaneous": [
+        0.2421875,
+        0.40234375
+      ],
+      "omit_writer": [
+        0.30357142857142855,
+        0.33482142857142855
+      ]
+    },
+    "ultra": {
+      "delta": 0.39453125,
+      "gained": 107,
+      "lost": 6,
+      "interval": [
+        0.33203125,
+        0.453125
+      ],
+      "simultaneous": [
+        0.2890625,
+        0.48511047363281534
+      ],
+      "omit_writer": [
+        0.375,
+        0.41964285714285715
+      ]
+    },
+    "emoaxis": {
+      "delta": 0.390625,
+      "gained": 103,
+      "lost": 3,
+      "interval": [
+        0.31640625,
+        0.4609375
+      ],
+      "simultaneous": [
+        0.26953125,
+        0.48828125
+      ],
+      "omit_writer": [
+        0.3705357142857143,
+        0.41964285714285715
+      ]
+    },
+    "balanced-tone": {
+      "delta": 0.30078125,
+      "gained": 82,
+      "lost": 5,
+      "interval": [
+        0.26171875,
+        0.33203125
+      ],
+      "simultaneous": [
+        0.2375457763671875,
+        0.3515625
+      ],
+      "omit_writer": [
+        0.29017857142857145,
+        0.3169642857142857
+      ]
+    },
+    "balanced-qwen": {
+      "delta": 0.09375,
+      "gained": 25,
+      "lost": 1,
+      "interval": [
+        0.0703125,
+        0.1171875
+      ],
+      "simultaneous": [
+        0.0546875,
+        0.12890625
+      ],
+      "omit_writer": [
+        0.08482142857142858,
+        0.10267857142857142
+      ]
+    },
+    "balanced-socialite": {
+      "delta": 0.19921875,
+      "gained": 53,
+      "lost": 2,
+      "interval": [
+        0.17578125,
+        0.22265625
+      ],
+      "simultaneous": [
+        0.1640625,
+        0.23828125
+      ],
+      "omit_writer": [
+        0.19196428571428573,
+        0.20535714285714285
+      ]
+    },
+    "balanced-roberta": {
+      "delta": 0.30859375,
+      "gained": 82,
+      "lost": 3,
+      "interval": [
+        0.2578125,
+        0.35546875
+      ],
+      "simultaneous": [
+        0.23046875,
+        0.38671875
+      ],
+      "omit_writer": [
+        0.29017857142857145,
+        0.32589285714285715
+      ]
+    },
+    "balanced-modern-base": {
+      "delta": 0.359375,
+      "gained": 95,
+      "lost": 3,
+      "interval": [
+        0.29296875,
+        0.42578125
+      ],
+      "simultaneous": [
+        0.25,
+        0.46167297363281534
+      ],
+      "omit_writer": [
+        0.33482142857142855,
+        0.38392857142857145
+      ]
+    },
+    "balanced-modern-large": {
+      "delta": 0.27734375,
+      "gained": 73,
+      "lost": 2,
+      "interval": [
+        0.19921875,
+        0.34765625
+      ],
+      "simultaneous": [
+        0.16015625,
+        0.3881896972656307
+      ],
+      "omit_writer": [
+        0.2544642857142857,
+        0.30357142857142855
+      ]
+    },
+    "balanced-modern-english": {
+      "delta": 0.28515625,
+      "gained": 78,
+      "lost": 5,
+      "interval": [
+        0.21875,
+        0.34375
+      ],
+      "simultaneous": [
+        0.18359375,
+        0.37109375
+      ],
+      "omit_writer": [
+        0.27232142857142855,
+        0.3080357142857143
+      ]
+    },
+    "balanced-vvg": {
+      "delta": 0.25390625,
+      "gained": 68,
+      "lost": 3,
+      "interval": [
+        0.19921875,
+        0.3046875
+      ],
+      "simultaneous": [
+        0.17578125,
+        0.33984375
+      ],
+      "omit_writer": [
+        0.23660714285714285,
+        0.27232142857142855
+      ]
+    },
+    "balanced-ultra": {
+      "delta": 0.28515625,
+      "gained": 77,
+      "lost": 4,
+      "interval": [
+        0.23046875,
+        0.33203125
+      ],
+      "simultaneous": [
+        0.203125,
+        0.3515625
+      ],
+      "omit_writer": [
+        0.27232142857142855,
+        0.30357142857142855
+      ]
+    },
+    "balanced-emoaxis": {
+      "delta": 0.265625,
+      "gained": 71,
+      "lost": 3,
+      "interval": [
+        0.2108398437500001,
+        0.3204101562499986
+      ],
+      "simultaneous": [
+        0.1796875,
+        0.35620422363281534
+      ],
+      "omit_writer": [
+        0.24553571428571427,
+        0.2857142857142857
+      ]
+    },
+    "ordinary": {
+      "delta": 0.40234375,
+      "gained": 108,
+      "lost": 5,
+      "interval": [
+        0.359375,
+        0.45703125
+      ],
+      "simultaneous": [
+        0.34765625,
+        0.4921875
+      ],
+      "omit_writer": [
+        0.3794642857142857,
+        0.4107142857142857
+      ]
+    },
+    "combined": {
+      "delta": 0.1640625,
+      "gained": 44,
+      "lost": 2,
+      "interval": [
+        0.1484375,
+        0.18359375
+      ],
+      "simultaneous": [
+        0.140625,
+        0.1953125
+      ],
+      "omit_writer": [
+        0.15625,
+        0.16964285714285715
+      ]
+    },
+    "glm-5.3": {
+      "delta": -0.05078125,
+      "gained": 0,
+      "lost": 13,
+      "interval": [
+        -0.07041015624999991,
+        -0.03125
+      ],
+      "simultaneous": [
+        -0.0859375,
+        -0.018795776367184658
+      ],
+      "omit_writer": [
+        -0.05803571428571429,
+        -0.044642857142857144
+      ]
+    },
+    "gpt-6-luna": {
+      "delta": -0.046875,
+      "gained": 0,
+      "lost": 12,
+      "interval": [
+        -0.06640625,
+        -0.02734375
+      ],
+      "simultaneous": [
+        -0.078125,
+        -0.018795776367184658
+      ],
+      "omit_writer": [
+        -0.05357142857142857,
+        -0.04017857142857143
+      ]
+    },
+    "gpt-6.2-astra": {
+      "delta": -0.0546875,
+      "gained": 0,
+      "lost": 14,
+      "interval": [
+        -0.078125,
+        -0.03125
+      ],
+      "simultaneous": [
+        -0.08984375,
+        -0.01953125
+      ],
+      "omit_writer": [
+        -0.0625,
+        -0.049107142857142856
+      ]
+    },
+    "haiku-5.5": {
+      "delta": -0.0546875,
+      "gained": 0,
+      "lost": 14,
+      "interval": [
+        -0.078125,
+        -0.03125
+      ],
+      "simultaneous": [
+        -0.08984375,
+        -0.01953125
+      ],
+      "omit_writer": [
+        -0.0625,
+        -0.049107142857142856
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "delta": -0.0546875,
+      "gained": 0,
+      "lost": 14,
+      "interval": [
+        -0.078125,
+        -0.03125
+      ],
+      "simultaneous": [
+        -0.08984375,
+        -0.01953125
+      ],
+      "omit_writer": [
+        -0.0625,
+        -0.049107142857142856
+      ]
+    },
+    "opus-5.5": {
+      "delta": -0.0546875,
+      "gained": 0,
+      "lost": 14,
+      "interval": [
+        -0.078125,
+        -0.03125
+      ],
+      "simultaneous": [
+        -0.08984375,
+        -0.01953125
+      ],
+      "omit_writer": [
+        -0.0625,
+        -0.049107142857142856
+      ]
+    }
+  },
+  "criteria": {
+    "tone": true,
+    "socialite": true,
+    "balanced-qwen": true,
+    "output": true,
+    "development": true
+  },
+  "qualifies": true,
+  "hidden_gain": false
+}

@@ -1,0 +1,15 @@
+# How often does the writer question find a feeling that the raters didn't?
+
+The [writer question](focus.md) is good at distinguishing two people's reactions in fiction. It also makes more mistakes on human validation comments than the original classifier. Most of those comments have no clear emotion. An option that always chooses an emotion could look useful on balanced messages and still give bad advice on ordinary text.
+
+## Check the packaged answers on real comments
+
+Keep the writer and the untrained question unchanged. Use the same 2,346 human test comments as the [earlier eight-way comparison](choice_fusion.md). We already know the earlier readers’ aggregate results. Neither writer answer was fitted to these comments. This is a transfer check on a reused test, not a fresh leaderboard. Run it even if the experiment below fails. Report every label's recall, including neutral, and the error rates for both answers when they agree and disagree. Never treat agreement as corroboration: both answers share the same decoder pass.
+
+## Can a second question restore the lost accuracy?
+
+The **candidate** combines the writer head’s eight scores with the original classifier’s log odds for those same feelings. It runs the same decoder twice. Compare it against each half calibrated separately, the original [two readings](choice_fusion.md), and the classifier combined with just the writer question's raw scores. For a frequency control, fit the candidate again with equal weight per comment instead of per label. Do not use any outside model's predictions as features. Keep the 28-label reader and `writer` unchanged.
+
+Use the exact [calibration and five held-out folds](choice_fusion.md) from the earlier study on the same 2,312 development comments. Count each normalized comment in just one fold. Use no fiction, test labels or test frequencies in fitting. Only advance the candidate if all slopes are positive in every fold and in the full fit, its mean recall exceeds both halves separately and the previous combined fit, and it loses at most one point of accuracy to those three calibrated controls. It must match or beat the raw-question combination on mean recall. Otherwise stop at development for the combination. Save the weights, checks and input digests before reading test features. Do not switch to a control if it scores higher.
+
+Compare both packaged answers against the previous readers on the test comments. If the combination qualifies, apply all new calibration rules to that test without refitting. Use mean recall as the primary score and report overall accuracy and neutral errors alongside it. Use 10,000 paired draws of normalized comments with seed 1776, with ordinary and simultaneous 95% intervals. Count wins and losses on the same inputs. Require a positive simultaneous lower bound for a gain over a particular reader. These intervals cannot correct for reuse of the test. Do not promote the combined rule on this evidence alone or use the result as evidence of wishes, requirements or consent.

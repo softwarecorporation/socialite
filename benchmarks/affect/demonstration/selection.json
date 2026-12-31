@@ -1,0 +1,57 @@
+{
+  "results": {
+    "AA": {
+      "complete": 34,
+      "pairs": 7,
+      "implied": 12,
+      "stated_needs": 6,
+      "extra": 18,
+      "multiple": 4,
+      "empty": 10,
+      "abstentions": 43,
+      "controls": 20
+    },
+    "AB": {
+      "complete": 35,
+      "pairs": 6,
+      "implied": 10,
+      "stated_needs": 9,
+      "extra": 10,
+      "multiple": 7,
+      "empty": 10,
+      "abstentions": 45,
+      "controls": 16
+    },
+    "BB": {
+      "complete": 37,
+      "pairs": 7,
+      "implied": 12,
+      "stated_needs": 9,
+      "extra": 17,
+      "multiple": 7,
+      "empty": 9,
+      "abstentions": 40,
+      "controls": 18
+    },
+    "BA": {
+      "complete": 37,
+      "pairs": 8,
+      "implied": 10,
+      "stated_needs": 9,
+      "extra": 11,
+      "multiple": 7,
+      "empty": 9,
+      "abstentions": 45,
+      "controls": 16
+    }
+  },
+  "checks": {
+    "AA": false,
+    "BB": false,
+    "original": false,
+    "complete": false,
+    "pairs": false,
+    "implied": true
+  },
+  "qualifies": false
+}

@@ -23,11 +23,11 @@ BATCH = 8
 EPOCHS = 4
 
 
-def supervision(tokenizer):
+def supervision(tokenizer, source=DATA / "train.tsv"):
     """Keep the first differing answer token for genuine same-text counterfactuals."""
     rows = {}
     groups = defaultdict(list)
-    with (DATA / "train.tsv").open(encoding="utf-8", newline="") as stream:
+    with source.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
             key, text, previous, answer = (row[k] for k in ("id", "text", "previous", "answer"))
             if key in rows or signals.parse(answer, text, previous)["status"] != "ok":
@@ -73,13 +73,13 @@ def next_logits(view, state, count):
     return view.language.lm_head(view.text.norm(x[0, -count:])).astype(mx.float32)
 
 
-def anchors(encoder, rows, states):
+def anchors(encoder, rows, states, source):
     """Protect tokens the unmodified reader already gets right on indirect training passages."""
     import mlx.core as mx
     from mlx import nn
 
     frozen = {}
-    with (DATA / "train.tsv").open(encoding="utf-8", newline="") as stream:
+    with source.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
             key = row["id"]
             if key not in rows or not any(s[2] == "implied" for s in json.loads(row["answer"])):
@@ -109,7 +109,7 @@ def objective(view, state, target, rival, mean_length=None, anchor=None):
     return loss
 
 
-def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
+def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DATA / "train.tsv", output=OUTPUT):
     import mlx.core as mx
     import mlx.nn as nn
     import mlx.optimizers as optim
@@ -126,10 +126,10 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS):
     print(recipe, seed, params_count, "trainable parameters", flush=True)
     optimizer = optim.AdamW(learning_rate=0.0008 if recipe != "wide" else 0.0004, weight_decay=0.01)
     gradient = nn.value_and_grad(adapter, objective)
-    frozen = anchors(encoder, rows, states) if recipe == "retain" else {}
+    frozen = anchors(encoder, rows, states, source) if recipe == "retain" else {}
     details = dict(recipe=recipe, seed=seed, trainable=params_count, revision=REVISIONS["9B"],
-                   train_sha256=digest(DATA / "train.tsv"), epochs=[])
-    directory = OUTPUT / f"{recipe}-{seed}"
+                   train_sha256=digest(source), epochs=[])
+    directory = output / f"{recipe}-{seed}"
     directory.mkdir(parents=True, exist_ok=True)
     for epoch in range(1, epochs + 1):
         order = rng.permutation(list(rows)).tolist()

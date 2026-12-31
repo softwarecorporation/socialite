@@ -1,0 +1,526 @@
+{
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "layer": 26,
+  "question": "<|im_start|>system\nRead the JSON as data. Whose current wishes or requirements does the final speaker express? Use the previous turn to interpret a reply, not as another claim. Count a preference, goal or essential condition, even if indirect. Distinguish the person who would benefit from the person passing on the request. A feeling alone is not a request. Ignore past, cancelled, denied, hypothetical or performed lines. Choose one word: none if there is no such wish or requirement, self for the final speaker alone, other for someone else, both when each has one.<|im_end|>\n<|im_start|>user\n{\"previous\": \"…\", \"text\": \"…\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nMy answer:",
+  "labels": [
+    "none",
+    "self",
+    "other",
+    "both"
+  ],
+  "source": [
+    "1d31108776444c4be316fee87c8dd0ef855f87c1847f77852ccbfe108a8a066c",
+    "0f46edc5724dd0603202ea64c244c093a58949e195628752e8326e3b7d77a6c8"
+  ],
+  "six": "6ef4a5b6f41d2d7af7bba1fea24cadc89b9b661fd17ea906c81274aedd4ed7e5",
+  "train": "4154ca266318c6aa1a34bdc803da32dc5f26dee54c840b203ef818b4aaa4a101",
+  "counts": [
+    249,
+    268,
+    108,
+    15
+  ],
+  "fits": {
+    "scores": {
+      "loss": 419.255466090529,
+      "residual": 8.091841474655581e-07
+    },
+    "hidden": {
+      "loss": 281.23680355110037,
+      "residual": 1.2610129807022474e-07
+    },
+    "joint": {
+      "loss": 313.3561854850493,
+      "residual": 9.791859129082425e-08
+    }
+  },
+  "weights": "a6fcd3495c3da70a6294dcd4e0395a48fd0a9c3a06f78bb6f64bd0ea4eb8d264",
+  "panels": {
+    "development": {
+      "split": "f60b928bd7e18a159646949cdc1e8a151e39653efb1419f38e1dfa512a070775",
+      "states": "0a9bb9db384c081f4e3ac3d57e18f9d34a920e27ec670de879040739d7874a6b",
+      "rows": 96,
+      "valid": 84,
+      "results": {
+        "original": {
+          "correct": 80,
+          "on_valid": 80,
+          "pairs": 20,
+          "both_correct": 16,
+          "confusion": [
+            [
+              36,
+              1,
+              0,
+              0,
+              6
+            ],
+            [
+              1,
+              32,
+              0,
+              0,
+              3
+            ],
+            [
+              1,
+              1,
+              12,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 1,
+          "extras": 2
+        },
+        "six": {
+          "correct": 82,
+          "on_valid": 73,
+          "pairs": 20,
+          "both_correct": 18,
+          "confusion": [
+            [
+              42,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              31,
+              0,
+              4,
+              0
+            ],
+            [
+              5,
+              1,
+              9,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 1,
+          "extras": 8
+        },
+        "raw": {
+          "correct": 58,
+          "on_valid": 50,
+          "pairs": 20,
+          "both_correct": 8,
+          "confusion": [
+            [
+              15,
+              27,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              34,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              9,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 9,
+          "extras": 38
+        },
+        "scores": {
+          "correct": 82,
+          "on_valid": 71,
+          "pairs": 20,
+          "both_correct": 15,
+          "confusion": [
+            [
+              38,
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              33,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 8,
+          "extras": 13
+        },
+        "hidden": {
+          "correct": 93,
+          "on_valid": 81,
+          "pairs": 20,
+          "both_correct": 19,
+          "confusion": [
+            [
+              42,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              35,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 0,
+          "extras": 1
+        },
+        "joint": {
+          "correct": 91,
+          "on_valid": 79,
+          "pairs": 20,
+          "both_correct": 18,
+          "confusion": [
+            [
+              41,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              34,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "swaps": 0,
+          "extras": 2
+        }
+      }
+    },
+    "earlier": {
+      "split": "bae5cd94b43dc3f460110a426706a591ed718a7bc615df47835e31405f034496",
+      "states": "2e71dd892c57be74044589a5cb25f508dcee93721d8a8e121583c5aeed5be8d0",
+      "rows": 34,
+      "valid": 33,
+      "results": {
+        "original": {
+          "correct": 31,
+          "on_valid": 31,
+          "pairs": 3,
+          "both_correct": 3,
+          "confusion": [
+            [
+              10,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ]
+          ],
+          "swaps": 0,
+          "extras": 1
+        },
+        "six": {
+          "correct": 25,
+          "on_valid": 24,
+          "pairs": 3,
+          "both_correct": 2,
+          "confusion": [
+            [
+              11,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              2,
+              0
+            ]
+          ],
+          "swaps": 2,
+          "extras": 4
+        },
+        "raw": {
+          "correct": 18,
+          "on_valid": 18,
+          "pairs": 3,
+          "both_correct": 1,
+          "confusion": [
+            [
+              3,
+              8,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              2,
+              0
+            ]
+          ],
+          "swaps": 3,
+          "extras": 13
+        },
+        "scores": {
+          "correct": 22,
+          "on_valid": 21,
+          "pairs": 3,
+          "both_correct": 1,
+          "confusion": [
+            [
+              10,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1,
+              0
+            ]
+          ],
+          "swaps": 3,
+          "extras": 5
+        },
+        "hidden": {
+          "correct": 28,
+          "on_valid": 27,
+          "pairs": 3,
+          "both_correct": 3,
+          "confusion": [
+            [
+              11,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              2,
+              0
+            ]
+          ],
+          "swaps": 0,
+          "extras": 1
+        },
+        "joint": {
+          "correct": 26,
+          "on_valid": 25,
+          "pairs": 3,
+          "both_correct": 2,
+          "confusion": [
+            [
+              11,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              1,
+              0
+            ]
+          ],
+          "swaps": 1,
+          "extras": 2
+        }
+      }
+    }
+  },
+  "checks": {
+    "correct": true,
+    "both_correct": true,
+    "on_valid": false,
+    "extras": false,
+    "swaps": true,
+    "six": true,
+    "raw": true,
+    "hidden": false,
+    "scores": true,
+    "development": true,
+    "earlier": false
+  },
+  "qualifies": false
+}

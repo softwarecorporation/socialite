@@ -9,7 +9,15 @@ The emotion tests answer different questions. Use the same test for both models 
 | What does each person feel, want or need? | [Labels, exact quotes and complete passages](signals.md), [training on different contexts](attribution.md) and [the independent exchange test](exam.md) |
 | Which feelings does one comment express? | [28 labels, human votes and transfer to a second dataset](emotions.md) |
 | What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
+| Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
 | Who benefits from a request? | [People negotiating for themselves or someone else](beneficiaries.md) |
+| Does a wish or requirement belong to the speaker? | [Six questions about the speaker and other people](presence.md) |
+| How do two people react to one event? | [Two roles in CHIARO](scene.md) and [a change to one person's circumstances](together.md) |
+| Can the reader recognize two positive reactions at once? | [Changing who gets paired in training](mixed_roles.md) and [testing the result on shared events](events.md) |
+
+On development passages we tested [averaging three updates](mean_update.md), [adding dialogue instead of repeating the original examples](additional.md) and [showing the same reply under two questions](demonstration.md). To check [whose claim it is](ownership.md), we compared [what the previous turn adds](context_delta.md) and [the model's yes or no answer](../benchmarks/affect/ownership/confirmation/).
+
+For emotion labels we checked [how scores affect each other](other_scores.md), [when to choose neutral](neutral.md), [whether the order of answers matters](answer_order.md) and [what changes if we score names instead of letters](answer_names.md). Keep those development checks separate from [the test of who felt what](focus.md).
 
 ## Check the emotion comparisons
 
@@ -61,6 +69,94 @@ selection=114ce15b6634761c9fb8002ddf249452a2473781437a228af017d83e70bcca3f
 
 Compare the reports under `.cache/goemotions/choice-fusion/` with the [combined results](../benchmarks/affect/choice-fusion/). If your fit gives a different digest, check the validation inputs, coefficients and decisions before proceeding. A new fit should have its own recorded digest and be reported as a separate run.
 
+### Check the writer's own reaction
+
+To replay [the scores](../benchmarks/affect/focus/) without a decoder, use the CPU environment below. The test reads both answer batches and the local readers’ saved choices, then checks every pair and the paired intervals.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -k test_writer -v
+```
+
+To verify the actual `writer` command's two answers for each message, you need only the [local reader setup](../README.md#read-an-exchange-locally). This reads each message independently. It doesn't use the saved features or contact another model.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.focus_exam verify
+```
+
+To refit the [writer classifier](focus.md), use the [training environment and data](emotions.md#repeat-the-comparison-on-apple-silicon) and the earlier eight-choice results above. The export folds the correction and the starting scores into one matrix and bias. It checks all 3,336 training and validation decisions before writing the file. The command leaves the packaged weights alone.
+
+```sh
+"$M" -m training.focus extract
+"$M" -m training.focus fit
+"$M" -m training.focus compare
+"$M" -m training.focus export
+cmp .cache/goemotions/focus/writer.npz socialite/writer.npz
+```
+
+Run each specialist locally with the pinned files from `training.specialists`. You only need one checkpoint on disk at a time. We used CPU inference for these 256 messages. To inspect the anonymous questions, use `training.focus_exam questions --batch 1` and `--batch 2`. The comparison reads the [first replies](../benchmarks/affect/focus/answers/) from disk.
+
+```sh
+"$M" -m training.focus_exam local
+for model in vvg modern-large modern-english ultra modern-base roberta emoaxis; do
+    "$M" -m training.specialists "$model" prepare || break
+    "$M" -m training.focus_exam specialist --include "$model" || break
+done
+"$M" -m training.focus_exam compare
+cmp .cache/goemotions/focus/comparison.json benchmarks/affect/focus/comparison.json
+```
+
+### Check what happens on human comments
+
+Keep the development states and [earlier eight-choice reports](../benchmarks/affect/choice-fusion/). The [transfer check](writer_transfer.md) freezes the development fit before scoring the same 2,346 human comments as the earlier test. Our proposed combination failed the development checks. The test still evaluates the two answers the packaged command returns. `replay` uses cached scores and never loads the decoder.
+
+```sh
+"$M" -m training.writer_transfer fit
+cmp .cache/goemotions/focus/transfer.json benchmarks/affect/focus/transfer.json
+selection=50b5c8f417f5b446e4927c8cfa1d4947ff1bf2ae7c8fb9733ad91f26a5879bdf
+"$M" -m training.writer_transfer test --selection "$selection"
+"$M" -m training.writer_transfer replay --selection "$selection"
+cmp .cache/goemotions/focus/test.json benchmarks/affect/focus/test.json
+```
+
+The [withholding check](caution.md) uses the saved scores from both comparisons. It learns cutoffs on development comments only. Compare readers at the same answer count, and keep a withheld answer separate from a neutral reading.
+
+```sh
+"$M" -m training.caution
+cmp .cache/goemotions/focus/caution.json benchmarks/affect/focus/caution.json
+```
+
+To [average the two readings](averaging.md), keep those same scores and the original eight-choice results. Only the first command needs the decoder. It asks the writer question on the earlier 256 messages. Both runs check every earlier decision, including outside replies, and report neutral errors separately on all three sets.
+
+```sh
+"$M" -m training.averaging
+"$M" -m training.averaging --replay
+cmp .cache/goemotions/focus/averaging.json benchmarks/affect/focus/averaging.json
+```
+
+Keep the cached training and development states for the [distance comparison](nearness.md). It uses no new model calls. The script compares a switch based on the fifth closest training comment with a switch based on word count.
+
+```sh
+"$M" -m training.nearness
+cmp .cache/goemotions/focus/nearness.json benchmarks/affect/focus/nearness.json
+```
+
+### Check accounts with the emotion words hidden
+
+The [crowd-enVENT test](accounts.md) needs the MLX environment, the 9B decoder, the two CPU controls assembled above, and the GoEmotions and BRIGHTER files. Prepare the CaSiNo and CHIARO sources to check for repeated texts. No training on these accounts is necessary. `read` saves batches of 24 locally. `compare` checks the batches, runs the CPU readers and repeats the paired draws.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.beneficiaries prepare
+"$M" -m training.scene prepare
+"$M" -m training.accounts prepare
+"$M" -m training.accounts read
+"$M" -m training.accounts compare
+cmp .cache/affect/crowd/comparison.json benchmarks/affect/focus/accounts.json
+```
+
+Only the [aggregate report](../benchmarks/affect/focus/accounts.json) is for publication. In each matrix rows give the writer’s label and columns give the prediction. The last column counts rejections. Amusement has no reference examples, so its recall is undefined.
+
 ### Check whom a request is for
 
 The [CaSiNo comparison](beneficiaries.md) uses the published `signals` reader. It needs the MLX environment, decoder, GoEmotions and BRIGHTER files from the [setup above](emotions.md#repeat-the-comparison-on-apple-silicon). It doesn't need the seven specialist checkpoints. `prepare` downloads the pinned source and selects the sample. The next two commands run offline. You can resume `read` after an interruption.
@@ -69,9 +165,141 @@ The [CaSiNo comparison](beneficiaries.md) uses the published `signals` reader. I
 .cache/mlx/bin/python -m training.beneficiaries prepare
 .cache/mlx/bin/python -m training.beneficiaries read
 .cache/mlx/bin/python -m training.beneficiaries compare
+cmp .cache/affect/beneficiaries/comparison.json benchmarks/affect/beneficiaries/comparison.json
 ```
 
 Keep the turns and answers under `.cache/affect/beneficiaries/` on your machine. Only `comparison.json` contains aggregate results. The two reference groups describe negotiating strategies. They do not establish a person's actual needs.
+
+### Check six questions about the speaker and other people
+
+Use the [MLX and PyTorch environment](emotions.md#repeat-the-comparison-on-apple-silicon) and the 9B decoder. The six questions use the two fictional training files and two development files in this repository. Copy the saved original readings into a fresh cache, or [regenerate them](attribution.md). Run the studies in order. They reuse the same 4,620 questions.
+
+```sh
+M=.cache/mlx/bin/python
+mkdir -p .cache/affect/dev
+cp -n benchmarks/affect/attribution/dev/original.json .cache/affect/dev/original.json
+"$M" -m training.presence extract
+"$M" -m training.presence fit
+"$M" -m training.presence compare
+"$M" -m training.presence_joint
+"$M" -m training.presence_pooling
+"$M" -m training.presence_contrasts
+for name in fit selection interactions pooling contrasts; do
+    cmp ".cache/affect/presence/$name.json" "benchmarks/affect/presence/$name.json"
+done
+```
+
+Each row below counts exact sets across 96 development passages and 34 earlier controls. A swap gives a signal to the wrong person. An extra is a claim unsupported by the reference. The counts can overlap. A correct set says nothing about whether the reader could quote supporting words.
+
+| Reader | Exact sets | Extra claims | Swaps | Wishes found | Requirements found |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `signals` | 103 | 13 | 1 | 50 | 33 |
+| [Six independent questions](presence.md) | 94 | 23 | 4 | 47 | 32 |
+| [Learn which answers occur together](presence_joint.md) | 105 | 19 | 8 | 48 | 32 |
+| [Share part of each question's weights](presence_pooling.md) | 98 | 19 | 3 | 48 | 30 |
+| [Compare evidence by owner and kind](presence_contrasts.md) | 99 | 22 | 4 | 48 | 31 |
+
+The last method got 435 of 640 training passages right when each writer's work was held out in turn. The independent reader got 403. The gain did not carry over to a win against `signals` on the two development panels. [None qualified](../benchmarks/affect/presence/) for a fresh test.
+
+We also [compared competing readings of the same quote](alternatives.md). This time the question was whether to change a claim from implied to stated. The new check accepted both the right person and the right kind of claim in 120 of 222 supported cases. It also accepted 11 unsupported alternatives. On the 96 development passages it upgraded six claims using context. **One of those six was unsupported.** We kept the existing reader.
+
+We tried [matching curly and straight quotes](recover.md) before discarding an entire reading. This recovered eight responses, all from the same writing session. Even with the earlier whole-passage check, it got 65 of 96 passages and 11 of 20 pairs right. The minimums were 66 and 12.
+
+### Ask who would benefit
+
+The [recipient question](recipient.md) combines wishes and requirements. It asks whether they belong to the speaker, someone else, both or neither. It cannot name the person or give a supporting quote. After the six-question experiment, reuse the 640 training passages, two development panels and the same decoder.
+
+```sh
+"$M" -m training.recipient extract
+"$M" -m training.recipient fit
+cmp .cache/affect/presence/recipient/development.json benchmarks/affect/presence/recipient.json
+```
+
+| Reader | Correct / 130 | Complete pairs / 23 | Correct where `signals` answered / 117 | Extra roles | Swaps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `signals` | 111 | 19 | 111 | 3 | 1 |
+| Six questions | 107 | 20 | 97 | 12 | 3 |
+| Recipient question alone | 76 | 9 | 68 | 51 | 12 |
+| Answer scores only | 104 | 16 | 92 | 18 | 11 |
+| Internal state only | 121 | 22 | 108 | 2 | 0 |
+| Internal state and answer scores | 117 | 20 | 104 | 4 | 1 |
+
+The [proposed joint fit](../benchmarks/affect/presence/recipient.json) recovered all 13 cases where `signals` withheld an answer, but lost seven net matches on the other 117. On the 34 earlier controls it fell from 31 to 26. The internal state alone scored higher overall but was a comparison, not our chosen reader. Neither result justifies changing `signals`.
+
+The [second look](second_look.md) asks only about parser abstentions. Keep the CaSiNo files local. Both commands check the original fictional and human comparisons first. This diagnostic cannot supply quotes or authorize a new claim.
+
+```sh
+"$M" -m training.second_look
+"$M" -m training.second_look --replay
+cmp .cache/affect/presence/recipient/second-look.json benchmarks/affect/presence/second-look.json
+```
+
+### Check the reactions of two people
+
+Use the same environment and decoder. Review the [CHIARO terms](../references.MD#how-do-two-people-react-to-the-same-event) first. `prepare` retrieves the pinned scenes. `extract` and `fit` use the 800 training and 100 validation scenes. Check the selection against the published file before advancing. The digest below identifies our run. A different fit needs its own record and digest.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.scene prepare
+"$M" -m training.scene extract
+"$M" -m training.scene fit
+cmp .cache/affect/chiaro/selection.json benchmarks/affect/chiaro/selection.json
+selection=764f3089988d40ae82f5f130d4ec93bab5fbdfaf3cfbb77b58ff96939aa8425b
+"$M" -m training.scene test --selection "$selection"
+"$M" -m training.scene archive --selection "$selection"
+"$M" -m training.scene compare --selection "$selection"
+cmp .cache/affect/chiaro/comparison.json benchmarks/affect/chiaro/comparison.json
+"$M" -m training.together extract --selection "$selection"
+"$M" -m training.together compare --selection "$selection"
+cmp .cache/affect/chiaro/together/comparison.json benchmarks/affect/together/comparison.json
+```
+
+`archive` downloads eleven existing sets of answers. Keep them and the CHIARO inputs local. The [fictional pairs](../benchmarks/affect/together/) use a separate set of new answers. To recover the questions, run `python -m training.together questions --batch 1` and repeat with `--batch 2`. The answers in each batch refer to those numbers, not to the order of rows in the data file.
+
+### Name the person before answering
+
+Keep the original `selection`, the CHIARO inputs and the writer training comments. Start with the [answer format controls](voice.md). The [person-first comparison](role_field.md) tests two JSON prefixes before training. We chose a single fit on validation scenes. It uses the same 100 test scenes again, so the second test is exploratory. The [report](../benchmarks/affect/chiaro/#naming-the-person-first-helped-on-validation-only) compares it with the earlier fit in both conditions.
+
+```sh
+"$M" -m training.answer_formats --selection "$selection"
+"$M" -m training.role_field pilot --selection "$selection"
+"$M" -m training.role_field train --selection "$selection"
+"$M" -m training.role_field fit --selection "$selection"
+cmp .cache/affect/chiaro/field/selection.json benchmarks/affect/chiaro/field/selection.json
+fit=06874fa6d03262e23a6da4f77ecde06cf30883c45c04c526471c562ec547e78a
+"$M" -m training.role_field test --selection "$selection" --fit "$fit"
+"$M" -m training.role_field compare --selection "$selection" --fit "$fit"
+cmp .cache/affect/chiaro/field/comparison.json benchmarks/affect/chiaro/field/comparison.json
+```
+
+We also [changed the point of view](perspective.md) and scored the full names of the emotions. The [combined reading](../benchmarks/affect/chiaro/perspective/validation.json) failed to beat both questions separately on the validation scenes. To repeat the comparison, use `"$M" -m training.perspective --selection "$selection"`. Add `--replay` to use saved scores.
+
+The [outcome experiment](outcomes.md) reuses the same person-first questions and validation scenes. It generates a description for each person, then compares the right description, the other person's description and no description. The [result](../benchmarks/affect/chiaro/#a-description-helped-the-question-but-fell-short-of-the-trained-reader) did not qualify for a test. The replay uses the saved scores and lengths. It cannot recover the descriptions.
+
+```sh
+"$M" -m training.outcomes --selection "$selection"
+"$M" -m training.outcomes --selection "$selection" --replay
+cmp .cache/affect/chiaro/outcomes/validation.json benchmarks/affect/chiaro/outcomes/validation.json
+```
+
+### Change the training partners, then test on new stories
+
+Keep the environment, `selection` and cached states from the previous commands. This experiment needs the [GoEmotions files](emotions.md#repeat-the-comparison-on-apple-silicon), but no specialist checkpoints. Both fits use exactly the same 240 comments. Only the pairing changes. Freeze both fits before scoring the 160 reserved comments. The published digest identifies our two fits together.
+
+```sh
+"$M" -m training.mixed_roles extract --selection "$selection"
+"$M" -m training.mixed_roles fit --selection "$selection"
+cmp .cache/affect/chiaro/writers/fit.json benchmarks/affect/writers/fit.json
+fit=b39740db635cb6d5cf0bed60cc0e7a24574bdf45998b21b9ba19d9efc2417840
+"$M" -m training.mixed_roles compare --selection "$selection" --fit "$fit"
+"$M" -m training.mixed_roles replay --selection "$selection" --fit "$fit"
+cmp .cache/affect/chiaro/writers/comparison.json benchmarks/affect/writers/comparison.json
+"$M" -m training.events extract --fit "$fit"
+"$M" -m training.events compare --fit "$fit"
+cmp .cache/affect/chiaro/events/comparison.json benchmarks/affect/events/comparison.json
+```
+
+The [paired comments](../benchmarks/affect/writers/) come from different conversations. The first 40 fictional pairs motivated the experiment, so those scores only check for regressions. The [second 40 pairs](events.md) test the frozen fits on new shared events. Use `python -m training.events questions --batch 1` and `--batch 2` to inspect the anonymous packets. The scoring command reads the first answers saved in this repository. It calls no hosted model.
 
 ## Check the external comparisons on a CPU
 

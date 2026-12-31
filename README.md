@@ -12,11 +12,35 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 | Ask | Use | Inspect the answers |
 | --- | --- | --- |
 | Who feels, wants or needs what? | `signals` | [Read the evidence](https://socialite.tsc.hk/#signals) and [compare the readers](https://socialite.tsc.hk/#exchanges) |
+| Which reaction belongs to the writer? | `writer` | [Swap two people's reactions](https://socialite.tsc.hk/#writer) |
 | Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
 | Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
 | What does the speaker mean? | `read` | [Compare eleven possible readings](https://socialite.tsc.hk/#intent) |
 
 [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+
+## Who laughed when the lift lurched?
+
+| Message | `writer` | Question alone |
+| --- | --- | --- |
+| Mona laughed when the lift lurched. I was terrified. | fear | fear |
+| Mona was terrified when the lift lurched. I laughed. | amusement | amusement |
+| Jo was furious about the leak. I just wrote down the meter reading. | neutral | neutral |
+| I keep setting two places at breakfast. The second chair has been empty since May. | sadness | sadness |
+
+After [setup](#read-an-exchange-locally), try one message. The command returns `choice` from the trained classifier and `question_choice` from the same decoder pass before correction. Both must choose **one of eight labels**, including neutral. The correction adds 32,840 parameters in a 266,908-byte file. Neither answer goes into memory.
+
+```sh
+python -m socialite.context writer "Mona laughed when the lift lurched. I was terrified."
+```
+
+On [256 new fictional messages](benchmarks/affect/focus/), `writer` got **242** right. The original classifier got 142, the strongest of seven specialist models got 177 after calibration, and six outside readers got 254 to 256. Asking the question alone got **247**. Training fixed four answers and spoiled nine. [Check all 64 pairs](https://socialite.tsc.hk/#writer) where the writer and another person traded reactions.
+
+**Use caution with everyday comments.** On the [same 2,346 human comments](benchmarks/affect/focus/#the-original-classifier-did-better-on-human-comments), the original classifier got 85.29% right and `writer` got 58.78%. Mean recall was much closer, 68.10% and 67.18%. The new reader named an emotion in 746 of 1,606 comments that raters marked neutral. The original did that 100 times.
+
+The result reversed on [336 accounts with emotion words hidden](benchmarks/affect/focus/#when-the-feeling-was-hidden-the-average-fell-behind). The trained reader matched the writer’s label **190 times**, the question alone 186 and the original 102. The correction recognized 16 more surprises but missed 16 more instances of anger. A four-answer lead doesn’t establish that training helped overall.
+
+Now try “Ari is pleased the lab moved upstairs. I want the bench by the window, but I need a lift to reach it.” The correction chose `joy`, though the writer only describes Ari as pleased. The question alone chose `neutral`. Use `signals` for this kind of note. It gave the feeling to Ari and quoted the writer's preference and access requirement separately.
 
 ## What does the driver want to change?
 
@@ -62,6 +86,12 @@ On [160 new exchanges](benchmarks/affect/passages/), the revision matched **100*
 
 **The revision didn’t replace `signals`.** It corrected 18 readings without losing any matches, but the score checks labels and quotes, not the paraphrase. In two exchanges the revision made an unsupported claim sound more certain. For example, when someone read Mum’s message aloud, the revision said the speaker had stated a feeling of joy. The joy was Mum’s. [See the blind review](benchmarks/affect/passages/#fewer-passages-raised-concerns-but-two-errors-sounded-more-certain).
 
+People can also ask for something on someone else's behalf. In [192 turns from human role-play](benchmarks/affect/beneficiaries/), `signals` matched who the negotiator argued for 53 times with the previous turn and 82 times without it. **It missed all 96 cases where the negotiator argued for someone else** when counting both wishes and requirements. Check whom the quote refers to before acting on a reading.
+
+When `signals` couldn’t answer, a [second question about the role](benchmarks/affect/beneficiaries/#a-second-question-filled-the-gaps-but-often-picked-the-wrong-person) got nine of nine fictional exchanges right. On the negotiations it got 31 of 62, no better than always picking the speaker. It can’t supply the missing evidence, so the command still withholds those answers.
+
+We also tried [asking about the speaker and other people separately](training/README.md#check-six-questions-about-the-speaker-and-other-people). Letting the answers influence each other got two more passages right on development examples, but it gave a signal to the wrong person eight times. `signals` did that once.
+
 ## Can a comment express more than one feeling?
 
 “I'm delighted we sold out and nervous about tomorrow's orders.” The two ways of reading the same sentence disagree. `signals` quotes both “delighted we sold out” and “nervous about tomorrow's orders.” **`emotions` misses both.** None of its 28 scores passes the cutoff for that label, so it returns `[]`. That differs from choosing `neutral`.
@@ -81,9 +111,19 @@ Socialite matched the complete set on [120 of 667 comments with several feelings
 
 ## What if the writer only hints at a feeling?
 
-We asked each reader to pick one of eight feelings in [256 new fictional messages](https://socialite.tsc.hk/#eight). Socialite got **62 of 64 direct statements** right and **21 of 64 indirect ones**. Overall it matched 170 messages. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See every reader’s first answer](benchmarks/affect/#one-feeling-from-eight-choices).
+On the [earlier 256 fictional messages](https://socialite.tsc.hk/#eight), the original classifier got 62 of 64 direct statements right and only 21 of 64 indirect clues. It matched 170 messages overall. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See the first answers](benchmarks/affect/#one-feeling-from-eight-choices).
+
+We went back to those same messages with `writer`. It got **246 of 256**, including **61 of 64 indirect clues**. The question alone got 243. Neither this [replay](benchmarks/affect/focus/#the-new-reader-caught-61-of-64-indirect-feelings) nor the later role swaps establish a benefit from the trained correction over asking the question directly.
 
 In a [separate experiment](benchmarks/affect/choice-fusion/), we adjusted the scores using 2,312 validation comments. The classifier got 200 messages right after adjustment. Combining its scores with the same decoder’s answer got 212. The adjusted direct question alone got 233. The order changed on human comments, where neutral answers were more common. We kept the original classifier for `emotions`, which can return several feelings or none.
+
+## What if only one person's situation changes?
+
+Bess looks down from the scaffolding and her knees shake. Hari has found the sign from his grandparents' shop. In one version he grins and traces the family name. In the other, the letters crumble under his thumb. Hari's reaction changes. Bess's doesn't.
+
+On the [CHIARO test](benchmarks/affect/chiaro/), our paired classifier identified both people's reactions in 40 of 100 scenes with ten choices each. Supplying the positive or negative sign of each answer raised that to 43. The best archived reader, Qwen 3.6 Plus, got 59 with the same hint. [Naming the person before answering](training/role_field.md) helped on validation scenes but got only 38 on the test without hints.
+
+We [trained a reader on 800 two-person scenes](training/scene.md) where one person has a positive reaction and the other a negative one. On [40 new pairs](benchmarks/affect/together/), the reader chose opposite reactions in **30 of the 40 scenes where both reactions had the same sign**. It got all four reactions right in four pairs. Direct Qwen got one pair right. Six outside readers got 27 to 40. The difference between the two local readers was inconclusive.
 
 ## Was the last remark playful or serious?
 
@@ -215,6 +255,8 @@ print(comment["emotions"])
 ```
 
 `signals(text, previous="")` uses the previous turn only to interpret the current text. It calls the writer `speaker` and quotes other people’s names or descriptions. A valid empty result has `status: ok`. If the model stops mid-answer or a quote is missing or ambiguous, the reader returns `status: abstained` and no partial claims. A quote proves the words appeared, not that the interpretation is true. The reader saves nothing.
+
+`writer(text)` takes one message. It returns `choice`, `question_choice` and `forced_choice: true`. The options are neutral, joy, amusement, anger, sadness, fear, surprise and disgust. If the two answers agree, they can still both be wrong. They use the same model and the same question.
 
 `emotions(text)` takes one comment without a previous turn. It returns the selected labels in `emotions` and all 28 raw scores in `scores`. A score is neither a diagnosis nor the probability that somebody feels that way. The [training comparison](training/emotions.md) explains whose judgments the classifier learned from.
 
