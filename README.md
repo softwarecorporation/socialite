@@ -42,6 +42,12 @@ The result reversed on [336 accounts with emotion words hidden](benchmarks/affec
 
 Now try “Ari is pleased the lab moved upstairs. I want the bench by the window, but I need a lift to reach it.” The correction chose `joy`, though the writer only describes Ari as pleased. The question alone chose `neutral`. Use `signals` for this kind of note. It gave the feeling to Ari and quoted the writer's preference and access requirement separately.
 
+## Does “Just what I was hoping for” sound happy?
+
+A volunteer hears about a cancellation. She might get the afternoon off or have to cover a second shift. We tested how much the situation matters on [300 indirect remarks from CEI](https://socialite.tsc.hk/#speaker). The local 9B model matched **79** reference answers with the full question, **62** with the words alone and **53** with the situation alone. It picked anger 138 times. The answer key listed anger only 52 times.
+
+The seven [archived readers](benchmarks/affect/cei/) got 64 to 89 right. None of their gaps to the local model was conclusive. In 94 situations even the three raters gave three different answers. Training a classifier to predict their votes reduced the error in the mix of answers on 41 held-out situations, but training on the final label alone came close. This experiment doesn't change `writer` or `signals`.
+
 ## What does the driver want to change?
 
 “I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch.”

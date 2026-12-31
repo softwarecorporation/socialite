@@ -1,0 +1,18 @@
+{
+  "data/human-gold/data_deflection-misdirection.csv": "fd81867b7d73ccd515a57e823c0b009efb76f174278854fe7f06ede50fcc6eee",
+  "data/human-gold/data_mixed-signals.csv": "88458510d2824be6d968960fc321343d5e4c2ba30c2549db7b9c8876ee6a0911",
+  "data/human-gold/data_passive-aggression.csv": "ecf19d3f50e6cd867129f7bb096f9fb7edb899bec5164ea3cb176dba9d4b0028",
+  "data/human-gold/data_sarcasm-irony.csv": "366041db55f12bcd004a530e766fd12eea6840e4d6b1a34da0b9ed14e556b9f6",
+  "data/human-gold/data_strategic-politeness.csv": "76c270f9556e1b933394a5db48ec53f8ca87d538f24718cf12e789b86e13974b",
+  "data/test.csv": "b0573c7ada5839c73e7e4283d113c0ee3e4b6bc365b385b1a04d3f72cb485ce1",
+  "data/train.csv": "0dcec8a19fdaae486aeff6a9b9b49c0187ce696113338fbfa4bd938638e881f8",
+  "data/validation.csv": "0233972ee5fbb67b618db35e09f842b4262fb18fb04c8a9501b39dd13f9e6c94",
+  "reports/v2/rerun_constrained/schema/claude-sonnet-4-5__base.jsonl": "49c15fa6e4d4cc06b2578b778542c74f793447daeb962409eaad28bfde77d24b",
+  "reports/v2/rerun_constrained/schema/deepseek-v3p1__base.jsonl": "cd924779a2ca657f89758b71f7c53780eb4d2f4b979d993ba372df58207f8ea1",
+  "reports/v2/rerun_constrained/schema/gemini-2.5-flash__base.jsonl": "b66145512d2ab8e56bdba751b1d6809d739bf48a3320285e4c973eb2efc69aaf",
+  "reports/v2/rerun_constrained/schema/gpt-5-mini__base.jsonl": "aa62787c2f06ab1dc46391689c69a884b53528c82158f4fdb681621b79c9b593",
+  "reports/v2/rerun_constrained/schema/grok-4-1-fast-non-reasoning__base.jsonl": "e61ac0f67a6f57de4471bb515a497df7054932c3fce5957627bb9ff963d12be5",
+  "reports/v2/rerun_constrained/schema/llama-3.1-70b__base.jsonl": "098155eddf6c21d07f3d547b14a4e8ac14aabcaad675f47781e45d6a046e9aac",
+  "reports/v2/rerun_constrained/schema/qwen2.5-7b__base.jsonl": "dabc165ad572df1ac5a2989c36c7ac119a3cc90d796f074a4ce8af0d3b1697d3",
+  "scripts/run_pipeline_dmlr2026.py": "5dde6a01295d07a3905033d8fbf407f84f2112071d8b533170d68d912312edbf"
+}

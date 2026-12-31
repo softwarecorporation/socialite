@@ -201,19 +201,19 @@
       <p>All seven specialists scored higher on 5,427 human-rated comments. With the same cutoffs on BRIGHTER, Socialite came second. We also tested <a href="#writer">whose feeling it picked</a> when two people reacted differently.</p>
       <div class="leaderboard">
         <table aria-label="Macro F1 out of 100 on human-rated emotion tests" aria-describedby="emotion-scoring">
-          <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions</th><th scope="col">BRIGHTER</th></tr></thead>
+          <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions<br>28 labels</th><th scope="col">BRIGHTER<br>Original</th><th scope="col">BRIGHTER<br>Balanced</th></tr></thead>
           <tbody>{{emotionRows}}</tbody>
         </table>
-        <p class="note" id="emotion-scoring">Both columns show macro F1 out of 100. Missed and extra labels lower the score. Socialite scored <strong>{{emotionF1}}</strong> across 28 equally weighted labels on GoEmotions. BRIGHTER uses five broader groups.</p>
+        <p class="note" id="emotion-scoring">Scores show macro F1 out of 100. Missed and extra labels lower the score. Socialite scored <strong>{{emotionF1}}</strong> across 28 equally weighted labels on GoEmotions. Both BRIGHTER columns score the same comments for anger, fear, joy, sadness and surprise.</p>
       </div>
-      <p>What if we set a cutoff for each group instead? We gave all eight readers <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect#five-new-cutoffs-caught-more-feelings">the same second try</a> on BRIGHTER. Socialite rose from 38.47 to <strong>56.21</strong>. It beat six specialists. The gap to VvG-1 at 55.44 was too small to call.</p>
-      <p>The new rule missed 2,571 fewer labels but added 1,756 false alarms. For the baker, it picked joy and sadness. The score for disappointment pushed sadness over the line, even though the baker never said they were disappointed.</p>
+      <p>Originally, fear counted if either fear or nervousness cleared its own cutoff. What if we chose one cutoff for the whole group? We gave all eight readers <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect#five-new-cutoffs-caught-more-feelings">the same second try</a> on BRIGHTER. Socialite rose from {{groupBefore}} to <strong>{{groupAfter}}</strong>. It beat six specialists. The gap to VvG-1 at {{groupRival}} was too small to call.</p>
+      <p>The new rule missed {{groupRecovered}} fewer labels but added {{groupExtras}} false alarms. For the baker, it picked joy and sadness. The score for disappointment pushed sadness over the line, even though the baker never said they were disappointed.</p>
       <p id="mixed-feelings">The raters gave {{mixedTotal}} comments at least two emotions, excluding neutral. Socialite matched the <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/affect/mixed.json">whole set on {{mixedExact}}</a>. It also picked several emotions on {{mixedExtra}} of the {{mixedOther}} other comments.</p>
       <details>
         <summary>How did we compare the classifiers?</summary>
         <p>We chose a cutoff for each label and each model on separate validation comments. A comment can cross several cutoffs or none. This measures agreement with the raters, not what the writer actually felt.</p>
         <p id="bakery">For the baker’s note, Socialite scored joy at {{joyScore}}, below its cutoff of {{joyCutoff}}. Nervousness scored {{nervesScore}} against {{nervesCutoff}}. Even neutral fell short. These scores don’t tell us how strongly the baker felt. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/affect/demonstrations.json">See all 14 examples and readings ↗</a></p>
-        <p>BRIGHTER has {{transferCount}} English rows but only 2,762 distinct texts. We kept repeated texts together when estimating uncertainty. We kept the GoEmotions cutoffs and grouped the predictions into {{transferLabels}}. The groups change what counts as correct. Compare models within a column.</p>
+        <p>BRIGHTER has {{transferCount}} English rows but only 2,762 distinct texts. We kept repeats together when estimating uncertainty. The original rule grouped the predictions into {{transferLabels}}. The balanced rule took the highest score in each group and set a cutoff that gives equal weight to the miss rate and the false alarm rate. We fitted both rules on separate GoEmotions comments, never on BRIGHTER.</p>
         <p>We also checked how closely each score matched the share of people who picked that label. VvG-1 came closest across 19,221 ratings. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect#how-closely-did-the-scores-follow-the-votes">Compare the vote errors and intervals for BRIGHTER ↗</a></p>
         <p>The models ran locally. We publish counts for the human writing and show individual answers only for fictional writing. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}#can-a-comment-express-more-than-one-feeling">Run the sold-out example ↗</a></p>
       </details>
@@ -320,6 +320,23 @@
         <a href="focus.json" download="socialite-reactions.json">Messages and answers ↓</a>
         <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/focus">Writer test ↗</a>
       </div>
+
+      <h3 id="speaker">“Just what I was hoping for.”</h3>
+      <p>A volunteer hears that someone cancelled. Will she get the afternoon off, or have to cover another shift? The words alone don’t tell us how she feels.</p>
+      <p>In 300 fictional situations from CEI, the local model picked the reference emotion <strong>{{speakerFull}} times</strong>. With just the remark it got {{speakerWords}} right. With just the situation and the roles it got {{speakerSituation}}. The lead over words alone was too close to call after accounting for all nine comparisons.</p>
+      <div class="leaderboard" id="speaker-scores">
+        <table aria-label="The speaker’s emotion without training on CEI" aria-describedby="speaker-rule speaker-conditions">
+          <thead><tr><th scope="col">Reader</th><th scope="col">Accuracy</th><th scope="col">Reference<br>matches</th><th scope="col">Rater<br>matches</th></tr></thead>
+          <tbody>{{speakerRows}}</tbody>
+        </table>
+        <p class="note" id="speaker-rule">Each remark has one reference answer and three individual votes. Only {{speakerUnanimous}} remarks drew unanimous votes. In {{speakerSplit}}, all three people picked different emotions. Every reader had to choose one of eight, with no neutral option.</p>
+      </div>
+      <p id="speaker-conditions">We ran local Qwen without training on CEI. The other seven readers’ answers came from the authors’ corrected runs. The questions matched, but the providers constrained answers differently. We can’t establish a lead over any of them.</p>
+      <details id="speaker-training">
+        <summary>Did learning from all three votes help?</summary>
+        <p>We trained a classifier on 211 situations and set 41 aside for testing. On those 41, it picked the reference emotion {{speakerTrained}} times. The same model before training got {{speakerUntrained}}. That small test can’t settle which one picks better answers.</p>
+        <p>We also measured how close each predicted mix of emotions came to the three votes. Lower is better. The average squared error fell from {{speakerRawError}} to {{speakerVoteError}}. Training on the reference answer alone scored {{speakerFinalError}}, too close to establish a benefit from keeping the votes. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/cei">Check the held-out results and uncertainty ↗</a></p>
+      </details>
 
       <h3 id="both">What if only one person’s day gets worse?</h3>
       <p>Bess looks down from the scaffolding. Her knees shake. Hari spots the old sign from his grandparents’ shop. In one version he grins and traces the family name. In the other the letters crumble under his thumb. Hari’s reaction changes. Bess’s doesn’t.</p>

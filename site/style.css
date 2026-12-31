@@ -324,6 +324,7 @@ td small { display: block; color: var(--muted); font-size: .875em; }
 details { max-width: 700px; margin-inline: auto; text-align: left; border-bottom: 1px solid var(--rule); }
 details:first-of-type { margin-top: 35px; border-top: 1px solid var(--rule); }
 summary { cursor: pointer; padding: 19px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-weight: 500; }
+summary:focus-visible { outline-offset: 0; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-size: 21px; line-height: 1; font-weight: 400; }
 details[open] summary::after { content: "−"; }
@@ -382,7 +383,7 @@ footer a { font-family: Inter, sans-serif; letter-spacing: 0; }
   #focus-browser .by-writing { width: min(100%, 320px); }
   #focus-browser .by-writing select { max-width: none; }
   #emotion-result .votes { display: block; text-align: center; }
-  #emotions .leaderboard th { overflow-wrap: anywhere; }
+  #emotions .leaderboard tbody th { overflow-wrap: anywhere; }
   .wordmark { font-size: 22px; gap: 2px; }
   .wordmark img { width: 23px; height: 23px; }
   .intro { padding-top: 28px; }

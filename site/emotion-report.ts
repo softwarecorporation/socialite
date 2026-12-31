@@ -153,6 +153,55 @@ export async function focusReport(outside: { key: string; name: string }[]) {
   ]) };
 }
 
+export async function speakerReport() {
+  const root = "benchmarks/affect/cei";
+  const report = await Bun.file(`${root}/comparison.json`).json();
+  assert.equal(report.fit, sha(await Bun.file(`${root}/fit.json`).bytes()));
+  assert.equal(report.inputs.sources, sha(await Bun.file("training/cei.json").bytes()));
+  assert.equal(report.inputs.protocol, sha(await Bun.file("training/cei.md").bytes()));
+  const { zero_shot: direct, supervised: test } = report;
+  const names = new Map([
+    ["grok-4-1-fast-non-reasoning", "Grok 4.1 Fast, non-reasoning"], ["gemini-2.5-flash", "Gemini 2.5 Flash"],
+    ["gpt-5-mini", "GPT-5 mini"], ["llama-3.1-70b", "Llama 3.1 70B Instruct"],
+    ["qwen2.5-7b", "Qwen2.5-7B Instruct"], ["claude-sonnet-4-5", "Claude Sonnet 4.5"],
+    ["deepseek-v3p1", "DeepSeek V3.1"],
+  ]);
+  assert.deepEqual(Object.keys(report.archived).sort(), [...names.keys()].sort());
+  names.set("full", "Socialite, local Qwen3.5-9B");
+  names.set("words", "Local, words only");
+  names.set("situation", "Local, situation only");
+  assert.deepEqual(Object.keys(direct.results).sort(), [...names.keys()].sort());
+  assert.equal(direct.rows, 300);
+  assert.equal(test.rows, 41);
+  assert.deepEqual(test.labels, direct.labels);
+  const speakers = [...names].map(([key, name]) => {
+    const { confusion, correct, votes, missing, distinct } = direct.results[key];
+    assert.equal(confusion.length, direct.labels.length);
+    const sum = (column: (cells: number[], i: number) => number) =>
+      confusion.reduce((count: number, cells: number[], i: number) => count + column(cells, i), 0);
+    assert.equal(sum(cells => cells.reduce((n, x) => n + x, 0)), direct.rows);
+    assert.equal(sum((cells, i) => cells[i]), correct);
+    assert.equal(sum(cells => cells[direct.labels.length]), missing);
+    assert.equal(distinct[1].correct + distinct[2].correct + distinct[3].correct, correct);
+    assert(Number.isInteger(votes) && votes >= 0 && votes <= 3 * direct.rows);
+    return { name, correct: Number(correct), html: row(name, correct / direct.rows, "%",
+      [`${correct}/300`, `${votes}/900`], key === "full") };
+  }).sort((a, b) => b.correct - a.correct || a.name.localeCompare(b.name, "en"));
+  const { full, words, situation } = direct.results;
+  const { votes, untrained, final } = test.results;
+  const bounds = [...Object.keys(report.archived), "words"].map(key => direct.accuracy_gaps[key].simultaneous);
+  assert(bounds.every(([lo, hi]) => lo <= 0 && hi >= 0));
+  assert(test.error_reductions.untrained.simultaneous[0] > 0 && test.error_reductions.final.simultaneous[0] < 0);
+  return new Map([
+    ["speakerRows", speakers.map(r => r.html).join("")], ["speakerFull", String(full.correct)],
+    ["speakerWords", String(words.correct)], ["speakerSituation", String(situation.correct)],
+    ["speakerSplit", String(direct.distinct_votes[3])], ["speakerUnanimous", String(direct.distinct_votes[1])],
+    ["speakerTrained", String(votes.correct)], ["speakerUntrained", String(untrained.correct)],
+    ["speakerVoteError", votes.vote_error.toFixed(3)], ["speakerRawError", untrained.vote_error.toFixed(3)],
+    ["speakerFinalError", final.vote_error.toFixed(3)],
+  ]);
+}
+
 export async function sceneReport(outside: { key: string; name: string }[]) {
   const root = "benchmarks/affect/chiaro";
   const report = await Bun.file(`${root}/comparison.json`).json();
@@ -401,7 +450,19 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
   assert.deepEqual(Object.keys(subset.readers).sort(), [...models.keys()].sort());
   assert.deepEqual(Object.keys(calibration).sort(), specialists.toSorted());
   for (const key of specialists) assert.equal(subset.sha256[key], comments.readers[key].sha256);
-  for (const report of [comments, transfer]) {
+  const groups = await Bun.file("benchmarks/affect/group_cutoffs.json").json();
+  assert.equal(groups.previous, sha(await Bun.file("benchmarks/affect/brighter.json").bytes()));
+  assert.equal(groups.source, sha(await Bun.file("benchmarks/affect/calibration.json").bytes()));
+  assert.equal(groups.protocol, sha(await Bun.file("training/group_cutoffs.md").bytes()));
+  assert.deepEqual(groups.labels, transfer.labels);
+  const balanced = Object.fromEntries(Object.keys(groups.readers).map(key => {
+    const { original, balanced } = groups.readers[key];
+    for (const [field, value] of Object.entries(original)) assert.deepEqual(value, transfer.readers[key][field]);
+    assert.deepEqual(balanced.expected, original.expected);
+    assert.equal(balanced.rows, original.rows);
+    return [key, balanced];
+  }));
+  for (const report of [comments, transfer, { readers: balanced, labels: groups.labels }]) {
     assert.deepEqual(Object.keys(report.readers).sort(), specialists.toSorted());
     for (const key of specialists) {
       const run = report.readers[key];
@@ -443,8 +504,15 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     .map(key => {
       const name = models.get(key);
       assert(name);
-      return row(name, comments.readers[key].macro, "", [(transfer.readers[key].macro * 100).toFixed(2)], key === "socialite");
+      const broad = [transfer.readers[key], balanced[key]].map(r => (r.macro * 100).toFixed(2));
+      return row(name, comments.readers[key].macro, "", broad, key === "socialite");
     });
+  const total = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
+  const before = transfer.readers.socialite, after = balanced.socialite;
+  const recovered = total(after.matched) - total(before.matched);
+  const extras = total(after.predicted) - total(before.predicted) - recovered;
+  const leads = specialists.filter(key => key !== "socialite" && groups.gaps[key].simultaneous[0] > 0);
+  assert(leads.length === 6 && !leads.includes("vvg") && groups.gaps.vvg.simultaneous[1] > 0);
   const gaps = readers.filter(r => r.key !== "socialite").map(({ key, name, correct }) => {
     const f1 = comments.readers[key];
     const first = f1 ? gap(comments.gaps[key], comments.readers.socialite.macro - f1.macro) : "<td>Not run</td>";
@@ -460,6 +528,9 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     ["mixedOther", (mixed.rows - mixed.mixed).toLocaleString("en-US")],
     ["mixedExtra", mixed.readers.socialite.overcalled.toLocaleString("en-US")],
     ["emotionBytes", weights.byteLength.toLocaleString("en-US")],
+    ["groupBefore", (before.macro * 100).toFixed(2)], ["groupAfter", (after.macro * 100).toFixed(2)],
+    ["groupRival", (balanced.vvg.macro * 100).toFixed(2)], ["groupRecovered", recovered.toLocaleString("en-US")],
+    ["groupExtras", extras.toLocaleString("en-US")],
     ["transferCount", transfer.readers.socialite.rows.toLocaleString("en-US")],
     ["transferLabels", transfer.labels.join(", ")], ["subsetCount", subset.rows.toLocaleString("en-US")],
     ["choiceCorrect", String(examples.filter(r => r.matched).length)],
