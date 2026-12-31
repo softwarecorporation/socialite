@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { cp, mkdir } from "node:fs/promises";
 import { renderToString } from "@tschk/moonshine-dom/ssr";
 import { calls, conversation, firstCall } from "./calls";
-import { emotionReport, exchangeReport, focusReport, sceneReport } from "./emotion-report";
+import { emotionReport, exchangeReport, focusReport, sceneReport, speakerReport } from "./emotion-report";
 import { emotionView, reactionView } from "./emotions";
 import { chart, detail, example, initial, rate, results } from "./readings";
 import { passages, passageView } from "./signals";
@@ -302,8 +302,9 @@ async function scoreboard(round: "replication" | "contrast") {
 const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("replication");
 const previous = await scoreboard("contrast");
 const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
-const [feelings, exchanges, focus, scenes] = await Promise.all([
+const [feelings, exchanges, focus, scenes, speakers] = await Promise.all([
   emotionReport(outsideReaders), exchangeReport(outsideReaders), focusReport(outsideReaders), sceneReport(outsideReaders),
+  speakerReport(),
 ]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
@@ -409,6 +410,7 @@ const fields = new Map<string, string>([
   ...exchanges.fields,
   ...focus.fields,
   ...scenes,
+  ...speakers,
   ["focusBrowser", renderToString(() => Focus({ scope: reactionView(focus.examples) }))],
   ["emotionBrowser", renderToString(() => Emotions({ scope: emotionView(feelings.examples) }))],
   ["revision", revision],
