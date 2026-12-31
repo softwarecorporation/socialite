@@ -47,7 +47,7 @@ def labels():
                 auxiliary=np.concatenate([present, expanded], axis=1))
 
 
-def fit(x, y, dev, view, seed, target="hard"):
+def fit(x, y, dev, view, seed, target="hard", *, checkpoints=None):
     import mlx.core as mx
     import mlx.nn as nn
     import mlx.optimizers as optim
@@ -124,11 +124,14 @@ def fit(x, y, dev, view, seed, target="hard"):
         return 0.8 * bce + 0.2 * (low * high).mean()
 
     gradient = mx.value_and_grad(objective)
-    for epoch in range(1, max(EPOCHS) + 1):
+    if checkpoints is None:
+        checkpoints = EPOCHS
+    for epoch in range(1, max(checkpoints) + 1):
         order = rng.permutation(rows).astype(np.int32)
         losses = []
         for start in range(0, rows, BATCH):
-            fraction = (epoch - 1 + start / rows) / max(EPOCHS)
+            # A continuation must not stretch the original ten-epoch schedule.
+            fraction = min(1.0, (epoch - 1 + start / rows) / max(EPOCHS))
             optimizer.learning_rate = rate * (0.55 + 0.45 * math.cos(math.pi * fraction))
             indices = order[start:start + BATCH]
             loss, grad = gradient(params, mx.array(indices))
@@ -137,7 +140,7 @@ def fit(x, y, dev, view, seed, target="hard"):
             losses.append(loss.item() * len(indices))
         if not np.isfinite(losses).all():
             raise ValueError("Nonfinite training loss")
-        if epoch not in EPOCHS:
+        if epoch not in checkpoints:
             continue
         head = {k: np.asarray(v) for k, v in params.items()}
         if supervision is not None:

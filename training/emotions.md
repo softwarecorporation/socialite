@@ -65,6 +65,8 @@ With one comment per call, the [packaged classifier](../socialite/emotions.npz) 
 
 The four least frequent training labels were grief, pride, relief and nervousness. Only 13, 15, 18 and 21 validation comments carried those labels. Their average F1 was 42.35 for the selected batch reader and 44.76 for ModernBERT large. The gap extends to common labels. For example, on the 488 validation comments labeled admiration and the other comments where that label would be an error, the two F1 scores were 66.32 and 75.28.
 
+We also tried [thirty more epochs](continuation.md) on separate groups of the training comments. Training loss fell, but the gains on held-out comments varied by seed and missed both thresholds. We stopped that experiment before testing.
+
 ## Will the same decisions travel?
 
 Use [BRIGHTER English](https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories/tree/419566ac8f46f951b51584be36c13e5363008144/eng) as a secondary test. Keep the 5,528 test texts except for normalized overlaps with any of the GoEmotions partitions or extra training comments. This is the repository release, whose sizes differ from the shared task. Use categories with both binary values in the English training split. No BRIGHTER label chooses a model or a cutoff.
