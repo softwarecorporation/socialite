@@ -204,7 +204,7 @@
           <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions<br>28 labels</th><th scope="col">BRIGHTER<br>Original</th><th scope="col">BRIGHTER<br>Balanced</th></tr></thead>
           <tbody>{{emotionRows}}</tbody>
         </table>
-        <p class="note" id="emotion-scoring">Scores show macro F1 out of 100. Missed and extra labels lower the score. Socialite scored <strong>{{emotionF1}}</strong> across 28 equally weighted labels on GoEmotions. The last two columns use the same BRIGHTER comments and five broader groups.</p>
+        <p class="note" id="emotion-scoring">Scores show macro F1 out of 100. Missed and extra labels lower the score. Socialite scored <strong>{{emotionF1}}</strong> across 28 equally weighted labels on GoEmotions. Both BRIGHTER columns score the same comments for anger, fear, joy, sadness and surprise.</p>
       </div>
       <p>Originally, fear counted if either fear or nervousness cleared its own cutoff. What if we chose one cutoff for the whole group? We gave all eight readers <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect#five-new-cutoffs-caught-more-feelings">the same second try</a> on BRIGHTER. Socialite rose from {{groupBefore}} to <strong>{{groupAfter}}</strong>. It beat six specialists. The gap to VvG-1 at {{groupRival}} was too small to call.</p>
       <p>The new rule missed {{groupRecovered}} fewer labels but added {{groupExtras}} false alarms. For the baker, it picked joy and sadness. The score for disappointment pushed sadness over the line, even though the baker never said they were disappointed.</p>
