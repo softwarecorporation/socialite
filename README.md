@@ -7,27 +7,133 @@
 | What time are you travelling tomorrow? | `literal` |
 | Are you staying for another round? | `indirect` |
 
-Socialite reads English conversations and notes on your machine. It runs on one Qwen3.5 model with **9B parameters** and **4-bit weights**. After a **[5.97 GB download](#read-an-exchange-locally)**, all three tasks work offline. `read` picks one of eleven meanings or abstains. `call` chooses between playful and serious. `signals` finds several feelings, wants and needs in the same passage.
+Socialite reads English conversations and notes on your machine. One Qwen3.5 model with **9B parameters** and **4-bit weights** runs offline after a **[5.97 GB download](#read-an-exchange-locally)**.
 
-[Compare the models](https://socialite.tsc.hk/) · [Read the calls](https://socialite.tsc.hk/#calls) · [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+| Ask | Use | Inspect the answers |
+| --- | --- | --- |
+| Who feels, wants or needs what? | `signals` | [Read the evidence](https://socialite.tsc.hk/#signals) and [compare the readers](https://socialite.tsc.hk/#exchanges) |
+| Which reaction belongs to the writer? | `writer` | [Swap two people's reactions](https://socialite.tsc.hk/#writer) |
+| Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
+| Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
+| What does the speaker mean? | `read` | [Compare eleven possible readings](https://socialite.tsc.hk/#intent) |
 
-## What does the teacher want?
+[Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
 
-[![Socialite reads “An English teacher hates his job and wants to play the saxophone” as one emotion and one wish](benchmarks/signals/teacher.png)](https://socialite.tsc.hk/#signals)
+## Who laughed when the lift lurched?
 
-The teacher can dislike his job and want to play music without needing to quit. `signals` returns separate readings for each person. A requirement needs evidence of its own, such as “I need a quiet place to practise.”
+| Message | `writer` | Question alone |
+| --- | --- | --- |
+| Mona laughed when the lift lurched. I was terrified. | fear | fear |
+| Mona was terrified when the lift lurched. I laughed. | amusement | amusement |
+| Jo was furious about the leak. I just wrote down the meter reading. | neutral | neutral |
+| I keep setting two places at breakfast. The second chair has been empty since May. | sadness | sadness |
+
+After [setup](#read-an-exchange-locally), try one message. The command returns `choice` from the trained classifier and `question_choice` from the same decoder pass before correction. Both must choose **one of eight labels**, including neutral. The correction adds 32,840 parameters in a 266,908-byte file. Neither answer goes into memory.
+
+```sh
+python -m socialite.context writer "Mona laughed when the lift lurched. I was terrified."
+```
+
+On [256 new fictional messages](benchmarks/affect/focus/), `writer` got **242** right. The original classifier got 142, the strongest of seven specialist models got 177 after calibration, and six outside readers got 254 to 256. Asking the question alone got **247**. Training fixed four answers and spoiled nine. [Check all 64 pairs](https://socialite.tsc.hk/#writer) where the writer and another person traded reactions.
+
+**Use caution with everyday comments.** On the [same 2,346 human comments](benchmarks/affect/focus/#the-original-classifier-did-better-on-human-comments), the original classifier got 85.29% right and `writer` got 58.78%. Mean recall was much closer, 68.10% and 67.18%. The new reader named an emotion in 746 of 1,606 comments that raters marked neutral. The original did that 100 times.
+
+The result reversed on [336 accounts with emotion words hidden](benchmarks/affect/focus/#when-the-feeling-was-hidden-the-average-fell-behind). The trained reader matched the writer’s label **190 times**, the question alone 186 and the original 102. The correction recognized 16 more surprises but missed 16 more instances of anger. A four-answer lead doesn’t establish that training helped overall.
+
+Now try “Ari is pleased the lab moved upstairs. I want the bench by the window, but I need a lift to reach it.” The correction chose `joy`, though the writer only describes Ari as pleased. The question alone chose `neutral`. Use `signals` for this kind of note. It gave the feeling to Ari and quoted the writer's preference and access requirement separately.
+
+## What does the driver want to change?
+
+“I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch.”
+
+| Words in the note | What `signals` returned | How Socialite classified the evidence |
+| --- | --- | --- |
+| I dread the overnight route | Feeling: dread of the overnight route | Stated |
+| I'd rather drive the coast | Want: to drive the coast | Implied |
+| I need my licence renewed | Need: a renewed licence | Stated |
+
+Socialite found all three, but “I'd rather” states the preference directly. The [emotion classifier](#can-a-comment-express-more-than-one-feeling) returns just `fear` for this note. It doesn't try to identify the driver's goal or what stands in the way.
+
+```sh
+python -m socialite.context signals "I dread the overnight route. I'd rather drive the coast, but I need my licence renewed before I can switch."
+```
+
+## Who needs a hand with the printing press?
+
+[![Socialite attributes the excitement to Mirela, the need for help to Angus and the wish to print the first bookmark to the speaker](benchmarks/signals/press.png)](https://socialite.tsc.hk/#signals)
+
+Mirela is thrilled about the new press. Angus needs help moving it. The writer wants to print the first bookmark. `signals` keeps the three people separate and quotes the words behind each reading.
 
 After [setup](#read-an-exchange-locally), try the example locally:
 
 ```sh
-python -m socialite.context signals 'An English teacher hates his job and wants to play the saxophone.'
+python -m socialite.context signals "Mirela is thrilled about the library's new printing press. Angus needs help moving it, and I want to print the first bookmark."
 ```
 
-The reader quotes each signal in the original text. `stated` means the words express it directly. `implied` means Socialite inferred it from the situation. For example, it read “a knot in my stomach” before Monday’s class as anxiety and daydreaming about a sax solo as a wish to perform.
+When an overdue boat finally comes into view, the narrator lets out a breath and feels their shoulders drop. Socialite reads that as `implied` relief. Compare the tugboat passage under **Several people**. The narrator says “I'm anxious about the overlap.” Socialite recognizes the anxiety but calls it `implied` even though the narrator `stated` it.
 
 On [80 new fictional passages](data/signals/test.tsv), Socialite matched every label and cue on **49**, including **19 of 25** with several signals. It solved both versions of just **1 of 12** context pairs. It mistook all four acted lines for the speakers’ own feelings. Check the quotes before trusting an interpretation. [Browse the mistakes](https://socialite.tsc.hk/#signals) or [repeat the test](training/signals.md).
 
-We kept the single reading. On 34 separate development passages, it got 27 right. [Requiring agreement](training/signal_followup.md) got at most 20. [Checking each quote again](training/quotes.md) got 18: it kept the teacher’s wish but dropped his feeling about work.
+We kept the single reading. On 34 separate development passages, it got 27 right. [Requiring agreement](training/signal_followup.md) got at most 20. [Checking each quote again](training/quotes.md) got 18.
+
+## Is it a wish or a requirement?
+
+“The chest waders.” The speaker would like them for a portrait. When the water is waist-deep and the safety rules forbid ordinary boots, the same words express a need. A revised reader got both right. It checked whether each claim still applied and whether the speaker said it outright.
+
+On [160 new exchanges](benchmarks/affect/passages/), the revision matched **100**, up from **82** for `signals`. It solved both versions of 14 of 40 pairs, up from 11. Seven outside readers matched 136 to 154 exchanges. [Compare their answers](https://socialite.tsc.hk/#exchanges).
+
+**Needs were the hardest to recognize.** The revision caught 16 of 31, just one more than the original. It caught 11 more feelings and six more wishes. The seven outside readers caught 24 to 29 needs. [Compare matches and extra predictions](benchmarks/affect/passages/#which-signals-did-each-reader-catch).
+
+**The revision didn’t replace `signals`.** It corrected 18 readings without losing any matches, but the score checks labels and quotes, not the paraphrase. In two exchanges the revision made an unsupported claim sound more certain. For example, when someone read Mum’s message aloud, the revision said the speaker had stated a feeling of joy. The joy was Mum’s. [See the blind review](benchmarks/affect/passages/#fewer-passages-raised-concerns-but-two-errors-sounded-more-certain).
+
+People can also ask for something on someone else's behalf. In [192 turns from human role-play](benchmarks/affect/beneficiaries/), `signals` matched who the negotiator argued for 53 times with the previous turn and 82 times without it. **It missed all 96 cases where the negotiator argued for someone else** when counting both wishes and requirements. Check whom the quote refers to before acting on a reading.
+
+When `signals` couldn’t answer, a [second question about the role](benchmarks/affect/beneficiaries/#a-second-question-filled-the-gaps-but-often-picked-the-wrong-person) got nine of nine fictional exchanges right. On the negotiations it got 31 of 62, no better than always picking the speaker. It can’t supply the missing evidence, so the command still withholds those answers.
+
+We also tried [asking about the speaker and other people separately](training/README.md#check-six-questions-about-the-speaker-and-other-people). Letting the answers influence each other got two more passages right on development examples, but it gave a signal to the wrong person eight times. `signals` did that once.
+
+## Can a comment express more than one feeling?
+
+“I'm delighted we sold out and nervous about tomorrow's orders.” The two ways of reading the same sentence disagree. `signals` quotes both “delighted we sold out” and “nervous about tomorrow's orders.” **`emotions` misses both.** None of its 28 scores passes the cutoff for that label, so it returns `[]`. That differs from choosing `neutral`.
+
+```sh
+python -m socialite.context signals "I'm delighted we sold out and nervous about tomorrow's orders."
+python -m socialite.context emotions "I'm delighted we sold out and nervous about tomorrow's orders."
+```
+
+Now try “Lina is proud of the new bread. I want to try a slice. Jo needs the ingredients list first.” `emotions` returns `pride`. `signals` attributes the pride to Lina, the wish to taste the bread to the writer and the need for a list to Jo. Neither reading establishes consent.
+
+The [14 examples](benchmarks/affect/demonstrations.tsv) and [actual outputs](benchmarks/affect/demonstrations.json) include a climber who answers “A second rope.” Asked what would make the climb nicer, Socialite heard a wish. Asked what the climber couldn’t start without, it abstained. The classifier saw just the reply and picked `neutral` both times. These examples illustrate the two commands. They don’t count toward any benchmark.
+
+The [28-label classifier](training/emotions.md) adds 344,092 trained parameters (1.38 MB) to the same 9B model. On 5,427 GoEmotions comments, **all seven specialists scored higher**. Socialite scored 51.39 macro F1 and Cirimus UltraBERT scored 55.75. We gave each feeling equal weight and chose each reader's cutoffs on validation comments only.
+
+Socialite matched the complete set on [120 of 667 comments with several feelings](benchmarks/affect/#when-a-comment-carries-several-feelings). On BRIGHTER English, the same cutoffs put it second for five broader feelings, at 38.47 versus 39.11. That gap was inconclusive. [Compare the eight readers and their uncertainty intervals](benchmarks/affect/).
+
+Use `emotions --broad` to also report anger, fear, joy, sadness and surprise. The new rule [raised macro F1 from 38.47 to 56.21](benchmarks/affect/#five-new-cutoffs-caught-more-feelings) on the same BRIGHTER test. All seven specialists got the same adjustment. Socialite beat six, but its 0.77-point lead over VvG-1 was inconclusive. It missed 2,571 fewer labels and made 1,756 more false calls. That's why the option is off by default.
+
+```sh
+python -m socialite.context emotions --broad "They chose my design. I have to present it tomorrow and my hands won't stop shaking."
+```
+
+`broad_emotions` comes from the same 28 scores, with no extra model pass. Several groups can pass at once. A group can pass even when no individual label does. An empty list means none of these five groups passed. It does not imply neutral.
+
+## What if the writer only hints at a feeling?
+
+On the [earlier 256 fictional messages](https://socialite.tsc.hk/#eight), the original classifier got 62 of 64 direct statements right and only 21 of 64 indirect clues. It matched 170 messages overall. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See the first answers](benchmarks/affect/#one-feeling-from-eight-choices).
+
+We went back to those same messages with `writer`. It got **246 of 256**, including **61 of 64 indirect clues**. The question alone got 243. Neither this [replay](benchmarks/affect/focus/#the-new-reader-caught-61-of-64-indirect-feelings) nor the later role swaps establish a benefit from the trained correction over asking the question directly.
+
+In a [separate experiment](benchmarks/affect/choice-fusion/), we adjusted the scores using 2,312 validation comments. The classifier got 200 messages right after adjustment. Combining its scores with the same decoder’s answer got 212. The adjusted direct question alone got 233. The order changed on human comments, where neutral answers were more common. We kept the original classifier for `emotions`, which can return several feelings or none.
+
+We also [trained a switch between the original classifier and the writer question](benchmarks/affect/focus/#even-a-perfect-switch-missed-six-messages). The switch solved 22 of 64 role swaps. Even with the answer key, choosing between those two answers could score at most 250 of 256 messages. The six outside readers scored 254 to 256.
+
+## What if only one person's situation changes?
+
+Bess looks down from the scaffolding and her knees shake. Hari has found the sign from his grandparents' shop. In one version he grins and traces the family name. In the other, the letters crumble under his thumb. Hari's reaction changes. Bess's doesn't.
+
+On the [CHIARO test](benchmarks/affect/chiaro/), our paired classifier identified both people's reactions in 40 of 100 scenes with ten choices each. Supplying the positive or negative sign of each answer raised that to 43. The best archived reader, Qwen 3.6 Plus, got 59 with the same hint. [Naming the person before answering](training/role_field.md) helped on validation scenes but got only 38 on the test without hints.
+
+We [trained a reader on 800 two-person scenes](training/scene.md) where one person has a positive reaction and the other a negative one. On [40 new pairs](benchmarks/affect/together/), the reader chose opposite reactions in **30 of the 40 scenes where both reactions had the same sign**. It got all four reactions right in four pairs. Direct Qwen got one pair right. Six outside readers got 27 to 40. The difference between the two local readers was inconclusive.
 
 ## Was the last remark playful or serious?
 
@@ -125,7 +231,9 @@ On those same 63 irony pairs, [asking only whether the remark was playful or ser
 
 ## Read an exchange locally
 
-On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. The two classifiers share the same 8.95-billion-parameter text model. Their 428 KB of weights and settings come with this checkout. [Check the sizes yourself](training/README.md#check-the-model-size). Download size excludes Python dependencies and does not measure memory use.
+On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. Download size excludes Python dependencies and does not measure memory use.
+
+All four commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together and 1,379,950 bytes for the emotion classifier and its 28 cutoffs. [Check the sizes yourself](training/README.md#check-the-model-size).
 
 ```sh
 python3.12 -m venv .cache/mlx
@@ -146,16 +254,23 @@ print(reader.read(reply, "What time are you travelling tomorrow?")["intent"])  #
 print(reader.read(reply, "Are you staying for another round?")["intent"])  # indirect
 print(reader.call("Perfect timing.", "The bus left just as we ran up to the stop."))
 
-text = "I teach English. I hate my job, I want to play the saxophone, and I need a quiet place to practise."
+text = "Mara feels uneasy beside the trench. She prefers the ridge campsite and requires a safety harness for the descent."
 result = reader.signals(text)
 for item in result["signals"]:
     print(item["person"], item["kind"], item["basis"], item["reading"])
     assert text[item["start"]:item["end"]] == item["evidence"]
+
+comment = reader.emotions("I'm delighted we sold out and nervous about tomorrow's orders.")
+print(comment["emotions"])
 ```
 
 `signals(text, previous="")` uses the previous turn only to interpret the current text. It calls the writer `speaker` and quotes other people’s names or descriptions. A valid empty result has `status: ok`. If the model stops mid-answer or a quote is missing or ambiguous, the reader returns `status: abstained` and no partial claims. A quote proves the words appeared, not that the interpretation is true. The reader saves nothing.
 
-`call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history and rejects prompts longer than 512 tokens, including the instructions.
+`writer(text)` takes one message. It returns `choice`, `question_choice` and `forced_choice: true`. The options are neutral, joy, amusement, anger, sadness, fear, surprise and disgust. If the two answers agree, they can still both be wrong. They use the same model and the same question.
+
+`emotions(text)` takes one comment without a previous turn. It returns the selected labels in `emotions` and all 28 raw scores in `scores`. A score is neither a diagnosis nor the probability that somebody feels that way. The [training comparison](training/emotions.md) explains whose judgments the classifier learned from.
+
+`call` returns `choice` and `playful_probability`. Use it only when those two alternatives fit. For a longer conversation, separate turns with ` | ` and label the speakers `A: ` and `B: `. The target belongs to A. The reader keeps no conversation history. The prompt limit, including instructions, is 1,024 tokens for `emotions` and 512 for the other tasks. The reader rejects longer inputs rather than cutting off the end.
 
 <details>
 <summary>Try the note alone or combined with the conversation</summary>
@@ -228,4 +343,4 @@ bun run check
 bun run dev
 ```
 
-Crepuscularity compiles the transcripts, chart and example browsers for Moonshine. Both scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. Under **Feelings**, choose **Misses only** to compare Socialite’s quotes with the writer’s clues. The arrow keys move between bars, pairs and passages when those controls have focus.
+Crepuscularity compiles the transcripts, chart and example browsers for Moonshine. The scoreboards render at build time. Select a model to see where it disagreed with Socialite. Choose **Show every reader’s answer** to compare the whole field on that call. Under **Needs**, choose **Revised: same reply** and **Show all nine readers** to see how each answer changed with context. The arrow keys move between bars, pairs and passages when those controls have focus.

@@ -1,0 +1,46 @@
+div filters
+  label by-writing
+    "Show"
+    picker #focus-set aria-label="Reaction set" bind=group @change=choose
+      option value="swaps" "All reaction swaps"
+      option value="gains" "Only new reader got both"
+      option value="losses" "Only comparison got both"
+      option value="misses" "New reader missed one or both"
+      option value="singles" "Single messages"
+  label by-writing
+    "Compare with"
+    picker #focus-against aria-label="Compare writer test with" bind=against @change=compare
+      option value="Socialite" "Socialite"
+  if multiple
+    div pager
+      button #focus-prev aria-label="Previous reaction" @click=prev "←"
+      span #focus-position "{position}"
+      button #focus-next aria-label="Next reaction" @click=next "→"
+if available
+  div readers-toggle
+    checkbox #focus-all bind=expanded @change=expand
+      "Show every reader’s answer"
+div #focus-result
+  if available
+    div signal-readings
+      for reading in readings
+        div signal-reading
+          div emotion-text "“{reading.text}”"
+          div verdict
+            span intended "Writer: {reading.label}"
+            if reading.matched
+              span correct "New reader: {reading.choice} ✓"
+            else
+              span missed "New reader: {reading.choice} ✕"
+            if reading.correct
+              span correct "{against}: {reading.other} ✓"
+            else
+              span missed "{against}: {reading.other} ✕"
+          if expanded
+            div emotion-votes
+              for answer in reading.answers
+                div votes
+                  strong "{answer.label} ({answer.count})"
+                  span "{answer.names}"
+  else
+    div empty "No pairs match. Try a different reader or show all reaction swaps."

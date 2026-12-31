@@ -1,0 +1,3652 @@
+{
+  "sha256": {
+    "baselines": "5a10808a4f0ffaab46c1d2f95390be9ff79cfc9b99b6957d05a1fe98ae22f1ae",
+    "questions": "9672fa8d105d3709afc95779f155acd413725eb7f971f87e54e121a9a7c3592c",
+    "roberta": "4d55d57dcd6c44384a7a15942f1d7f931c5406989717d156a4bca0479529d491",
+    "modern-base": "609e1ddb3804c5555a8d1eaccba0f7b2df0c1dc9c0c3000b5f2c448b4cd3a17f",
+    "modern-large": "7ea533a24f62ff972aaf0b3e23ee7ff3b63ef594c576fd6bcd01023544385e8e",
+    "modern-english": "b79acc16aa77ed635448d02a1b27a9933cf8781a684d1fd444c3cc418dd507d6",
+    "vvg": "6e02d39a7e1ca1bcd817c72cbaf881d12a1bca9d5c25d19329294d029b0f7ee6",
+    "ultra": "04ee456347689d0176ee310eb62386f71d57b8ca0a6c7deea74a5951688b667f",
+    "emoaxis": "899839cbdeaf3fa9c91a80e23ec44c79e6291ebacaa075893cb28c704386542b",
+    "socialite": "25de2bb99389d88b3788552b80f277d88b26f474289ca7e16ee6e7e9478524e2",
+    "writing": "5591928a29c485b013e7a109978953dbc88d430cb2da83ba3e0665e61451c9b6",
+    "glm-5.3": "9f963af14d12b2f0a8729b6222ce21b3868f1a38d4f39ff96cd5dfce620162f0",
+    "gpt-6-luna": "4e0d36d8598d4548ba1c3e0bff5a95557ae6753fcb21bc149762fab239c2e229",
+    "gpt-6.2-astra": "b5bd2ea825c6d379debc5baf89a3bc2647885a9ae8b9beaf27774d006fbf05c8",
+    "haiku-5.5": "0839cb1ad2e1dfa32220bd7355ea6a79ba5970b3e8b56d094047da3789c4857b",
+    "kimi-k3.1-pro": "3fb9cc8e74d766a18535ebd263d8418149995dbe8a21fdfb5b41b6fcc6f2b275",
+    "opus-5.5": "d2cd3026dc0b7150fe9ad633bc4af89e930d01114a752e544289426f67f97bbf",
+    "selection": "114ce15b6634761c9fb8002ddf249452a2473781437a228af017d83e70bcca3f"
+  },
+  "rows": 256,
+  "groups": 8,
+  "labels": [
+    "neutral",
+    "joy",
+    "amusement",
+    "anger",
+    "sadness",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "readers": {
+    "tone": {
+      "correct": 187,
+      "accuracy": 0.73046875,
+      "balanced": 0.73046875,
+      "recall": [
+        0.90625,
+        0.5625,
+        0.875,
+        0.90625,
+        0.59375,
+        0.65625,
+        0.65625,
+        0.6875
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          18,
+          5,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          28,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          29,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          2,
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          2,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          1,
+          1,
+          0,
+          21,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          2,
+          1,
+          0,
+          0,
+          22
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 35,
+        "contrast": 48,
+        "casual": 41
+      },
+      "decisions": "CFHAAAEAAACCBCFCDGFCCFECAAGADAGCCCDAHHADABGCFHCAGEGBDBAFCGHHAHHDGACACHCDDHAEADBDEDAAGAEBAACFGAAAAADCDBAACDDCGAECBACDCGEBEDAADAFDAEDCAEDADDAAHHCAHHHGEDABDCDFCGAAHCFAAFDBEBGBAABFADDCAEFAAAEHEGAFCCGECAECBHDFHAAAHDEFABADGDFFDDBHBADAFDBCDFCAEDHBAECGGBACCAFEGCBE"
+    },
+    "qwen": {
+      "correct": 224,
+      "accuracy": 0.875,
+      "balanced": 0.875,
+      "recall": [
+        0.84375,
+        1.0,
+        1.0,
+        1.0,
+        0.96875,
+        0.84375,
+        0.53125,
+        0.8125
+      ],
+      "confusion": [
+        [
+          27,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4,
+          27,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          9,
+          3,
+          2,
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          0,
+          26
+        ]
+      ],
+      "forms": {
+        "direct": 59,
+        "indirect": 55,
+        "contrast": 56,
+        "casual": 54
+      },
+      "decisions": "BFHAEFEBBGBBBBECDGFCCFECEAGADAGCCCDDHHDDABGCFHCADEGBDCBFCGHHAHDDGBCAEHCDDHCBBDBDEDAACEHBEACFCGAACFDCDBAECDDCGBFCBCBHCCEBEDAADEFDAEECBECEDEHEHHCHHHHGEBEBDCDFCCAAHCEEFFBBEBCBGABFFDDCFEFBAAEHECEFDEGECAECBHDFHAAAHDEFFADDGDFFDDCHBADAFDBCDFEDEFHBEECGGBDHCEFEGCBC"
+    },
+    "roberta": {
+      "correct": 149,
+      "accuracy": 0.58203125,
+      "balanced": 0.58203125,
+      "recall": [
+        1.0,
+        0.6875,
+        0.625,
+        0.46875,
+        0.53125,
+        0.5625,
+        0.46875,
+        0.3125
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          22,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          3,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          2,
+          15,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          1,
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          2,
+          0,
+          1,
+          18,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          19,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          10
+        ]
+      ],
+      "forms": {
+        "direct": 55,
+        "indirect": 17,
+        "contrast": 44,
+        "casual": 33
+      },
+      "decisions": "CFAAEFEAAAEBBBFAAGFCBFECAAAADAGACCDEFHADABGCFACAAEGBDAAAAGHCAHAAGACAAAAGAHAEADBAAAAAAAABAACFGAAAAADCABAABDACAAACBABAAAEAECAADAFAAEACAEAECAACAHCAAHAGEBABDCAFCGAAHCCAAFBBABGBAAAFADDCAEFAAAEHEGCFAAGEAAACBHDFAAAAADEEAAAAAAFFDDBABAAAAABCAFAAEACBAAAGGBAHCAFEAABA"
+    },
+    "modern-base": {
+      "correct": 138,
+      "accuracy": 0.5390625,
+      "balanced": 0.5390625,
+      "recall": [
+        0.9375,
+        0.59375,
+        0.625,
+        0.5,
+        0.46875,
+        0.59375,
+        0.5,
+        0.09375
+      ],
+      "confusion": [
+        [
+          30,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          19,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          2,
+          16,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          1,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          0,
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          25,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          3
+        ]
+      ],
+      "forms": {
+        "direct": 51,
+        "indirect": 15,
+        "contrast": 41,
+        "casual": 31
+      },
+      "decisions": "CFAAAAEAAAEBBBAAAGFCAFECAAGADAGACCDAAHADABGCFCCAAEGBDAAAAGACAAHAGACAAAAGAAAEADAAAAAAAAABAACFGAAAAADCABAEADECAAACAABAAAEAECAADAFAAEACAAAACAACAFCAAAAAEBABDCAFCGAAHCFAAFBAABGBAABFADDCAEFAAAEAEGCFAAGEAAECBADFAAAAADAFABAAAAFFDDAABAAAFDBCAFAAEACBAAAGGBAACAFEGABA"
+    },
+    "modern-large": {
+      "correct": 151,
+      "accuracy": 0.58984375,
+      "balanced": 0.58984375,
+      "recall": [
+        0.96875,
+        0.65625,
+        0.65625,
+        0.5625,
+        0.65625,
+        0.5,
+        0.5,
+        0.21875
+      ],
+      "confusion": [
+        [
+          31,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          21,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          1,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          2,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          23,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "forms": {
+        "direct": 56,
+        "indirect": 16,
+        "contrast": 44,
+        "casual": 35
+      },
+      "decisions": "CAAAEAEAAAEBBBFAAGFCAFECAAAADAGACCDAAHADABGCFHCAAEGBDAAAAGACAHAAGACAAAAGAAABADBAEAAAAAABAACFGAAAAADCABAECDDCAAACAABAAAEAEDAADAFAAEACAEAACAAAAHCAHAAGEBABDCAFCGAAHCCEAFBAEBGBAABFADDCAEFAAAEAEGCFAAGEAAECBHDFAAAAADEAAAAAAAFFDDAABAAAADBCAFAAEACBAAAGGBAACAFEGABA"
+    },
+    "modern-english": {
+      "correct": 156,
+      "accuracy": 0.609375,
+      "balanced": 0.609375,
+      "recall": [
+        0.96875,
+        0.5625,
+        0.65625,
+        0.5625,
+        0.625,
+        0.6875,
+        0.46875,
+        0.34375
+      ],
+      "confusion": [
+        [
+          31,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          18,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          1,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          1,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          16,
+          1,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          13,
+          0,
+          2,
+          0,
+          2,
+          4,
+          0,
+          11
+        ]
+      ],
+      "forms": {
+        "direct": 56,
+        "indirect": 17,
+        "contrast": 47,
+        "casual": 36
+      },
+      "decisions": "BFHAEAEAAAEABBFAAGFCAFECAAGADAGACCDAHHADABGCFHCAAEGBDAAAAGACAHHDGACAAFAAAAAEADAAEAAAAAFBAACFGAAAAADCABAECDACAAACAAAAAAEAEDAADAFAAEACAEAACAHAAFCAFAEGEBABDCAFCGAAHCFEFFABABBBAABFADDCAEFAAAEEEGCFAHGEAAECBHDFAAAAADEFAAAAAAFFDDBABAAAFDBCAFAAEFCBAAAGGBAHCAFEGABA"
+    },
+    "vvg": {
+      "correct": 179,
+      "accuracy": 0.69921875,
+      "balanced": 0.69921875,
+      "recall": [
+        1.0,
+        0.75,
+        0.65625,
+        0.75,
+        0.6875,
+        0.65625,
+        0.625,
+        0.46875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          24,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          13,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          15
+        ]
+      ],
+      "forms": {
+        "direct": 62,
+        "indirect": 26,
+        "contrast": 50,
+        "casual": 41
+      },
+      "decisions": "BFHAEFEAAAEBBBFAAGFCAFECAAGADAGACCDAAHADABGCFACAGEGBDAAAAGACAHHDGACAAHAGAHABADBAEAAAAAABAACFGAAAAADCDBAECDDCGAACBABAAGEBEDAADAFDAEACAEAADAEAHHCAHHEGEBABDCAFCGAAHCFEAFBAEBGBAAAFADDCAEFAAAEHEGCFAAGEAAECBHDFAAAAADEFAAAAADFFDDAHBAAAFDBCDFAAEACBAEAGGBAHCAFEGABA"
+    },
+    "ultra": {
+      "correct": 145,
+      "accuracy": 0.56640625,
+      "balanced": 0.56640625,
+      "recall": [
+        1.0,
+        0.53125,
+        0.5625,
+        0.625,
+        0.46875,
+        0.5,
+        0.5,
+        0.34375
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          17,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          1,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          20,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          1,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          19,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "forms": {
+        "direct": 58,
+        "indirect": 17,
+        "contrast": 43,
+        "casual": 27
+      },
+      "decisions": "CAHAEAEAAAEABBFAAGFCAFECAAGADAGACCDDHHADABGCFACAAAGBDAAAAGHCAHHAGACAAHAGAAAEADAAEAAAAAABAACFAAAAAADAABAAADDCAAACAABAAAEAEDAADAFDAEACAAAACAAAAHCAHAAGEBABDCAFCGAAHCAAAFCAABABAAAFADDCAEFAAAEAEGCFAAGEAAACBADFAAAAADEAAAAAGAFFDDAHBAAAADBCAFAAEACBAAAGGBAABAFEGABA"
+    },
+    "emoaxis": {
+      "correct": 152,
+      "accuracy": 0.59375,
+      "balanced": 0.59375,
+      "recall": [
+        0.9375,
+        0.71875,
+        0.65625,
+        0.625,
+        0.5,
+        0.59375,
+        0.5,
+        0.21875
+      ],
+      "confusion": [
+        [
+          30,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          7,
+          23,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          1,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          2,
+          20,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          1,
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          0,
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          20,
+          1,
+          2,
+          1,
+          0,
+          1,
+          0,
+          7
+        ]
+      ],
+      "forms": {
+        "direct": 56,
+        "indirect": 18,
+        "contrast": 42,
+        "casual": 36
+      },
+      "decisions": "CFAAEFEAAAEBBBFAAGFCAFECAAAADAGACCDDAHADABGCFACAAAGBDAAAAGACAHDAGACAAFAGAAABADBAAAAAAAABAACFGAAAAADCDBAECDDCAAACBABAAAEAECAADAFAAEACAEAACAACAHCAHHAGEBABDCAFCGAAHCFAAFBBABGBAABFADDCAEFAAAEHAGCFAAGEAAECBADFAFAAADEAAAAAAAFFDDBABAAAADBCDFAAEACBAAAGGBABCAFEGABA"
+    },
+    "socialite": {
+      "correct": 170,
+      "accuracy": 0.6640625,
+      "balanced": 0.6640625,
+      "recall": [
+        1.0,
+        0.78125,
+        0.5625,
+        0.5625,
+        0.71875,
+        0.6875,
+        0.625,
+        0.375
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          3,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          18,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          12
+        ]
+      ],
+      "forms": {
+        "direct": 62,
+        "indirect": 21,
+        "contrast": 46,
+        "casual": 41
+      },
+      "decisions": "BFHAEFEAAABBBBFAAGFCAFECAAGADAGACCDAHHADABGCFACAAEGBDAAAAGACAHHAGABAAHAGAHABADBAEAAAAAABAACFGAAAAADCABAEBDDCGAACBGBAAAEAEDAADAFAAEECAEAAAAAEHHCAAAEGEBABDCAFCGAAHAFEAFBBEBGBAAAFADDCFEFAAAEAEGCFAAGEAAECBHDFAAAAADEFAAAAGAFFDDBHBAAAFDBCAFAAEAABAEAGGBAACAFBGABA"
+    },
+    "glm-5.3": {
+      "correct": 253,
+      "accuracy": 0.98828125,
+      "balanced": 0.98828125,
+      "recall": [
+        1.0,
+        0.96875,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.96875,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 62,
+        "contrast": 64,
+        "casual": 64
+      },
+      "decisions": "BFHAEFEBBGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCAFCGHHAHHDGBCAFHCDHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAEEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDCHBADAFDBCDFEHEFHBGECGGBGHCEFEGCBG"
+    },
+    "gpt-6-luna": {
+      "correct": 252,
+      "accuracy": 0.984375,
+      "balanced": 0.984375,
+      "recall": [
+        1.0,
+        0.96875,
+        1.0,
+        1.0,
+        0.96875,
+        1.0,
+        0.96875,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 62,
+        "contrast": 64,
+        "casual": 63
+      },
+      "decisions": "BFHAEFEABGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCBFCGHHAHHDGBCAFHCGHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAAEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDCHBADAFDBCDFEHEFHBGECBGBGHCEFEGCBG"
+    },
+    "gpt-6.2-astra": {
+      "correct": 253,
+      "accuracy": 0.98828125,
+      "balanced": 0.98828125,
+      "recall": [
+        1.0,
+        0.96875,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.96875,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 63,
+        "contrast": 64,
+        "casual": 63
+      },
+      "decisions": "BFHAEFEABGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCBFCGHHAHHDGBCAFHCDHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAEEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDCHBADAFDBCDFEHEFHBGECGGBGHCEFEGCBG"
+    },
+    "haiku-5.5": {
+      "correct": 249,
+      "accuracy": 0.97265625,
+      "balanced": 0.97265625,
+      "recall": [
+        1.0,
+        0.96875,
+        0.96875,
+        1.0,
+        0.96875,
+        1.0,
+        0.90625,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          29,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 61,
+        "contrast": 64,
+        "casual": 61
+      },
+      "decisions": "BFHAEFEBBGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCAFCGHHAHHDGBCAFHCDHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAAEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDBHBADAFDBCDFEHEFHBAECGGBAHCEFEGCBG"
+    },
+    "kimi-k3.1-pro": {
+      "correct": 254,
+      "accuracy": 0.9921875,
+      "balanced": 0.9921875,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.96875,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 63,
+        "contrast": 64,
+        "casual": 64
+      },
+      "decisions": "BFHAEFEBBGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCBFCGHHAHHDGBCAFHCDHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAEEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDCHBADAFDBCDFEHEFHBGECGGBGHCEFEGCBG"
+    },
+    "opus-5.5": {
+      "correct": 253,
+      "accuracy": 0.98828125,
+      "balanced": 0.98828125,
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9375,
+        0.96875
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          30,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 63,
+        "contrast": 64,
+        "casual": 63
+      },
+      "decisions": "BFHAEFEBBGBBBBFGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAGEGBDCBFCGHHAHHDGBCAFHCDHHCBADBDEDAAGGHBEACFGGGAAFDCDBAECDDCGAFCBGBHAGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBABDCDFCGAAHCFEFFBBEBGBGAAFFDDCFEFBAEEHEGFFDHGECAECBHDFHAAAHDEFFADFGDFFDDCHBADAFDBCDFEHEFHBDECGGBGHCEFEGCBG"
+    },
+    "balanced-tone": {
+      "correct": 182,
+      "accuracy": 0.7109375,
+      "balanced": 0.7109375,
+      "recall": [
+        0.90625,
+        0.625,
+        0.8125,
+        0.90625,
+        0.5625,
+        0.65625,
+        0.65625,
+        0.5625
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          20,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          26,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          29,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          2,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          2,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          2,
+          1,
+          0,
+          21,
+          0
+        ],
+        [
+          7,
+          1,
+          1,
+          4,
+          1,
+          0,
+          0,
+          18
+        ]
+      ],
+      "forms": {
+        "direct": 61,
+        "indirect": 33,
+        "contrast": 49,
+        "casual": 39
+      },
+      "decisions": "CFHAAAEAAAECBBFGDGFCCFECAAGADAGCDCDABHADABGCFHCAGEGBDBAFCGHHAHHDGACACHCDDHAEADBDEDAADAEBAACFGAAAAADCDBAACDDCGAECBABDCGEBEDAADAFDAEDCAEDADDAAHHCAHHAGEDABDCDFCGAAHCFAAFDBEBGBAABFADDCAEFAAAEDAGAFCAGECAECBHDFHAAAHDEFABADGDFFDDBDBADAFDBCDFCAEDHBAEAGGBACCAFEGCBE"
+    },
+    "balanced-qwen": {
+      "correct": 233,
+      "accuracy": 0.91015625,
+      "balanced": 0.91015625,
+      "recall": [
+        0.84375,
+        1.0,
+        0.96875,
+        0.9375,
+        0.96875,
+        0.875,
+        0.78125,
+        0.90625
+      ],
+      "confusion": [
+        [
+          27,
+          3,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          30,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          28,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          3,
+          2,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          29
+        ]
+      ],
+      "forms": {
+        "direct": 61,
+        "indirect": 55,
+        "contrast": 59,
+        "casual": 58
+      },
+      "decisions": "BFHAEFEBBGBBBBEGDGFCCFECEAGADAGCCCDDHHHDABGCFHCAEEGBDCBFCGHHAHHDGBCAEHCFHHCBBDBDEHAAFEHBEACFGGAAGFDCDBAECDDCGBFCBBBHCGEBEDAADEFDAEECBECEDEHEHHCHHHHGEBEBDCDFCGAAHCEEFFBBEBGBGABFFDDCFEFBAAEHEGEFFEGECAECBHDFHAAAHDEFFADFGDFFDDBHBADAFDBCDFEFEFHBEECGGBGHCEFEGCBG"
+    },
+    "balanced-roberta": {
+      "correct": 171,
+      "accuracy": 0.66796875,
+      "balanced": 0.66796875,
+      "recall": [
+        0.875,
+        0.71875,
+        0.625,
+        0.53125,
+        0.71875,
+        0.6875,
+        0.75,
+        0.4375
+      ],
+      "confusion": [
+        [
+          28,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          5,
+          23,
+          1,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          5,
+          5,
+          20,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          10,
+          1,
+          2,
+          17,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          1,
+          22,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          0
+        ],
+        [
+          8,
+          0,
+          2,
+          0,
+          2,
+          5,
+          1,
+          14
+        ]
+      ],
+      "forms": {
+        "direct": 58,
+        "indirect": 25,
+        "contrast": 45,
+        "casual": 43
+      },
+      "decisions": "CFFAEFEAGAEBBBFGAGFCBFECAAGADAGHCCDEFHADABGCFACAGEGBDBAFAGHCAHGDGACAAHAGAHCEADBAEAAAAAABEACFGGAAAADCABAEBDECGAACBABHAGEBECAADAFAAEACAEAECAECFHCAHHFGEBABDCAFCGGAHCFEFFBBEBGBAABFADDCAEFAAAEHEGCFAEGEDAECBHDFHFAAADEEABAAGAFFDDBFBAAAFDBCBFAAEACBGAAGGBAHBAFEAABG"
+    },
+    "balanced-modern-base": {
+      "correct": 170,
+      "accuracy": 0.6640625,
+      "balanced": 0.6640625,
+      "recall": [
+        0.90625,
+        0.6875,
+        0.65625,
+        0.5625,
+        0.71875,
+        0.6875,
+        0.6875,
+        0.40625
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          7,
+          22,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          21,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          18,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          1,
+          22,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          7,
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          13
+        ]
+      ],
+      "forms": {
+        "direct": 57,
+        "indirect": 27,
+        "contrast": 45,
+        "casual": 41
+      },
+      "decisions": "CFDAEEEAAAEBBBFGAGFCCFEDAAGADAGACCDAHHADABGCFHCAAEGBDBAAAGHCAHHEGACAADAGAEAEADBAEAAAAAFBEACFGGAAAADCABAECDECGAACBABHAGEBEDAADAFAAEACAEAACAECGFCAHHFGEBABDCAFCGAAHCFEFFBAEBGBAABFADDCFEFAAAEHEGCFAAGEAAECBHDFHFAAADEFABAAGDFFDDADBAAAFDBCEFAAEACBAEAGGBABCAFEGEBA"
+    },
+    "balanced-modern-large": {
+      "correct": 185,
+      "accuracy": 0.72265625,
+      "balanced": 0.72265625,
+      "recall": [
+        0.90625,
+        0.78125,
+        0.65625,
+        0.6875,
+        0.75,
+        0.6875,
+        0.75,
+        0.5625
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          25,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          21,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          22,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          0
+        ],
+        [
+          5,
+          1,
+          2,
+          0,
+          2,
+          4,
+          0,
+          18
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 26,
+        "contrast": 49,
+        "casual": 47
+      },
+      "decisions": "BFHAEFEAAAEBBBFGAGFCAFECAAGADAGACCDEHHADABGCFHCAGEGBDGAAAGHCAHHHGACAAHAGAEABADBAEAAAAAFBEACFGGAAAADCDBAECDDCGAACBABHAGEBEDAADAFDAEECAEAACAFCHHCAFHEGEBABDCAFCGAAHCFEAFBBEBGBAABFADDCAEFAAAEHEGCFAHGEAAECBHDFHFAAFDEFABAAGDFFDDBHBAAAFDBCDFAAEFCBGEAGGBABCAFEGEBA"
+    },
+    "balanced-modern-english": {
+      "correct": 190,
+      "accuracy": 0.7421875,
+      "balanced": 0.7421875,
+      "recall": [
+        0.9375,
+        0.78125,
+        0.65625,
+        0.78125,
+        0.75,
+        0.78125,
+        0.71875,
+        0.53125
+      ],
+      "confusion": [
+        [
+          30,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          25,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          21,
+          1,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          1,
+          25,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          25,
+          1,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          1,
+          0,
+          23,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          1,
+          7,
+          1,
+          17
+        ]
+      ],
+      "forms": {
+        "direct": 60,
+        "indirect": 31,
+        "contrast": 50,
+        "casual": 49
+      },
+      "decisions": "BFHAEFEBGAEBBBFGAGFCAFECAAGADAGACCDDHHFDABGCFHCAAEGBDHAGAGHHAHHDGBCAAFEGAHEEADEAEDAAGAFBBACFGAAAAADCDBAECDDCGAFCAABGAGEBEDAADAFDAEECBEAECAFAFFCAFHHGEBABDCAFCGAAHCFEFFBBEBGBAABFADDCFEFAAAEEEGCFEHGEDAECBHDFAFAAHDEFAAAAGDFFDDBHBAAAFDBCDFAAEFCBGEAGGBAHCAFEGEBE"
+    },
+    "balanced-vvg": {
+      "correct": 190,
+      "accuracy": 0.7421875,
+      "balanced": 0.7421875,
+      "recall": [
+        0.875,
+        0.78125,
+        0.65625,
+        0.78125,
+        0.71875,
+        0.71875,
+        0.78125,
+        0.625
+      ],
+      "confusion": [
+        [
+          28,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          25,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          21,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          25,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          1,
+          23,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          0,
+          1,
+          4,
+          0,
+          20
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 29,
+        "contrast": 51,
+        "casual": 47
+      },
+      "decisions": "BFHFEFEAAAEBBBFGAGFCAFECAAGADAGACCDEFHADABGCFHCAGEGBDBAAAGHCAHHDGACAAHAGAHABADBAEAAAAAFBAACFGGAAAADCDBAECDDCGAACBABHAGEBEDAADAFDAEECAEAADAECHHCAHHFGEBABDCDFCGAAHCFEFFBBEBGBAABFADDCFEFAAAEHEGCFAAGEDAECBHDFHFAAFDEFABAAGDFFDDBHBAAAFDBCDFAHEECBGEAGGBAHCAFEGEBG"
+    },
+    "balanced-ultra": {
+      "correct": 182,
+      "accuracy": 0.7109375,
+      "balanced": 0.7109375,
+      "recall": [
+        0.9375,
+        0.71875,
+        0.625,
+        0.6875,
+        0.71875,
+        0.625,
+        0.71875,
+        0.65625
+      ],
+      "confusion": [
+        [
+          30,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          23,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          3,
+          20,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1,
+          22,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          8,
+          1,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          4,
+          20,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          21
+        ]
+      ],
+      "forms": {
+        "direct": 62,
+        "indirect": 28,
+        "contrast": 51,
+        "casual": 41
+      },
+      "decisions": "CFHAEEEABAEBBBFGAGFCAFECAAGADAGACCDDHHADABGCFHCAGEGBDBAAAGHCAHHDGACAAHAGAHAEADBEEAAAAAFBEACFGGAAAADCDBAECDDCGAACBABHAGEBEDAADAFDAEACAEAACAEBHHCAHHEGEBABDCAFCGAAHCFEFFBEEBABAABFADDCFEFAAAEHEGCFEHGEDAECBHDFHFAAFDEEAAAAGAFFDDBHBAAAEDBCHFAAEECBAEAGGBAHBAFEGABG"
+    },
+    "balanced-emoaxis": {
+      "correct": 182,
+      "accuracy": 0.7109375,
+      "balanced": 0.7109375,
+      "recall": [
+        0.875,
+        0.78125,
+        0.65625,
+        0.75,
+        0.65625,
+        0.71875,
+        0.71875,
+        0.53125
+      ],
+      "confusion": [
+        [
+          28,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          25,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          21,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          24,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          0,
+          21,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          1,
+          23,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          6,
+          1,
+          2,
+          1,
+          0,
+          4,
+          1,
+          17
+        ]
+      ],
+      "forms": {
+        "direct": 60,
+        "indirect": 30,
+        "contrast": 47,
+        "casual": 45
+      },
+      "decisions": "CFFFEFEABAEBBBFAAGFCBFECAAGADAGACCDFHHADABGCFHCAGEGBDAAAAGHCAHGDGACAAHAGAHABADBAEAAAGAFBAACFGAAAAADCDBAECDDCGAACBABHAGEBEDAADAFDAEACAEAADAFCDHCAHHFGEBABDCAFCGAAHCFEFFBBEBGBAABFADDCFEFAAAEHEGCFAAGEDAECBHDFHFAAHDEEABAAGDFFDDBHBAAAFDBCDFAAEFCBAAAGGBABCAFEGEBG"
+    },
+    "balanced-socialite": {
+      "correct": 200,
+      "accuracy": 0.78125,
+      "balanced": 0.78125,
+      "recall": [
+        0.90625,
+        0.90625,
+        0.5625,
+        0.75,
+        0.75,
+        0.84375,
+        0.78125,
+        0.75
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          29,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          5,
+          18,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          24,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          24,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          0,
+          1,
+          27,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          24
+        ]
+      ],
+      "forms": {
+        "direct": 62,
+        "indirect": 37,
+        "contrast": 51,
+        "casual": 50
+      },
+      "decisions": "BFHAEFEBBABBBBFGDGFCAFECAAGADAGACBDDHHADGBGCFHCAAEGBDAAFAGHCAHHHGABAAHAGAHABADBAEAAAGGHBEACFGAAAAFDCDBAEBDDCGAFCBGBHAGEBBDAADGFDAEECBECAEAHEHHCAHHEGEBABDCAFCGAAHCFEFFBBEBGBAABFADDCFEFGAAEHEGCFAFGEAAECBHDFHAAAHDEFABAFGDFFDDBHBAAAFDBCDFAFEEHBAEAGGBAHBEFBGEBG"
+    },
+    "ordinary": {
+      "correct": 168,
+      "accuracy": 0.65625,
+      "balanced": 0.65625,
+      "recall": [
+        1.0,
+        0.75,
+        0.5,
+        0.5625,
+        0.71875,
+        0.6875,
+        0.625,
+        0.40625
+      ],
+      "confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          2,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          18,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ],
+      "forms": {
+        "direct": 62,
+        "indirect": 21,
+        "contrast": 44,
+        "casual": 41
+      },
+      "decisions": "BFHAEFEAAABBBBFAAGFAAFECAAGADAGACCDAHHADABGCFACAAEGBDAAAAGACAHHAGABAAHAGAHABADBAEAAAAAABAACFGAAAAADCABAEBDDCGAACBGBAAAEAEDAADAFAAEECAEAAAAAEHHCAAAHGEBABDAAFCGAAHAFEAFBAEBGBAAAFADDCFEFAAAEAEGCFAAGEAAECBHDFAAAAADEFAAAAGAFFDDAHBAAAFDBCAFAAEAABAEAGGBAACAFBGABA"
+    },
+    "combined": {
+      "correct": 212,
+      "accuracy": 0.828125,
+      "balanced": 0.828125,
+      "recall": [
+        0.90625,
+        0.9375,
+        0.625,
+        0.8125,
+        0.8125,
+        0.90625,
+        0.8125,
+        0.8125
+      ],
+      "confusion": [
+        [
+          29,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          30,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          4,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          26,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          1,
+          29,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          26
+        ]
+      ],
+      "forms": {
+        "direct": 63,
+        "indirect": 40,
+        "contrast": 55,
+        "casual": 54
+      },
+      "decisions": "BFHAEFEBBABBBBFGDGFCAFECAAGADAGACCDDHHADGBGCFHCAAEGBDAAFAGHHAHHHGBBAAHAGAHABADBEEAAAGGHBEACFGAAAAFDCDBAEBDDCGAFCBGBHAGEBEDAADEFDAEECBECADAHEHHCAHHHGEBABDCDFCGAAHCFEFFBBEBGBGABFADDCFEFGAAEHEGEFAFGEAAECBHDFHAAAHDEFFBAFGDFFDDBHBAAAFDBCDFAFEFHBAEAGGBAHCEFBGBBG"
+    }
+  },
+  "gaps": {
+    "tone": {
+      "gained": 41,
+      "lost": 16,
+      "balanced": {
+        "delta": 0.09765625,
+        "interval": [
+          0.0546875,
+          0.1484375
+        ],
+        "simultaneous": [
+          0.03616536458333333,
+          0.17867838541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.09765625,
+        "interval": [
+          0.0546875,
+          0.1484375
+        ],
+        "simultaneous": [
+          0.03616536458333333,
+          0.17867838541666714
+        ]
+      }
+    },
+    "qwen": {
+      "gained": 19,
+      "lost": 31,
+      "balanced": {
+        "delta": -0.046875,
+        "interval": [
+          -0.13671875,
+          0.02734375
+        ],
+        "simultaneous": [
+          -0.1875,
+          0.05859375
+        ]
+      },
+      "accuracy": {
+        "delta": -0.046875,
+        "interval": [
+          -0.13671875,
+          0.02734375
+        ],
+        "simultaneous": [
+          -0.1875,
+          0.05859375
+        ]
+      }
+    },
+    "roberta": {
+      "gained": 69,
+      "lost": 6,
+      "balanced": {
+        "delta": 0.24609375,
+        "interval": [
+          0.1796875,
+          0.3125
+        ],
+        "simultaneous": [
+          0.14944661458333333,
+          0.34375
+        ]
+      },
+      "accuracy": {
+        "delta": 0.24609375,
+        "interval": [
+          0.1796875,
+          0.3125
+        ],
+        "simultaneous": [
+          0.14944661458333333,
+          0.34375
+        ]
+      }
+    },
+    "modern-base": {
+      "gained": 77,
+      "lost": 3,
+      "balanced": {
+        "delta": 0.2890625,
+        "interval": [
+          0.23046875,
+          0.34765625
+        ],
+        "simultaneous": [
+          0.20703125,
+          0.3828125
+        ]
+      },
+      "accuracy": {
+        "delta": 0.2890625,
+        "interval": [
+          0.23046875,
+          0.34765625
+        ],
+        "simultaneous": [
+          0.20703125,
+          0.3828125
+        ]
+      }
+    },
+    "modern-large": {
+      "gained": 66,
+      "lost": 5,
+      "balanced": {
+        "delta": 0.23828125,
+        "interval": [
+          0.18359375,
+          0.30078125
+        ],
+        "simultaneous": [
+          0.16015625,
+          0.33203125
+        ]
+      },
+      "accuracy": {
+        "delta": 0.23828125,
+        "interval": [
+          0.18359375,
+          0.30078125
+        ],
+        "simultaneous": [
+          0.16015625,
+          0.33203125
+        ]
+      }
+    },
+    "modern-english": {
+      "gained": 63,
+      "lost": 7,
+      "balanced": {
+        "delta": 0.21875,
+        "interval": [
+          0.1640625,
+          0.2734375
+        ],
+        "simultaneous": [
+          0.13671875,
+          0.30367838541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.21875,
+        "interval": [
+          0.1640625,
+          0.2734375
+        ],
+        "simultaneous": [
+          0.13671875,
+          0.30367838541666714
+        ]
+      }
+    },
+    "vvg": {
+      "gained": 41,
+      "lost": 8,
+      "balanced": {
+        "delta": 0.12890625,
+        "interval": [
+          0.0703125,
+          0.1796875
+        ],
+        "simultaneous": [
+          0.0390625,
+          0.20602213541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.12890625,
+        "interval": [
+          0.0703125,
+          0.1796875
+        ],
+        "simultaneous": [
+          0.0390625,
+          0.20602213541666714
+        ]
+      }
+    },
+    "ultra": {
+      "gained": 72,
+      "lost": 5,
+      "balanced": {
+        "delta": 0.26171875,
+        "interval": [
+          0.1875,
+          0.33984375
+        ],
+        "simultaneous": [
+          0.15234375,
+          0.390625
+        ]
+      },
+      "accuracy": {
+        "delta": 0.26171875,
+        "interval": [
+          0.1875,
+          0.33984375
+        ],
+        "simultaneous": [
+          0.15234375,
+          0.390625
+        ]
+      }
+    },
+    "emoaxis": {
+      "gained": 65,
+      "lost": 5,
+      "balanced": {
+        "delta": 0.234375,
+        "interval": [
+          0.171875,
+          0.296875
+        ],
+        "simultaneous": [
+          0.12890625,
+          0.32421875
+        ]
+      },
+      "accuracy": {
+        "delta": 0.234375,
+        "interval": [
+          0.171875,
+          0.296875
+        ],
+        "simultaneous": [
+          0.12890625,
+          0.32421875
+        ]
+      }
+    },
+    "socialite": {
+      "gained": 45,
+      "lost": 3,
+      "balanced": {
+        "delta": 0.1640625,
+        "interval": [
+          0.12890625,
+          0.203125
+        ],
+        "simultaneous": [
+          0.109375,
+          0.23046875
+        ]
+      },
+      "accuracy": {
+        "delta": 0.1640625,
+        "interval": [
+          0.12890625,
+          0.203125
+        ],
+        "simultaneous": [
+          0.109375,
+          0.23046875
+        ]
+      }
+    },
+    "glm-5.3": {
+      "gained": 1,
+      "lost": 42,
+      "balanced": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.25,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.30078125,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.25,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.30078125,
+          -0.0546875
+        ]
+      }
+    },
+    "gpt-6-luna": {
+      "gained": 2,
+      "lost": 42,
+      "balanced": {
+        "delta": -0.15625,
+        "interval": [
+          -0.25,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.30859375,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.15625,
+        "interval": [
+          -0.25,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.30859375,
+          -0.0546875
+        ]
+      }
+    },
+    "gpt-6.2-astra": {
+      "gained": 2,
+      "lost": 43,
+      "balanced": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.25390625,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.3046875,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.25390625,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.3046875,
+          -0.0546875
+        ]
+      }
+    },
+    "haiku-5.5": {
+      "gained": 1,
+      "lost": 38,
+      "balanced": {
+        "delta": -0.14453125,
+        "interval": [
+          -0.2265625,
+          -0.07421875
+        ],
+        "simultaneous": [
+          -0.2734375,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.14453125,
+        "interval": [
+          -0.2265625,
+          -0.07421875
+        ],
+        "simultaneous": [
+          -0.2734375,
+          -0.0546875
+        ]
+      }
+    },
+    "kimi-k3.1-pro": {
+      "gained": 1,
+      "lost": 43,
+      "balanced": {
+        "delta": -0.1640625,
+        "interval": [
+          -0.26171875,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.31640625,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.1640625,
+        "interval": [
+          -0.26171875,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.31640625,
+          -0.0546875
+        ]
+      }
+    },
+    "opus-5.5": {
+      "gained": 1,
+      "lost": 42,
+      "balanced": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.2578125,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.3075846354166667,
+          -0.0546875
+        ]
+      },
+      "accuracy": {
+        "delta": -0.16015625,
+        "interval": [
+          -0.2578125,
+          -0.078125
+        ],
+        "simultaneous": [
+          -0.3075846354166667,
+          -0.0546875
+        ]
+      }
+    },
+    "balanced-tone": {
+      "gained": 45,
+      "lost": 15,
+      "balanced": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0859375,
+          0.16796875
+        ],
+        "simultaneous": [
+          0.078125,
+          0.20211588541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0859375,
+          0.16796875
+        ],
+        "simultaneous": [
+          0.078125,
+          0.20211588541666714
+        ]
+      }
+    },
+    "balanced-qwen": {
+      "gained": 10,
+      "lost": 31,
+      "balanced": {
+        "delta": -0.08203125,
+        "interval": [
+          -0.16796875,
+          -0.01171875
+        ],
+        "simultaneous": [
+          -0.21875,
+          0.01852213541666714
+        ]
+      },
+      "accuracy": {
+        "delta": -0.08203125,
+        "interval": [
+          -0.16796875,
+          -0.01171875
+        ],
+        "simultaneous": [
+          -0.21875,
+          0.01852213541666714
+        ]
+      }
+    },
+    "balanced-roberta": {
+      "gained": 50,
+      "lost": 9,
+      "balanced": {
+        "delta": 0.16015625,
+        "interval": [
+          0.09765625,
+          0.23046875
+        ],
+        "simultaneous": [
+          0.06640625,
+          0.26852213541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.16015625,
+        "interval": [
+          0.09765625,
+          0.23046875
+        ],
+        "simultaneous": [
+          0.06640625,
+          0.26852213541666714
+        ]
+      }
+    },
+    "balanced-modern-base": {
+      "gained": 48,
+      "lost": 6,
+      "balanced": {
+        "delta": 0.1640625,
+        "interval": [
+          0.11328125,
+          0.22265625
+        ],
+        "simultaneous": [
+          0.08984375,
+          0.26171875
+        ]
+      },
+      "accuracy": {
+        "delta": 0.1640625,
+        "interval": [
+          0.11328125,
+          0.22265625
+        ],
+        "simultaneous": [
+          0.08984375,
+          0.26171875
+        ]
+      }
+    },
+    "balanced-modern-large": {
+      "gained": 35,
+      "lost": 8,
+      "balanced": {
+        "delta": 0.10546875,
+        "interval": [
+          0.07421875,
+          0.13671875
+        ],
+        "simultaneous": [
+          0.0625,
+          0.15524088541666714
+        ]
+      },
+      "accuracy": {
+        "delta": 0.10546875,
+        "interval": [
+          0.07421875,
+          0.13671875
+        ],
+        "simultaneous": [
+          0.0625,
+          0.15524088541666714
+        ]
+      }
+    },
+    "balanced-modern-english": {
+      "gained": 32,
+      "lost": 10,
+      "balanced": {
+        "delta": 0.0859375,
+        "interval": [
+          0.0390625,
+          0.1328125
+        ],
+        "simultaneous": [
+          0.015625,
+          0.1484375
+        ]
+      },
+      "accuracy": {
+        "delta": 0.0859375,
+        "interval": [
+          0.0390625,
+          0.1328125
+        ],
+        "simultaneous": [
+          0.015625,
+          0.1484375
+        ]
+      }
+    },
+    "balanced-vvg": {
+      "gained": 31,
+      "lost": 9,
+      "balanced": {
+        "delta": 0.0859375,
+        "interval": [
+          0.046875,
+          0.12890625
+        ],
+        "simultaneous": [
+          0.03125,
+          0.15625
+        ]
+      },
+      "accuracy": {
+        "delta": 0.0859375,
+        "interval": [
+          0.046875,
+          0.12890625
+        ],
+        "simultaneous": [
+          0.03125,
+          0.15625
+        ]
+      }
+    },
+    "balanced-ultra": {
+      "gained": 39,
+      "lost": 9,
+      "balanced": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0703125,
+          0.16796875
+        ],
+        "simultaneous": [
+          0.046875,
+          0.19921875
+        ]
+      },
+      "accuracy": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0703125,
+          0.16796875
+        ],
+        "simultaneous": [
+          0.046875,
+          0.19921875
+        ]
+      }
+    },
+    "balanced-emoaxis": {
+      "gained": 36,
+      "lost": 6,
+      "balanced": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0703125,
+          0.16015625
+        ],
+        "simultaneous": [
+          0.04296875,
+          0.1796875
+        ]
+      },
+      "accuracy": {
+        "delta": 0.1171875,
+        "interval": [
+          0.0703125,
+          0.16015625
+        ],
+        "simultaneous": [
+          0.04296875,
+          0.1796875
+        ]
+      }
+    },
+    "balanced-socialite": {
+      "gained": 12,
+      "lost": 0,
+      "balanced": {
+        "delta": 0.046875,
+        "interval": [
+          0.015625,
+          0.078125
+        ],
+        "simultaneous": [
+          0.00390625,
+          0.09765625
+        ]
+      },
+      "accuracy": {
+        "delta": 0.046875,
+        "interval": [
+          0.015625,
+          0.078125
+        ],
+        "simultaneous": [
+          0.00390625,
+          0.09765625
+        ]
+      }
+    },
+    "ordinary": {
+      "gained": 47,
+      "lost": 3,
+      "balanced": {
+        "delta": 0.171875,
+        "interval": [
+          0.1328125,
+          0.21484375
+        ],
+        "simultaneous": [
+          0.11328125,
+          0.234375
+        ]
+      },
+      "accuracy": {
+        "delta": 0.171875,
+        "interval": [
+          0.1328125,
+          0.21484375
+        ],
+        "simultaneous": [
+          0.11328125,
+          0.234375
+        ]
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@ __pycache__/
 *.pt
 *.npz
 !socialite/context.npz
+!socialite/emotions.npz
+!socialite/writer.npz
 !benchmarks/contrast/seeds/*.npz
 !benchmarks/replication/seeds/*.npz
 !benchmarks/replication/grounded/seeds/*.npz

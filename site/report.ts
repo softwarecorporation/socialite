@@ -2,11 +2,14 @@ import { render } from "@tschk/moonshine-dom/dom";
 import { createMemo, createSignal } from "@tschk/moonshine-dom/reactive";
 import Call from "../.cache/call/CrepusEmit.moonshine-dom";
 import Chart from "../.cache/chart/CrepusEmit.moonshine-dom";
+import Emotions from "../.cache/emotions/CrepusEmit.moonshine-dom";
 import Examples from "../.cache/examples/CrepusEmit.moonshine-dom";
+import Focus from "../.cache/focus/CrepusEmit.moonshine-dom";
 import Passages from "../.cache/passages/CrepusEmit.moonshine-dom";
 import { calls, conversation, firstCall } from "./calls";
+import { emotions, emotionView, reactions, reactionView } from "./emotions";
 import { type Baseline, chart, detail, example, initial, results } from "./readings";
-import { passages, passageView } from "./signals";
+import { exchanges, passages, signalView } from "./signals";
 
 async function load(name: string): Promise<unknown> {
   const response = await fetch(`${name}.json`);
@@ -72,11 +75,52 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
   }
 }
 
+function browse<T>(id: "signal" | "emotion" | "focus", rows: T | null, component: typeof Passages,
+                   view: (rows: T, group?: string, index?: number, expanded?: boolean, against?: string) => object) {
+  const browser = document.getElementById(`${id}-browser`);
+  if (!browser || !rows) {
+    browser?.querySelectorAll(".filters, .readers-toggle").forEach(el => el.remove());
+    const notice = document.getElementById(`${id}-unavailable`);
+    notice?.querySelector("button")?.addEventListener("click", () => location.reload());
+    notice?.removeAttribute("hidden");
+    return;
+  }
+  const [page, change] = createSignal<{ group?: string; index: number; expanded?: boolean; against?: string }>({ index: 0 });
+  const turn = (step: number) => change(p => ({ ...p, index: p.index + step }));
+  browser.replaceChildren();
+  render(() => component({
+    scope: createMemo(() => view(rows, page().group, page().index, page().expanded, page().against)),
+    handlers: {
+      prev: () => turn(-1), next: () => turn(1),
+      compare(event: Event) {
+        const field = event.currentTarget;
+        if (field instanceof HTMLSelectElement) change(p => ({ ...p, against: field.value, index: 0 }));
+      },
+      expand(event: Event) {
+        const field = event.currentTarget;
+        if (field instanceof HTMLInputElement) change(p => ({ ...p, expanded: field.checked }));
+      },
+      choose(event: Event) {
+        const field = event.currentTarget;
+        if (field instanceof HTMLSelectElement) change(p => ({ ...p, group: field.value, index: 0 }));
+      },
+    },
+  }), browser);
+  browser.querySelector(`#${id}-result`)?.setAttribute("aria-live", "polite");
+  arrows(browser, turn);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[href="#${id}-browser"][data-set]`)) {
+    link.addEventListener("click", () => change({ group: link.dataset.set, index: 0, expanded: link.hasAttribute("data-all") }));
+  }
+}
+
 async function start() {
-  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes] = await Promise.all([
+  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus] = await Promise.all([
     load("readings").then(results), load("calls").then(calls), load("history").then(calls),
     load("first-calls").then(calls), load("first-history").then(calls), load("crossed").then(calls),
-    load("signals").then(passages).catch(() => null),
+    Promise.all([load("signals").then(passages), load("exchanges").then(exchanges)])
+      .then(([first, revised]) => ({ first, revised })).catch(() => null),
+    load("emotions").then(emotions).catch(() => null),
+    load("focus").then(reactions).catch(() => null),
   ]);
   const explorer = document.getElementById("explorer");
   const figure = document.getElementById("report");
@@ -209,28 +253,14 @@ async function start() {
     });
   });
 
-  const browser = document.getElementById("signal-browser");
-  if (browser && notes) {
-    const [note, setNote] = createSignal({ group: "teacher", index: 0 });
-    const turn = (step: number) => setNote(n => ({ ...n, index: n.index + step }));
-    browser.replaceChildren();
-    render(() => Passages({
-      scope: createMemo(() => passageView(notes, note().group, note().index)),
-      handlers: {
-        prev: () => turn(-1), next: () => turn(1),
-        choose(event: Event) {
-          const field = event.currentTarget;
-          if (field instanceof HTMLSelectElement) setNote({ group: field.value, index: 0 });
-        },
-      },
-    }), browser);
-    browser.querySelector("#signal-result")?.setAttribute("aria-live", "polite");
-    arrows(browser, turn);
-  } else {
-    browser?.querySelector(".filters")?.remove();
-    const notice = document.getElementById("signal-unavailable");
-    notice?.querySelector("button")?.addEventListener("click", () => location.reload());
-    notice?.removeAttribute("hidden");
+  browse("signal", notes, Passages, signalView);
+  browse("emotion", messages, Emotions, emotionView);
+  browse("focus", focus, Focus, reactionView);
+  const comparison = document.querySelector<HTMLSelectElement>("#focus-against");
+  if (focus && comparison) {
+    // Crepuscularity 0.16.5 only accepts static options inside a picker.
+    comparison.replaceChildren(...focus.readers.map(name => new Option(name, name)));
+    comparison.value = "Socialite";
   }
 
   const pair = Number(query.get("pair"));

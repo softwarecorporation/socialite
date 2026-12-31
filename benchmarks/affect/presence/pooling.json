@@ -1,0 +1,1816 @@
+{
+  "independent": "6ef4a5b6f41d2d7af7bba1fea24cadc89b9b661fd17ea906c81274aedd4ed7e5",
+  "fit": {
+    "0/shared": {
+      "loss": 563.2695086369083,
+      "residual": 8.842092746874641e-08
+    },
+    "0/separate": {
+      "loss": 569.0292901450193,
+      "residual": 1.1355117068845288e-07
+    },
+    "0/partial": {
+      "loss": 548.01186503515,
+      "residual": 7.882038510764744e-08
+    },
+    "1/shared": {
+      "loss": 573.3527170358,
+      "residual": 4.7188563723210564e-08
+    },
+    "1/separate": {
+      "loss": 579.6918200890229,
+      "residual": 1.1237836305966198e-07
+    },
+    "1/partial": {
+      "loss": 560.4714456895189,
+      "residual": 7.538345969670956e-08
+    },
+    "2/shared": {
+      "loss": 579.2659180832773,
+      "residual": 1.6194493124288556e-07
+    },
+    "2/separate": {
+      "loss": 578.5689506403227,
+      "residual": 2.0338080464199493e-07
+    },
+    "2/partial": {
+      "loss": 561.0679582687295,
+      "residual": 1.6115509815506357e-07
+    },
+    "3/shared": {
+      "loss": 582.3796779033908,
+      "residual": 2.1034277741804885e-07
+    },
+    "3/separate": {
+      "loss": 586.322417946612,
+      "residual": 2.2439709379540318e-07
+    },
+    "3/partial": {
+      "loss": 567.53369436192,
+      "residual": 1.726241658783767e-07
+    },
+    "all/shared": {
+      "loss": 742.7810934908321,
+      "residual": 1.5421616295085983e-07
+    },
+    "all/separate": {
+      "loss": 736.5174002131107,
+      "residual": 9.792478694592432e-08
+    },
+    "all/partial": {
+      "loss": 718.2473291094115,
+      "residual": 8.858057225502591e-07
+    }
+  },
+  "weights": "45cfea06c4140e0d2caa7753f2e0bf0ceb956c0ed65a250dcd8e3ee1b112d34c",
+  "folds": {
+    "hearth": 0,
+    "league": 1,
+    "lobby": 2,
+    "porch": 3,
+    "ramp": 0,
+    "shift": 1,
+    "switch": 2,
+    "wild": 3,
+    "fruit": 0,
+    "ink": 1,
+    "leash": 2,
+    "lens": 3,
+    "lift": 0,
+    "prism": 1,
+    "seam": 2,
+    "trail": 3
+  },
+  "held": {
+    "shared": {
+      "rows": 640,
+      "correct": 403,
+      "pairs": 192,
+      "both_correct": 75,
+      "empty": 122,
+      "empty_correct": 110,
+      "multiple": 155,
+      "multiple_correct": 77,
+      "abstained": 0,
+      "extras": 119,
+      "missed": 167,
+      "swaps": 25,
+      "kinds": {
+        "emotion": {
+          "matched": 223,
+          "expected": 258,
+          "predicted": 254
+        },
+        "want": {
+          "matched": 204,
+          "expected": 260,
+          "predicted": 244
+        },
+        "need": {
+          "matched": 105,
+          "expected": 181,
+          "predicted": 153
+        }
+      },
+      "roles": {
+        "speaker": {
+          "matched": 382,
+          "expected": 473,
+          "predicted": 469
+        },
+        "other": {
+          "matched": 150,
+          "expected": 226,
+          "predicted": 182
+        }
+      },
+      "misses": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        25,
+        26,
+        27,
+        29,
+        31,
+        34,
+        39,
+        41,
+        43,
+        46,
+        49,
+        51,
+        55,
+        76,
+        78,
+        81,
+        82,
+        83,
+        85,
+        92,
+        93,
+        95,
+        103,
+        104,
+        122,
+        126,
+        128,
+        131,
+        132,
+        133,
+        136,
+        137,
+        138,
+        140,
+        141,
+        143,
+        145,
+        146,
+        147,
+        150,
+        151,
+        152,
+        155,
+        156,
+        160,
+        161,
+        162,
+        163,
+        166,
+        167,
+        169,
+        171,
+        172,
+        173,
+        175,
+        183,
+        185,
+        186,
+        187,
+        188,
+        189,
+        191,
+        192,
+        195,
+        202,
+        204,
+        206,
+        208,
+        211,
+        212,
+        213,
+        226,
+        228,
+        230,
+        231,
+        243,
+        244,
+        248,
+        249,
+        254,
+        256,
+        257,
+        263,
+        267,
+        269,
+        270,
+        276,
+        277,
+        279,
+        281,
+        282,
+        283,
+        285,
+        288,
+        295,
+        305,
+        306,
+        310,
+        311,
+        319,
+        320,
+        321,
+        322,
+        325,
+        326,
+        327,
+        328,
+        329,
+        331,
+        332,
+        333,
+        334,
+        335,
+        338,
+        340,
+        341,
+        346,
+        347,
+        355,
+        358,
+        362,
+        363,
+        364,
+        365,
+        368,
+        369,
+        370,
+        373,
+        374,
+        377,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        390,
+        391,
+        395,
+        396,
+        400,
+        401,
+        403,
+        404,
+        405,
+        406,
+        409,
+        411,
+        413,
+        414,
+        415,
+        418,
+        425,
+        427,
+        429,
+        430,
+        431,
+        432,
+        437,
+        439,
+        442,
+        443,
+        444,
+        445,
+        446,
+        449,
+        450,
+        451,
+        453,
+        455,
+        461,
+        464,
+        465,
+        466,
+        467,
+        468,
+        471,
+        482,
+        484,
+        485,
+        486,
+        489,
+        490,
+        494,
+        495,
+        497,
+        499,
+        507,
+        509,
+        510,
+        511,
+        518,
+        521,
+        522,
+        524,
+        525,
+        529,
+        530,
+        531,
+        545,
+        547,
+        549,
+        550,
+        551,
+        557,
+        562,
+        567,
+        569,
+        571,
+        573,
+        575,
+        581,
+        583,
+        584,
+        585,
+        586,
+        588,
+        589,
+        591,
+        598,
+        599,
+        602,
+        603,
+        604,
+        605,
+        609,
+        613,
+        628,
+        638
+      ]
+    },
+    "separate": {
+      "rows": 640,
+      "correct": 425,
+      "pairs": 192,
+      "both_correct": 89,
+      "empty": 122,
+      "empty_correct": 109,
+      "multiple": 155,
+      "multiple_correct": 77,
+      "abstained": 0,
+      "extras": 93,
+      "missed": 156,
+      "swaps": 13,
+      "kinds": {
+        "emotion": {
+          "matched": 234,
+          "expected": 258,
+          "predicted": 261
+        },
+        "want": {
+          "matched": 210,
+          "expected": 260,
+          "predicted": 249
+        },
+        "need": {
+          "matched": 99,
+          "expected": 181,
+          "predicted": 126
+        }
+      },
+      "roles": {
+        "speaker": {
+          "matched": 384,
+          "expected": 473,
+          "predicted": 457
+        },
+        "other": {
+          "matched": 159,
+          "expected": 226,
+          "predicted": 179
+        }
+      },
+      "misses": [
+        1,
+        3,
+        4,
+        8,
+        9,
+        13,
+        14,
+        22,
+        25,
+        26,
+        27,
+        31,
+        34,
+        41,
+        43,
+        44,
+        46,
+        49,
+        51,
+        55,
+        78,
+        82,
+        83,
+        85,
+        92,
+        93,
+        96,
+        103,
+        128,
+        131,
+        132,
+        133,
+        136,
+        137,
+        138,
+        140,
+        141,
+        143,
+        145,
+        146,
+        147,
+        150,
+        151,
+        152,
+        155,
+        156,
+        160,
+        161,
+        162,
+        163,
+        165,
+        166,
+        169,
+        172,
+        175,
+        185,
+        186,
+        187,
+        188,
+        189,
+        191,
+        192,
+        195,
+        202,
+        204,
+        206,
+        208,
+        211,
+        212,
+        213,
+        243,
+        244,
+        248,
+        249,
+        254,
+        256,
+        263,
+        266,
+        267,
+        269,
+        270,
+        276,
+        277,
+        279,
+        281,
+        283,
+        284,
+        285,
+        288,
+        293,
+        295,
+        305,
+        306,
+        310,
+        311,
+        316,
+        319,
+        322,
+        325,
+        328,
+        329,
+        331,
+        332,
+        333,
+        335,
+        340,
+        341,
+        345,
+        346,
+        347,
+        358,
+        362,
+        363,
+        364,
+        365,
+        368,
+        369,
+        370,
+        373,
+        374,
+        377,
+        382,
+        383,
+        384,
+        385,
+        386,
+        390,
+        391,
+        395,
+        396,
+        399,
+        402,
+        403,
+        404,
+        405,
+        406,
+        409,
+        411,
+        414,
+        415,
+        418,
+        425,
+        427,
+        429,
+        430,
+        431,
+        432,
+        437,
+        439,
+        442,
+        443,
+        444,
+        445,
+        449,
+        450,
+        451,
+        453,
+        455,
+        461,
+        464,
+        465,
+        466,
+        467,
+        468,
+        471,
+        482,
+        484,
+        485,
+        486,
+        489,
+        490,
+        494,
+        495,
+        497,
+        499,
+        509,
+        510,
+        511,
+        518,
+        522,
+        524,
+        525,
+        529,
+        530,
+        531,
+        544,
+        545,
+        547,
+        548,
+        549,
+        550,
+        551,
+        557,
+        564,
+        565,
+        569,
+        571,
+        573,
+        581,
+        583,
+        584,
+        585,
+        586,
+        591,
+        598,
+        599,
+        602,
+        603,
+        605,
+        609,
+        613,
+        626,
+        628,
+        630,
+        638
+      ]
+    },
+    "partial": {
+      "rows": 640,
+      "correct": 413,
+      "pairs": 192,
+      "both_correct": 82,
+      "empty": 122,
+      "empty_correct": 108,
+      "multiple": 155,
+      "multiple_correct": 78,
+      "abstained": 0,
+      "extras": 111,
+      "missed": 151,
+      "swaps": 12,
+      "kinds": {
+        "emotion": {
+          "matched": 233,
+          "expected": 258,
+          "predicted": 265
+        },
+        "want": {
+          "matched": 211,
+          "expected": 260,
+          "predicted": 252
+        },
+        "need": {
+          "matched": 104,
+          "expected": 181,
+          "predicted": 142
+        }
+      },
+      "roles": {
+        "speaker": {
+          "matched": 385,
+          "expected": 473,
+          "predicted": 466
+        },
+        "other": {
+          "matched": 163,
+          "expected": 226,
+          "predicted": 193
+        }
+      },
+      "misses": [
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        25,
+        26,
+        27,
+        31,
+        34,
+        39,
+        41,
+        43,
+        44,
+        46,
+        49,
+        51,
+        55,
+        76,
+        78,
+        82,
+        83,
+        85,
+        92,
+        93,
+        95,
+        96,
+        103,
+        122,
+        128,
+        131,
+        132,
+        133,
+        136,
+        137,
+        138,
+        140,
+        141,
+        143,
+        145,
+        146,
+        147,
+        150,
+        151,
+        152,
+        155,
+        156,
+        160,
+        161,
+        162,
+        163,
+        166,
+        167,
+        169,
+        171,
+        172,
+        173,
+        175,
+        183,
+        185,
+        186,
+        187,
+        188,
+        189,
+        191,
+        192,
+        195,
+        202,
+        204,
+        206,
+        208,
+        211,
+        212,
+        213,
+        226,
+        228,
+        243,
+        244,
+        248,
+        249,
+        254,
+        256,
+        263,
+        267,
+        269,
+        270,
+        276,
+        277,
+        279,
+        281,
+        283,
+        284,
+        285,
+        288,
+        293,
+        295,
+        305,
+        306,
+        310,
+        311,
+        316,
+        319,
+        322,
+        325,
+        327,
+        328,
+        329,
+        331,
+        332,
+        333,
+        335,
+        338,
+        340,
+        341,
+        346,
+        347,
+        358,
+        362,
+        363,
+        364,
+        368,
+        369,
+        370,
+        373,
+        374,
+        377,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        390,
+        391,
+        395,
+        396,
+        399,
+        402,
+        403,
+        404,
+        405,
+        406,
+        409,
+        411,
+        413,
+        414,
+        415,
+        418,
+        425,
+        429,
+        430,
+        431,
+        432,
+        437,
+        439,
+        442,
+        443,
+        444,
+        445,
+        446,
+        449,
+        450,
+        451,
+        453,
+        455,
+        461,
+        464,
+        465,
+        466,
+        467,
+        468,
+        471,
+        482,
+        484,
+        485,
+        486,
+        489,
+        490,
+        494,
+        495,
+        497,
+        499,
+        507,
+        509,
+        510,
+        511,
+        518,
+        521,
+        522,
+        524,
+        525,
+        529,
+        530,
+        531,
+        545,
+        547,
+        548,
+        549,
+        550,
+        551,
+        557,
+        569,
+        571,
+        573,
+        575,
+        581,
+        583,
+        584,
+        585,
+        586,
+        588,
+        589,
+        591,
+        598,
+        599,
+        602,
+        603,
+        604,
+        605,
+        609,
+        613,
+        628,
+        638
+      ]
+    }
+  },
+  "writers": {
+    "fruit": {
+      "shared": 20,
+      "separate": 26,
+      "partial": 25
+    },
+    "hearth": {
+      "shared": 25,
+      "separate": 27,
+      "partial": 25
+    },
+    "ink": {
+      "shared": 20,
+      "separate": 20,
+      "partial": 20
+    },
+    "league": {
+      "shared": 32,
+      "separate": 32,
+      "partial": 31
+    },
+    "leash": {
+      "shared": 20,
+      "separate": 22,
+      "partial": 22
+    },
+    "lens": {
+      "shared": 23,
+      "separate": 24,
+      "partial": 23
+    },
+    "lift": {
+      "shared": 25,
+      "separate": 26,
+      "partial": 25
+    },
+    "lobby": {
+      "shared": 31,
+      "separate": 33,
+      "partial": 32
+    },
+    "porch": {
+      "shared": 20,
+      "separate": 22,
+      "partial": 21
+    },
+    "prism": {
+      "shared": 27,
+      "separate": 26,
+      "partial": 26
+    },
+    "ramp": {
+      "shared": 20,
+      "separate": 23,
+      "partial": 20
+    },
+    "seam": {
+      "shared": 24,
+      "separate": 27,
+      "partial": 26
+    },
+    "shift": {
+      "shared": 29,
+      "separate": 33,
+      "partial": 31
+    },
+    "switch": {
+      "shared": 26,
+      "separate": 26,
+      "partial": 27
+    },
+    "trail": {
+      "shared": 32,
+      "separate": 31,
+      "partial": 32
+    },
+    "wild": {
+      "shared": 29,
+      "separate": 27,
+      "partial": 27
+    }
+  },
+  "panels": {
+    "development": {
+      "original": {
+        "rows": 96,
+        "correct": 73,
+        "pairs": 20,
+        "both_correct": 10,
+        "empty": 16,
+        "empty_correct": 8,
+        "multiple": 24,
+        "multiple_correct": 22,
+        "abstained": 12,
+        "extras": 10,
+        "missed": 16,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 41,
+            "expected": 47,
+            "predicted": 48
+          },
+          "want": {
+            "matched": 34,
+            "expected": 38,
+            "predicted": 35
+          },
+          "need": {
+            "matched": 21,
+            "expected": 27,
+            "predicted": 23
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 69,
+            "expected": 75,
+            "predicted": 78
+          },
+          "other": {
+            "matched": 27,
+            "expected": 37,
+            "predicted": 28
+          }
+        },
+        "misses": [
+          25,
+          26,
+          29,
+          30,
+          33,
+          38,
+          42,
+          44,
+          45,
+          46,
+          50,
+          52,
+          59,
+          62,
+          63,
+          67,
+          70,
+          73,
+          76,
+          85,
+          91,
+          93,
+          95
+        ],
+        "on_valid": 73
+      },
+      "raw": {
+        "rows": 96,
+        "correct": 56,
+        "pairs": 20,
+        "both_correct": 9,
+        "empty": 16,
+        "empty_correct": 11,
+        "multiple": 24,
+        "multiple_correct": 10,
+        "abstained": 0,
+        "extras": 23,
+        "missed": 30,
+        "swaps": 9,
+        "kinds": {
+          "emotion": {
+            "matched": 37,
+            "expected": 47,
+            "predicted": 52
+          },
+          "want": {
+            "matched": 29,
+            "expected": 38,
+            "predicted": 30
+          },
+          "need": {
+            "matched": 16,
+            "expected": 27,
+            "predicted": 23
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 71,
+            "expected": 75,
+            "predicted": 92
+          },
+          "other": {
+            "matched": 11,
+            "expected": 37,
+            "predicted": 13
+          }
+        },
+        "misses": [
+          0,
+          3,
+          4,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          22,
+          23,
+          24,
+          29,
+          30,
+          34,
+          36,
+          37,
+          42,
+          44,
+          45,
+          46,
+          49,
+          53,
+          55,
+          58,
+          61,
+          62,
+          63,
+          70,
+          72,
+          74,
+          76,
+          77,
+          83,
+          85,
+          89,
+          90,
+          92,
+          93,
+          94
+        ],
+        "on_valid": 51
+      },
+      "answer": {
+        "rows": 96,
+        "correct": 69,
+        "pairs": 20,
+        "both_correct": 12,
+        "empty": 16,
+        "empty_correct": 13,
+        "multiple": 24,
+        "multiple_correct": 19,
+        "abstained": 0,
+        "extras": 18,
+        "missed": 10,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 45,
+            "expected": 47,
+            "predicted": 52
+          },
+          "want": {
+            "matched": 35,
+            "expected": 38,
+            "predicted": 36
+          },
+          "need": {
+            "matched": 22,
+            "expected": 27,
+            "predicted": 32
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 72,
+            "expected": 75,
+            "predicted": 84
+          },
+          "other": {
+            "matched": 30,
+            "expected": 37,
+            "predicted": 36
+          }
+        },
+        "misses": [
+          3,
+          9,
+          10,
+          16,
+          17,
+          18,
+          22,
+          23,
+          34,
+          37,
+          42,
+          45,
+          49,
+          58,
+          63,
+          70,
+          75,
+          76,
+          77,
+          83,
+          84,
+          85,
+          87,
+          89,
+          90,
+          92,
+          93
+        ],
+        "on_valid": 60
+      },
+      "shared": {
+        "rows": 96,
+        "correct": 73,
+        "pairs": 20,
+        "both_correct": 13,
+        "empty": 16,
+        "empty_correct": 13,
+        "multiple": 24,
+        "multiple_correct": 19,
+        "abstained": 0,
+        "extras": 15,
+        "missed": 9,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 45,
+            "expected": 47,
+            "predicted": 49
+          },
+          "want": {
+            "matched": 35,
+            "expected": 38,
+            "predicted": 36
+          },
+          "need": {
+            "matched": 23,
+            "expected": 27,
+            "predicted": 33
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 74,
+            "expected": 75,
+            "predicted": 83
+          },
+          "other": {
+            "matched": 29,
+            "expected": 37,
+            "predicted": 35
+          }
+        },
+        "misses": [
+          9,
+          10,
+          16,
+          17,
+          18,
+          22,
+          23,
+          34,
+          37,
+          42,
+          45,
+          46,
+          63,
+          70,
+          75,
+          76,
+          77,
+          84,
+          85,
+          89,
+          90,
+          92,
+          93
+        ]
+      },
+      "separate": {
+        "rows": 96,
+        "correct": 78,
+        "pairs": 20,
+        "both_correct": 14,
+        "empty": 16,
+        "empty_correct": 13,
+        "multiple": 24,
+        "multiple_correct": 21,
+        "abstained": 0,
+        "extras": 12,
+        "missed": 7,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 46,
+            "expected": 47,
+            "predicted": 50
+          },
+          "want": {
+            "matched": 36,
+            "expected": 38,
+            "predicted": 37
+          },
+          "need": {
+            "matched": 23,
+            "expected": 27,
+            "predicted": 30
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 74,
+            "expected": 75,
+            "predicted": 82
+          },
+          "other": {
+            "matched": 31,
+            "expected": 37,
+            "predicted": 35
+          }
+        },
+        "misses": [
+          9,
+          10,
+          17,
+          18,
+          23,
+          34,
+          37,
+          42,
+          45,
+          63,
+          70,
+          75,
+          76,
+          77,
+          89,
+          90,
+          92,
+          93
+        ]
+      },
+      "partial": {
+        "rows": 96,
+        "correct": 77,
+        "pairs": 20,
+        "both_correct": 14,
+        "empty": 16,
+        "empty_correct": 13,
+        "multiple": 24,
+        "multiple_correct": 20,
+        "abstained": 0,
+        "extras": 12,
+        "missed": 8,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 46,
+            "expected": 47,
+            "predicted": 50
+          },
+          "want": {
+            "matched": 35,
+            "expected": 38,
+            "predicted": 36
+          },
+          "need": {
+            "matched": 23,
+            "expected": 27,
+            "predicted": 30
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 74,
+            "expected": 75,
+            "predicted": 82
+          },
+          "other": {
+            "matched": 30,
+            "expected": 37,
+            "predicted": 34
+          }
+        },
+        "misses": [
+          9,
+          10,
+          17,
+          18,
+          23,
+          34,
+          37,
+          42,
+          45,
+          63,
+          70,
+          75,
+          76,
+          77,
+          85,
+          89,
+          90,
+          92,
+          93
+        ]
+      }
+    },
+    "earlier": {
+      "original": {
+        "rows": 34,
+        "correct": 30,
+        "pairs": 3,
+        "both_correct": 3,
+        "empty": 9,
+        "empty_correct": 8,
+        "multiple": 12,
+        "multiple_correct": 11,
+        "abstained": 1,
+        "extras": 3,
+        "missed": 2,
+        "swaps": 0,
+        "kinds": {
+          "emotion": {
+            "matched": 12,
+            "expected": 13,
+            "predicted": 13
+          },
+          "want": {
+            "matched": 16,
+            "expected": 17,
+            "predicted": 18
+          },
+          "need": {
+            "matched": 12,
+            "expected": 12,
+            "predicted": 12
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 26,
+            "expected": 26,
+            "predicted": 29
+          },
+          "other": {
+            "matched": 14,
+            "expected": 16,
+            "predicted": 14
+          }
+        },
+        "misses": [
+          9,
+          15,
+          16,
+          29
+        ],
+        "on_valid": 30
+      },
+      "raw": {
+        "rows": 34,
+        "correct": 12,
+        "pairs": 3,
+        "both_correct": 0,
+        "empty": 9,
+        "empty_correct": 5,
+        "multiple": 12,
+        "multiple_correct": 2,
+        "abstained": 0,
+        "extras": 10,
+        "missed": 19,
+        "swaps": 3,
+        "kinds": {
+          "emotion": {
+            "matched": 10,
+            "expected": 13,
+            "predicted": 17
+          },
+          "want": {
+            "matched": 9,
+            "expected": 17,
+            "predicted": 12
+          },
+          "need": {
+            "matched": 4,
+            "expected": 12,
+            "predicted": 4
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 18,
+            "expected": 26,
+            "predicted": 27
+          },
+          "other": {
+            "matched": 5,
+            "expected": 16,
+            "predicted": 6
+          }
+        },
+        "misses": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          24,
+          27,
+          30,
+          31,
+          32
+        ],
+        "on_valid": 12
+      },
+      "answer": {
+        "rows": 34,
+        "correct": 16,
+        "pairs": 3,
+        "both_correct": 1,
+        "empty": 9,
+        "empty_correct": 5,
+        "multiple": 12,
+        "multiple_correct": 3,
+        "abstained": 0,
+        "extras": 9,
+        "missed": 13,
+        "swaps": 2,
+        "kinds": {
+          "emotion": {
+            "matched": 12,
+            "expected": 13,
+            "predicted": 17
+          },
+          "want": {
+            "matched": 12,
+            "expected": 17,
+            "predicted": 16
+          },
+          "need": {
+            "matched": 5,
+            "expected": 12,
+            "predicted": 5
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 20,
+            "expected": 26,
+            "predicted": 26
+          },
+          "other": {
+            "matched": 9,
+            "expected": 16,
+            "predicted": 12
+          }
+        },
+        "misses": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          24,
+          31
+        ],
+        "on_valid": 15
+      },
+      "shared": {
+        "rows": 34,
+        "correct": 21,
+        "pairs": 3,
+        "both_correct": 2,
+        "empty": 9,
+        "empty_correct": 7,
+        "multiple": 12,
+        "multiple_correct": 4,
+        "abstained": 0,
+        "extras": 8,
+        "missed": 9,
+        "swaps": 3,
+        "kinds": {
+          "emotion": {
+            "matched": 12,
+            "expected": 13,
+            "predicted": 15
+          },
+          "want": {
+            "matched": 12,
+            "expected": 17,
+            "predicted": 17
+          },
+          "need": {
+            "matched": 9,
+            "expected": 12,
+            "predicted": 9
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 23,
+            "expected": 26,
+            "predicted": 28
+          },
+          "other": {
+            "matched": 10,
+            "expected": 16,
+            "predicted": 13
+          }
+        },
+        "misses": [
+          0,
+          4,
+          7,
+          9,
+          10,
+          12,
+          13,
+          16,
+          20,
+          21,
+          22,
+          24,
+          31
+        ]
+      },
+      "separate": {
+        "rows": 34,
+        "correct": 21,
+        "pairs": 3,
+        "both_correct": 3,
+        "empty": 9,
+        "empty_correct": 6,
+        "multiple": 12,
+        "multiple_correct": 3,
+        "abstained": 0,
+        "extras": 7,
+        "missed": 10,
+        "swaps": 1,
+        "kinds": {
+          "emotion": {
+            "matched": 12,
+            "expected": 13,
+            "predicted": 17
+          },
+          "want": {
+            "matched": 13,
+            "expected": 17,
+            "predicted": 15
+          },
+          "need": {
+            "matched": 7,
+            "expected": 12,
+            "predicted": 7
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 21,
+            "expected": 26,
+            "predicted": 25
+          },
+          "other": {
+            "matched": 11,
+            "expected": 16,
+            "predicted": 14
+          }
+        },
+        "misses": [
+          0,
+          1,
+          4,
+          7,
+          9,
+          10,
+          12,
+          13,
+          16,
+          18,
+          22,
+          24,
+          31
+        ]
+      },
+      "partial": {
+        "rows": 34,
+        "correct": 21,
+        "pairs": 3,
+        "both_correct": 3,
+        "empty": 9,
+        "empty_correct": 6,
+        "multiple": 12,
+        "multiple_correct": 3,
+        "abstained": 0,
+        "extras": 7,
+        "missed": 10,
+        "swaps": 2,
+        "kinds": {
+          "emotion": {
+            "matched": 12,
+            "expected": 13,
+            "predicted": 16
+          },
+          "want": {
+            "matched": 13,
+            "expected": 17,
+            "predicted": 16
+          },
+          "need": {
+            "matched": 7,
+            "expected": 12,
+            "predicted": 7
+          }
+        },
+        "roles": {
+          "speaker": {
+            "matched": 21,
+            "expected": 26,
+            "predicted": 25
+          },
+          "other": {
+            "matched": 11,
+            "expected": 16,
+            "predicted": 14
+          }
+        },
+        "misses": [
+          0,
+          1,
+          4,
+          7,
+          9,
+          10,
+          12,
+          13,
+          16,
+          18,
+          22,
+          24,
+          31
+        ]
+      }
+    }
+  },
+  "rules": {
+    "held": {
+      "shared": {
+        "correct": true,
+        "both_correct": true,
+        "want": true,
+        "need": false,
+        "extras": true,
+        "swaps": true
+      },
+      "separate": {
+        "correct": false,
+        "both_correct": false
+      }
+    },
+    "development": {
+      "shared": {
+        "correct": true,
+        "both_correct": true,
+        "want": true,
+        "need": false,
+        "extras": true,
+        "swaps": true
+      },
+      "separate": {
+        "correct": false,
+        "both_correct": true
+      },
+      "original": {
+        "correct": false,
+        "both_correct": true,
+        "want": false,
+        "need": false,
+        "extras": false,
+        "swaps": false,
+        "development": true,
+        "earlier": false
+      },
+      "raw": {
+        "correct": true,
+        "both_correct": true
+      },
+      "answer": {
+        "correct": true,
+        "both_correct": true
+      }
+    }
+  },
+  "qualifies": false
+}

@@ -14,6 +14,79 @@ Four other sessions wrote [80 test passages](signals/test.tsv) after we froze th
 
 Each set of 20 contains six direct accounts with several signals, four situations with implied signals, four controls and three pairs. In each pair the same reply follows two different lines. The groups change who the reply describes, whether an item is wanted or required, and whether someone speaks for themselves or plays a part. These deliberately similar situations test specific distinctions. They do not represent how often people express them in conversation.
 
+### Training the reader to use the setup
+
+The first test is now a regression check. For the next reader, eight sessions wrote [320 training passages](affect/train.tsv) and complete answers, including 64 pairs with the same reply. Four more wrote [96 development passages](affect/dev.tsv) with 20 pairs and a shorter answer key. For example, “A lathe” can be essential to repair a clock spindle or something the repairer could do without. Only the earlier question tells us which.
+
+| Split | Requested GPT-6.3 Astra sessions | Requested GPT-6.1 Sol sessions |
+| --- | --- | --- |
+| Training | `porch`, `ramp`, `switch` | `hearth`, `league`, `lobby`, `shift`, `wild` |
+| Development | `rail`, `stage` | `fair`, `sky` |
+
+Four separate reviews covered all 320 training rows. Before fitting we clarified 14, mostly to remove assumptions in paraphrases. For example, someone who wants to run a half marathon might already have entered it. The development references stayed unchanged. No turn appears in both splits, even after removing case, spaces and punctuation. The writing sessions shared a labeling guide and model families, so this separation does not remove stylistic similarities.
+
+### New examples versus more passes through the same examples
+
+“Could we move the puppy class to the garage, then?” If both rooms are approved, the speaker prefers the garage. If the lease permits puppies only in the garage, they need to move the class there. The [additional training set](affect/additional.tsv) includes 128 pairs and 64 single passages. We used it in a [matched training comparison](../training/additional.md), never to measure performance on new writing.
+
+Eight new sessions each wrote 40 passages. We requested Grok 4.6 for `fruit` and `lift`, GLM 5.3 Flash for `ink` and `leash`, GPT-6.3 Astra for `lens` and `prism`, and GPT-6.1 Sol for `seam` and `trail`. These names describe the requests. We instructed each session to use only its brief and write a new file. The sessions shared a machine and a labeling guide.
+
+Separate reviewers read all eight sets. We clarified the person, whether a condition blocked an activity, which claims still applied and which words supported each one. After review, all answers passed the real parser. No normalized turn matched an earlier input. These are 358 fictional claims: 133 feelings, 130 wishes and 95 requirements. No personal notes or outside readers’ test answers supplied a training label.
+
+### The same words can belong to different people
+
+“He's the worried one, not me.” In `roof01` the speaker means Omar. In `roof10` the same words refer to Mr. Kwan. A reader that detects worry but assigns it to the speaker misses both.
+
+We fixed the [reader and scoring rules](../training/exam.md) before eight new sessions wrote [160 exchanges](affect/test.tsv). Each session wrote five pairs with identical replies and ten single examples. Of the 160 exchanges, 45 call for no current signal and 32 contain several. The 159 intended signals include 79 feelings, 49 wishes and 31 requirements. The writers marked 62 as implied.
+
+| Requested writer | Session IDs |
+| --- | --- |
+| Grok 4.6 | `clay`, `night` |
+| GLM 5.3 Flash | `pantry`, `roof` |
+| GPT-6.1 Sol | `gear`, `tide` |
+| GPT-6.3 Astra | `clerk`, `porchlight` |
+
+Before any reader saw the exchanges, writers corrected an overlapping reply, two owner spellings and ambiguous scenes. We clarified the context in `pantry03`, `pantry05` and `pantry19`, and made the physical cues in `roof04` and `roof16` explicit in the text. We kept the intended people, kinds and stated or implied labels. Neither turn matched any of 90,125 earlier strings after removing case, accents, spaces and punctuation. This check cannot catch paraphrases.
+
+All 160 count. The references describe what the writers meant. The [separate review](../training/interpretations.md) asks whether the local readers' paraphrases have support in the text. Neither exercise asks a person about their own feelings.
+
+### One feeling per message
+
+Eight other sessions wrote [256 fictional messages](affect/eight.tsv) for the [eight-choice test](../training/eight.md). Each session contributed one direct statement, one indirect example, one contrast and one casual message for each label. In a contrast, a person might mention a friend’s reaction or deny a feeling. The reader has to find the writer’s own response. The `neutral` label covers ordinary information and questions without a clear emotional stance.
+
+| Requested writer | Subjects |
+| --- | --- |
+| Grok 4.6 | `brick`: sharing a home, `booth`: convention exhibits |
+| GLM 5.3 Flash | `till`: small businesses, `paw`: fostering pets |
+| GPT-6.1 Sol | `dune`: an outdoor club, `cable`: broken devices |
+| GPT-6.3 Astra | `post`: long-distance friendships, `ladle`: a community kitchen |
+
+These names record the requested routes. We can’t verify which checkpoint handled each session. A reader from the same family may recognize a writer’s style. The labels reflect what the writers intended. For judgments by human readers, see the [separate GoEmotions and BRIGHTER tests](../training/emotions.md). This repository contains neither dataset’s comments.
+
+### What changes when the writer swaps places with someone else?
+
+The [second set of 256 messages](affect/focus.tsv) includes 128 standalone messages and 64 pairs. A pair changes which reaction belongs to the writer. Each message has one intended answer. The two messages can use similar words, but the answers must differ. Each label occurs 32 times. See the [writer brief](../training/focus_writers.md) and [scoring rules](../training/focus.md).
+
+Eight new GPT-6.3 Astra sessions each wrote 32 messages. The settings are pottery (`clay`), a newspaper (`copy`), a campsite (`dusk`), clothing repairs (`dye`), an airport (`gate`), pigeon racing (`loft`), a greenhouse (`moss`) and roller derby (`rim`). Four other sessions checked the intended readings. We gave recurring names distinct replacements across settings before sealing the messages. No message matched the 90,835 earlier strings after normalization. Similar wording or situations can still recur.
+
+The question, weights and rules were fixed before the sessions wrote these messages. An outside reader saw 128 messages at a time, with the two sides of each pair in different sessions. A local reader saw one at a time. This exercise measures whose reaction the reader picks when it has to choose one. It doesn't test whether the reader can recognize two simultaneous feelings.
+
+### What if only one person's circumstances change?
+
+The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.
+
+We fixed the [CHIARO reader](../training/scene.md) before commissioning the [fiction](../training/together_writers.md). Eight new sessions wrote five pairs each about building restoration, beekeeping, a photo exhibition, a shellfish auction, a fossil dig, a canoe launch, a streetcar and a cricket club. Four separate sessions reviewed the readings. The requested route for all twelve sessions was GPT-6.3 Astra. The references are the writers' intentions. Related models may recognize the style. None of the 80 scenes matched the 92,091 earlier strings checked after case folding, Unicode decomposition and removal of non-alphanumeric characters.
+
+Each outside session saw 80 questions covering both people in one version of each scene, with the roles shuffled. The other version went to a separate session. Local readers saw one question at a time. The [comparison](../training/together.md) treats each writing session as a unit when it estimates uncertainty. No answer entered training.
+
+### Can the reader allow both people to have a good day?
+
+The first 40 pairs exposed a tendency to predict opposite reactions. We changed the [training partners](../training/mixed_roles.md), froze both fits, and then commissioned [40 new pairs](affect/events.tsv). The [second comparison](../training/events.md) uses two versions per story, the same ten choices and the same scoring rules. It varies the writing style and settings.
+
+Each session wrote five pairs. We requested Grok 4.6 for the island flights and animal shelter, GLM 5.3 Flash for the print shop and laundromat, GPT-6.1 Sol for the tabletop games convention and hotel, and GPT-6.3 Astra for the mill and orchard. Four separate GPT-6.3 Astra sessions reviewed the intended reactions. Before scoring, we clarified conflicting timelines, who witnessed an incident and which outcomes stayed fixed. None of the 80 scenes matched the 92,171 earlier strings after normalization. Similar situations can recur.
+
+Each outside reader received two shuffled packets in separate sessions. Each packet included both people in one version of each story. No packet included the intended labels, writing sessions or the other version. These are fictional intentions. They do not tell us what a real person would feel in the same circumstances.
+
 ## Splits and sampling units
 
 Keep each `(file, group)` together. A switch is two different setups for exactly the same reply with different intended meanings. A scenario can contain two switches, so the number of switches can exceed the number of groups.

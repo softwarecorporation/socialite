@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from socialite import INTENTS, Reader, decisions, encode, session
+from socialite import INTENTS, Reader, decisions, encode, session, source_quotes
 from socialite.assets import CACHE, download
 from socialite.signals import parse
 
@@ -70,6 +70,17 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(result["status"], "ok")
         self.assertEqual([(s["kind"], s["person"], s["start"], s["end"]) for s in result["signals"]],
                          [("emotion", "Zoë", 11, 18), ("need", "speaker", 25, 37)])
+
+    def test_restored_quote_requires_an_unambiguous_original_spelling(self):
+        text, previous = "🌻 She’s thrilled about opening day.", "What did O’Neil say?"
+        items = [["emotion", "O'Neil", "stated", "She's thrilled", "excitement about opening day"]]
+        plain = parse(json.dumps(items), text.replace("’", "'"), previous.replace("’", "'"))
+        restored, = source_quotes.restore(plain, text, previous)["signals"]
+        self.assertEqual(restored["person"], "O’Neil")
+        self.assertEqual(restored["evidence"], "She’s thrilled")
+        self.assertEqual(text[restored["start"]:restored["end"]], restored["evidence"])
+        self.assertEqual(source_quotes.restore(plain, text, "O'Neil or O’Neil?"),
+                         {"status": "abstained", "signals": []})
 
     def test_no_signal_is_different_from_an_untraceable_reading(self):
         text = "Joan is unhappy. I want tea. Tea or coffee? I want tea."

@@ -1,0 +1,128 @@
+{
+  "sample": "b9547a3c46599bfad0f2551877550c54690ead68824fb96cca0fbbb6b7710d6c",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "rows": 512,
+  "labels": [
+    "neutral",
+    "joy",
+    "amusement",
+    "anger",
+    "sadness",
+    "fear",
+    "surprise",
+    "disgust"
+  ],
+  "cells": {
+    "original": {
+      "correct": 171,
+      "ties": 9,
+      "counts": [
+        72,
+        56,
+        142,
+        155,
+        45,
+        18,
+        12,
+        12
+      ],
+      "prompt_sha256": "42ba97687d3159f8fce8cdb7b1c109d31110ab879e40b9d3cc201de7a2a92091"
+    },
+    "position": {
+      "correct": 220,
+      "ties": 5,
+      "counts": [
+        138,
+        54,
+        120,
+        150,
+        30,
+        12,
+        8,
+        0
+      ],
+      "prompt_sha256": "63e99d742d216a9371f8e321c658964f02eac74249c056c35e8dedab54fbc6a9"
+    },
+    "letter": {
+      "correct": 134,
+      "ties": 17,
+      "counts": [
+        45,
+        15,
+        53,
+        123,
+        32,
+        19,
+        169,
+        56
+      ],
+      "prompt_sha256": "3031f6beb490075ea5672617c24b939e96e26d15d4b32396f1d921cbac6f9da0"
+    },
+    "both": {
+      "correct": 157,
+      "ties": 9,
+      "counts": [
+        68,
+        45,
+        109,
+        183,
+        35,
+        19,
+        51,
+        2
+      ],
+      "prompt_sha256": "d24ba595c6370609c62ffd38733bc1900ec54f0c07df44747fafc42df0afa6f1"
+    }
+  },
+  "pairs": {
+    "original:position": {
+      "changed": 113,
+      "untied": 498,
+      "changed_untied": 107,
+      "gained": 58,
+      "lost": 9
+    },
+    "original:letter": {
+      "changed": 212,
+      "untied": 486,
+      "changed_untied": 198,
+      "gained": 11,
+      "lost": 48
+    },
+    "original:both": {
+      "changed": 99,
+      "untied": 495,
+      "changed_untied": 88,
+      "gained": 5,
+      "lost": 19
+    },
+    "position:letter": {
+      "changed": 242,
+      "untied": 490,
+      "changed_untied": 231,
+      "gained": 14,
+      "lost": 100
+    },
+    "position:both": {
+      "changed": 123,
+      "untied": 498,
+      "changed_untied": 115,
+      "gained": 5,
+      "lost": 68
+    },
+    "letter:both": {
+      "changed": 189,
+      "untied": 486,
+      "changed_untied": 174,
+      "gained": 37,
+      "lost": 14
+    }
+  },
+  "distinct": [
+    264,
+    151,
+    89,
+    8
+  ],
+  "stable_wrong": 147
+}

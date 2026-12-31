@@ -1,0 +1,431 @@
+{
+  "sha256": {
+    "states": "36b9335f1eafd4477a7cab3c7d9fbac38908cb12b6e9fa4c8e90993f9bd3821e",
+    "writing": "59a650d227d25287c73fce9e3f5bd308a06b8ada822eb32a02d60d4b888d0b35",
+    "fit": "b39740db635cb6d5cf0bed60cc0e7a24574bdf45998b21b9ba19d9efc2417840",
+    "selection": "764f3089988d40ae82f5f130d4ec93bab5fbdfaf3cfbb77b58ff96939aa8425b",
+    "requests": [
+      "c3f4d0a670f65ec8b481456f98ce879d1d7645153fb351ddb8067887aae1771f",
+      "3980062e9197aa42c3848ed1ed265403ab163c4878e0b20914473a3a7bbf4569"
+    ],
+    "glm-5.3": [
+      "01ba907522dd63849f0bc665a8edd8fdbc6fb6c4f96e6aa9dc77567f360f959d",
+      "f8b3b43c73acd7cc8083bb80b120796250e507238bb1f14e0264a5aaa2f190f0"
+    ],
+    "gpt-6-luna": [
+      "a83d46740361c1d613a7c1e20ed2f2aa39a736ac23efd3782ceb75e4601cd6ab",
+      "8e9bb9e715e337a2a492ae8a50a7a0ced28a64b9066bdf9341bda4f10e6d3775"
+    ],
+    "gpt-6.2-astra": [
+      "ccc0c5675dec6473b131b0ec7a6825509c01d409bc1d28c697adfcbf4a8ecf16",
+      "94825758cb4f95cd749d583adf452f961180f99a71ef98eb156dec89b105d110"
+    ],
+    "haiku-5.5": [
+      "1521ee10a8b8966f58fd259298b2fc4639f0c5718305c1c0a05e305f0384f441",
+      "c1a06014f158af868ca7c92457c94062d18825ff592a62f35740e59369b2a95e"
+    ],
+    "kimi-k3.1-pro": [
+      "0ea44fbff10d983b412e3abb4cae4e6eec918cea4506eb1ebb8423e07eeb4407",
+      "3ba5528d53e4b6aff2cfa3a05a29746de210ff9877b95a8b53b0ab3f0874a9e9"
+    ],
+    "opus-5.5": [
+      "ccc0c5675dec6473b131b0ec7a6825509c01d409bc1d28c697adfcbf4a8ecf16",
+      "6c30a1f9032b89510990b9caa853bb3d049cc3c6054fd29229e6f1e293c81eb6"
+    ]
+  },
+  "labels": [
+    "anger",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "joy",
+    "pride",
+    "relief",
+    "sadness"
+  ],
+  "selected": "mixed",
+  "readers": {
+    "direct": {
+      "correct": 36,
+      "same": 0,
+      "opposite": 1,
+      "pairs": 0,
+      "fixed": 8,
+      "changing": 2,
+      "unstable": 12,
+      "forced_opposites": 8,
+      "decisions": "CCCDCACCCCACFFCCCCCCADABDADACFCCBCBCHCHCDCICCCDCCFCCACACCACAACACCACCCCACFAFCCCACIDACECCCBDBBCACACCDCCACACFCCACACCCCCACACCCACCCCCBCBCCDCACCACCCCCACAACACACCCAAFCC"
+    },
+    "paired": {
+      "correct": 64,
+      "same": 1,
+      "opposite": 11,
+      "pairs": 0,
+      "fixed": 8,
+      "changing": 5,
+      "unstable": 22,
+      "forced_opposites": 32,
+      "decisions": "DJEHEIBBHAHACFFJBBBAIAIADEJGJFIBBGBFHCHCIHIAAIJFCFHJDCBBEHFJDAEDCHCDDBFFAHAJFBFIIAIJDBABBDFABICHAIABEHJHJJGAHJAGHJHCCHCHDCIFBHBIBBBBFAFADBAHJJICDAIAJEBBBGBGFAFJ"
+    },
+    "one": {
+      "correct": 67,
+      "same": 4,
+      "opposite": 6,
+      "pairs": 1,
+      "fixed": 12,
+      "changing": 4,
+      "unstable": 19,
+      "forced_opposites": 16,
+      "decisions": "EJEDCIBBHBHHFFGJBBHBIDGJDDHHJBIBBIBFHGHBIHIBBHFFHFHEBBBBJHJJDAEECHCHCBDFAHAJFBIIIIIJEBEBIAJABIHHAFAGEHHHFFGJHHHHJJHCHHHHDCDFCHCHHBBBFFFAICGHHHHCDBDDDDBBBGBGHHDA"
+    },
+    "opposite": {
+      "correct": 70,
+      "same": 1,
+      "opposite": 15,
+      "pairs": 0,
+      "fixed": 12,
+      "changing": 6,
+      "unstable": 20,
+      "forced_opposites": 34,
+      "decisions": "DBEHEIIBHAHAJFFAHBBGJAIADEDCJIGBBFBFHCHCIAIAAIAFCFHJDCBIAHGJIAEDCHCGDCDAAFAJFBAIIHIJDBABBDBABIJHAIAAEIEHJJGAHJAGIJHCCHCHHCEFBGBIHJHBFAFAAIAHIJICDAEAIEHBBABIIAFJ"
+    },
+    "mixed": {
+      "correct": 77,
+      "same": 6,
+      "opposite": 10,
+      "pairs": 2,
+      "fixed": 15,
+      "changing": 9,
+      "unstable": 19,
+      "forced_opposites": 20,
+      "decisions": "DJEHEIBBHAHAGGFJBBIGIGIAHIDIJIJCBFBFHCHCIHIABIGFCGHJBCBIFHJBIAEECHCIDCDFAGGJFBFIIHIJDBABBDFABIAHAIHIEJJHGFGAHIHGHJHCCHCHHCDFCGCIHJBBFDFAAIAHIHICDADAGEHBBABIIHFJ"
+    },
+    "glm-5.3": {
+      "correct": 155,
+      "same": 38,
+      "opposite": 37,
+      "pairs": 36,
+      "fixed": 37,
+      "changing": 39,
+      "unstable": 2,
+      "forced_opposites": 0,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIAEEDHJFJCBJBGGIGBIHIBDADFJGJEBCBIHDGJEAEDCHCEHCHFFGFJABAIIGIJDBDIJDJABEBHGFGCEBEHCICAHEHGIIICAJADECEFCGCJHBHIFDFAAEAHIFICDJDGJIJBBABDGHGE"
+    },
+    "gpt-6-luna": {
+      "correct": 154,
+      "same": 38,
+      "opposite": 38,
+      "pairs": 38,
+      "fixed": 38,
+      "changing": 38,
+      "unstable": 0,
+      "forced_opposites": 1,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIADEDHJFJCBJBGGIGBIHIBDADFJGJEBCBIHHHJEAEDCHCEHCHFFGFJABAIIGIJDBDIJDJABEBHGFGCEBEHCFCAHEHGIJICAJADECEFCGCJHBHIFDFAAEAHIFICDJDGJIJBBABDGHGE"
+    },
+    "gpt-6.2-astra": {
+      "correct": 160,
+      "same": 40,
+      "opposite": 40,
+      "pairs": 40,
+      "fixed": 40,
+      "changing": 40,
+      "unstable": 0,
+      "forced_opposites": 0,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIADEDHJFJCBJBGGIGBIHIBDADFJGJEBCBIGDGJEAEDCHCEHCHFFGFJABAIIGIJDBDIJDJABEBHGFGCEBEHCFCAHEHGFIFCAJADECEFCGCJHBHIFDFAAEAHIFICDJDGJIJBBABDGHGE"
+    },
+    "haiku-5.5": {
+      "correct": 147,
+      "same": 34,
+      "opposite": 34,
+      "pairs": 30,
+      "fixed": 35,
+      "changing": 34,
+      "unstable": 3,
+      "forced_opposites": 2,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIADEDHJFJCBJBIGBGBIHIIDADFJGJEACBIHDHJEAEDCHCEHCHFFGFJABIIIGIJDBDIJDJABEBHGFGCEBEHCFCAHEHGIEICAJADACEFCGCJHBHIFDFAAEAHIIICDJDGJIJBBABIGHGE"
+    },
+    "kimi-k3.1-pro": {
+      "correct": 156,
+      "same": 38,
+      "opposite": 39,
+      "pairs": 38,
+      "fixed": 38,
+      "changing": 39,
+      "unstable": 1,
+      "forced_opposites": 1,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIADEDHJFJCBJBGGIGBIHIBDADFJGJEBCBIHDGJEAEDCHCEHCHFFGFJABAIIGIJDBDIJDJABEBHGFGCEBEHCFCAHEHGIJICAJADECEFCGCJHBHIFDFAAEAHIFICDJDGJIJBBABDGHGE"
+    },
+    "opus-5.5": {
+      "correct": 158,
+      "same": 40,
+      "opposite": 38,
+      "pairs": 38,
+      "fixed": 39,
+      "changing": 39,
+      "unstable": 1,
+      "forced_opposites": 0,
+      "decisions": "EJEGCICBHAHDFHFEACAFIDIADEDHJFJCBJBGGIGBIHIBDADFJGJEBCBIGDGJEAEDCHCEHCHFFGFJABAIIGIJDBDIJDJABEBHGFGCEBEHCFCAHEHGFIFCAJADECFFCGCJHBHIFDFAAEAHIFICDJDGJIJBBABGGHGE"
+    }
+  },
+  "gaps": {
+    "direct": {
+      "delta": 0.05,
+      "writers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.125
+      ],
+      "simultaneous": [
+        0.0,
+        0.15
+      ],
+      "omit_writer": [
+        0.02857142857142857,
+        0.05714285714285714
+      ]
+    },
+    "paired": {
+      "delta": 0.05,
+      "writers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.125
+      ],
+      "simultaneous": [
+        0.0,
+        0.15
+      ],
+      "omit_writer": [
+        0.02857142857142857,
+        0.05714285714285714
+      ]
+    },
+    "one": {
+      "delta": 0.025,
+      "writers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.075
+      ],
+      "simultaneous": [
+        0.0,
+        0.1
+      ],
+      "omit_writer": [
+        0.0,
+        0.02857142857142857
+      ]
+    },
+    "opposite": {
+      "delta": 0.05,
+      "writers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.125
+      ],
+      "simultaneous": [
+        0.0,
+        0.15
+      ],
+      "omit_writer": [
+        0.02857142857142857,
+        0.05714285714285714
+      ]
+    },
+    "glm-5.3": {
+      "delta": -0.85,
+      "writers": [
+        -5,
+        -4,
+        -3,
+        -5,
+        -5,
+        -3,
+        -4,
+        -5
+      ],
+      "interval": [
+        -0.95,
+        -0.725
+      ],
+      "simultaneous": [
+        -1.0,
+        -0.675
+      ],
+      "omit_writer": [
+        -0.8857142857142857,
+        -0.8285714285714286
+      ]
+    },
+    "gpt-6-luna": {
+      "delta": -0.9,
+      "writers": [
+        -5,
+        -5,
+        -3,
+        -5,
+        -5,
+        -4,
+        -4,
+        -5
+      ],
+      "interval": [
+        -1.0,
+        -0.8
+      ],
+      "simultaneous": [
+        -1.0,
+        -0.75
+      ],
+      "omit_writer": [
+        -0.9428571428571428,
+        -0.8857142857142857
+      ]
+    },
+    "gpt-6.2-astra": {
+      "delta": -0.95,
+      "writers": [
+        -5,
+        -5,
+        -4,
+        -5,
+        -5,
+        -5,
+        -4,
+        -5
+      ],
+      "interval": [
+        -1.0,
+        -0.875
+      ],
+      "simultaneous": [
+        -1.0,
+        -0.85
+      ],
+      "omit_writer": [
+        -0.9714285714285714,
+        -0.9428571428571428
+      ]
+    },
+    "haiku-5.5": {
+      "delta": -0.7,
+      "writers": [
+        -5,
+        -3,
+        -1,
+        -4,
+        -5,
+        -4,
+        -3,
+        -3
+      ],
+      "interval": [
+        -0.85,
+        -0.525
+      ],
+      "simultaneous": [
+        -0.925,
+        -0.45
+      ],
+      "omit_writer": [
+        -0.7714285714285715,
+        -0.6571428571428571
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "delta": -0.9,
+      "writers": [
+        -5,
+        -5,
+        -3,
+        -5,
+        -5,
+        -4,
+        -4,
+        -5
+      ],
+      "interval": [
+        -1.0,
+        -0.8
+      ],
+      "simultaneous": [
+        -1.0,
+        -0.75
+      ],
+      "omit_writer": [
+        -0.9428571428571428,
+        -0.8857142857142857
+      ]
+    },
+    "opus-5.5": {
+      "delta": -0.9,
+      "writers": [
+        -5,
+        -5,
+        -4,
+        -5,
+        -5,
+        -5,
+        -3,
+        -4
+      ],
+      "interval": [
+        -0.975,
+        -0.8
+      ],
+      "simultaneous": [
+        -1.0,
+        -0.75
+      ],
+      "omit_writer": [
+        -0.9428571428571428,
+        -0.8857142857142857
+      ]
+    }
+  },
+  "checks": {
+    "direct": false,
+    "paired": false,
+    "opposite": false,
+    "forced_opposites": true
+  },
+  "qualifies": false
+}

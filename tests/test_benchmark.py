@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import quotes, signal_comparison
+from training import attribution, components, composition, directness, joint, mean_update, projection, quotes, signal_comparison
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -58,6 +58,133 @@ class BenchmarkTests(unittest.TestCase):
             for key, field in (("with_context", "answers"), ("repeated_alone", "repeated_without_previous")):
                 n = sum(signal_comparison.agree(answer, right[field][i]) for i, answer in left[field].items())
                 self.assertEqual(n, counts[key])
+
+    def test_signal_adapter_selection_replays_from_every_development_reading(self):
+        records = Path("benchmarks/affect/attribution")
+        for name, recipes in (("selection", attribution.RECIPES), ("retention", attribution.RETENTION)):
+            with self.subTest(study=name):
+                saved = json.loads((records / f"{name}.json").read_bytes())
+                self.assertEqual(attribution.replay(records, recipes), saved)
+
+    def test_evidence_checks_replay_without_changing_the_original_quotes(self):
+        records = Path("benchmarks/affect")
+        original = records / "attribution/dev/original.json"
+        answers = json.loads(original.read_bytes())["answers"]
+        saved = json.loads((records / "components/selection.json").read_bytes())["development"]
+        self.assertEqual(saved["original_sha256"], digest(original))
+        rows = attributed.cases(Path("data/affect/dev.tsv"))
+        for policy in components.TRIALS:
+            scores = components.revise(rows, answers, saved["margins"], policy)
+            self.assertEqual(scores, saved["results"][policy])
+        self.assertEqual(answers, json.loads(original.read_bytes())["answers"])
+
+    def test_projected_quotes_replay_the_development_selection(self):
+        records = Path("benchmarks/affect")
+        original = records / "attribution/dev/original.json"
+        study = json.loads((records / "projection.json").read_bytes())
+        fit = json.loads((records / "components/fit.json").read_bytes())
+        self.assertEqual(study["reader_sha256"], fit["reader_sha256"])
+        guard = projection.protection(fit)
+        self.assertEqual(guard, study["guard"])
+        scores = projection.evaluate(projection.DEV, original, study["dev"], guard)
+        self.assertEqual(scores, study["results"])
+        controls = projection.evaluate(attribution.ORIGINAL, components.CONTROL, study["control"], guard)
+        baseline = scores["original-none"]
+        checks = {name: controls[name] for name, score in scores.items() if attribution.improves(baseline, score)}
+        self.assertEqual(checks, study["checks"])
+        self.assertEqual(attribution.choose(baseline, scores, checks), study["selected"])
+
+        update = records / "composition"
+        saved = json.loads((update / "selection.json").read_bytes())
+        readings = {k: saved[k]["record"] for k in ("dev", "control")}
+        self.assertEqual(composition.evaluate(update, readings), saved)
+
+    def test_reply_only_check_reproduces_the_selected_readings_and_training_repeats(self):
+        study = json.loads(composition.STUDY.read_bytes())
+        combined = json.loads((directness.ROOT / "composition/selection.json").read_bytes())
+        folder = directness.ROOT / "directness"
+        fit = json.loads((folder / "fit.json").read_bytes())
+        saved = json.loads((folder / "selection.json").read_bytes())
+        self.assertEqual(projection.protection(fit), saved["guard"])
+        selected = saved["results"]["retain"]
+        self.assertEqual(directness.qualifies(study, **selected), saved["qualifies"])
+        adapters = set()
+        for seed in (42, 43, 44):
+            train = json.loads((folder / str(seed) / "training.json").read_bytes())
+            self.assertEqual(train["train_sha256"], digest(attribution.DATA / "train.tsv"))
+            self.assertEqual(train["seed"], seed)
+            adapter = train["epochs"][3]["sha256"]
+            adapters.add(adapter)
+            for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+                rows = attributed.cases(path)
+                record = json.loads((folder / str(seed) / f"{split}.json").read_bytes())
+                self.assertEqual(record["adapter_sha256"], adapter)
+                self.assertEqual(record["evidence_sha256"], fit["reader_sha256"])
+                self.assertEqual(record["split_sha256"], digest(path))
+                self.assertEqual(attributed.score(rows, record["answers"]), record["results"])
+                if seed == 42:
+                    source = composition.DEVELOPMENT if split == "dev" else directness.ROOT / "composition/control.json"
+                    proposed, old = directness.proposed(rows, source, combined[split]["record"])
+                    margins = selected[split]["margins"]
+                    self.assertEqual({k: v[0] for k, v in old.items()}, {k: v[0] for k, v in margins.items()})
+                    self.assertEqual(directness.apply(proposed, margins, saved["guard"]), record["answers"])
+                    self.assertEqual(selected[split]["results"], record["results"])
+        self.assertEqual(len(adapters), 3)
+
+        merged = directness.ROOT / "mean-update/42"
+        model = json.loads((merged / "model.json").read_bytes())
+        self.assertEqual({entry["sha256"] for entry in model["inputs"]}, adapters)
+        reports = {}
+        for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+            reports[split] = json.loads((merged / f"{split}.json").read_bytes())
+            self.assertEqual(reports[split]["adapter_sha256"], model["sha256"])
+            self.assertEqual(reports[split]["split_sha256"], digest(path))
+            self.assertEqual(reports[split]["evidence_sha256"], fit["reader_sha256"])
+        self.assertEqual(mean_update.summarize(**reports), json.loads((merged / "selection.json").read_bytes()))
+
+    def test_additional_writing_uses_the_same_training_budget_as_repetition(self):
+        folder = directness.ROOT / "additional"
+        original = (attribution.DATA / "train.tsv").read_bytes()
+        extra = (attribution.DATA / "additional.tsv").read_bytes().split(b"\n", 1)[1]
+        earlier = json.loads((directness.ROOT / "directness/42/training.json").read_bytes())
+        report = json.loads((folder / "primary.json").read_bytes())
+        results = report["results"]["42"]
+        for arm, source in (("passes", original), ("writing", original.rstrip(b"\n") + b"\n" + extra)):
+            run = folder / arm / "retain-42"
+            log = json.loads((run / "training.json").read_bytes())
+            self.assertEqual(log["train_sha256"], hashlib.sha256(source).hexdigest())
+            if arm == "passes":
+                self.assertEqual(log["epochs"][:4], earlier["epochs"])
+            budget = json.loads((run / "budget.json").read_bytes())
+            self.assertEqual(len(log["epochs"]) * (len(source.splitlines()) - 1), budget["passages"])
+            self.assertEqual((budget["passages"], budget["updates"]), (2560, 320))
+            for split, path in (("dev", projection.DEV), ("control", attribution.ORIGINAL)):
+                record = json.loads((folder / arm / "42" / f"{split}.json").read_bytes())
+                self.assertEqual(record["adapter_sha256"], log["epochs"][-1]["sha256"])
+                self.assertEqual(record["split_sha256"], digest(path))
+                result = attributed.score(attributed.cases(path), record["answers"])
+                self.assertEqual(result, record["results"])
+                self.assertEqual(result["correct"], results[arm]["complete" if split == "dev" else "controls"])
+                if split == "dev":
+                    self.assertEqual(result["both_correct"], results[arm]["pairs"])
+                    self.assertEqual(result["items"]["implied"]["matched"], results[arm]["implied"])
+        differences = [results["writing"][k] - results["passes"][k] for k in ("complete", "pairs", "implied")]
+        self.assertEqual(report["checks"]["matched"], min(differences) >= 0 and max(differences) > 0)
+        self.assertEqual(report["qualifies"], all(report["checks"].values()))
+
+    def test_passage_comparison_replays_from_first_answers_and_blind_judgments(self):
+        study = json.loads((joint.PUBLISHED.parent / "projection.json").read_bytes())
+        candidate = json.loads((joint.PUBLISHED / "socialite.json").read_bytes())
+        self.assertEqual(candidate["evidence_sha256"], study["reader_sha256"])
+        self.assertEqual(candidate["guard"], study["guard"])
+        order = json.loads((joint.PUBLISHED / "order.json").read_bytes())
+        self.assertEqual(order, list(joint.exam.batches(attributed.cases(joint.PASSAGES))))
+        saved = json.loads((joint.PUBLISHED / "comparison.json").read_bytes())
+        self.assertEqual(joint.replay(joint.PUBLISHED), saved)
+        for result in saved["without_previous"].values():
+            self.assertEqual(result["both_correct"], 0)
+        if saved["interpretation_review"]["added"]:
+            self.assertFalse(saved["qualifies"])
 
     def test_quote_review_replays_from_all_three_choice_orders(self):
         saved = json.loads(Path("benchmarks/signals/quotes.json").read_bytes())

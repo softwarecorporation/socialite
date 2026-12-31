@@ -1,0 +1,21 @@
+# Can we learn when to listen to the writer question?
+
+The original classifier often says neutral when the writer only hints at a reaction. The direct writer question often supplies a feeling where human readers saw none. A cutoff on neutral can suppress both kinds of answer. Test a different decision: **on this message, which of the two readings is more likely to be right?**
+
+Keep both readings of the same 9B decoder fixed. No new language model, labels from outside readers, or information about how many examples belong to a test class. The answer must be one of the two existing choices. This is a forced-choice experiment, never a confidence score or a basis for recording someone's feelings.
+
+## Learn from disagreements without fitting to a test
+
+Use the 2,312 eligible GoEmotions development comments. Keep all copies of the same normalized text in the same fold, using the [earlier split](choice_fusion.md). Fit only where exactly one reading got the right answer. Learning on ties would reward an arbitrary preference. Count all ties, including shared errors, when evaluating. Learn from ordinary frequencies, with equal weight per decisive comment. The lower-bound comparison takes the better fixed reading; the upper bound gives credit whenever either choice is right. That ceiling uses the key and cannot be deployed.
+
+For each reading use four numbers: whether neutral won, the winner's gap over second place, its gap over the other reading's choice, and its highest non-neutral score minus its neutral score. Use the [original log odds](choice_fusion.md) and the uncorrected writer logits. Add four binary English pronoun features: first person singular, first person plural, second person and third person. Match whole words, ignoring case. Don't give the fit vocabulary, punctuation, writing source or other messages. A pronoun in a quote can still mislead it.
+
+Standardize the features on the decisive fitting examples, with a floor of 0.0000001 on population standard deviations. Append a constant. Minimize the sum of binary log losses plus the sum of squared coefficients, including the intercept. Choose the writer's answer only for strictly positive fitted log odds. This is our binary comparison, inspired by [Mao et al.](https://papers.neurips.cc/paper_files/paper/2023/file/0b17d256cf1fe1cc084922a8c6b565b7-Paper-Conference.pdf). Their experiments were on images. [Reuel et al., §6.2](https://aclanthology.org/2022.findings-acl.83/) report that first-person language correlates with self-disclosure, not that it proves a feeling.
+
+## Keep the simple alternatives visible
+
+Compare with the same fit using only scores or only pronouns, always taking the classifier, always asking the question, and averaging their raw probabilities. Also let the classifier veto an emotion when neutral wins, when its neutral score is at least 0.5, and when it reaches its packaged cutoff. The latter three were tried before this study. The packaged cutoff was already selected on the full development set, so those development numbers are in-sample. Preserve the trained writer's results as a reference. No changing the candidate to whichever control looks best.
+
+Report pooled five-fold development results. Then refit on all development comments and replay the familiar 2,346 comments and both fictional panels. Report every reader's confusion matrix, accuracy, mean recall, false emotion calls, missed feelings and wrong emotion names. Check whether the reader identified both sides of each of the 64 role swaps and all four forms of the earlier fiction. None of these are unseen estimates. Test labels and decisions play no part in the fit, feature scaling or threshold.
+
+Require higher accuracy and mean recall than the classifier on held-out development folds, with no more false emotions. Require higher average and worst accuracy over the three replay panels than either fixed reading, the probability average and both restricted fits. As in the [averaging study](averaging.md), allow a loss of at most two percentage points against the classifier on comments and at most five against the question on each fictional set. Require at least 53 complete swaps, the packaged writer's result. An unsuccessful fit stays out of the command. Even a pass requires new independent writing before release.

@@ -1,0 +1,28 @@
+{
+  "recipe": "retain",
+  "epoch": 4,
+  "rank": 24,
+  "scale": 8.0,
+  "inputs": [
+    {
+      "seed": 42,
+      "sha256": "b888a21c5c4ab639a3d3089c88b86db2c246509e24d582afa517f232663513a9",
+      "bytes": 557400
+    },
+    {
+      "seed": 43,
+      "sha256": "d8544bccfdbe6fcceead32b9b5f0ba047471a54dfda7b3f15291ca7a7f445983",
+      "bytes": 557400
+    },
+    {
+      "seed": 44,
+      "sha256": "f1ec3cac3affcedd8f6abce75312f2f8116c40de931f06b3c99863330bc6c924",
+      "bytes": 557400
+    }
+  ],
+  "parameters": 417792,
+  "sha256": "a54fe3b00020c054092afd7c676b61e245e42722a93fb30fe2c6af568dc74f61",
+  "bytes": 1671528,
+  "train_sha256": "1d31108776444c4be316fee87c8dd0ef855f87c1847f77852ccbfe108a8a066c",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631"
+}

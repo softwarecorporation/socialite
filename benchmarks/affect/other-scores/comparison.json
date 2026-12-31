@@ -1,0 +1,22 @@
+{
+  "gains": {
+    "original": {
+      "macro": -0.0012976638734041128,
+      "micro": -0.0036952679330925684,
+      "mean_ap": -0.0005845976597608956,
+      "within_ap": 0.0002942238024046991,
+      "mixed_exact": -42.333333333333336
+    },
+    "strength": {
+      "macro": -0.0035361952638122696,
+      "micro": -0.003098193082634778,
+      "mean_ap": -0.0023859365032420734,
+      "within_ap": -0.0019997194210587543,
+      "mixed_exact": -18.0
+    }
+  },
+  "consistent": false,
+  "improved": false,
+  "retained": false,
+  "qualifies": false
+}

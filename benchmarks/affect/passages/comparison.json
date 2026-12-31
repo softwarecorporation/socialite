@@ -1,0 +1,1185 @@
+{
+  "split_sha256": "293b295f74b0f10bd2efcd39a823cf17cb92c96bc2d650e612eba9d8535db8c8",
+  "questions_sha256": [
+    "b30348cde5102bf46599865108ce2cef20e8529207a644acc2672ff545702b41",
+    "cf592b41ee3be368bb2c0e946905add9322610ce10f9f766355e8aa1abf64bb3",
+    "04631db0e1ef698fdbeb020ba5753358f18386213c2a9e586d7e6c5497087c5d",
+    "863e647d0fbb13a4afe223c97321009328e2b2b14c5c5ba23188ad9393ebefe3"
+  ],
+  "responses_sha256": {
+    "glm-5.3": [
+      "8266d92ccb03c4bfbda435f687d83f8411a66de7f6dddcde40e43375b9a41f31",
+      "a4654e7ab357e006e764ff543bd9bc92a0e85c28968c983b21006b7c3aa3cd42",
+      "156d5c72c88e426a8956487145b4a54c119d56788b6fd6df2d8437d5791f2b2d",
+      "9db8296c0f97b0961dbba169b74a5f9c70c1e78a65cd9b6fbdd285ff02d68dc2"
+    ],
+    "gpt-6-luna": [
+      "eddaa0f97697209a7d3f9abb4f12791ceb119cc99e27dfb84363baddbbfc1fb3",
+      "64c90f08e990129ccf664bab6cc73dff8eb8ebb58b268484276ad9bf8016350e",
+      "cbe6207560f0fca834f8f930d266d1c4f5045a80d37cf7127ee13facb5ec8fa9",
+      "75f37495043ab6e6117784891ffda02151e153023720a6497646560686ceb0a6"
+    ],
+    "gpt-6.2-astra": [
+      "66525a6df0d5170437c701f5cf0836be7cf201ea3c4ae2462afd1f358624beaa",
+      "1c0da6e81d0daa90f870770a5641b413bb4ebbee9ea65605726c8abf06c70436",
+      "14266d5985769b737ee8d3d113c4689ef9a7f540d5c1022c168baea00e58b566",
+      "ebaf3076e81ac7a791072f8a31eec36aa60a934b099f968789f6adf9992c9059"
+    ],
+    "haiku-5.5": [
+      "2f3f643644d077f4947fe7b53fd11748f3a777f7399659b88c40e0735da3bded",
+      "b1f1dd6bf7a58c9dd2df033f1d3d212281b91ddc8dad2462536ecee2ed305d40",
+      "b17e4dbf0b4504f75de65ea2dbe13e2a4302ff06a6c86896706fe5269acca780",
+      "a4a282f077d58e2d2ceab93b0ba758296ec1319b789642698e22c5a02eb4ce36"
+    ],
+    "kimi-k3.1-pro": [
+      "69a1ddd9db9e0987320cbefbf3d79479c06fd9c245cec33f0dc6c98f60e71c33",
+      "11a1b98135cf8553a0f3cc9b09afbd3af3b5435bd6ad05d5138b4764694aa838",
+      "f9e2bab7c985ada47fd17c119eb8178d45621fbdf62a8ae8b563350bb0efc128",
+      "69bb9c054511a23f83a5cf8d8d0be7ade19f249b8a133db7183cdd4cfe7186bd"
+    ],
+    "mimo-v2.6-pro": [
+      "63f890a1381ea8fceab1a4279cad71929109e2e05d580af9e69019413c4aed77",
+      "29588ee76f6c1a2ca2cb1c508d59cc80c013b0182024dbcc2802c562de47600b",
+      "76f0af9f744e7e072aedc5432d5cdb201d485f221fec1ddb0b21110b970a5135",
+      "6b18d5addf026b437f420ee0330c334b549928ca67fd0c47a9bf49e5f8715cb4"
+    ],
+    "opus-5.5": [
+      "c66696ea9f55a2b336e6561e1377c349b3289383183aa82a4685aea6977839de",
+      "4789e70270c3c2f92e650d13a8ee5c93f34bfe52f1fd9e7d5187df65482fcdad",
+      "efd4969e373fb3eff126d626a0c658848d12abefab058889d1fce4f3c1cb5b66",
+      "cd892f5c692cd646443ca4e49f03d9f7618851ea1cef3e64dbc570596bb230ca"
+    ]
+  },
+  "results": {
+    "original": {
+      "passages": 160,
+      "correct": 82,
+      "empty": 45,
+      "empty_correct": 28,
+      "multiple": 32,
+      "multiple_correct": 14,
+      "pairs": 40,
+      "both_correct": 11,
+      "items": {
+        "emotion": {
+          "matched": 45,
+          "predicted": 79,
+          "expected": 79
+        },
+        "want": {
+          "matched": 35,
+          "predicted": 58,
+          "expected": 49
+        },
+        "need": {
+          "matched": 15,
+          "predicted": 23,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 58,
+          "predicted": 73,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 37,
+          "predicted": 87,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay01",
+        "clerk08",
+        "clerk18",
+        "gear11",
+        "gear17",
+        "pantry08",
+        "pantry15",
+        "roof03",
+        "roof10"
+      ],
+      "misses": [
+        "clay01",
+        "clay02",
+        "clay03",
+        "clay06",
+        "clay07",
+        "clay12",
+        "clay13",
+        "clay14",
+        "clay18",
+        "clerk01",
+        "clerk03",
+        "clerk04",
+        "clerk05",
+        "clerk07",
+        "clerk08",
+        "clerk09",
+        "clerk11",
+        "clerk13",
+        "clerk18",
+        "gear03",
+        "gear06",
+        "gear07",
+        "gear10",
+        "gear11",
+        "gear12",
+        "gear14",
+        "gear17",
+        "gear18",
+        "night01",
+        "night02",
+        "night03",
+        "night05",
+        "night06",
+        "night09",
+        "night10",
+        "night11",
+        "night12",
+        "night13",
+        "night15",
+        "night20",
+        "pantry02",
+        "pantry06",
+        "pantry08",
+        "pantry09",
+        "pantry12",
+        "pantry14",
+        "pantry15",
+        "pantry18",
+        "porchlight01",
+        "porchlight02",
+        "porchlight09",
+        "porchlight10",
+        "porchlight11",
+        "porchlight12",
+        "porchlight13",
+        "porchlight14",
+        "porchlight15",
+        "porchlight20",
+        "roof01",
+        "roof03",
+        "roof05",
+        "roof06",
+        "roof07",
+        "roof08",
+        "roof10",
+        "roof11",
+        "roof12",
+        "roof15",
+        "roof17",
+        "tide01",
+        "tide03",
+        "tide05",
+        "tide07",
+        "tide08",
+        "tide10",
+        "tide16",
+        "tide17",
+        "tide20"
+      ]
+    },
+    "socialite": {
+      "passages": 160,
+      "correct": 100,
+      "empty": 45,
+      "empty_correct": 33,
+      "multiple": 32,
+      "multiple_correct": 25,
+      "pairs": 40,
+      "both_correct": 14,
+      "items": {
+        "emotion": {
+          "matched": 56,
+          "predicted": 75,
+          "expected": 79
+        },
+        "want": {
+          "matched": 41,
+          "predicted": 59,
+          "expected": 49
+        },
+        "need": {
+          "matched": 16,
+          "predicted": 23,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 75,
+          "predicted": 86,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 38,
+          "predicted": 71,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay01",
+        "clerk08",
+        "gear11",
+        "gear17",
+        "pantry08",
+        "pantry15",
+        "roof03",
+        "roof10"
+      ],
+      "misses": [
+        "clay01",
+        "clay02",
+        "clay03",
+        "clay06",
+        "clay07",
+        "clay13",
+        "clay14",
+        "clerk03",
+        "clerk04",
+        "clerk05",
+        "clerk07",
+        "clerk08",
+        "clerk09",
+        "clerk11",
+        "clerk13",
+        "gear06",
+        "gear07",
+        "gear11",
+        "gear14",
+        "gear17",
+        "gear18",
+        "night01",
+        "night03",
+        "night05",
+        "night06",
+        "night09",
+        "night10",
+        "night11",
+        "night12",
+        "night13",
+        "night15",
+        "night20",
+        "pantry06",
+        "pantry08",
+        "pantry09",
+        "pantry12",
+        "pantry14",
+        "pantry15",
+        "porchlight01",
+        "porchlight09",
+        "porchlight10",
+        "porchlight11",
+        "porchlight12",
+        "porchlight13",
+        "porchlight14",
+        "porchlight15",
+        "roof01",
+        "roof03",
+        "roof07",
+        "roof08",
+        "roof10",
+        "roof11",
+        "roof12",
+        "roof17",
+        "tide01",
+        "tide05",
+        "tide10",
+        "tide16",
+        "tide17",
+        "tide20"
+      ]
+    },
+    "glm-5.3": {
+      "passages": 160,
+      "correct": 148,
+      "empty": 45,
+      "empty_correct": 41,
+      "multiple": 32,
+      "multiple_correct": 30,
+      "pairs": 40,
+      "both_correct": 32,
+      "items": {
+        "emotion": {
+          "matched": 77,
+          "predicted": 81,
+          "expected": 79
+        },
+        "want": {
+          "matched": 48,
+          "predicted": 50,
+          "expected": 49
+        },
+        "need": {
+          "matched": 26,
+          "predicted": 29,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 94,
+          "predicted": 98,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 57,
+          "predicted": 62,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay06",
+        "clerk08"
+      ],
+      "misses": [
+        "clay03",
+        "clay06",
+        "clerk08",
+        "gear03",
+        "night09",
+        "night13",
+        "night20",
+        "pantry09",
+        "pantry12",
+        "porchlight15",
+        "roof14",
+        "tide17"
+      ]
+    },
+    "gpt-6-luna": {
+      "passages": 160,
+      "correct": 136,
+      "empty": 45,
+      "empty_correct": 39,
+      "multiple": 32,
+      "multiple_correct": 28,
+      "pairs": 40,
+      "both_correct": 28,
+      "items": {
+        "emotion": {
+          "matched": 73,
+          "predicted": 83,
+          "expected": 79
+        },
+        "want": {
+          "matched": 44,
+          "predicted": 51,
+          "expected": 49
+        },
+        "need": {
+          "matched": 24,
+          "predicted": 28,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 89,
+          "predicted": 98,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 52,
+          "predicted": 64,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay06",
+        "clerk08"
+      ],
+      "misses": [
+        "clay01",
+        "clay06",
+        "clay07",
+        "clay09",
+        "clay14",
+        "clerk08",
+        "gear03",
+        "gear06",
+        "gear18",
+        "night01",
+        "night05",
+        "night09",
+        "night10",
+        "night15",
+        "night20",
+        "pantry09",
+        "pantry12",
+        "porchlight15",
+        "porchlight19",
+        "roof11",
+        "roof12",
+        "roof14",
+        "tide07",
+        "tide10"
+      ]
+    },
+    "gpt-6.2-astra": {
+      "passages": 160,
+      "correct": 154,
+      "empty": 45,
+      "empty_correct": 45,
+      "multiple": 32,
+      "multiple_correct": 31,
+      "pairs": 40,
+      "both_correct": 36,
+      "items": {
+        "emotion": {
+          "matched": 78,
+          "predicted": 80,
+          "expected": 79
+        },
+        "want": {
+          "matched": 48,
+          "predicted": 51,
+          "expected": 49
+        },
+        "need": {
+          "matched": 29,
+          "predicted": 30,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 96,
+          "predicted": 96,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 59,
+          "predicted": 65,
+          "expected": 62
+        }
+      },
+      "abstained": [],
+      "misses": [
+        "night13",
+        "night15",
+        "night20",
+        "pantry09",
+        "roof14",
+        "tide17"
+      ]
+    },
+    "haiku-5.5": {
+      "passages": 160,
+      "correct": 140,
+      "empty": 45,
+      "empty_correct": 39,
+      "multiple": 32,
+      "multiple_correct": 29,
+      "pairs": 40,
+      "both_correct": 28,
+      "items": {
+        "emotion": {
+          "matched": 74,
+          "predicted": 83,
+          "expected": 79
+        },
+        "want": {
+          "matched": 47,
+          "predicted": 52,
+          "expected": 49
+        },
+        "need": {
+          "matched": 25,
+          "predicted": 27,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 92,
+          "predicted": 101,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 54,
+          "predicted": 61,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clerk08"
+      ],
+      "misses": [
+        "clerk08",
+        "gear03",
+        "gear18",
+        "night01",
+        "night05",
+        "night08",
+        "night09",
+        "night13",
+        "night15",
+        "night20",
+        "pantry06",
+        "pantry09",
+        "pantry12",
+        "pantry19",
+        "porchlight01",
+        "porchlight15",
+        "roof05",
+        "roof12",
+        "roof14",
+        "tide17"
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "passages": 160,
+      "correct": 143,
+      "empty": 45,
+      "empty_correct": 43,
+      "multiple": 32,
+      "multiple_correct": 29,
+      "pairs": 40,
+      "both_correct": 31,
+      "items": {
+        "emotion": {
+          "matched": 75,
+          "predicted": 79,
+          "expected": 79
+        },
+        "want": {
+          "matched": 45,
+          "predicted": 50,
+          "expected": 49
+        },
+        "need": {
+          "matched": 25,
+          "predicted": 29,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 92,
+          "predicted": 100,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 53,
+          "predicted": 58,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay06",
+        "clay13"
+      ],
+      "misses": [
+        "clay06",
+        "clay07",
+        "clay13",
+        "clerk10",
+        "clerk20",
+        "night03",
+        "night09",
+        "night13",
+        "night15",
+        "night20",
+        "pantry09",
+        "pantry12",
+        "roof05",
+        "roof06",
+        "roof11",
+        "roof14",
+        "tide17"
+      ]
+    },
+    "mimo-v2.6-pro": {
+      "passages": 160,
+      "correct": 136,
+      "empty": 45,
+      "empty_correct": 40,
+      "multiple": 32,
+      "multiple_correct": 29,
+      "pairs": 40,
+      "both_correct": 28,
+      "items": {
+        "emotion": {
+          "matched": 75,
+          "predicted": 82,
+          "expected": 79
+        },
+        "want": {
+          "matched": 43,
+          "predicted": 54,
+          "expected": 49
+        },
+        "need": {
+          "matched": 24,
+          "predicted": 28,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 93,
+          "predicted": 106,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 49,
+          "predicted": 58,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clay06",
+        "clay13"
+      ],
+      "misses": [
+        "clay02",
+        "clay06",
+        "clay13",
+        "clerk10",
+        "gear06",
+        "gear14",
+        "gear19",
+        "night01",
+        "night03",
+        "night07",
+        "night08",
+        "night09",
+        "night13",
+        "night20",
+        "pantry05",
+        "pantry09",
+        "pantry12",
+        "pantry19",
+        "roof08",
+        "roof11",
+        "roof12",
+        "roof14",
+        "tide10",
+        "tide17"
+      ]
+    },
+    "opus-5.5": {
+      "passages": 160,
+      "correct": 150,
+      "empty": 45,
+      "empty_correct": 45,
+      "multiple": 32,
+      "multiple_correct": 31,
+      "pairs": 40,
+      "both_correct": 35,
+      "items": {
+        "emotion": {
+          "matched": 74,
+          "predicted": 78,
+          "expected": 79
+        },
+        "want": {
+          "matched": 47,
+          "predicted": 48,
+          "expected": 49
+        },
+        "need": {
+          "matched": 28,
+          "predicted": 30,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 94,
+          "predicted": 95,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 55,
+          "predicted": 61,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clerk08"
+      ],
+      "misses": [
+        "clerk08",
+        "clerk20",
+        "night07",
+        "night15",
+        "pantry06",
+        "pantry09",
+        "pantry12",
+        "roof04",
+        "roof14",
+        "tide17"
+      ]
+    }
+  },
+  "without_previous": {
+    "original": {
+      "passages": 160,
+      "correct": 75,
+      "empty": 45,
+      "empty_correct": 31,
+      "multiple": 32,
+      "multiple_correct": 21,
+      "pairs": 40,
+      "both_correct": 0,
+      "items": {
+        "emotion": {
+          "matched": 45,
+          "predicted": 76,
+          "expected": 79
+        },
+        "want": {
+          "matched": 27,
+          "predicted": 39,
+          "expected": 49
+        },
+        "need": {
+          "matched": 14,
+          "predicted": 19,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 69,
+          "predicted": 95,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 17,
+          "predicted": 39,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clerk08",
+        "porchlight10"
+      ],
+      "misses": [
+        "clay01",
+        "clay02",
+        "clay03",
+        "clay04",
+        "clay05",
+        "clay06",
+        "clay13",
+        "clay14",
+        "clay18",
+        "clerk01",
+        "clerk03",
+        "clerk05",
+        "clerk07",
+        "clerk08",
+        "clerk11",
+        "clerk15",
+        "clerk20",
+        "gear01",
+        "gear02",
+        "gear03",
+        "gear06",
+        "gear07",
+        "gear09",
+        "gear10",
+        "gear11",
+        "gear12",
+        "gear14",
+        "gear15",
+        "gear17",
+        "gear18",
+        "night01",
+        "night05",
+        "night06",
+        "night07",
+        "night09",
+        "night10",
+        "night11",
+        "night12",
+        "night13",
+        "night18",
+        "night20",
+        "pantry01",
+        "pantry02",
+        "pantry03",
+        "pantry05",
+        "pantry06",
+        "pantry07",
+        "pantry08",
+        "pantry09",
+        "pantry12",
+        "pantry13",
+        "pantry15",
+        "pantry18",
+        "pantry19",
+        "pantry20",
+        "porchlight01",
+        "porchlight02",
+        "porchlight05",
+        "porchlight06",
+        "porchlight10",
+        "porchlight12",
+        "porchlight13",
+        "porchlight14",
+        "porchlight15",
+        "porchlight17",
+        "porchlight19",
+        "roof01",
+        "roof03",
+        "roof05",
+        "roof06",
+        "roof10",
+        "roof11",
+        "roof12",
+        "roof14",
+        "roof17",
+        "tide01",
+        "tide02",
+        "tide03",
+        "tide04",
+        "tide05",
+        "tide10",
+        "tide12",
+        "tide14",
+        "tide15",
+        "tide16"
+      ]
+    },
+    "socialite": {
+      "passages": 160,
+      "correct": 83,
+      "empty": 45,
+      "empty_correct": 35,
+      "multiple": 32,
+      "multiple_correct": 25,
+      "pairs": 40,
+      "both_correct": 0,
+      "items": {
+        "emotion": {
+          "matched": 49,
+          "predicted": 68,
+          "expected": 79
+        },
+        "want": {
+          "matched": 30,
+          "predicted": 38,
+          "expected": 49
+        },
+        "need": {
+          "matched": 13,
+          "predicted": 19,
+          "expected": 31
+        },
+        "stated": {
+          "matched": 75,
+          "predicted": 91,
+          "expected": 97
+        },
+        "implied": {
+          "matched": 17,
+          "predicted": 34,
+          "expected": 62
+        }
+      },
+      "abstained": [
+        "clerk08",
+        "porchlight10"
+      ],
+      "misses": [
+        "clay01",
+        "clay02",
+        "clay03",
+        "clay04",
+        "clay05",
+        "clay06",
+        "clay13",
+        "clay14",
+        "clerk01",
+        "clerk03",
+        "clerk05",
+        "clerk07",
+        "clerk08",
+        "clerk10",
+        "clerk11",
+        "clerk15",
+        "clerk20",
+        "gear01",
+        "gear02",
+        "gear03",
+        "gear07",
+        "gear09",
+        "gear11",
+        "gear14",
+        "gear15",
+        "gear17",
+        "gear18",
+        "night01",
+        "night05",
+        "night06",
+        "night07",
+        "night09",
+        "night11",
+        "night12",
+        "night13",
+        "night18",
+        "night20",
+        "pantry01",
+        "pantry03",
+        "pantry05",
+        "pantry06",
+        "pantry07",
+        "pantry08",
+        "pantry09",
+        "pantry12",
+        "pantry13",
+        "pantry15",
+        "pantry18",
+        "pantry20",
+        "porchlight01",
+        "porchlight05",
+        "porchlight06",
+        "porchlight10",
+        "porchlight12",
+        "porchlight13",
+        "porchlight14",
+        "porchlight15",
+        "porchlight17",
+        "porchlight19",
+        "roof01",
+        "roof03",
+        "roof05",
+        "roof10",
+        "roof11",
+        "roof12",
+        "roof14",
+        "roof17",
+        "tide01",
+        "tide02",
+        "tide03",
+        "tide04",
+        "tide05",
+        "tide10",
+        "tide12",
+        "tide14",
+        "tide15",
+        "tide16"
+      ]
+    }
+  },
+  "gaps": {
+    "original": {
+      "delta": 0.1125,
+      "fixes": 18,
+      "losses": 0,
+      "interval": [
+        0.0625,
+        0.1625
+      ],
+      "omit_writer": [
+        0.10714285714285714,
+        0.12142857142857143
+      ]
+    },
+    "glm-5.3": {
+      "delta": -0.3,
+      "fixes": 2,
+      "losses": 50,
+      "interval": [
+        -0.4,
+        -0.2
+      ],
+      "omit_writer": [
+        -0.3142857142857143,
+        -0.2857142857142857
+      ]
+    },
+    "gpt-6-luna": {
+      "delta": -0.225,
+      "fixes": 5,
+      "losses": 41,
+      "interval": [
+        -0.325,
+        -0.12944196428571786
+      ],
+      "omit_writer": [
+        -0.24285714285714285,
+        -0.20714285714285716
+      ]
+    },
+    "gpt-6.2-astra": {
+      "delta": -0.3375,
+      "fixes": 1,
+      "losses": 55,
+      "interval": [
+        -0.4375,
+        -0.24375
+      ],
+      "omit_writer": [
+        -0.35,
+        -0.32857142857142857
+      ]
+    },
+    "haiku-5.5": {
+      "delta": -0.25,
+      "fixes": 5,
+      "losses": 45,
+      "interval": [
+        -0.35,
+        -0.15444196428571785
+      ],
+      "omit_writer": [
+        -0.2714285714285714,
+        -0.2357142857142857
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "delta": -0.26875,
+      "fixes": 5,
+      "losses": 48,
+      "interval": [
+        -0.375,
+        -0.16875
+      ],
+      "omit_writer": [
+        -0.2785714285714286,
+        -0.25
+      ]
+    },
+    "mimo-v2.6-pro": {
+      "delta": -0.225,
+      "fixes": 7,
+      "losses": 43,
+      "interval": [
+        -0.325,
+        -0.13125
+      ],
+      "omit_writer": [
+        -0.24285714285714285,
+        -0.2
+      ]
+    },
+    "opus-5.5": {
+      "delta": -0.3125,
+      "fixes": 4,
+      "losses": 54,
+      "interval": [
+        -0.4205580357142857,
+        -0.2125
+      ],
+      "omit_writer": [
+        -0.3357142857142857,
+        -0.29285714285714287
+      ]
+    }
+  },
+  "structural_advance": true,
+  "interpretation_review": {
+    "packets_sha256": [
+      "1399d51bfbf07e4e586e3ab9a988a1c773d7675495026baf622cdb3eec6825d1",
+      "a248aeee652d00216eff6d434a3d467644f9e9158b593efb7b4c2df25792f66f",
+      "41c8facd3ffa633ccdeccd735e311786173b3bd73da7530111ecdb192ff997e1",
+      "3f80d85a1c66dd3901d204e5aa6e5cb42c000e06a164eb40a385dad821aa9dca"
+    ],
+    "unique": 181,
+    "agreed": 175,
+    "claims": {
+      "original": {
+        "Y": 105,
+        "B": 25,
+        "S": 17,
+        "K": 2,
+        "T": 5,
+        "P": 4,
+        "R": 2
+      },
+      "socialite": {
+        "Y": 122,
+        "T": 5,
+        "S": 12,
+        "B": 10,
+        "K": 2,
+        "R": 2,
+        "P": 4
+      }
+    },
+    "flagged": {
+      "original": [
+        "clay03",
+        "clay18",
+        "clerk03",
+        "clerk04",
+        "clerk05",
+        "clerk09",
+        "gear03",
+        "gear06",
+        "gear10",
+        "gear14",
+        "night01",
+        "night05",
+        "night09",
+        "night10",
+        "night13",
+        "night15",
+        "pantry06",
+        "porchlight01",
+        "porchlight09",
+        "porchlight10",
+        "porchlight15",
+        "roof05",
+        "roof07",
+        "roof08",
+        "roof12",
+        "roof14",
+        "tide03",
+        "tide20"
+      ],
+      "socialite": [
+        "clay03",
+        "clerk03",
+        "clerk04",
+        "clerk05",
+        "clerk09",
+        "gear06",
+        "gear14",
+        "night01",
+        "night05",
+        "night09",
+        "night10",
+        "night13",
+        "night15",
+        "pantry06",
+        "porchlight01",
+        "porchlight09",
+        "porchlight10",
+        "porchlight15",
+        "roof07",
+        "roof08",
+        "roof12",
+        "roof14",
+        "tide20"
+      ]
+    },
+    "added": [
+      "0002",
+      "0087",
+      "0125"
+    ],
+    "removed": [
+      "0022",
+      "0041",
+      "0056",
+      "0071",
+      "0109",
+      "0113",
+      "0128",
+      "0174"
+    ],
+    "both": [
+      "0012",
+      "0015",
+      "0021",
+      "0026",
+      "0034",
+      "0035",
+      "0042",
+      "0057",
+      "0061",
+      "0069",
+      "0092",
+      "0102",
+      "0126",
+      "0129",
+      "0132",
+      "0153",
+      "0162",
+      "0166",
+      "0168",
+      "0170",
+      "0173",
+      "0175"
+    ]
+  },
+  "qualifies": false
+}

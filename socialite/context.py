@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from . import INTENTS, signals
+from . import INTENTS, affect, query, signals, writer
 from .assets import CACHE, download, verify
 
 WEIGHTS = Path(__file__).with_name("context.npz")
@@ -188,12 +188,12 @@ class Encoder:
                 for i in ix:
                     tokens[i].extend(suffix)
 
-    def encode(self, prompts, layers, *, form=None):
+    def encode(self, prompts, layers, *, form=None, max_tokens=512):
         import mlx.core as mx
 
         tokens = [s.ids for s in self.tokenizer.encode_batch(prompts, add_special_tokens=False)]
-        if any(len(ids) > 512 for ids in tokens):
-            raise ValueError("The rendered exchange exceeds 512 tokens; supply a shorter exchange")
+        if any(len(ids) > max_tokens for ids in tokens):
+            raise ValueError(f"The rendered exchange exceeds {max_tokens} tokens; supply a shorter exchange")
         budget = self.batch_tokens
         if form in CAPTION_TOKENS:
             self.caption(tokens, form)
@@ -247,6 +247,8 @@ class ContextReader:
         with np.load(weights, allow_pickle=False) as data:
             self.weights = dict(data)
         self.encoder = Encoder(directory, str(self.weights["size"]))
+        self.emotion_head = None
+        self.writer_head = None
 
     def features(self, text, previous, task, weights=None):
         weights = self.weights if weights is None else weights
@@ -266,6 +268,24 @@ class ContextReader:
         serious, playful = probabilities(self.features(text, previous, "call"), self.weights, "call")[0].tolist()
         return {"choice": "playful" if playful > serious else "serious", "playful_probability": playful}
 
+    def emotions(self, text):
+        """Label one comment. Use signals() for attribution and supporting quotes."""
+        if self.emotion_head is None:
+            self.emotion_head = affect.load(affect.WEIGHTS, REVISIONS[str(self.weights["size"])])
+        values = affect.predict(self.encoder, [text], self.emotion_head)[0]
+        chosen = values >= self.emotion_head["thresholds"]
+        return {"emotions": [label for label, keep in zip(affect.LABELS, chosen, strict=True) if keep],
+                "scores": dict(zip(affect.LABELS, values.tolist(), strict=True))}
+
+    def writer(self, text):
+        """Force one of eight reactions for the writer. A choice is not evidence of a claim."""
+        if self.writer_head is None:
+            self.writer_head = writer.load(writer.WEIGHTS, REVISIONS[str(self.weights["size"])])
+        state, logits = query.features(self.encoder, writer.question(text), writer.ANSWERS)
+        index = writer.scores(np.concatenate((state, logits)), self.writer_head).argmax()
+        return {"choice": writer.CHOICES[index], "question_choice": writer.CHOICES[logits.argmax()],
+                "forced_choice": True}
+
     def signals(self, text, previous=""):
         """Return tentative readings with exact evidence from this turn, never a stored profile."""
         tokenizer = self.encoder.tokenizer
@@ -283,6 +303,10 @@ def main():
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Download and verify the text model once")
+    emotions = commands.add_parser("emotions", help="Label the feelings expressed in one comment")
+    emotions.add_argument("text")
+    emotions.add_argument("--broad", action="store_true", help="Also report five experimental groups with higher recall")
+    commands.add_parser("writer", help="Choose one of eight reactions for the writer").add_argument("text")
     for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
                             ("signals", "Find feelings, wants and needs with quotes from the text")):
         command = commands.add_parser(name, help=help_text)
@@ -295,8 +319,14 @@ def main():
                 fetch(args.directory, str(data["size"]))
             return
         model = ContextReader(args.directory)
-        read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]
-        print(json.dumps(read(args.text, args.previous), indent=2))
+        if args.command in ("emotions", "writer"):
+            result = {"emotions": model.emotions, "writer": model.writer}[args.command](args.text)
+            if args.command == "emotions" and args.broad:
+                result["broad_emotions"] = affect.broad_emotions(result["scores"])
+        else:
+            read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]
+            result = read(args.text, args.previous)
+        print(json.dumps(result, indent=2))
     except (ValueError, OSError) as err:
         parser.error(str(err))
 

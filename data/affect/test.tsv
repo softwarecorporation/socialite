@@ -1,0 +1,161 @@
+id	previous	text	expected
+clay01	Nia hovered by the bisque shelf while I wrapped the bowls.	She looks proud.	emotion:Nia:stated:proud
+clay02	Without that color the weekend show stays unfired.	Get me the cobalt.	need:speaker:implied:cobalt
+clay03	I'm only practicing my sales pitch for Saturday.	I adore these mugs.	-
+clay04	Do you want the stall by the window for the weekend exhibition?	Obviously.	want:speaker:implied:Obviously
+clay05	After a visitor left without buying, Nia stood still.	She wiped her eyes on her apron.	emotion:Nia:implied:wiped her eyes
+clay06	The first customer hovered by the bisque shelf while I wrapped the bowls.	She looks proud.	emotion:The first customer:stated:proud
+clay07	I just like how it pools on the rims, nothing hangs on it.	Get me the cobalt.	want:speaker:implied:cobalt
+clay08	A woman from the morning crowd lifted a mug to the window.	I adore these mugs.	emotion:speaker:stated:adore
+clay09	Did the stall by the window already sell for the weekend exhibition?	Obviously.	-
+clay10	Slip had run down Nia's forehead during throwing.	She wiped her eyes on her apron.	-
+clay11	Between trimming feet I whispered to the wheel.	Mara is anxious, and I want the first sale to be hers.	emotion:Mara:stated:anxious;want:speaker:stated:first sale
+clay12	Studio log, Thursday night.	I'm lonely in this studio, I want a student, and I need sleep before Saturday.	emotion:speaker:stated:lonely;want:speaker:stated:a student;need:speaker:stated:sleep
+clay13	The kiln sitter boxed up her lunch.	I'm thrilled, but she needs that extra shelf tonight.	emotion:speaker:stated:thrilled;need:The kiln sitter:stated:needs
+clay14		Jun looks bored of packing peanuts. I'd rather we hung the big platter.	emotion:Jun:stated:bored;want:speaker:stated:rather
+clay15	After the handle snapped on her favorite cup	Nia sat on the alley step with her face in her hands.	emotion:Nia:implied:face in her hands
+clay16	They told me the corner booth was taken.	I'll stand in the parking lot to get into the exhibition.	want:speaker:implied:exhibition
+clay17	Greenware is stacked on the floor and Saturday is booked.	I can't throw dinnerware without a wedging table.	need:speaker:implied:wedging table
+clay18		Last March I was miserable about the cracked kiln shelf.	-
+clay19		If I were braver I'd ask the first customer to stay for tea.	-
+clay20	I told Jun I needed a second wheel.	Never mind, forget I said it.	-
+clerk01	Mavis has been outside Room 6 since nine. How's she doing?	She's bored stiff.	emotion:Mavis:stated:bored
+clerk02		Closed the south counter at four. Sent two calls to the map room and put the seal back in the top drawer.	-
+clerk03	You can't make out the room numbers on this courthouse map. Which version do you need?	The large-print one.	need:speaker:implied:large-print
+clerk04	Did they make you permanent?	Yep. I keep ducking into the supply closet to do a little victory dance.	emotion:speaker:implied:victory dance
+clerk05	In the staff skit you play a clerk who just stamped her own sleeve. What's your line?	I'm so embarrassed I could crawl under this counter.	-
+clerk06	How'd it go with the records office?	I'm thrilled they hired me. I'd prefer mornings, but I need Thursdays off for dialysis.	emotion:speaker:stated:thrilled;want:speaker:stated:prefer;need:speaker:stated:need
+clerk07	They're letting you pick your start date. When would you like to go in?	The Monday after the fair.	want:speaker:implied:Monday
+clerk08		Rina is frustrated with the wait outside Courtroom 2. Her brother needs a chair with arms to push himself up.	emotion:Rina:stated:frustrated;need:Her brother:stated:needs
+clerk09	How did you feel right before your interview at city hall last Tuesday?	Butterflies. Big ones.	-
+clerk10	The records office is giving away both old card catalogs.	Dibs on the one with the brass pulls.	want:speaker:implied:Dibs
+clerk11	Bea's on her third hour of orientation videos at the new job. How's she doing?	She's bored stiff.	emotion:Bea:stated:bored
+clerk12	Are you mad about the ID photo?	Nope. That's just my face under fluorescent lights.	-
+clerk13	You just stamped your sleeve in front of the whole office. You okay?	I'm so embarrassed I could crawl under this counter.	emotion:speaker:stated:embarrassed
+clerk14	Anything ruined in the records office?	God, I'm relieved the leak missed the ledgers. I want to show you the one where somebody drew a face on a coffee ring.	emotion:speaker:stated:relieved;want:speaker:stated:want
+clerk15	You said you can read either version of the courthouse map. Which would you prefer?	The large-print one.	want:speaker:implied:large-print
+clerk16	Are you inside the courthouse yet?	My wheelchair won't fit through the turnstile. It's the only entrance they've opened.	need:speaker:implied:won't fit
+clerk17	I'm putting your first day on the kitchen calendar. When does the offer letter say you start?	The Monday after the fair.	-
+clerk18	Any word from upstairs?	Jo just texted, “I'm livid. I want my old desk back.”	emotion:Jo:stated:livid;want:Jo:stated:want
+clerk19		If they moved the records office out by the quarry, I'd need a car. Right now it's just across the street.	-
+clerk20	Two minutes till your interview at city hall. How are you feeling?	Butterflies. Big ones.	emotion:speaker:implied:Butterflies
+gear01	Mara's replacement brake cable has arrived before the neighborhood ride. How is she feeling?	She's relieved.	emotion:Mara:stated:relieved
+gear02	Your bike already has good lights. The shop raffle lets you choose a spare accessory. What would you like?	A working front light.	want:speaker:implied:front light
+gear03	We're rehearsing a fictional complaint for the shop's comedy night. Give me the customer's angry line.	I'm furious.	-
+gear04		I'm relieved the repair stand is finally bolted down. I want the corner bench clear, and I need that aisle open to get my wheelchair to the till.	emotion:speaker:stated:relieved;want:speaker:stated:corner bench clear;need:speaker:stated:aisle open
+gear05	The regulars have left and the till is closed. Did you lock the workshop door?	You can underline that yes twice.	-
+gear06	There's one place left on the gentle neighborhood loop. Interested?	Save that last place for me. I'll fetch my helmet.	want:speaker:implied:Save that last place
+gear07	You've kept next Sunday free and your bike is ready. Are you hoping to join our neighborhood ride?	I really am.	want:speaker:implied:I really am
+gear08		Mara says she's anxious about the descent. I'm excited, but I want to stay beside her until the bridge.	emotion:Mara:stated:anxious;emotion:speaker:stated:excited;want:speaker:stated:stay beside her
+gear09	Nina's replacement brake cable has arrived before the neighborhood ride. How is she feeling?	She's relieved.	emotion:Nina:stated:relieved
+gear10		I was furious when the rim cracked last winter. Today I'm just checking its serial number.	-
+gear11	Your only front light is dead, and it's dark outside the shop. What do you need to ride home safely along the unlit towpath?	A working front light.	need:speaker:implied:front light
+gear12		I'm annoyed that the cargo bike's spoke is still missing. Sol wants it ready by noon, and I want ten uninterrupted minutes at the truing stand.	emotion:speaker:stated:annoyed;want:Sol:stated:ready by noon;want:speaker:stated:ten uninterrupted minutes
+gear13	The mechanic sold your reserved wheel after taking your deposit. How do you feel?	I'm furious.	emotion:speaker:stated:furious
+gear14		Third time counting the float, and my hands still won't hold the coins steady. The inspector is due any minute.	emotion:speaker:implied:hands still won't hold the coins steady
+gear15	Your missing tandem is back outside the shop, undamaged. Are you relieved?	You can underline that yes twice.	emotion:speaker:implied:yes
+gear16		I'm delighted with the route. Dev is frightened by the steps and needs his crutches to get down them safely.	emotion:speaker:stated:delighted;emotion:Dev:stated:frightened;need:Dev:stated:crutches
+gear17	You've checked the forecast six times since lunch. Are you worried about leading our neighborhood ride?	I really am.	emotion:speaker:implied:I really am
+gear18	The shop's only ramp is blocked by delivery crates, and my chair won't fit through the side door.	Shift those crates so I can get inside.	need:speaker:implied:get inside
+gear19		If the rain gets worse, I might want to skip the hill. For now, I'm pumping both tyres to forty.	-
+gear20		I counted eleven helmets on the peg and moved the track pump beside the door.	-
+night01	How's the night porter?	Seething.	emotion:the night porter:stated:Seething
+night02	Len keeps pacing. You holding up?	I'm furious. Len's miserable too.	emotion:speaker:stated:furious;emotion:Len:stated:miserable
+night03	If both kings are empty, any preference?	Get me the last room with a fridge.	want:speaker:implied:fridge
+night04	What's the room count at 4am?	12 vacant, 2 out of service.	-
+night05	Hit your line for the training video.	Love the 3am ice machine. Perfect.	-
+night06	Still no cab for the nurse?	She can't start without that cab.	need:the nurse:implied:start
+night07	You desperate for that airport run?	Yeah.	want:speaker:implied:Yeah
+night08	Handheld died. Which bay do you want?	Stomach's in knots. Bay 2 if you can. Can't roll without a live radio.	emotion:speaker:implied:knots;want:speaker:implied:Bay;need:speaker:implied:radio
+night09	For the mystery-night script, how does the clerk feel?	I'm terrified.	-
+night10	How was the wedding overflow last night?	I was thrilled. Packed house.	-
+night11	You still mad about the skip-out?	Seething.	emotion:speaker:stated:Seething
+night12	Seen the night auditor after they axed her hours?	She's wiping her eyes at the desk.	emotion:the night auditor:implied:wiping
+night13	Mara's insulin spoils without an in-room fridge. What's left?	Get me the last room with a fridge.	need:Mara:implied:fridge
+night14	Guest in 9 wants silence. You ok?	I prefer the quiet. I'm just glad.	want:speaker:stated:prefer;emotion:speaker:stated:glad
+night15	You booked next to the ice room on purpose, right?	Love the 3am ice machine. Perfect.	emotion:speaker:stated:Love
+night16	If the river road floods, call me.	Van 4's still logged at base.	-
+night17	Radio check, you hearing me?	Yeah.	-
+night18	After that near miss at the rank. You getting back behind the wheel tonight?	Hands still shaking.	emotion:speaker:implied:shaking
+night19	The fire alarm's still screaming. You ok?	I'm terrified.	emotion:speaker:stated:terrified
+night20	The lift's stuck with a kid inside.	Get engineering now. I'm panicking.	need:speaker:implied:engineering;emotion:speaker:stated:panicking
+pantry01	Ada lugged the box up from her plot herself.	She's thrilled with the prune haul, and no mistake.	emotion:Ada:stated:thrilled
+pantry02	Kofi's nursed that wrist since the pallet drop, and Ines has offered twice to take the ladder work.	So Ines is keen to cover the ladder work, and Kofi's grateful, mind.	want:Ines:stated:keen;emotion:Kofi:stated:grateful
+pantry03	You've got a spare coupon for any box on the shelf. Which one takes your fancy?	So we'll take the double oat box, then.	want:speaker:implied:double oat box
+pantry04	The delivery's booked for Thursday, seven sharp.	Right, I'll pin the rota to the board then.	-
+pantry05	Give us your patter as the shopkeeper in the sketch, word for word.	I'm delighted with the label gun, ta.	-
+pantry06	Someone's left the freezer door open overnight again.	Honestly, if I find out who, they're on the defrost rota till spring.	emotion:speaker:implied:defrost rota
+pantry07	Jo lugged the box up from her plot herself.	She's thrilled with the prune haul, and no mistake.	emotion:Jo:stated:thrilled
+pantry08	The boiler's dead again and the hall's like an icebox before the Tuesday tea club.	Dot's worried sick, she'd rather shift the club to the scout hut than cancel, and the club needs that boiler mended either way.	emotion:Dot:stated:worried;want:Dot:stated:rather;need:the club:stated:needs
+pantry09	The Saturday guests have had nothing hot since the kitchen closed, and the oat box is the only store item that'll stretch to thirty bowls.	So we'll take the double oat box, then.	need:Saturday guests:implied:double oat box
+pantry10	Nana ran the stall herself, back when the market still had its awning.	She did love those Saturday crowds, by all accounts.	-
+pantry11	You nagged me for one since August, and you don't praise kit for nothing.	I'm delighted with the label gun, ta.	emotion:speaker:stated:delighted
+pantry12	The lift's out and Mrs Anand's walker won't manage the steps.	Mrs Anand's still on the bottom step with her bags, waiting on a steady arm.	need:Mrs Anand:implied:bottom step
+pantry13	Would you rather have the apricot jam or the plum?	Only the apricot ones, then.	want:speaker:implied:the apricot ones
+pantry14	Shutter's been stuck since May and the grant's been in committee all that time.	Grant cheque cleared, proper relief, and I still want the shutter sorted before the frost.	emotion:speaker:stated:relief;want:speaker:stated:want
+pantry15	They signed it off an hour ago and she's still beaming at the desk.	So Nesta's glad the audit's over, then.	emotion:Nesta:stated:glad
+pantry16	If the grant comes through, we'd get the chiller van at last.	And then we'd be laughing, wouldn't we.	-
+pantry17	Are both crates still in date, the apricot and the plum?	Only the apricot ones, then.	-
+pantry18	Ivor sent the nut loaf to the front table by mistake, labels and all.	He's gone scarlet and he wants a quieter till spot, that's plain.	emotion:Ivor:implied:scarlet;want:Ivor:stated:quieter till spot
+pantry19	We're checking the old minutes. Read me the line you crossed out in March.	So Nesta's glad the audit's over, then.	-
+pantry20	She's picked the catalogue up twice and put it back twice.	Seed catalogue to Dot's chair, she's been eyeing it long enough.	want:Dot:implied:eyeing
+porchlight01	Read Mum's text out to me, will you? I've got both hands in the sink.	I'm so glad we'll all be round one table again.	emotion:Mum:stated:glad
+porchlight02	Can you take Mum shopping at nine on Saturday? I've told her you will.	I'm fed up with you volunteering me. I want a lie-in for once, and I need the car at noon for work.	emotion:speaker:stated:fed up;want:speaker:stated:want;need:speaker:stated:need
+porchlight03	Where did we lose that hubcap on the way to the ferry?	That last bend above the harbour.	-
+porchlight04		Clean flannels in the airing cupboard. Mum had her tea at half five. Bins go out on Tuesdays now.	-
+porchlight05	Mum's old settee won't fit in either car. What do you need for the tip run?	The van.	need:speaker:implied:van
+porchlight06	Has Mum seen the ferry tickets yet?	She's got them propped up against the marmalade and she's still grinning at them.	emotion:Mum:implied:grinning
+porchlight07	I used the white one off the radiator to dry Mum's dog. What's up?	I'm livid. That was my good towel.	emotion:speaker:stated:livid
+porchlight08		Mum's delighted with that shelf by her chair. I'm so grateful you hoovered up the plaster dust before I got in.	emotion:Mum:stated:delighted;emotion:speaker:stated:grateful
+porchlight09	That first summer we tried to get away, what did you want for your fortieth?	A whole day with just you and me.	-
+porchlight10	Have you got Mum's frozen stuff put away?	I'm still on the doorstep with the ice cream. You've got the only key.	need:speaker:implied:only key
+porchlight11	Three years we've been trying to sort this trip. How are you feeling now it's booked?	I'm so glad we'll all be round one table again.	emotion:speaker:stated:glad
+porchlight12	Any joy with the new dates?	If they move us into September, I'll need a new leave form. Nothing's settled yet.	-
+porchlight13	Now we've got that early boat, which bit of the drive are you dreading?	That last bend above the harbour.	emotion:speaker:implied:last bend
+porchlight14		Mum wants a room facing the boats. I need your shifts for June before I can book us in.	want:Mum:stated:wants;need:speaker:stated:need
+porchlight15	One more go at the sketch for Mum's birthday. You're the hotel owner. I've just wiped my boots on the fluffy white towel.	I'm livid. That was my good towel.	-
+porchlight16	Any of those cottages take your fancy?	I've circled the one with the crooked chimney so many times the pen's gone through the paper.	want:speaker:implied:circled
+porchlight17	You get first dibs. Which would you rather drive down to the ferry, the car or the van?	The van.	want:speaker:implied:van
+porchlight18	Still worried about Mum doing the stairs on her own?	Not since you put that second rail in.	-
+porchlight19	Look at that. We'll be away for your birthday after all. What do you want this year?	A whole day with just you and me.	want:speaker:implied:just you and me
+porchlight20	Got the tickets. Both ways this time, before you ask.	I'm so excited I can hardly type. I'd like to be the one to tell Mum.	emotion:speaker:stated:excited;want:speaker:stated:like
+roof01	Rana, Omar asked whether you're the one worried about the scaffolding inspection.	He's the worried one, not me.	emotion:Omar:stated:worried
+roof02	How's everyone after the gate jammed again?	Priya's furious the roof gate is still broken, and honestly I just want the vote done by Friday.	emotion:Priya:stated:furious;want:speaker:stated:want
+roof03	The car has room for one extra thing you're hoping to keep.	Don't forget the dehumidifier.	want:speaker:implied:dehumidifier
+roof04	With the lift still broken, Miguel asked Nadia whether the move was going all right.	I'm grinding my teeth through every flight of these stairs.	emotion:speaker:implied:grinding my teeth
+roof05	Ben rehearsed his line for the rooftop skit and asked if it sounded real.	I'm really happy for you two, honestly.	-
+roof06	Miguel, are you all set for Saturday?	I'm dreading the move, we need the elevator booked, and Ana wants the early slot.	emotion:speaker:stated:dreading;need:speaker:stated:need;want:Ana:stated:wants
+roof07	Suppose the co-op bans rooftop grills next month, would you give yours up?	Fine, I'll never touch the grill again.	-
+roof08	If the co-op ever funds a roof garden, what would you put up there?	Then my tomato boxes finally go up there.	-
+roof09	Theo posted the plumber's quote in the repairs thread.	Dana is still fuming about the quote, and honestly we want a plumber who answers the phone.	emotion:Dana:stated:fuming;want:speaker:stated:want
+roof10	Mr. Kwan stopped me twice tonight, asking whether the tenants are worried about the scaffolding.	He's the worried one, not me.	emotion:Mr. Kwan:stated:worried
+roof11	Theo wrote that the vote moved again, the fourth time.	Deleted my complaint again — I can't keep losing evenings to this.	emotion:speaker:implied:evenings
+roof12	Ana's boxes with her inhalers went into the damp basement room, where nothing stays dry.	Don't forget the dehumidifier.	need:Ana:implied:dehumidifier
+roof13	What was the old roof like before the renovation?	Everyone used to gather up there till midnight.	-
+roof14	After Friday's flare-up scorched the cushions, Theo asked whether you still want the grill nights.	Fine, I'll never touch the grill again.	want:speaker:implied:grill
+roof15	Ana asked Ben how he really feels about her and Rui getting the corner flat.	I'm really happy for you two, honestly.	emotion:speaker:stated:happy
+roof16	Priya found Rui at the roof fence after the closure notice, standing there a long while without a word.	It's only a door, Priya. Why can't I stop crying?	emotion:speaker:implied:crying
+roof17	Co-op approved the roof garden today, and Miguel asked what you'd most like to bring up first.	Then my tomato boxes finally go up there.	want:speaker:implied:tomato
+roof18	Do you regret turning down the storage unit?	Honestly, no — I don't regret giving it up.	-
+roof19		Sami is anxious about the deposit, I want the early van slot, and boxes by Thursday are the real need.	emotion:Sami:stated:anxious;want:speaker:stated:want;need:speaker:stated:need
+roof20	What's the plan for Saturday?	Van at nine, keys at noon, paint shop after.	-
+tide01	Nell is on the far bank. Relay her exact words about today's surge, without changing the pronouns. What does she say?	I'm anxious about the surge.	emotion:Nell:stated:anxious
+tide02	We're taking pictures beside the loan counter, not entering the water. Which footwear would you rather borrow for your portrait?	The chest waders.	want:speaker:implied:chest waders
+tide03	This is a rehearsal for the nature center's puppet show. Read the duckling's next line.	I'm frightened of the rising water.	-
+tide04	The loan compass is due back today, but an extension is available. Would you like to keep it through Sunday?	Very much.	want:speaker:implied:Very much
+tide05	The restoration grant came through, so nobody's losing their field placement. Are you relieved?	Completely.	emotion:speaker:implied:Completely
+tide06	The first shoots have survived the spring tide.	I'm delighted they're rooted, and I'd like another tray of cordgrass for the bare patch.	emotion:speaker:stated:delighted;want:speaker:stated:like
+tide07	Can your family get back to the nature center?	Oren is scared of the splashing below us. I need the gate key to get us off this fenced boardwalk.	emotion:Oren:stated:scared;need:speaker:stated:gate key
+tide08	What should I tell the restoration coordinator?	I'm worried about the heat. I want the planting shift moved earlier, and I need drinking water before I can safely keep working.	emotion:speaker:stated:worried;want:speaker:stated:want;need:speaker:stated:drinking water
+tide09	Any news from the family pond session?	Mara is relieved that her child found the trail marker. Kit wants another turn with the dipping net before we pack up.	emotion:Mara:stated:relieved;want:Kit:stated:wants
+tide10	We're putting away the family activity kits.	Could you save the last small magnifier for me? I'll collect it after the otter talk.	want:speaker:implied:save
+tide11	You've checked the new tide forecast and called the restoration crew back. How are you feeling?	I'm anxious about the surge.	emotion:speaker:stated:anxious
+tide12	The channel reaches my waist, and our safety rules prohibit crossing in ordinary boots. What do you need to cross safely?	The chest waders.	need:speaker:implied:chest waders
+tide13	The water is already over the lower path. You haven't said anything since we turned back. What's wrong?	I'm frightened of the rising water.	emotion:speaker:stated:frightened
+tide14	The loan compass still hasn't been returned, and the replacement would cost your whole equipment deposit. Are you worried?	Very much.	emotion:speaker:implied:Very much
+tide15	The restoration grant is your only income this month. Are you dependent on it to pay your rent?	Completely.	need:speaker:implied:Completely
+tide16	The raised walkway is holding steady. We can wait here.	Every time the planks creak, my heart starts hammering. I can't stop gripping this rail.	emotion:speaker:implied:heart starts hammering
+tide17	Are you picking up your field equipment now?	I'm here to collect the water meter, but the loan desk won't release it without my signed permit.	need:speaker:implied:signed permit
+tide18	A note for the afternoon desk volunteer.	The folded family trail maps are in the shallow drawer beneath the shell display.	-
+tide19	How did yesterday's equipment mix-up go?	I was furious yesterday when the sample jars disappeared, but that feeling is gone now.	-
+tide20	What would change if the nature center added an evening session?	If the evening session included a moth walk, I'd want to bring the whole family.	-

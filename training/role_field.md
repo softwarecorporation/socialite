@@ -1,0 +1,15 @@
+# Ask the model to name the person before answering
+
+The [Qwen3.5-9B instructions](https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/README.md#best-practices) recommend a JSON `answer` field for multiple choice. We had used an English sentence fragment followed by a space and letter. On CHIARO validation, removing the fragment made every unrestricted top token a legal letter, but still missed most reactions. We now test whether repeating the **target role in the response itself** helps. This is a separate experiment. The [first CHIARO comparison](scene.md) keeps its original selection and all its results.
+
+## Test the answer the model would give for each person
+
+Keep the original ten options, alphabetical order, scene, target and other person. No polarity information, other model predictions or hints about opposite reactions. Give each person a separate prompt. Compare two JSON responses, the `answer` field alone and the target role copied into a `person` field immediately before `answer`. The latter is our candidate. The opening JSON is supplied, not generated. Score the next letter only. For each example, require ten unique one-token continuations at the actual boundary. Check the first case of each shard against the model’s ordinary forward pass. The [non-thinking template](https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/chat_template.jinja) stays fixed.
+
+Run both questions on all 100 validation scenes. Compare the number of complete scenes, individual answers, ten-way macro F1 and identical predictions for both people. Compare with the original question and the blank answer with a repeated target. Advance only the person-first format, only if it exceeds the original and blank questions on both complete scenes and macro F1, and only if it does at least as well as the other JSON control on both counts. No change of prefixes or options after scoring.
+
+## Use one role, even during training
+
+If the format qualifies, extract the same features from all 800 training scenes. Use the [one-person fit](scene.md) unchanged, with scores and block 26 from that person's question only. Never subtract or add the other person's answers. Reuse the three penalties and selection order of the original comparison. To advance, the fit must exceed the earlier validation-selected paired model on complete scenes and macro F1, and not lose to its own untrained answer on either. Freeze the chosen head before opening held-out results. If it fails, stop without using a test for this experiment.
+
+Use the unchanged 100 CHIARO test scenes as a secondary comparison, with identical five-choice and unrestricted ten-choice scoring. The original experiment still stands, including the 40 pairs already seen. The five-choice test gives away each person's polarity. Do not call a gain on this test evidence of better attribution in general. For a claim about new situations, use a separate, sealed sample with same-sign as well as opposite-sign pairs. Never replace the reader for notes with this forced-choice experiment.

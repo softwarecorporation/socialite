@@ -1,0 +1,33 @@
+{
+  "recipe": "tokens",
+  "seed": 42,
+  "trainable": 139264,
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "train_sha256": "1d31108776444c4be316fee87c8dd0ef855f87c1847f77852ccbfe108a8a066c",
+  "epochs": [
+    {
+      "epoch": 1,
+      "sha256": "f752844597105e6067c0020e322a8bfd9d28d08bb9bc4c93ca8e28834cdb817b",
+      "mean_loss": 0.5516616685682265,
+      "max_norm": 6.395456314086914
+    },
+    {
+      "epoch": 2,
+      "sha256": "76363e58e962060ec428da3a444d11df2f7a981e84b39a657b27a755365f60f3",
+      "mean_loss": 0.42604606661645333,
+      "max_norm": 1.7465877532958984
+    },
+    {
+      "epoch": 3,
+      "sha256": "7fbb2d5a196b2fdc90d1123bde185d7d7065253c95a32b94753ab66d40b05e4e",
+      "mean_loss": 0.3266536293276971,
+      "max_norm": 2.27451753616333
+    },
+    {
+      "epoch": 4,
+      "sha256": "06991115fbee2a2ef92038b8967a235f99537a7ef1a46c8af60ec16ff115aabe",
+      "mean_loss": 0.2529988994413827,
+      "max_norm": 1.3537203073501587
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "fit": "a562784bdce68393dd6fae8cba7c8e9a9be02fcd1b1a432c777433c4c502d1d5",
+  "panels": {
+    "development": {
+      "split": "f60b928bd7e18a159646949cdc1e8a151e39653efb1419f38e1dfa512a070775",
+      "original": "259f1326cf44fa02fb328b922e66ffecb9266653e56ab72be054e488649397ab",
+      "states": "df14406f13ccea47a4b064540f5ebb0e645888a1fb805a6c087094a5722917a5",
+      "valid_original": 84,
+      "results": {
+        "raw": {
+          "rows": 96,
+          "correct": 56,
+          "pairs": 20,
+          "both_correct": 9,
+          "empty": 16,
+          "empty_correct": 11,
+          "multiple": 24,
+          "multiple_correct": 10,
+          "abstained": 0,
+          "extras": 23,
+          "missed": 30,
+          "swaps": 9,
+          "kinds": {
+            "emotion": {
+              "matched": 37,
+              "expected": 47,
+              "predicted": 52
+            },
+            "want": {
+              "matched": 29,
+              "expected": 38,
+              "predicted": 30
+            },
+            "need": {
+              "matched": 16,
+              "expected": 27,
+              "predicted": 23
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 71,
+              "expected": 75,
+              "predicted": 92
+            },
+            "other": {
+              "matched": 11,
+              "expected": 37,
+              "predicted": 13
+            }
+          },
+          "misses": [
+            0,
+            3,
+            4,
+            9,
+            10,
+            13,
+            14,
+            17,
+            18,
+            22,
+            23,
+            24,
+            29,
+            30,
+            34,
+            36,
+            37,
+            42,
+            44,
+            45,
+            46,
+            49,
+            53,
+            55,
+            58,
+            61,
+            62,
+            63,
+            70,
+            72,
+            74,
+            76,
+            77,
+            83,
+            85,
+            89,
+            90,
+            92,
+            93,
+            94
+          ],
+          "on_valid": 51
+        },
+        "answer": {
+          "rows": 96,
+          "correct": 69,
+          "pairs": 20,
+          "both_correct": 12,
+          "empty": 16,
+          "empty_correct": 13,
+          "multiple": 24,
+          "multiple_correct": 19,
+          "abstained": 0,
+          "extras": 18,
+          "missed": 10,
+          "swaps": 1,
+          "kinds": {
+            "emotion": {
+              "matched": 45,
+              "expected": 47,
+              "predicted": 52
+            },
+            "want": {
+              "matched": 35,
+              "expected": 38,
+              "predicted": 36
+            },
+            "need": {
+              "matched": 22,
+              "expected": 27,
+              "predicted": 32
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 72,
+              "expected": 75,
+              "predicted": 84
+            },
+            "other": {
+              "matched": 30,
+              "expected": 37,
+              "predicted": 36
+            }
+          },
+          "misses": [
+            3,
+            9,
+            10,
+            16,
+            17,
+            18,
+            22,
+            23,
+            34,
+            37,
+            42,
+            45,
+            49,
+            58,
+            63,
+            70,
+            75,
+            76,
+            77,
+            83,
+            84,
+            85,
+            87,
+            89,
+            90,
+            92,
+            93
+          ],
+          "on_valid": 60
+        },
+        "hidden": {
+          "rows": 96,
+          "correct": 77,
+          "pairs": 20,
+          "both_correct": 14,
+          "empty": 16,
+          "empty_correct": 14,
+          "multiple": 24,
+          "multiple_correct": 19,
+          "abstained": 0,
+          "extras": 11,
+          "missed": 9,
+          "swaps": 1,
+          "kinds": {
+            "emotion": {
+              "matched": 45,
+              "expected": 47,
+              "predicted": 47
+            },
+            "want": {
+              "matched": 35,
+              "expected": 38,
+              "predicted": 36
+            },
+            "need": {
+              "matched": 23,
+              "expected": 27,
+              "predicted": 31
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 74,
+              "expected": 75,
+              "predicted": 82
+            },
+            "other": {
+              "matched": 29,
+              "expected": 37,
+              "predicted": 32
+            }
+          },
+          "misses": [
+            9,
+            10,
+            17,
+            18,
+            22,
+            23,
+            34,
+            37,
+            42,
+            45,
+            46,
+            63,
+            70,
+            75,
+            77,
+            85,
+            89,
+            92,
+            93
+          ],
+          "on_valid": 69
+        },
+        "both": {
+          "rows": 96,
+          "correct": 73,
+          "pairs": 20,
+          "both_correct": 13,
+          "empty": 16,
+          "empty_correct": 13,
+          "multiple": 24,
+          "multiple_correct": 19,
+          "abstained": 0,
+          "extras": 15,
+          "missed": 9,
+          "swaps": 1,
+          "kinds": {
+            "emotion": {
+              "matched": 45,
+              "expected": 47,
+              "predicted": 49
+            },
+            "want": {
+              "matched": 35,
+              "expected": 38,
+              "predicted": 36
+            },
+            "need": {
+              "matched": 23,
+              "expected": 27,
+              "predicted": 33
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 74,
+              "expected": 75,
+              "predicted": 83
+            },
+            "other": {
+              "matched": 29,
+              "expected": 37,
+              "predicted": 35
+            }
+          },
+          "misses": [
+            9,
+            10,
+            16,
+            17,
+            18,
+            22,
+            23,
+            34,
+            37,
+            42,
+            45,
+            46,
+            63,
+            70,
+            75,
+            76,
+            77,
+            84,
+            85,
+            89,
+            90,
+            92,
+            93
+          ],
+          "on_valid": 65
+        },
+        "original": {
+          "rows": 96,
+          "correct": 73,
+          "pairs": 20,
+          "both_correct": 10,
+          "empty": 16,
+          "empty_correct": 8,
+          "multiple": 24,
+          "multiple_correct": 22,
+          "abstained": 12,
+          "extras": 10,
+          "missed": 16,
+          "swaps": 1,
+          "kinds": {
+            "emotion": {
+              "matched": 41,
+              "expected": 47,
+              "predicted": 48
+            },
+            "want": {
+              "matched": 34,
+              "expected": 38,
+              "predicted": 35
+            },
+            "need": {
+              "matched": 21,
+              "expected": 27,
+              "predicted": 23
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 69,
+              "expected": 75,
+              "predicted": 78
+            },
+            "other": {
+              "matched": 27,
+              "expected": 37,
+              "predicted": 28
+            }
+          },
+          "misses": [
+            25,
+            26,
+            29,
+            30,
+            33,
+            38,
+            42,
+            44,
+            45,
+            46,
+            50,
+            52,
+            59,
+            62,
+            63,
+            67,
+            70,
+            73,
+            76,
+            85,
+            91,
+            93,
+            95
+          ],
+          "on_valid": 73
+        }
+      }
+    },
+    "earlier": {
+      "split": "bae5cd94b43dc3f460110a426706a591ed718a7bc615df47835e31405f034496",
+      "original": "da407c2552728cb9054d20ae937b23886859d84a7c4444962a0838f90b49fb92",
+      "states": "7b85b58881f7899a741f12374b02806dfcf06faed742b3dbda8ad06c32f43616",
+      "valid_original": 33,
+      "results": {
+        "raw": {
+          "rows": 34,
+          "correct": 12,
+          "pairs": 3,
+          "both_correct": 0,
+          "empty": 9,
+          "empty_correct": 5,
+          "multiple": 12,
+          "multiple_correct": 2,
+          "abstained": 0,
+          "extras": 10,
+          "missed": 19,
+          "swaps": 3,
+          "kinds": {
+            "emotion": {
+              "matched": 10,
+              "expected": 13,
+              "predicted": 17
+            },
+            "want": {
+              "matched": 9,
+              "expected": 17,
+              "predicted": 12
+            },
+            "need": {
+              "matched": 4,
+              "expected": 12,
+              "predicted": 4
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 18,
+              "expected": 26,
+              "predicted": 27
+            },
+            "other": {
+              "matched": 5,
+              "expected": 16,
+              "predicted": 6
+            }
+          },
+          "misses": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            24,
+            27,
+            30,
+            31,
+            32
+          ],
+          "on_valid": 12
+        },
+        "answer": {
+          "rows": 34,
+          "correct": 16,
+          "pairs": 3,
+          "both_correct": 1,
+          "empty": 9,
+          "empty_correct": 5,
+          "multiple": 12,
+          "multiple_correct": 3,
+          "abstained": 0,
+          "extras": 9,
+          "missed": 13,
+          "swaps": 2,
+          "kinds": {
+            "emotion": {
+              "matched": 12,
+              "expected": 13,
+              "predicted": 17
+            },
+            "want": {
+              "matched": 12,
+              "expected": 17,
+              "predicted": 16
+            },
+            "need": {
+              "matched": 5,
+              "expected": 12,
+              "predicted": 5
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 20,
+              "expected": 26,
+              "predicted": 26
+            },
+            "other": {
+              "matched": 9,
+              "expected": 16,
+              "predicted": 12
+            }
+          },
+          "misses": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            24,
+            31
+          ],
+          "on_valid": 15
+        },
+        "hidden": {
+          "rows": 34,
+          "correct": 21,
+          "pairs": 3,
+          "both_correct": 2,
+          "empty": 9,
+          "empty_correct": 7,
+          "multiple": 12,
+          "multiple_correct": 4,
+          "abstained": 0,
+          "extras": 6,
+          "missed": 10,
+          "swaps": 2,
+          "kinds": {
+            "emotion": {
+              "matched": 12,
+              "expected": 13,
+              "predicted": 15
+            },
+            "want": {
+              "matched": 11,
+              "expected": 17,
+              "predicted": 14
+            },
+            "need": {
+              "matched": 9,
+              "expected": 12,
+              "predicted": 9
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 23,
+              "expected": 26,
+              "predicted": 26
+            },
+            "other": {
+              "matched": 9,
+              "expected": 16,
+              "predicted": 12
+            }
+          },
+          "misses": [
+            0,
+            4,
+            7,
+            9,
+            10,
+            12,
+            13,
+            16,
+            20,
+            21,
+            22,
+            24,
+            31
+          ],
+          "on_valid": 20
+        },
+        "both": {
+          "rows": 34,
+          "correct": 21,
+          "pairs": 3,
+          "both_correct": 2,
+          "empty": 9,
+          "empty_correct": 7,
+          "multiple": 12,
+          "multiple_correct": 4,
+          "abstained": 0,
+          "extras": 8,
+          "missed": 9,
+          "swaps": 3,
+          "kinds": {
+            "emotion": {
+              "matched": 12,
+              "expected": 13,
+              "predicted": 15
+            },
+            "want": {
+              "matched": 12,
+              "expected": 17,
+              "predicted": 17
+            },
+            "need": {
+              "matched": 9,
+              "expected": 12,
+              "predicted": 9
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 23,
+              "expected": 26,
+              "predicted": 28
+            },
+            "other": {
+              "matched": 10,
+              "expected": 16,
+              "predicted": 13
+            }
+          },
+          "misses": [
+            0,
+            4,
+            7,
+            9,
+            10,
+            12,
+            13,
+            16,
+            20,
+            21,
+            22,
+            24,
+            31
+          ],
+          "on_valid": 20
+        },
+        "original": {
+          "rows": 34,
+          "correct": 30,
+          "pairs": 3,
+          "both_correct": 3,
+          "empty": 9,
+          "empty_correct": 8,
+          "multiple": 12,
+          "multiple_correct": 11,
+          "abstained": 1,
+          "extras": 3,
+          "missed": 2,
+          "swaps": 0,
+          "kinds": {
+            "emotion": {
+              "matched": 12,
+              "expected": 13,
+              "predicted": 13
+            },
+            "want": {
+              "matched": 16,
+              "expected": 17,
+              "predicted": 18
+            },
+            "need": {
+              "matched": 12,
+              "expected": 12,
+              "predicted": 12
+            }
+          },
+          "roles": {
+            "speaker": {
+              "matched": 26,
+              "expected": 26,
+              "predicted": 29
+            },
+            "other": {
+              "matched": 14,
+              "expected": 16,
+              "predicted": 14
+            }
+          },
+          "misses": [
+            9,
+            15,
+            16,
+            29
+          ],
+          "on_valid": 30
+        }
+      }
+    }
+  },
+  "checks": {
+    "correct": false,
+    "both_correct": true,
+    "development": true,
+    "earlier": false,
+    "extras": false,
+    "swaps": false,
+    "want": false,
+    "need": false,
+    "raw": true,
+    "answer": true
+  },
+  "qualifies": false
+}

@@ -1,0 +1,14 @@
+{
+  "data/chiaro_full.json": "cc79af61568e55507e2c1ba4f2f38d998d0399014abd5235195268022617f533",
+  "evaluation/raw_predictions/encoders/eval_emollama_chat_7b.json": "dcd64637649f685ad1b168a23226d35742aabd87266178a46f96de4f84254138",
+  "evaluation/raw_predictions/encoders/eval_emopillars_contextless.json": "217466a01f8eda2b2808d88b503a0fa69c6379de3d276dd55137766b6373d9e3",
+  "evaluation/raw_predictions/encoders/eval_modernbert_base_goemotions.json": "79173aea48b01a6904e0eeb0374da3fe831c119177cdabd98f129bf8fdf396f7",
+  "evaluation/raw_predictions/encoders/eval_modernbert_large_goemotions.json": "a85cf2c4cdf53f7e36fa1e1af25a209c961cb356ad862971764b4c7e6a30e448",
+  "evaluation/raw_predictions/llm/eval_google_gemini_3_5_flash.json": "38903b6597a0d503e43c3a4e1510eae661d9e9c027b35fb2004a4cb95fdb8bb7",
+  "evaluation/raw_predictions/llm/eval_openai_gpt_5_5.json": "d35de4ef2cbef6cceefa47b5ca3df5a5cc919c0098a179d93865c6ab4628be2a",
+  "evaluation/raw_predictions/llm/eval_qwen3_5_27b.json": "91f6234b635ba55ef31e2a721e0bacf78c6bff457cd952b096651252da75003f",
+  "evaluation/raw_predictions/llm/eval_qwen3_5_9b.json": "d930368ddd696d32915a65cadb38998c1b1344dad28fcceaac945862d8a101eb",
+  "evaluation/raw_predictions/llm/eval_together_deepseek_v4_pro.json": "382df974e3c6a80f70832455205dffa76352cca600bfce98ed86b82157340e2a",
+  "evaluation/raw_predictions/llm/eval_together_llama_3_3_70b_turbo.json": "9c62a5a84673be5e50e062342f95d64556503e103a10e215c3f03496caa38c33",
+  "evaluation/raw_predictions/llm/eval_together_qwen_3_6_plus.json": "4a80f4109f7f4353fef7990f4915657538c002866dd6fea59930b188533fb159"
+}

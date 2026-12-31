@@ -1,0 +1,21 @@
+{
+  "selection": "764f3089988d40ae82f5f130d4ec93bab5fbdfaf3cfbb77b58ff96939aa8425b",
+  "comments": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+  "fits": {
+    "opposite": {
+      "loss": 1763.2439786750597,
+      "residual": 5.334910729258568e-07,
+      "features": "978aef959de62c5a89094dea898d9ae2c09214358dc6bd11f2027e899f71fb66",
+      "labels": "d836adacbafaeae64a1ecd865b23986d39687d19a6309197621f36da8d023077"
+    },
+    "mixed": {
+      "loss": 1890.3717880031945,
+      "residual": 5.103233138847862e-07,
+      "features": "a29c2a395f4459e9310f5f1fea5c22d032ba7320dfdc3bafdbdeee0cbc005db4",
+      "labels": "c80ff3e5dec23b91929e117015b77aee3f0104f7a6d76b2768afab2098641a2c"
+    }
+  },
+  "penalty": 0.1,
+  "copies": 4,
+  "weights": "4175a92e5416bb80a79ba9ae8aa59780b863ebcb4df29d1f063f7d12a6a4498d"
+}

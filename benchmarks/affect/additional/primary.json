@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "42": true,
+    "primary": true,
+    "matched": false
+  },
+  "results": {
+    "42": {
+      "earlier": {
+        "complete": 79,
+        "pairs": 18,
+        "multiple": 21,
+        "empty": 16,
+        "implied": 14,
+        "stated_needs": 18,
+        "unmatched": 9,
+        "abstentions": 5,
+        "items": {
+          "emotion": {
+            "matched": 43,
+            "predicted": 45,
+            "expected": 47
+          },
+          "want": {
+            "matched": 33,
+            "predicted": 37,
+            "expected": 38
+          },
+          "need": {
+            "matched": 21,
+            "predicted": 24,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 83,
+            "predicted": 85,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 14,
+            "predicted": 21,
+            "expected": 16
+          }
+        },
+        "misses": [
+          "rail01",
+          "rail11",
+          "rail15",
+          "sky03",
+          "sky08",
+          "sky12",
+          "sky16",
+          "sky19",
+          "sky22",
+          "sky23",
+          "stage10",
+          "stage14",
+          "stage15",
+          "stage16",
+          "stage18",
+          "stage21",
+          "stage24"
+        ],
+        "controls": 27,
+        "improves": true,
+        "retains": true,
+        "fixes": [
+          "rail01",
+          "rail15",
+          "sky12",
+          "sky19",
+          "sky22",
+          "stage10",
+          "stage16",
+          "stage18",
+          "stage21"
+        ],
+        "losses": [
+          "rail06",
+          "rail22",
+          "stage12",
+          "stage13",
+          "stage19"
+        ]
+      },
+      "passes": {
+        "complete": 85,
+        "pairs": 17,
+        "multiple": 23,
+        "empty": 15,
+        "implied": 14,
+        "stated_needs": 19,
+        "unmatched": 8,
+        "abstentions": 3,
+        "items": {
+          "emotion": {
+            "matched": 46,
+            "predicted": 47,
+            "expected": 47
+          },
+          "want": {
+            "matched": 35,
+            "predicted": 38,
+            "expected": 38
+          },
+          "need": {
+            "matched": 22,
+            "predicted": 26,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 89,
+            "predicted": 91,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 14,
+            "predicted": 20,
+            "expected": 16
+          }
+        },
+        "misses": [
+          "rail11",
+          "rail15",
+          "sky03",
+          "sky08",
+          "sky12",
+          "sky15",
+          "sky16",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage21"
+        ],
+        "controls": 28,
+        "improves": true,
+        "retains": true,
+        "fixes": [
+          "rail15",
+          "sky12",
+          "sky15",
+          "stage21"
+        ],
+        "losses": [
+          "rail06",
+          "rail22",
+          "sky23",
+          "stage12",
+          "stage19",
+          "stage24"
+        ]
+      },
+      "writing": {
+        "complete": 83,
+        "pairs": 17,
+        "multiple": 22,
+        "empty": 16,
+        "implied": 14,
+        "stated_needs": 17,
+        "unmatched": 8,
+        "abstentions": 2,
+        "items": {
+          "emotion": {
+            "matched": 44,
+            "predicted": 45,
+            "expected": 47
+          },
+          "want": {
+            "matched": 32,
+            "predicted": 33,
+            "expected": 38
+          },
+          "need": {
+            "matched": 20,
+            "predicted": 26,
+            "expected": 27
+          },
+          "stated": {
+            "matched": 82,
+            "predicted": 82,
+            "expected": 96
+          },
+          "implied": {
+            "matched": 14,
+            "predicted": 22,
+            "expected": 16
+          }
+        },
+        "misses": [
+          "rail06",
+          "rail11",
+          "rail22",
+          "sky03",
+          "sky08",
+          "sky16",
+          "sky23",
+          "stage12",
+          "stage13",
+          "stage14",
+          "stage15",
+          "stage19",
+          "stage24"
+        ],
+        "controls": 32,
+        "improves": true,
+        "retains": true
+      }
+    }
+  },
+  "qualifies": false
+}

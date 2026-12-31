@@ -1,0 +1,32 @@
+div filters
+  label by-writing
+    "Show"
+    picker #emotion-set aria-label="Message set" bind=group @change=choose
+      option value="all" "All messages"
+      option value="indirect" "Indirect feelings"
+      option value="contrast" "Contrasting clues"
+      option value="direct" "Direct statements"
+      option value="casual" "Casual messages"
+      option value="missed" "Socialite missed"
+      option value="split" "Readers disagree"
+  if multiple
+    div pager
+      button #emotion-prev aria-label="Previous message" @click=prev "←"
+      span #emotion-position "{position}"
+      button #emotion-next aria-label="Next message" @click=next "→"
+div #emotion-result
+  if available
+    div emotion-text "“{text}”"
+    div verdict
+      span intended "Writer: {label}"
+      if matched
+        span correct "Socialite: {choice} ✓"
+      else
+        span missed "Socialite: {choice} ✕"
+    div emotion-votes
+      for answer in answers
+        div votes
+          strong "{answer.label} ({answer.count})"
+          span "{answer.names}"
+  else
+    div empty "No messages match this filter. Choose another set."

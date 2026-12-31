@@ -1,0 +1,27 @@
+# Can one decoder do better with two readings of the same line?
+
+Keep the [original eight-choice test](eight.md) intact. It gives each reader one job: pick the feeling the writer expresses most clearly. A reader built to return several feelings can do poorly at picking just one. A reader asked directly about the writer might notice when a message quotes someone else, but miss a clue the trained classifier recognizes. The two scores may also repeat the same mistakes.
+
+## Let each reading compete on its own
+
+Use only the original, filtered GoEmotions **validation** comments with exactly one of the eight labels and no others. Use the frozen 9B decoder twice per comment: once with the existing trained classifier, once with the existing eight-option question. Never share a state from one comment with another. Do not change the prompts, classifier, option order, datasets or thresholds. The scores for the other models serve only as comparisons. The model has no access to outside readers' judgments.
+
+Use the saved scores for the seven specialists and the local classifier. Convert their sigmoids to log odds after clipping to [0.000001, 0.999999]. For Tone and the direct question use the original eight logits. Preserve each reader's raw prediction before any transformation. Learn one multiplier across the eight scores from a reader plus one intercept for each answer. For the combined reading, use two multipliers and the same eight intercepts. Train on the sum of the two scaled readings and the intercepts. Pick the largest value with ties in the original order.
+
+For each reading subtract the mean of its eight scores on that comment. Divide by the root mean square across all eight positions of all fitting comments. Use the same scale for all classes. The subtracted mean does not affect a softmax or the winning class. Save slopes divided by this scale so inference can use the original scores. Minimize the weighted mean softmax cross-entropy plus half the squared length of the standardized coefficients, including the intercepts, divided by the number of fitting comments. Use Newton steps starting at zero and halve rejected steps. Require every gradient component to be smaller than 0.000000001 in absolute value. There is no search over penalties, models or thresholds.
+
+Fit these controls on identical folds:
+
+* Give each of the eight labels equal influence. Average the loss within each label and then across labels. Fit this way for each local reader separately, including all specialists. Also fit the two Socialite readings together. Only the combined, equally weighted reading can qualify.
+* Give each **comment** equal influence in an otherwise identical combined fit. This tests whether class weighting helps versus simply using two sets of scores.
+* Keep the original unadjusted predictions. Repeating one score twice or adding a class bias alone does not establish that the second reading contributes.
+
+[Menon et al.](https://arxiv.org/html/2007.07314v2#S5.SS2) describe why inverse-frequency weighting targets the mean of the per-class recalls. [Carne et al.](https://www.isca-archive.org/interspeech_2022/carne22_interspeech.pdf) compare separately calibrated scores with logistic fusion for voice comparisons. Neither result guarantees a gain on emotion. In particular, an English comment and a fictional message expressing the same feeling can use different language. We don't assume [label shift alone](https://proceedings.mlr.press/v80/lipton18a.html) and don't subtract another prior after fitting.
+
+## Make the choice before inspecting either eight-way test
+
+Divide by the same five normalized-text folds as [the original calibration](emotions.md). Use only the other four folds to compute frequencies, scales and coefficients. Pool the five held-out choices and report accuracy, mean recall, every class's recall and the full confusion matrix. These are development checks. The same validation set previously helped choose the frozen 28-label model.
+
+Require both multipliers to be positive on every fold and on the full fit. Require mean recall at least 0.5 percentage points above **each** separately calibrated Socialite reading, higher than both unadjusted readings and higher than the combined fit with equal weight per comment. Allow at most a one-point drop in ordinary accuracy against either separately calibrated reading. These are tolerances for a further test, not statistical claims. If a criterion fails, publish that development result, keep the original experiment unchanged and do not try another mixture on the tests.
+
+If it passes, freeze the full validation fit and the same controls. Use their exact coefficients for both the separate human comment subset and the fictional messages. Never infer a distribution, class count or intercept from the test. With the original raw predictions in the same order, report mean recall as primary here, ordinary accuracy alongside it, and results by writing form on fiction. Use 10,000 paired resamples, seed 1776, keeping normalized comments or whole writing sessions together. Include ordinary and simultaneous 95% intervals against all available controls. Never conflate this follow-up with the raw-choice or multilabel rankings. The human subset overlaps the 28-label comparison. Only fiction is new writing. No forced-choice result replaces the multi-label reader or determines who needs something.
