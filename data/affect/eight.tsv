@@ -1,0 +1,257 @@
+id	label	form	text
+booth01	joy	direct	The new corner booth finally arrived and I am delighted with how the lighting hits every display.
+booth02	fear	casual	If that hanging banner comes loose tonight I am not sleeping near the aisle.
+booth03	neutral	indirect	Which dock door should the crate for aisle C use tomorrow morning?
+booth04	anger	contrast	The layout crew shrugged off the blocked fire lane, but I am furious they ignored the marshal's tape.
+booth05	amusement	direct	I laughed for ten minutes after the pop-up wall folded itself into a pretzel during dry run.
+booth06	sadness	casual	We packed the last empty crate and the hall just felt huge and quiet after everyone left.
+booth07	surprise	indirect	I opened the freight bill and the booth kit had twice as many panels as anyone ordered.
+booth08	disgust	contrast	My coworker called the stained carpet vintage, but I nearly gagged when I lifted the corner.
+booth09	joy	casual	Our corner spot has a line already and I cannot stop smiling about it.
+booth10	fear	direct	I am terrified the overhead truss will drop if we hang one more lantern on it.
+booth11	anger	indirect	Someone moved our reserved power drop three feet into the neighboring booth without asking.
+booth12	neutral	contrast	The vendor was thrilled with the mock-up, according to her note, and the spec sheet lists matte vinyl.
+booth13	amusement	casual	Watched a guy try to unfold the counter the wrong way until it just sat there like a taco.
+booth14	sadness	direct	I feel hollow packing away the children's activity table we never got to open this year.
+booth15	surprise	contrast	Everyone expected the usual 10x10 footprint, yet I still cannot believe they gave us a peninsula.
+booth16	disgust	direct	The leftover fruit samples in the demo fridge revolted me when I opened the door this morning.
+booth17	joy	indirect	I keep walking past our finished backdrop just to look at how the colors sit together.
+booth18	fear	contrast	The electrician said the daisy-chained strips were fine, but I am still scared they will spark overnight.
+booth19	anger	casual	They dumped our literature boxes in the wrong bay and now I have to haul them across the hall myself.
+booth20	amusement	indirect	The inflatable mascot slowly keeled over during setup and just stayed there grinning at the ceiling.
+booth21	sadness	contrast	Folks said the empty neighboring booth was no big deal, but I miss having someone next door.
+booth22	surprise	casual	Just looked at the floor plan and our island is suddenly a dead end behind the restrooms.
+booth23	disgust	casual	Whatever leaked under the demo sink is still sitting there in a gray puddle and it smells like old onions.
+booth24	joy	contrast	I told myself not to get excited about the award, but I grinned when I saw our exhibit on the winner board.
+booth25	fear	indirect	I keep checking the zip ties on the hanging sign every hour in case one of them slips.
+booth26	anger	direct	I am angry that the rental company delivered eight broken chairs an hour before doors open.
+booth27	amusement	contrast	The intern looked mortified about the upside-down logo, but I thought it was hilarious on a Monday.
+booth28	sadness	indirect	I still have the unused guest badges we printed for the tour group that never arrived.
+booth29	surprise	direct	I was astonished to find the entire pipe-and-drape kit already assembled when I arrived at dawn.
+booth30	disgust	indirect	I had to peel a layer of sticky residue off every brochure stand after last night's spill.
+booth31	neutral	direct	The exhibit hall opens at nine and load-in for row F begins at six.
+booth32	neutral	casual	Do we still have those extra clip-on lights in the gray tote by the back wall?
+brick01	surprise	direct	I cannot believe the landlord just knocked twenty minutes off the viewing slot without telling anyone first.
+brick02	anger	casual	he left the paint tins open on my rug and then asked if I could just wipe it
+brick03	neutral	indirect	Does the inventory list the hallway mirror as a fixture or as the previous tenant's property?
+brick04	joy	contrast	Sam expected me to hate the mustard kitchen tiles, but I keep smiling every time I walk in.
+brick05	disgust	direct	I am revolted by the grey slime that keeps seeping out from behind the bathroom tiles.
+brick06	sadness	casual	last box is packed and the keys are on the counter and it just feels empty now
+brick07	amusement	indirect	I spent twenty minutes arguing with a spirit level that was sitting on a banana the whole time.
+brick08	fear	contrast	Everyone else shrugged off the gas click in the kitchen, but I keep checking the window latch before bed.
+brick09	neutral	direct	The lease begins on the first of March and the deposit is six weeks of rent.
+brick10	joy	casual	we got the attic room with the skylight and I keep going up just to stand in the light
+brick11	anger	indirect	I have emailed the agent four times about the jammed boiler and each reply is a different excuse.
+brick12	surprise	casual	the inventory listed a second bedroom we were never shown on the tour
+brick13	sadness	direct	I miss sharing the Sunday papers at that scratched kitchen table more than I expected to.
+brick14	disgust	contrast	Priya says the fridge is fine, but I will not touch the meat drawer after what I found in there.
+brick15	amusement	direct	I keep laughing about the rug that looked huge in the shop and now sits like a postage stamp.
+brick16	fear	casual	if they notice the hairline crack in the ceiling during the inspection I do not know what happens next
+brick17	neutral	contrast	Jules prefers the blue curtains, Morgan wants linen, and the listing photographs show neither option.
+brick18	joy	indirect	I have been rearranging the plants on the sill all morning just to catch the afternoon sun again.
+brick19	anger	contrast	They told me not to make a fuss about the missing deposit item, but I am furious about that chair.
+brick20	fear	direct	I am frightened the balcony railing will give if anyone leans on it during the housewarming.
+brick21	amusement	casual	our new housemate measured the doorway with a spaghetti strand and then looked genuinely proud of the result
+brick22	surprise	indirect	The agent handed me two keys and then mentioned a cellar none of the floor plans even hinted at.
+brick23	disgust	casual	there is something growing in the shared drain and I am not putting my hand anywhere near it
+brick24	sadness	contrast	They keep saying another housemate will turn up, but the quiet at dinner still sits heavy.
+brick25	neutral	casual	bins go out tuesday night and the recycling bag lives under the sink next to the dustpan
+brick26	joy	direct	I am so happy the landlord approved the pale green for the living room after all.
+brick27	anger	direct	I am angry that you used my towels for the muddy hallway without asking first.
+brick28	fear	indirect	I keep walking the hallway at night to make sure the front lock actually caught.
+brick29	amusement	contrast	Nobody else thought the wonky shelf was funny, but I still grin every time a mug slides left.
+brick30	surprise	contrast	The movers said it would be a two-minute job, so I did not expect the sofa to come in through the window.
+brick31	disgust	indirect	I opened the under-sink cupboard, closed it immediately, and went to wash my hands twice.
+brick32	sadness	indirect	I keep folding the spare blanket back onto her empty bed even though she collected her keys yesterday.
+cable01	joy	indirect	The repaired waffle iron finally opens cleanly, and I keep doing a little dance beside the counter.
+cable02	neutral	direct	The fan stopped turning after its rear cover fell off, and the replacement cover arrives on Thursday.
+cable03	fear	casual	I dropped the heater and now it smells burnt. I'm scared to go near that outlet.
+cable04	amusement	contrast	My flatmate is furious about the vacuum swallowing his sock; I keep laughing at its little fabric tail.
+cable05	disgust	direct	I'm revolted by the layer of greasy insect shells inside the broken extractor hood.
+cable06	surprise	indirect	Wait, that snapped plastic tab was the entire reason the dishwasher wouldn't start? One tiny tab?
+cable07	sadness	casual	I broke the little egg cooker Dad left me. The empty spot on the shelf really gets me down.
+cable08	anger	direct	I'm angry that the repairer forced the wrong screw into my blender and split the housing.
+cable09	neutral	indirect	Which replacement gasket fits a pressure cooker with a twenty centimetre lid opening?
+cable10	joy	contrast	My brother thinks repairing a trouser press is tedious; I'm delighted to have mine working again.
+cable11	amusement	casual	I fitted the fridge handle upside down. It looks like the fridge is offering me its elbow, and I'm cracking up.
+cable12	fear	indirect	The tumble dryer started smoking after my repair. I'm outside, watching the door, unable to stop shaking.
+cable13	surprise	direct	I'm astonished that the cracked dehumidifier still collected a full tank overnight.
+cable14	disgust	contrast	My cousin finds the clogged juicer fascinating; the fermented pulp makes me gag.
+cable15	anger	casual	The landlord glued the kettle switch down instead of replacing it. I'm so mad at that reckless shortcut.
+cable16	sadness	indirect	I wrapped the shattered sewing machine pedal in newspaper, then sat staring at the unfinished blanket with tears running down my face.
+cable17	amusement	direct	I'm amused that my attempt to fix the electric curtain opener made it repeatedly bow to the windowsill.
+cable18	fear	contrast	My housemate says the sparking sandwich press is funny; I'm frightened it will set the kitchen alight.
+cable19	neutral	casual	I knocked the humidifier off the dresser, so it's unplugged on the workbench until the new tank arrives.
+cable20	joy	direct	I'm happy that replacing the lamp socket brought my reading corner back to life.
+cable21	sadness	contrast	The others are relieved the old freezer is gone; I feel a real loss seeing Gran's kitchen without it.
+cable22	anger	indirect	The delivery crew crushed my replacement oven door and walked away. They owe me a door, not another excuse.
+cable23	disgust	casual	Opened the busted carpet cleaner and found a sloshing wad of old pet hair. Makes my stomach turn.
+cable24	surprise	contrast	My neighbour expected the repaired doorbell to work; I'm amazed it rang after years of silence.
+cable25	fear	direct	I'm frightened the loose ceiling fan will fall after I accidentally cracked its mounting bracket.
+cable26	amusement	indirect	I can't keep a straight face: the robot mop I repaired now pushes one slipper around like a prized passenger.
+cable27	joy	casual	Fixed the rice cooker latch, and I'm grinning over a perfectly ordinary bowl of lunch.
+cable28	neutral	contrast	My partner dislikes the replacement microwave knob; the technician says its shaft diameter matches the original part.
+cable29	anger	contrast	My sister laughed when she snapped my repaired hairdryer stand; I'm furious she treated my work like a joke.
+cable30	sadness	direct	I feel sad about dropping the kitchen radio; its familiar morning chatter is gone for good.
+cable31	surprise	casual	I only moved the washing machine to retrieve a coin. Didn't expect a whole missing screwdriver to slide out.
+cable32	disgust	indirect	I lifted the broken coffee grinder's base and recoiled, fighting a gag at the writhing larvae underneath.
+dune01	neutral	direct	The outdoor club keeps spare walking poles in the shed beside the community garden.
+dune02	joy	indirect	I keep beaming at the photograph of our first club picnic; that afternoon still lights up my whole week.
+dune03	disgust	casual	That club cooler reeks of rotten fish. One whiff and I'm gagging over here.
+dune04	fear	contrast	The others find the night hike relaxing, but every branch snapping behind us makes me dread what's following.
+dune05	surprise	direct	I'm astonished that our tiny outdoor club received permission to use the old hilltop observatory.
+dune06	anger	casual	I'm furious with whoever canceled my canoe booking to squeeze their friends onto the club trip.
+dune07	sadness	indirect	I still set out two cups at the club campfire before remembering my hiking partner has moved away.
+dune08	amusement	contrast	Our route leader looked embarrassed about getting trapped in his poncho; I'm still chuckling at the flapping sleeves.
+dune09	joy	direct	I'm so happy our club's accessible woodland loop is finally open for everyone to enjoy.
+dune10	neutral	indirect	Should new members bring their own gloves for the outdoor club's bramble clearing session?
+dune11	fear	casual	I'm scared to move. There's a snake curled inside my boot outside the club tent.
+dune12	disgust	contrast	Some club members laughed at the maggots under the lunch crate; the writhing pile makes my stomach heave.
+dune13	anger	direct	I'm angry that the club treasurer spent our trail repair donations on a private weekend away.
+dune14	surprise	indirect	Wait, the quiet newcomer from our club built that entire footbridge? I had to read the plaque twice.
+dune15	amusement	casual	Still laughing at our club mascot contest. Someone entered a drawing of a blister wearing hiking boots.
+dune16	sadness	contrast	Everyone else welcomed the new clubhouse; I feel a real loss whenever I pass our abandoned riverside hut.
+dune17	disgust	direct	I'm revolted by the slime coating the shared drinking mugs at our club's water station.
+dune18	fear	indirect	With thunder rolling closer, I grip the club shelter's door handle and picture that dead tree crashing through us.
+dune19	neutral	contrast	Some members love steep climbs and others dread them; Saturday's club route includes two uphill sections.
+dune20	joy	casual	Got my first seedling growing in the club's restoration plot. I can't stop smiling at those little leaves.
+dune21	sadness	direct	I feel deeply sad that our outdoor club's oldest member died before we could finish her memorial bench.
+dune22	amusement	indirect	I keep snorting into my tea remembering our club chair solemnly awarding a hiking certificate to the wrong dog.
+dune23	surprise	contrast	The committee expected three volunteers for the club litter pick; I'm stunned that eighty people turned up.
+dune24	anger	indirect	Someone tore down our club's nesting signs again. How dare they wreck weeks of work for a shortcut?
+dune25	fear	direct	I'm frightened that the rising river will cut off our club's campsite before the rescue boat arrives.
+dune26	disgust	indirect	I pulled a wet club sleeping bag from storage; the sour, sewage smell has me retching against the doorframe.
+dune27	joy	contrast	My brother thinks the club's sunrise breakfasts are dull; I feel wonderfully happy sharing porridge above the clouds.
+dune28	neutral	casual	Anyone know where we drop off the borrowed binoculars after the club bird walk?
+dune29	amusement	direct	I'm amused by the club newsletter's correction explaining that our mushroom walk does not involve walking mushrooms.
+dune30	sadness	casual	Feeling pretty low tonight. The council felled the willow where our outdoor club used to meet.
+dune31	anger	contrast	The organizer called the missing safety checks a harmless oversight; I'm furious she sent our club onto that damaged platform.
+dune32	surprise	casual	Hang on, our club's muddy old map is going into a museum? I never saw that coming.
+ladle01	joy	indirect	I can’t stop smiling at the sight of all those little bowls held out for more of my dumplings at the neighborhood supper.
+ladle02	neutral	direct	The morning crew cooks the lentils in two batches.
+ladle03	fear	casual	Every time we lug that stockpot over to the sink, I’m scared that wonky handle’s gonna give out.
+ladle04	amusement	contrast	Our baker is furious that the rolls fused together. I still get the giggles looking at that one enormous bun.
+ladle05	disgust	indirect	I pulled a wet clump of hair out of the kitchen sieve. I’m gagging again just typing this.
+ladle06	sadness	direct	I’m heartbroken that the flood ruined our community kitchen’s collection of handwritten recipes.
+ladle07	anger	casual	It really ticks me off when the supper crew leaves me a sink full of scorched pans.
+ladle08	surprise	direct	I’m astonished to learn that the man who peels our potatoes used to run a hotel kitchen.
+ladle09	neutral	contrast	The lunch crew is excited about the new griddle. It fits twelve pancakes at a time.
+ladle10	sadness	indirect	A year after Dad died, my eyes still fill up at the empty stool where he shelled peas for our lunch crew.
+ladle11	joy	casual	Making tamales with half the block packed into our little kitchen is my idea of pure bliss.
+ladle12	anger	contrast	The shift leader gets a kick out of hiding my oven mitts. I’m furious with him.
+ladle13	amusement	direct	I find it hilarious that our head cook put the sourdough starter on the volunteer roster.
+ladle14	surprise	indirect	Thirty people signed up to chop onions for tomorrow’s stew? I’m reading the list a third time. We usually get two.
+ladle15	disgust	casual	That gray slime under the cutting board makes me wanna puke.
+ladle16	fear	direct	I’m terrified I’ll mix up the allergy trays on my first dinner shift.
+ladle17	sadness	contrast	Most volunteers are thrilled about the switch to catered lunches. I’m sad we won’t be cooking for the seniors anymore.
+ladle18	fear	indirect	We’ve been outside for ten minutes and I’m still shaking from that grease fire in the soup kitchen.
+ladle19	neutral	casual	Are we mashing the spuds or sending them over to the hall whole?
+ladle20	surprise	contrast	The regulars expected a crowd. I’m stunned the line for our fish fry stretches all the way to the bridge.
+ladle21	anger	direct	I’m angry at our kitchen manager for spending the neighborhood supper fund on his own groceries.
+ladle22	disgust	direct	Those maggots wriggling in our cornmeal bin disgust me.
+ladle23	amusement	indirect	I can barely keep a straight face serving these mashed potatoes. Each scoop has two pea eyes and a carrot mustache.
+ladle24	joy	contrast	The other cooks dread getting up at four. Baking bread for the whole neighborhood at sunrise makes me so happy.
+ladle25	fear	contrast	My shift partner is angry at the man pounding on the serving hatch. I’m scared he’ll break through.
+ladle26	surprise	casual	Hang on, we made all that meringue for the lunch crowd out of chickpea water? I’m floored.
+ladle27	anger	indirect	Who gave you the right to dump the stew we spent all morning making? You owe this whole kitchen an apology.
+ladle28	neutral	indirect	How much barley should I soak for sixty servings of soup?
+ladle29	amusement	casual	The new guy called our colander a pasta helmet and I’m still cracking up.
+ladle30	joy	direct	I’m overjoyed that we can finally serve hot breakfasts at the drop-in center.
+ladle31	disgust	contrast	The rest of the crew loves the smell of tripe simmering. It turns my stomach.
+ladle32	sadness	casual	I’m pretty down about missing the neighborhood pierogi night this year. I always do the crimping.
+paw01	neutral	direct	The shelter's intake list shows nine new dogs and three cats for this month.
+paw02	joy	casual	ok the new kitten sleeps inside my hoodie pocket every afternoon and it's honestly the best part of my week
+paw03	fear	direct	I'm dreading tomorrow's vet appointment in case the lump on Luna's shoulder turns out to be serious.
+paw04	disgust	contrast	The vet interns thought the abscess drain was fascinating, but the smell nearly made me throw up in the waiting room.
+paw05	sadness	indirect	I still fill two bowls every morning out of habit, then remember, and stand there holding the second one.
+paw06	amusement	casual	the hamster crammed a whole baby carrot into one cheek and waddled off like that was completely normal, I was cracking up
+paw07	anger	direct	I'm furious that the new handler let three off-leash dogs chase my leashed foster again during the group walk.
+paw08	surprise	indirect	I read the shelter's email three times before it sank in that he'd been adopted just two days after arriving.
+paw09	neutral	indirect	Does anyone know what time the adoption center opens on Saturday mornings?
+paw10	joy	contrast	My sister cried the whole drive home from the adoption day, but I couldn't be happier for that dog.
+paw11	fear	casual	a foster dog down the street slipped out and got hit by a car, so I now triple-check every latch and flinch at every passing car
+paw12	neutral	casual	hey is the rabbit foster room still free next weekend or did someone book it already
+paw13	sadness	direct	I've felt heartbroken since we said goodbye to our old hound on Tuesday.
+paw14	amusement	indirect	I've refilled the same water bowl four times now because our cat keeps flicking it empty, and I can't stop filming him.
+paw15	surprise	direct	I'm stunned — the little stray we took in last week turned out to be pregnant with six kittens.
+paw16	disgust	direct	The condition of the kennels in that neglect case made my stomach turn, and I had to step outside to breathe.
+paw17	neutral	contrast	My neighbor claims our foster barks all day, but the camera log shows he sleeps most of the afternoon.
+paw18	joy	direct	When our shy foster finally let me scratch her ears tonight, I was absolutely glowing.
+paw19	anger	casual	some lady let her dog charge my foster cat through the fence again, third time this month, I'm done being polite about it
+paw20	sadness	contrast	My daughter is over the moon about meeting the new puppy, but I keep tearing up over the cat we lost in spring.
+paw21	fear	contrast	My husband laughs about the hissing possum under the deck, but I dread letting the dogs out after dark now.
+paw22	amusement	contrast	My roommate was livid that our foster goat got into the fridge again, but I've never found anything funnier than buttery little hoofprints across the counter.
+paw23	disgust	casual	the foster pup found the compost bin and rolled in it, so I just gave him a bath wearing rubber gloves and I'm still shuddering
+paw24	surprise	casual	wait, the vet says the senior mutt we adopted is barely two years old? I genuinely did not see that coming
+paw25	amusement	direct	The pigeon-toed way our new puppy gallops down the hallway makes me laugh every single time.
+paw26	anger	indirect	I hung up on the adoption coordinator after she brushed off my report about the volunteer's bite, and she hasn't gotten a word since.
+paw27	sadness	casual	the rescue had to let old Barnaby go today and I've been sitting in the driveway since the message came through, can't face going in yet
+paw28	fear	indirect	I checked the fence line three times before letting Biscuit out tonight because of the coyote sighting, and I stood by the door the whole time, barely breathing.
+paw29	surprise	contrast	Everyone assumed the rabbit would leave the cables alone, so I couldn't believe my eyes when he'd chewed through the charger overnight.
+paw30	joy	indirect	I've had the adoption photo as my phone background since noon and keep opening the screen just to see it again.
+paw31	anger	contrast	Everyone tells me to calm down about the breeder dumping that litter, but every time I look at the invoice for their care I'm seething.
+paw32	disgust	indirect	While cleaning the foster's ears I gagged at the smell of the infection, wiped everything down twice and threw my gloves straight in the bin.
+post01	neutral	direct	My friend lives six hours ahead of me. We talk over my breakfast and her lunch.
+post02	surprise	casual	My buddy moved clear across the country and wound up next door to my dad. How is that even possible?
+post03	sadness	indirect	Since my friend moved overseas, I get my Saturday coffee to go. I can't bear to sit in our booth alone.
+post04	amusement	contrast	My friend in Iceland is mortified that her dad took over our video call to give me a tour of his gutters. I'm still laughing.
+post05	anger	direct	I'm furious with the airline for bumping my friend off the last flight here. We get one weekend together a year.
+post06	joy	casual	My best friend's just a six-hour drive away now instead of two flights. Can't wipe this grin off my face.
+post07	fear	indirect	My hands are shaking so hard I can barely dial. That wildfire's one street from my friend's house and I'm a thousand miles away.
+post08	disgust	direct	The slimy green fuzz on the birthday cake my friend mailed cross-country absolutely revolts me.
+post09	surprise	contrast	My sister figured it out weeks ago. I'm stunned the mystery player in my online chess club is my childhood friend in Finland.
+post10	fear	casual	Here I am three states away, scared stiff about my buddy driving over that icy pass alone tonight.
+post11	amusement	indirect	My best friend couldn't fly home for the reunion, so she sent a life-size cardboard cutout of herself. I just snorted coffee through my nose.
+post12	neutral	contrast	My friend is nervous about her first trip here from abroad. I sent her a map of the arrivals hall.
+post13	joy	direct	I'm delighted that my daughter and my best friend's son have become pen pals across the Atlantic.
+post14	anger	indirect	How dare my boss cancel my approved leave to visit a friend overseas an hour before I leave for the airport?
+post15	sadness	casual	My buddy moved out west and now I've got nobody to split a sack of oranges with. Even grocery shopping gets me down.
+post16	disgust	contrast	My friend in the tropics thinks the leeches between his toes are hilarious. I gag every time he sends a picture.
+post17	fear	direct	I'm terrified the fighting will reach my friend's village before she can get out. I'm an ocean away.
+post18	neutral	casual	Me and my buddy live two states apart, so we meet halfway at a truck stop for pie.
+post19	disgust	indirect	My friend's video tour of his flat overseas ended with a close-up of the hair he pulled out of the drain. I'm still gagging.
+post20	surprise	direct	I'm astonished my friend's postcard took fifteen years to cross the Atlantic.
+post21	sadness	contrast	My friend's thrilled with her move to the opposite coast. I miss her so much it hurts.
+post22	joy	indirect	I keep rereading the letter from my best friend overseas asking me to be her maid of honor. My cheeks hurt from smiling.
+post23	anger	casual	Still mad my buddy out west shared my private voice notes.
+post24	amusement	direct	I find it hilarious that my friend in Peru has taught his parrot my half of our weekly phone call.
+post25	neutral	indirect	What's the cheapest way to send a paperback to a friend abroad?
+post26	joy	contrast	My sister hates overnight ferries. I'm positively giddy on this one. In the morning I'll see my best friend for the first time in years.
+post27	disgust	casual	Eight hours on a train to visit my best friend and I find somebody else's toenail clippings in my bunk. I could puke.
+post28	anger	contrast	My friend across the border has laughed it off. I'm livid the phone company charged us both for calls that never connected.
+post29	amusement	casual	Every time my buddy in Australia calls, he tells me tomorrow's looking pretty good. Still makes me chuckle.
+post30	sadness	direct	It saddens me that all I know of my best friend's new home overseas is the sliver I see behind her on video calls.
+post31	surprise	indirect	One wedding invitation? With both their names on it? My friends on opposite sides of the Pacific didn't even know each other last spring.
+post32	fear	contrast	My friend calls it a routine operation. I'm terrified he'll die on that table while I'm an ocean away.
+till01	neutral	direct	The sign in the hardware store window says they close at six on weekdays and open at eight on Saturdays.
+till02	joy	indirect	The florist tucked a sprig of lavender into the bouquet for my mother's birthday without being asked, and I carried the wrapping paper home to keep it.
+till03	anger	casual	charged me for a paper bag after spending forty dollars in that corner shop, then got a sigh like I'd stolen something, I'm done with that place.
+till04	surprise	direct	I was stunned when the man at our little grocer handed me my usual basket and said he'd been setting aside my oat milk every Friday since March.
+till05	sadness	indirect	I still keep the paper crane they folded into my receipt at the needlework shop, and now that the thread counter is gone I haven't touched my knitting basket all winter.
+till06	fear	casual	walked past the charity shop at ten tonight and the whole front window was smashed in, got chills, and I'm jittery walking that street after dark now.
+till07	amusement	direct	The chalkboard outside the cheese shop promises free advice with every purchase, and the little doodles of grinning cheese wheels crack me up every single time.
+till08	joy	contrast	My husband laughs that I act like a kid in the toy shop on Elm, and he's right, because picking wind-up frogs there is the best hour of my month.
+till09	neutral	indirect	Does the secondhand bookshop on Fell Street accept trade-ins on weekends, or is the swap counter only open midweek?
+till10	disgust	direct	The stench of old burnt oil behind the counter at the corner chippy nearly made me retch on the spot, and I still feel queasy thinking about it.
+till11	surprise	casual	the bike shop trued my wheel and sorted my gears for free, then threw in a bell, and I honestly checked the sign to make sure I had the right shop.
+till12	sadness	direct	The little café where I spent every rainy lunch break has changed hands, and seeing the repainted sign yesterday left me feeling hollow for the rest of the afternoon.
+till13	anger	indirect	After the tailor lost my wedding waistcoat and offered store credit instead of an apology, I collected my deposit, moved my alterations down the street, and told the whole barbecue.
+till14	joy	direct	Getting my scuffed walking boots back from the cobbler after three years of faithful service made my entire week.
+till15	neutral	contrast	My roommate insists the new bagel place's sesame twist beats everything downtown, but I only know that they open at seven.
+till16	fear	indirect	I slow down whenever I pass the pharmacy now, checking the window for an eviction notice, and I quietly ask the florist next door whether the landlord has been around.
+till17	amusement	casual	the thrift shop had a plain office shirt tagged vintage from 2019 with a handwritten note about its storied past, which honestly made my afternoon.
+till18	disgust	contrast	My friend just shrugged when a mouse darted across the plant shop floor in front of us, but my stomach turned and I haven't been able to browse their ferns since.
+till19	surprise	indirect	I stopped mid-aisle and read the tag three times; the farm shop had quietly knocked eight dollars off my usual honey, and I stood comparing it with the shelf label.
+till20	sadness	casual	the paper shop is closing after thirty years and it's where my nan took me every saturday as a kid, I'm honestly gutted about it.
+till21	fear	direct	Our village general store announced the rent is tripling next spring, and I'm genuinely scared it won't make it through the year.
+till22	amusement	indirect	The greengrocer chased a pigeon out of the shop by waving a leek like a sword, and I had to pretend to check my phone to keep a straight face.
+till23	neutral	casual	does anyone know if the pottery shop on ninth street opens mondays? their voicemail has been saying holiday hours since easter
+till24	joy	casual	the woman at the berry stand gave me a second punnet for free because it was closing time, and I ate half of them on the walk home.
+till25	anger	direct	I'm furious that the frame shop charged me sixty dollars for a job they quoted at twenty and then blamed a new register for the difference.
+till26	sadness	contrast	My brother jokes that the wool shop closing means he finally gets the parking spot, but I can't shake the gloom; my grandmother taught me to match yarns at that counter.
+till27	surprise	contrast	My flatmate didn't even blink when the little pizzeria handed us two extra pies by mistake, but I stood there gaping because nothing like that ever happens on my Tuesdays.
+till28	fear	contrast	Everyone at the counter laughed when the feed store's card machine died again, but my stomach dropped because that shop lets us settle the account until payday.
+till29	amusement	contrast	The queue groaned when the baker misheard my order as forty cupcakes, but I found the picture of one household eating them all genuinely funny.
+till30	disgust	indirect	I watched the man at the sandwich bar wipe the cutting board with the cloth he'd just used on the floor, put my order back in the cooler, and walked out.
+till31	anger	contrast	My partner says to let the plumbing supply clerk's rudeness go since it's a first offense, but being barked at just for asking about washers was my last straw.
+till32	disgust	casual	found a long hair baked into the glaze at the little donut counter today, nearly lost my breakfast right there, and I still feel queasy hours later.

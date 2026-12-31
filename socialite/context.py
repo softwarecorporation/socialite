@@ -188,12 +188,12 @@ class Encoder:
                 for i in ix:
                     tokens[i].extend(suffix)
 
-    def encode(self, prompts, layers, *, form=None):
+    def encode(self, prompts, layers, *, form=None, max_tokens=512):
         import mlx.core as mx
 
         tokens = [s.ids for s in self.tokenizer.encode_batch(prompts, add_special_tokens=False)]
-        if any(len(ids) > 512 for ids in tokens):
-            raise ValueError("The rendered exchange exceeds 512 tokens; supply a shorter exchange")
+        if any(len(ids) > max_tokens for ids in tokens):
+            raise ValueError(f"The rendered exchange exceeds {max_tokens} tokens; supply a shorter exchange")
         budget = self.batch_tokens
         if form in CAPTION_TOKENS:
             self.caption(tokens, form)

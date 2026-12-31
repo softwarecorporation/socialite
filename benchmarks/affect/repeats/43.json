@@ -1,0 +1,41 @@
+[
+  {
+    "view": "stack",
+    "target": "ranking",
+    "seed": 43,
+    "epoch": 2,
+    "training_rows": 43252,
+    "loss": 0.24062271846561156,
+    "macro": 0.4826659736974438,
+    "micro": 0.5553481694185212,
+    "exact": 1881,
+    "mean_ap": 0.4643681959695429,
+    "sha256": "2acb033a7e80726b426c1794648811a1e2cf11a92582b901bdbab250612cfd9b"
+  },
+  {
+    "view": "stack",
+    "target": "ranking",
+    "seed": 43,
+    "epoch": 5,
+    "training_rows": 43252,
+    "loss": 0.21533483081203292,
+    "macro": 0.4910558414873278,
+    "micro": 0.5576814856499719,
+    "exact": 1813,
+    "mean_ap": 0.48226573889322427,
+    "sha256": "60548aeba05cbcb250a26aa6d8e7ab6f8b6f132369a42991b1079e35aad630bb"
+  },
+  {
+    "view": "stack",
+    "target": "ranking",
+    "seed": 43,
+    "epoch": 10,
+    "training_rows": 43252,
+    "loss": 0.2002839182551668,
+    "macro": 0.522133049605575,
+    "micro": 0.5784070796460177,
+    "exact": 1908,
+    "mean_ap": 0.5128383410056485,
+    "sha256": "42af49930ca468da307ff97cba255d8b39d4520c3951739ca3ffae05ac82b5a2"
+  }
+]
