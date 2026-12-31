@@ -177,7 +177,7 @@ M=.cache/mlx/bin/python
 cmp .cache/affect/cei/fit.json benchmarks/affect/cei/fit.json
 ```
 
-Review the [validation results](../benchmarks/affect/cei/fit.json) before reading the test results. If your record differs, compare input digests and fit residuals. Freeze your own run and label it separately. `test` checks the fit, weights and all earlier input digests before reading the last 41 cases.
+Review the [validation results](../benchmarks/affect/cei/fit.json) before reading the test results. If your record differs, compare input digests and fit residuals. Freeze your own run and label it separately. `test` loads all splits to check the source data. It verifies the fit, weights and earlier input digests before extracting features for the last 41 cases.
 
 ```sh
 fit=$(shasum -a 256 .cache/affect/cei/fit.json | cut -d ' ' -f 1)
