@@ -12,12 +12,75 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 | Ask | Use | Inspect the answers |
 | --- | --- | --- |
 | Who feels, wants or needs what? | `signals` | [Read the evidence](https://socialite.tsc.hk/#signals) and [compare the readers](https://socialite.tsc.hk/#exchanges) |
+| Would they choose to do it? | `preference` | [See who picked the price tags](https://socialite.tsc.hk/#choice) |
+| Do they want it or do they need it? | `training.conditions` | [Change the constraint, keep the wish](https://socialite.tsc.hk/#requirements) |
+| Why did that news matter to this person? | `training.stakes` | [Change the opening, keep the ending](https://socialite.tsc.hk/#stakes) |
+| Can a story convey pride without saying “proud”? | `training.masked` | [Compare twelve feelings with two specialists](https://socialite.tsc.hk/#hidden-feelings) |
 | Which reaction belongs to the writer? | `writer` | [Swap two people's reactions](https://socialite.tsc.hk/#writer) |
 | Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
 | Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
 | What does the speaker mean? | `read` | [Compare eleven possible readings](https://socialite.tsc.hk/#intent) |
 
 [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
+
+## Would Celia still need the machine if the courier came later?
+
+Celia wants to use a folding machine. Folding by hand takes thirty minutes. If the courier arrives in twelve minutes, the machine is essential. If he arrives in forty, she can choose. Her wish stays the same.
+
+On [432 versions of 48 situations](benchmarks/affect/conditions/), training raised the number of correct preference decisions from 336 to 424. It also raised the number of false claims that something was essential from seven to 39. **We kept that fit out of `signals`.** These questions give the reader a person, goal and option up front.
+
+## Who chose the handwritten price tags?
+
+Sefra can write the prices on her mugs or use preprinted tags. When she takes the pen and gives her partner the printed tags, Socialite reads a preference. When her partner assigns her to write the prices, it returns `unclear`.
+
+On the [first test](benchmarks/affect/preferences/), the trained reader guessed 22 preferences in 48 passages that left the choice open. We split the question in two. Does the passage give evidence of a current preference? If so, which way does the person lean?
+
+On [48 fresh situations](benchmarks/affect/current/), the evidence check got the wish, the reluctance and the open question right in **38 of 48**. The trained reader solved 26 and asking directly solved six. The check guessed six times instead of 40. Outside readers solved 44 to 48.
+
+After [setup](#read-an-exchange-locally), pass a JSON object to `preference` on standard input. For example, did Mina want the early shift?
+
+```sh
+python -m socialite.context preference <<'JSON'
+{
+  "passage": "They put Mina on the morning crew without asking.",
+  "person": "Mina",
+  "goal": "help at the fair",
+  "option": "work the morning shift"
+}
+JSON
+```
+
+Socialite returns `{"preference": "unclear"}`. Change the passage to “Mina asked for the morning shift because afternoons are for fencing practice.” The answer changes to `prefer`.
+
+The [experimental check](training/README.md#try-an-example-without-saving-the-passage) uses the same 9B model six times per passage, needs no extra weights and saves nothing. A preference doesn't establish a need or grant permission to act.
+
+## Is an empty room good news?
+
+The previous tenant took his workbench. Iris had planned to cut dress patterns on it. Now change one fact: Iris needs the space for her father's hospital bed tonight. The local model knew the bench mattered in both versions, but it picked **relief both times**.
+
+On [48 new pairs like this](benchmarks/affect/stakes/), the local 9B got the feeling and its cause right in both versions of **24 pairs**. The outside readers solved 43 to 48. Asking about the event first got 28, the same as asking 48 questions per story.
+
+On a second look at the same stories, the model solved **33 pairs** with names and descriptions of feelings and 35 with descriptions alone. [Training on 96 different stories](benchmarks/affect/stakes/#a-trained-reader-tied-the-simpler-list) also got 35. It took 13 questions per story and still changed a feeling twice when it should have stayed the same. We kept `signals` unchanged.
+
+[Compare the answers](https://socialite.tsc.hk/#stakes) or [replay them on CPU](training/README.md#change-the-opening-and-keep-the-ending). The later experiments measure progress on familiar writing.
+
+On [193 matched EmoBench questions](benchmarks/affect/emobench/), the local reader got 22.02% of first attempts right across four answer orders. The archived GPT-4 run got 59.97%. Restricting the local answer to one of the listed letters raised its score to 34.46%, mostly by making more answers readable.
+
+## Can a story convey pride without saying “proud”?
+
+Writers described an event in response to an emotion prompt. With emotion words masked, the same 9B model recovered **566 of 857 prompts after training**, up from 367. It still confused pride with joy 20 times.
+
+| Reader | Right of 857 | Macro F1 out of 100 |
+| --- | ---: | ---: |
+| Simpler 9B classifier, internal state only | 579 | 65.60 |
+| Socialite, selected before the test | 566 | 63.86 |
+| BamNLP DeBERTa-v3 | 529 | 59.78 |
+| BamNLP XLM-R | 486 | 54.44 |
+| 9B question alone | 367 | 41.27 |
+
+Macro F1 gives each of twelve choices equal weight. The [adjusted intervals](benchmarks/affect/masked/) support a lead over XLM-R. They leave the difference with DeBERTa-v3 unresolved. The simpler classifier did well enough that we can't credit the extra event ratings for the improvement.
+
+On 360 of these accounts with seven choices shared by the earlier readers, the selected classifier matched 246 prompts. The packaged `writer` got 210 and Pipecat Tone got 100. We used these accounts only for aggregate research. We publish the [training recipe](training/README.md#compare-twelve-feelings-on-masked-accounts) and [counts](benchmarks/affect/masked/comparison.json), without the stories or weights.
 
 ## Who laughed when the lift lurched?
 
@@ -123,6 +186,8 @@ python -m socialite.context emotions --broad "They chose my design. I have to pr
 
 `broad_emotions` comes from the same 28 scores, with no extra model pass. Several groups can pass at once. A group can pass even when no individual label does. An empty list means none of these five groups passed. It does not imply neutral.
 
+What if fear and nervousness both count? [Combining related scores](benchmarks/affect/#should-nervousness-count-toward-fear) instead of taking the strongest one raised Socialite from 56.21 to **57.58** and removed 385 false labels on balance. VvG-1 scored 57.83 under the same rule. The difference was inconclusive. This was a replay, so the command still uses the strongest score.
+
 ## What if the writer only hints at a feeling?
 
 On the [earlier 256 fictional messages](https://socialite.tsc.hk/#eight), the original classifier got 62 of 64 direct statements right and only 21 of 64 indirect clues. It matched 170 messages overall. Pipecat Tone matched 187, the underlying Qwen3.5-9B answered 224 correctly, and the six outside readers scored between 249 and 254. [See the first answers](benchmarks/affect/#one-feeling-from-eight-choices).
@@ -165,8 +230,10 @@ The two rightmost columns count disagreements on the new calls. Select a score t
 | Socialite + note | [80.45%](https://socialite.tsc.hk/?test=first-calls&against=grounded%2Ffull&show=different#call-controls) | [77.96%](https://socialite.tsc.hk/?test=calls&against=grounded%2Ffull&show=different#call-controls) | 32 | 20 |
 | Socialite v1 | [63.24%](https://socialite.tsc.hk/?test=first-calls&against=reader%2Ffull&show=different#call-controls) | [65.75%](https://socialite.tsc.hk/?test=calls&against=reader%2Ffull&show=different#call-controls) | 75 | 30 |
 | Simpler model | [64.47%](https://socialite.tsc.hk/?test=first-calls&against=mean%2Ffull&show=different#call-controls) | [63.27%](https://socialite.tsc.hk/?test=calls&against=mean%2Ffull&show=different#call-controls) | 78 | 26 |
-| Gemini 4 Hydrogen | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gemini-4-hydrogen&show=different#call-controls) | Not run | – | – |
+| Gemini 4 Hydrogen | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gemini-4-hydrogen&show=different#call-controls) | [Later replay](benchmarks/later/#the-second-round-used-different-scripts) | – | – |
 | Gemini 4 Neon | [100.00%](https://socialite.tsc.hk/?test=first-calls&against=gemini-4-neon&show=different#call-controls) | Not run | – | – |
+
+In [later sessions on the same public scripts](benchmarks/later/), Gemini 4 Hydrogen got [all 274 second-round calls right](https://socialite.tsc.hk/?test=calls&against=gemini-4-hydrogen&show=different#call-controls). Grok 4.7, Muse Wonder 1.0 and DeepSeek V4.1 Flash scored 99.65%, 98.91% and 96.43% respectively. All twelve outside readers now have first-round results and eleven have second-round results. We keep replays separate because the scripts and answers were already public.
 
 We knew the [first 274 calls](benchmarks/contrast/answers) when we changed the classifier. We set aside [274 different calls](benchmarks/replication/answers) first, and kept the language model and eleven-way classifier fixed. The change corrected 23 answers and spoiled 22 on the new calls. Its advantage over the first 9B reader was 0.35 percentage points (paired 95% interval: −4.38 to +5.21). That’s inconclusive.
 
@@ -239,7 +306,7 @@ On those same 63 irony pairs, [asking only whether the remark was playful or ser
 
 On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. Download size excludes Python dependencies and does not measure memory use.
 
-All four commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together and 1,379,950 bytes for the emotion classifier and its 28 cutoffs. [Check the sizes yourself](training/README.md#check-the-model-size).
+The commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together, 1,379,950 bytes for the emotion classifier and its 28 cutoffs, and 266,908 bytes for `writer`. The experimental preference check uses the same model without extra weights. [Check the sizes yourself](training/README.md#check-the-model-size).
 
 ```sh
 python3.12 -m venv .cache/mlx
@@ -268,9 +335,15 @@ for item in result["signals"]:
 
 comment = reader.emotions("I'm delighted we sold out and nervous about tomorrow's orders.")
 print(comment["emotions"])
+
+shift = {"person": "Mina", "goal": "help at the fair", "option": "work the morning shift",
+         "passage": "Mina says she would rather work any shift except mornings."}
+print(reader.preference(shift)["preference"])  # avoid
 ```
 
 `signals(text, previous="")` uses the previous turn only to interpret the current text. It calls the writer `speaker` and quotes other people’s names or descriptions. A valid empty result has `status: ok`. If the model stops mid-answer or a quote is missing or ambiguous, the reader returns `status: abstained` and no partial claims. A quote proves the words appeared, not that the interpretation is true. The reader saves nothing.
+
+`preference(item)` asks about one person and one option you supply. It returns `prefer`, `avoid` or `unclear` in the `preference` field. Use `signals` when you need the words behind a reading.
 
 `writer(text)` takes one message. It returns `choice`, `question_choice` and `forced_choice: true`. The options are neutral, joy, amusement, anger, sadness, fear, surprise and disgust. If the two answers agree, they can still both be wrong. They use the same model and the same question.
 

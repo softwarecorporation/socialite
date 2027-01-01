@@ -87,6 +87,38 @@ Each session wrote five pairs. We requested Grok 4.6 for the island flights and 
 
 Each outside reader received two shuffled packets in separate sessions. Each packet included both people in one version of each story. No packet included the intended labels, writing sessions or the other version. These are fictional intentions. They do not tell us what a real person would feel in the same circumstances.
 
+### Why did the same news come as a relief?
+
+In [48 pairs of stories](affect/stakes.tsv), the person and the news stay the same. One opening gives Iris plans to cut dress patterns on a workbench. In the other she needs the space for a hospital bed. The tenant took the workbench away. Which feeling fits, and which of four events explains it?
+
+Read `opening_a` or `opening_b` followed by `ending`. The four columns `a` through `d` describe events in the ending. `cause_a` and `cause_b` refer to these columns, **not** to the shuffled letters a reader sees. The [question builder](../training/stakes.py) puts the choices in the same order for both versions. A reader's first answer supplies the feeling in the follow-up question.
+
+The [eight writers](../training/stakes_writers.md) each supplied six pairs. In two pairs only the feeling changes, in two only the cause changes, and in two both change. A reader must match both fields in both versions to [solve a pair](../training/stakes.md). These stories and all reader answers are for evaluation only.
+
+The [reaction ranker](../training/reaction_rank.md) uses [48 different pairs for training](affect/reaction_train.tsv), written in eight [separate sessions](../training/reaction_writers.md). The columns have the same meaning. An ID like `A01` identifies a pair only within its own file. Neither openings nor endings repeat between the two sets. We knew the earlier readers' scores when we designed this comparison, so the original pairs can show what changed but can't serve as a new blind test.
+
+### Does the rehearsal video show what Connor wanted?
+
+Both families walk down the aisle together. Connor rehearsed that entrance for weeks. Did he want them to arrive in one group or separately? Without that detail the video alone doesn't show whether his plan worked.
+
+Each [new situation](affect/fortunes.tsv) combines one of three openings with one of two endings. The first two openings change what matters to the person. The third leaves it open. The [writing guide](../training/fortune_writers.md) gives the intended reactions. The [comparison](../training/fortunes.md) uses all 288 combinations for development and holds out an entire writing session at a time. The earlier pairs stay out of these fits.
+
+### What if the only option is the one you dislike?
+
+Leah wants to swim a mile today. She takes 40 minutes and would rather skip the lunchtime session. If the evening session lasts 30 minutes, she needs to go at lunch. If it lasts 50 minutes, she has a choice. If the notice gives only the start time, we can't tell. Her preference stays the same.
+
+Each of the [48 situations](affect/conditions.tsv) has a person, goal, option and opening. Combine one of `wish`, `avoid` and `unsaid` with one of `required`, `optional` and `open`. The [reader](../training/conditions.md) answers two questions for each combination. Each fit holds out all 54 passages from one [writing session](../training/condition_writers.md). These 432 versions form a development set. The reader gets the goal and option explicitly, so this exercise can't test whether it finds them on its own.
+
+### Does a choice tell us what someone wants?
+
+The [preference test](affect/preferences.tsv) changes the evidence about one option. `prefer` supports a wish to use it. `avoid` supports the opposite. In `open`, neither preference follows. A rule might force the same choice in all three versions. A reader sees one version, the person's name, their goal and the option in question.
+
+Each [writing session](../training/preference_writers.md) covers a correction, a change of speaker, a rule, a change of circumstances, a voluntary choice and a quote, in that order. The [first comparison](../training/preferences.md) used classifiers trained only on the previous 432 passages. We later used those 144 test passages for development, including a [separate classifier](../training/evidence_fit.md) that held out one writing session at a time. No outside answer supplied a training label.
+
+For the [follow-up test](affect/current.tsv), we froze the evidence questions and original classifiers before eight new [writing sessions](../training/current_writers.md). We requested GPT-6.1 Sol for A, C, E and G and GPT-6.3 Astra for B, D, F and H. Four separate sessions reviewed all three versions. Before any reader saw them, we clarified who chose an action, separated a goal from a means of achieving it and gave each target a different name. This was new writing in a familiar format. None of the 144 passages entered training for that comparison.
+
+The later [transfer experiment](../training/strength.md) used the local scores and intended answers from each set to fit a classifier for the other set. Both sets now count as development data. The transfer results don't provide another independent test of the evidence check.
+
 ## Splits and sampling units
 
 Keep each `(file, group)` together. A switch is two different setups for exactly the same reply with different intended meanings. A scenario can contain two switches, so the number of switches can exceed the number of groups.

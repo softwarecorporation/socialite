@@ -10,8 +10,13 @@ The emotion tests answer different questions. Use the same test for both models 
 | Which feelings does one comment express? | [28 labels, human votes and transfer to a second dataset](emotions.md) |
 | What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
 | Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
+| Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
+| What made the person feel that way? | [Paired answers on EmoBench](emobench.md) and [the exact questions and order](#recreate-the-emotion-and-cause-comparison) |
+| Which event mattered to the person? | [Change the person's goal](stakes.md) and [replay all four answers in each pair](#change-the-opening-and-keep-the-ending) |
 | Who benefits from a request? | [People negotiating for themselves or someone else](beneficiaries.md) |
+| Can someone dislike an option and still need it? | [Separate preference from necessity](conditions.md) and [hold out all nine versions together](#separate-a-wish-from-a-requirement) |
+| What if someone changes their mind? | [Check the current preference](preferences.md) and [replay the three versions](#check-which-preference-still-holds) |
 | Does a wish or requirement belong to the speaker? | [Six questions about the speaker and other people](presence.md) |
 | How do two people react to one event? | [Two roles in CHIARO](scene.md) and [a change to one person's circumstances](together.md) |
 | Can the reader recognize two positive reactions at once? | [Changing who gets paired in training](mixed_roles.md) and [testing the result on shared events](events.md) |
@@ -19,6 +24,156 @@ The emotion tests answer different questions. Use the same test for both models 
 On development passages we tested [averaging three updates](mean_update.md), [adding dialogue instead of repeating the original examples](additional.md) and [showing the same reply under two questions](demonstration.md). To check [whose claim it is](ownership.md), we compared [what the previous turn adds](context_delta.md) and [the model's yes or no answer](../benchmarks/affect/ownership/confirmation/).
 
 For emotion labels we checked [how scores affect each other](other_scores.md), [when to choose neutral](neutral.md), [whether the order of answers matters](answer_order.md) and [what changes if we score names instead of letters](answer_names.md). Keep those development checks separate from [the test of who felt what](focus.md).
+
+## Give the kind of claim, its owner and its basis more weight
+
+First reproduce the [reply-only check](directness.md#reproduce-the-comparison) and the [eight-pass control](additional.md#repeat-the-comparison). Keep the same MLX environment. The [field comparison](fields.md) trains six adapters, one pair for each of three seeds. Both adapters see the same messages in the same order. Only the loss on specific parts of the answer changes.
+
+```sh
+python -m training.fields train
+python -m training.fields evaluate
+python -m training.fields compare
+```
+
+Compare `.cache/affect/fields/comparison.json` with the [six recorded runs](../benchmarks/affect/fields/). `panels` contains the results for each seed in order. `totals` counts repeated readings of the same 96 passages. The intervals keep those repetitions together. `qualified` tests whether the weighted reader can proceed to new writing. It never changes the installed reader.
+
+### Check whether a second reading can rule out a claim
+
+Replay [the two checks](withdraw.md) on CPU. One looks for a claim about the same person in the original answer. The other asks whether anyone in that role expressed a feeling, wish or need. The second check can't distinguish two people other than the speaker.
+
+```sh
+python -m training.withdraw compare
+cmp .cache/affect/withdraw/comparison.json benchmarks/affect/withdraw/comparison.json
+```
+
+Compare `both` with `trained` for each seed. `removed` lists positions in the original response, starting at zero. `limit` shows what deleting claims could achieve **if we knew the right answers**. To regenerate the role decisions, [reproduce the six questions](#check-six-questions-about-the-speaker-and-other-people), run `python -m training.withdraw roles`, then pass `--roles .cache/affect/withdraw/roles.json` to `compare`.
+
+### Train the two versions of a reply together
+
+Keep the three equal-weight controls from the field experiment. The [paired experiment](hard_side.md) puts both versions of a reply into the same batch. `together` scores each answer independently. `hard` gives more weight to the answer the reader finds harder. Both see the same passages in the same order.
+
+```sh
+python -m training.hard_side train
+python -m training.hard_side evaluate
+python -m training.hard_side compare
+```
+
+Compare `.cache/affect/fields/hard.json` with the [recorded comparison](../benchmarks/affect/fields/hard.json). `changes` lists the passages gained and lost against each control. Read `checks` before interpreting a gain in one column. A reader can match both versions more often and still miss more needs.
+
+## Recreate the emotion and cause comparison
+
+Use the [MLX environment](../requirements-mlx.txt) on Apple silicon. Prepare the decoder and fetch the [pinned files](emobench.json) once. The archive stays in `.cache/affect/emobench`. No command runs the authors' code or contacts the models they tested.
+
+```sh
+python -m socialite.context prepare
+python -m training.emobench fetch
+python -m training.emobench check
+```
+
+The check covers 11,200 questions. It verifies the four recorded choice orders, every possible follow-up and the versions without the story. The longest input has 478 tokens. The question digest is `d8e8a0ff55812b3ca30f685c23c0934bb9b5425ef89259d5a10ecb4bab7a3125`.
+
+Run the local reader before scoring. If the run stops, repeat `read`. It checks completed targets against the inputs and the saved answers' digests before reusing them. `compare` requires all 200 and won't fill in a missing answer.
+
+```sh
+python -m training.emobench read
+python -m training.emobench compare
+python -m training.emobench_groups
+cmp .cache/affect/emobench/comparison.json benchmarks/affect/emobench/comparison.json
+cmp .cache/affect/emobench/groups.json benchmarks/affect/emobench/groups.json
+```
+
+In `.cache/affect/emobench/comparison.json`, `matched` covers the 193 targets whose answer choices match the release. `reconstruction` includes seven more with different wording. Compare `free` against `first/` for individual answers. Keep `vote/` and the local rules that combine multiple questions separate. See the [scoring rules](emobench.md) for what each reader saw.
+
+`emobench_groups` checks all 12 English Base scores in [Table 1](https://arxiv.org/html/2402.12071v3#S4.T1) against the 200-target reconstruction. The [paper](https://arxiv.org/html/2402.12071v3#S3.SS1) describes 121 scenarios. The released questions contain 140 distinct English stories after folding case and whitespace. Three pairs share a Chinese translation despite slight differences in English. `groups.json` repeats the uncertainty calculation with those translations as group identifiers. The model still sees English only. Neither grouping recovers the authors' original scenario IDs.
+
+The `response_audit` in that file separates attempts with a missing first answer, a missing follow-up and two valid answers. It compares the original answers with a restricted choice of letters. We added this check after seeing the scores. Neither method gets the correct feeling as an input to the second question.
+
+## Change the opening and keep the ending
+
+The [new stories](../data/affect/stakes.tsv) come in pairs. Each half of the test contains one version of every story. In the second question, each reader gets back **the feeling they chose** in the first question. The [writing assignments](stakes_writers.md) and answers stay out of both questions.
+
+To replay the saved answers, use the [CPU environment](#check-the-external-comparisons-on-a-cpu). The first command needs neither a model download nor an API key. It reconstructs the local decisions from scores and the outside readers' decisions from their numbered replies.
+
+```sh
+python -m training.stakes compare
+cmp .cache/affect/stakes/comparison.json benchmarks/affect/stakes/comparison.json
+```
+
+To inspect the questions for one reader, set `reader` to an answer directory and run the commands below. Use `--packet 2` and `emotion-2.txt` together for the second half.
+
+```sh
+reader=$(find benchmarks/affect/stakes/answers -mindepth 1 -type d | sort | head -1)
+python -m training.stakes questions --packet 1
+python -m training.stakes questions --packet 1 --emotion-file "$reader/emotion-1.txt"
+```
+
+To rerun the local 9B model, use the [MLX environment](../requirements-mlx.txt) with `socialite.context prepare` complete. `check` tests all 6,912 tokenized questions, including the controls without an opening. `read` saves one record per opening and one per shared ending. It verifies any existing records before it resumes. Compare the new answers with the stored ones before you replay the comparison. Hardware or library changes can affect the scores.
+
+```sh
+python -m training.stakes check
+python -m training.stakes read
+cmp .cache/affect/stakes/local.jsonl benchmarks/affect/stakes/answers/local.jsonl
+```
+
+### Describe what each feeling means
+
+The [reaction comparison](reactions.md) keeps the original event choice, even when it was wrong. It tests six ways of ordering the feelings. Replay the published answers on CPU:
+
+```sh
+python -m training.reactions compare
+cmp .cache/affect/stakes/reactions/comparison.json benchmarks/affect/stakes/reactions/comparison.json
+```
+
+To repeat the model run in the MLX environment, run `python -m training.reactions check`, then `python -m training.reactions read`. Supply `--answers .cache/affect/stakes/reactions/answers.json` to `compare`. Check the six scores for each question against the [original answers](../benchmarks/affect/stakes/reactions/answers.json). `no_hint` hides the chosen event when asking about the feeling. `ending` also removes the opening from the story.
+
+### Learn to compare six explanations
+
+The [ranker](reaction_rank.md) learns from [96 separate stories](../data/affect/reaction_train.tsv). The original 48 pairs remain evaluation only. On CPU, replay the scores, all ten outside readers and the uncertainty intervals from the published answers:
+
+```sh
+python -m training.reaction_rank compare
+cmp .cache/affect/stakes/rank/comparison.json benchmarks/affect/stakes/rank/comparison.json
+```
+
+To train it, first run `training.reactions read` as above. Keep those cached readings for the evaluation. Use the [MLX and PyTorch environment](emotions.md#repeat-the-comparison-on-apple-silicon) and fix the training result before gathering the remaining evaluation inputs:
+
+```sh
+python -m training.reaction_rank train-inputs
+python -m training.reaction_rank fit
+folder=.cache/affect/stakes/rank
+fit=$(shasum -a 256 "$folder/fit.json" | cut -d' ' -f1)
+python -m training.reaction_rank test-inputs --fit "$fit"
+python -m training.reaction_rank predict --fit "$fit"
+python -m training.reaction_rank compare --answers "$folder"
+```
+
+Compare the decisions in `comparison.json` with the [saved results](../benchmarks/affect/stakes/rank/comparison.json). Only the inputs to `fit` affect training. The same event choice feeds every new method, so `ceiling` counts the pairs a perfect emotion reader could still solve. Keep the fitted weights on your machine.
+
+### Allow more time before the same decision
+
+The [preference pilot](consider.md) asks about eight situations, each with three versions. Each question allows up to 2,048 extra tokens. A reading that reaches the limit without finishing counts as a miss. The files contain the final choice scores, completion status, counts and checksums only.
+
+Replay the pilot on CPU:
+
+```sh
+python -m training.consider compare pilot
+cmp .cache/goemotions/focus/conditions/preferences/consider/pilot-results.json benchmarks/affect/preferences/consider/pilot-results.json
+```
+
+To run the decoder, replace `compare pilot` with `read pilot`. Then use `compare pilot --answers` followed by the directory containing your `pilot.json`. The model never sees the answer key, a second version in the same context or another reader's choice. Only seven answers finished, so the [stopping rule](consider.md) ruled out a full run.
+
+### Change the ending as well as the opening
+
+The [six versions of each situation](fortunes.md) use new fiction. They don't use any reader's answers to the earlier pairs. Use the [MLX and PyTorch environment](emotions.md#repeat-the-comparison-on-apple-silicon) with the local 9B decoder. Keep all fitted weights on your machine.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.fortunes check
+"$M" -m training.fortunes extract
+"$M" -m training.fortunes compare
+```
+
+The first command checks 1,584 questions, including the controls with one part of the story missing. In `.cache/goemotions/focus/fortunes/comparison.json`, `reversals` counts situations where the reader recognizes all four changes of fortune. `complete` also requires saying the story doesn't settle the question in the remaining two versions. Check `false_feelings` for guesses about those versions. These are development results across eight writing sessions.
 
 ## Check the emotion comparisons
 
@@ -70,6 +225,20 @@ selection=114ce15b6634761c9fb8002ddf249452a2473781437a228af017d83e70bcca3f
 
 Compare the reports under `.cache/goemotions/choice-fusion/` with the [combined results](../benchmarks/affect/choice-fusion/). If your fit gives a different digest, check the validation inputs, coefficients and decisions before proceeding. A new fit should have its own recorded digest and be reported as a separate run.
 
+### Check whether the same words help a second time
+
+The [word comparison](lexical.md) tests whether parts of a comment help correct the decoder's 28 scores. First [retrain the original readouts](emotions.md#retrain-the-readout) through the repeat fits for seeds 43 and 44. Keep the validation states. Then [reproduce the held-out training predictions](continuation.md#thirty-more-epochs-did-not-close-the-gap). Those predictions keep each comment out of the fit that supplied its starting scores.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.lexical fit
+"$M" -m training.lexical compare
+```
+
+`fit` uses one CPU thread. It fits the text-only control once, then fits three corrections for each seed. To repeat one fit, pass both `--seeds 42` and `--arms joint`, replacing the seed and method as needed. The comparison checks the base weights and repeats their validation scores before applying a correction. In `.cache/goemotions/lexical/comparison.json`, `changes` subtracts each control from `joint` before averaging over seeds. `mixed_exact` counts whole comments with several labels, not individual feelings.
+
+Keep the feature identifiers and coefficients local. Matching an identifier against a dictionary can reveal a word. Publish only the [aggregate results](../benchmarks/affect/lexical/). We stopped at validation because the correction lowered average precision in all three runs.
+
 ### Check the writer's own reaction
 
 To replay [the scores](../benchmarks/affect/focus/) without a decoder, use the CPU environment below. The test reads both answer batches and the local readers’ saved choices, then checks every pair and the paired intervals.
@@ -94,6 +263,19 @@ To refit the [writer classifier](focus.md), use the [training environment and da
 "$M" -m training.focus export
 cmp .cache/goemotions/focus/writer.npz socialite/writer.npz
 ```
+
+To test whether a [second question about the event](appraisal.md) helps, keep the original `focus` files. Run these commands on the GoEmotions comments before evaluating any further personal stories:
+
+```sh
+"$M" -m training.appraisal extract
+"$M" -m training.appraisal fit
+"$M" -m training.appraisal compare
+cmp .cache/goemotions/focus/appraisal/comparison.json benchmarks/affect/appraisal/comparison.json
+```
+
+In `.cache/goemotions/focus/appraisal/comparison.json`, `both` uses both readings of each comment. `double` repeats the first reading. `shuffled` mixes up the second readings during training. At evaluation every reader sees only the message under test. `false_feelings` counts how often the reader named an emotion on a comment that raters marked neutral.
+
+The [second question failed the development check](../benchmarks/affect/appraisal/). We didn't use this classifier on the remaining accounts.
 
 Run each specialist locally with the pinned files from `training.specialists`. You only need one checkpoint on disk at a time. We used CPU inference for these 256 messages. To inspect the anonymous questions, use `training.focus_exam questions --batch 1` and `--batch 2`. The comparison reads the [first replies](../benchmarks/affect/focus/answers/) from disk.
 
@@ -165,6 +347,36 @@ cmp .cache/affect/crowd/comparison.json benchmarks/affect/focus/accounts.json
 
 Only the [aggregate report](../benchmarks/affect/focus/accounts.json) is for publication. In each matrix rows give the writer’s label and columns give the prediction. The last column counts rejections. Amusement has no reference examples, so its recall is undefined.
 
+### Compare twelve feelings on masked accounts
+
+Use the same sources, controls and [MLX and PyTorch environment](emotions.md#repeat-the-comparison-on-apple-silicon) as above. Follow [BamNLP’s research guidance](https://www.emotionanalysis.de/ethics/). Keep the accounts, predictions, features and weights local. Only `fetch` downloads the two [pinned specialist checkpoints](masked_models.json). It doesn't load the accounts.
+
+```sh
+M=.cache/mlx/bin/python
+P=.cache/goemotions/focus/masked
+"$M" -m training.masked fetch --model deberta
+"$M" -m training.masked fetch --model xlmr
+"$M" -m training.masked check
+"$M" -m training.masked extract
+"$M" -m training.masked train
+```
+
+`check` verifies input lengths, answer tokens and the earlier sample. `extract` reads only the training and validation descriptions into the decoder. It can resume from complete batches of 64. Inspect `selection.json` before evaluating on the remaining accounts. `selected` names the reader that won on validation under the [fixed selection rule](masked.md). Keep the printed digest with the run.
+
+`train` also fits [two classifiers that can return several answers](cutoffs.md). Both use the selected reader's inputs. Only `weighted` gives rare positive examples more weight. Check the twelve validation cutoffs for each classifier under `thresholds`. Neither classifier takes part in the original selection.
+
+```sh
+fit=$(shasum -a 256 "$P/selection.json" | cut -d' ' -f1)
+"$M" -m training.masked local --fit "$fit"
+"$M" -m training.masked specialist --model deberta --fit "$fit"
+"$M" -m training.masked specialist --model xlmr --fit "$fit"
+"$M" -m training.masked compare --fit "$fit"
+```
+
+In `comparison.json`, `twelve` requires one answer. `sets` uses the specialists' own thresholds. `seven` restricts the answers to categories the original readers share. A `_common` table omits inputs that any reader in that comparison couldn't read in full. A positive `delta` in these tables favors the selected local fit.
+
+In `binary_first` and `binary_sets`, a positive `delta` favors `weighted`. The first table takes the highest score. The second lets each classifier return all answers that pass its cutoffs. Compare readers within a table only.
+
 ### Check the speaker's emotion in context
 
 Use the [MLX environment and 9B decoder](emotions.md#repeat-the-comparison-on-apple-silicon). You don't need the specialist checkpoints. `fetch` downloads the [CEI files](../references.MD#what-does-a-speaker-feel-behind-an-indirect-remark), checks all 2,100 archived questions against the original text and compares both releases' votes. The remaining steps run offline. `extract` saves batches of 16. You can resume it after an interruption.
@@ -211,6 +423,164 @@ cmp .cache/affect/beneficiaries/comparison.json benchmarks/affect/beneficiaries/
 ```
 
 Keep the turns and answers under `.cache/affect/beneficiaries/` on your machine. Only `comparison.json` contains aggregate results. The two reference groups describe negotiating strategies. They do not establish a person's actual needs.
+
+### Separate a wish from a requirement
+
+Use the [MLX and PyTorch environment](emotions.md#repeat-the-comparison-on-apple-silicon) and 9B decoder. The [fictional situations](../data/affect/conditions.tsv) ship with this repository. You don't need an external dataset. Check the 1,296 questions before extracting features. The decoder sees one passage and one question at a time.
+
+```sh
+M=.cache/mlx/bin/python
+"$M" -m training.conditions check
+"$M" -m training.conditions extract
+"$M" -m training.conditions compare
+```
+
+Inspect `.cache/goemotions/focus/conditions/comparison.json`. In each pair of decisions, the preference comes first. The labels run from zero to two in the column order of the [writing instructions](condition_writers.md). `complete` counts passages with both answers right. `constraint_triples` requires both answers right across all three changes in access. `situations` requires all nine combinations. Compare the 48 situations across the eight held-out sessions. See the [decision rules](conditions.md) before interpreting a difference.
+
+The first fit made more unsupported claims of necessity than the original questions. The [second comparison](support.md) uses the same writing. It asks for evidence of each preference and each practical constraint separately. Keep the first fit and reading files in place. Run:
+
+```sh
+"$M" -m training.support check
+"$M" -m training.support extract
+"$M" -m training.support compare
+```
+
+In `.cache/goemotions/focus/conditions/support/comparison.json`, `support` gives the four yes or no answers grouped by field before training. A conflict counts as a miss even when the correct answer is unknown. `results` compares the six new fits and all eight original readings. The `matched` reader gets all four checks in addition to the original preference and necessity questions.
+
+To [limit false requirements](necessity.md), keep both sets of readings and run the following command. It reuses the recorded states. It doesn't load the decoder or read new stories.
+
+```sh
+"$M" -m training.necessity
+"$M" -m training.necessity_order
+```
+
+Check `.cache/goemotions/focus/conditions/necessity/comparison.json`. `boundaries` lists the cutoffs, each fitted without the named writing session. Compare `fixed` with `fixed_cut` to see the cost of withholding uncertain claims. A `triple` here checks only necessity. The [first two comparisons](../benchmarks/affect/conditions/) also required the preference to be right.
+
+The [cutoff diagnostic](necessity_order.md) checks the saved decisions before ranking the held-out scores. In the same folder, `order.json` shows how many true requirements a cutoff could recover **with access to the answers**. Index seven in `universal` allows seven false requirements. The same index in `by_session` splits that budget among eight separate cutoffs. Neither number measures a new reader.
+
+#### Ask what would work without the option
+
+After the cutoff diagnostic, ask [about the alternatives](routes.md). Each passage gets six orders of the same answers, first as definitions alone and then with names. The model sees only one question at a time.
+
+```sh
+"$M" -m training.routes check
+"$M" -m training.routes extract
+"$M" -m training.routes compare
+```
+
+In `.cache/goemotions/focus/conditions/routes/comparison.json`, compare `named_agree` with `named_mean`. The first leaves the answer open when any order disagrees. The second uses the highest average score after restoring the answers to their original order. `audit` shows where changing just the order changed the answer.
+
+#### Train against the most convincing false requirements
+
+If `qualified` is false in the substitute comparison, keep its cached scores and states. Run the [ranking experiment](priority.md) in the same environment:
+
+```sh
+"$M" -m training.priority
+```
+
+In `.cache/goemotions/focus/conditions/priority/comparison.json`, compare `extra_hard` with `extra_all` to isolate the effect of giving difficult cases more weight. Compare it with `base_hard` to check whether asking about substitutes helps. Each score in `results` uses a cutoff fitted without that writing session. `order` shows what a cutoff could do with the answers visible. Keep those numbers separate.
+
+### Check which preference still holds
+
+To rescore the [saved answers](../benchmarks/affect/preferences/answers/) on CPU, run the following commands. The first prints one packet of 48 questions. No packet includes two versions of a situation.
+
+```sh
+M=.cache/mlx/bin/python
+P=.cache/goemotions/focus/conditions/preferences
+"$M" -m training.preferences questions --packet 1
+"$M" -m training.preferences compare
+cmp "$P/comparison.json" benchmarks/affect/preferences/comparison.json
+```
+
+To train the four local classifiers, first [extract the original passages](#separate-a-wish-from-a-requirement). Save the digest that `fit` prints before you check the [new stories](../data/affect/preferences.tsv). Keep these weights local. Read each test passage with the frozen decoder and all four classifiers. To compare your readings with the same outside answers, use a separate directory:
+
+```sh
+FIT=$("$M" -m training.preferences fit)
+"$M" -m training.preferences check
+"$M" -m training.preferences read --fit "$FIT"
+mkdir -p "$P/replay"
+cp -R benchmarks/affect/preferences/answers/. "$P/replay/"
+cp "$P/fit.json" "$P/local.json" "$P/replay/"
+"$M" -m training.preferences compare --answers "$P/replay"
+```
+
+In `comparison.json`, `correct` counts individual answers. `complete` requires all three answers for a situation. `invented` counts positive or negative preferences attributed to people whose wishes the text leaves open. The [decision rules](preferences.md) use whole writing sessions for uncertainty. This test doesn't ask whether the person has another workable option.
+
+#### Try an example without saving the passage
+
+After [setting up the 9B reader](../README.md#read-an-exchange-locally), run [Mina's example](../README.md#who-chose-the-handwritten-price-tags). You don't need a local fit for the [evidence check](../benchmarks/affect/current/). Pass one JSON object on standard input. Keep the person, goal and option on one line each. Each complete question must fit in 512 tokens.
+
+The command prints one `preference`: `prefer`, `avoid` or `unclear`. It checks four possible sources of evidence in four orders, then the direction of the preference in both orders. A tie on either question gives `unclear`.
+
+To run the earlier readers instead, replace `socialite.context preference` with `training.try_preference --fit "$FIT"`. Use the digest from the fit above. `question` is the decoder's first choice. `scores` uses the three answer scores. `combined` adds the hidden state from the same pass. Change only `passage` and compare your output with these local runs:
+
+| Passage | `preference` | `question` | `scores` | `combined` |
+| --- | --- | --- | --- | --- |
+| They put Mina on the morning crew without asking. | `unclear` | `unclear` | `unclear` | `unclear` |
+| Mina asked for the morning shift because afternoons are for fencing practice. | `prefer` | `prefer` | `prefer` | `prefer` |
+| Mina says she would rather work any shift except mornings. | `avoid` | `avoid` | `avoid` | `avoid` |
+
+The first passage describes an assignment. It leaves Mina's preference open. These examples illustrate the answer format. For a case where the earlier readers disagree, see [Cora's workshop](../benchmarks/affect/preferences/).
+
+The command makes no network request and writes no passage, feature or result to disk. Your shell can keep command history, so pipe private input from a trusted source instead of pasting it into a command. These are experimental readings. Neither agreement nor a confident answer implies permission to keep or act on a preference.
+
+#### Ask the question both ways
+
+To check [reversed questions](opinion.md) on the same passages, use the first readings above. The comparison replays the published [token scores](../benchmarks/affect/preferences/opinion/answers.json) on CPU:
+
+```sh
+"$M" -m training.opinion compare
+cmp "$P/opinion/comparison.json" benchmarks/affect/preferences/opinion/comparison.json
+```
+
+To generate those scores locally, run `training.opinion check`, then `training.opinion read` with the same interpreter and decoder. Pass `--answers "$P/opinion/answers.json"` to `training.opinion compare`. `counts` gives the number of disagreements and ties. `results` counts missing preferences separately from preferences read backwards. This second use of the passages is a development comparison.
+
+#### Check for evidence before choosing a direction
+
+One [question](basis.md) asks what evidence there is for a preference. Another asks which way the person leans. A [separate fit](evidence_fit.md) learns when to leave that second question unanswered. Replay both comparisons on CPU:
+
+```sh
+"$M" -m training.basis compare
+cmp "$P/basis/comparison.json" benchmarks/affect/preferences/basis/comparison.json
+"$M" -m training.evidence_fit compare
+cmp "$P/evidence_fit/comparison.json" benchmarks/affect/preferences/evidence_fit/comparison.json
+```
+
+In `basis/comparison.json`, `diagnosis` uses the answer key to correct one decision at a time. Only `results` contains predictions. In `evidence_fit/comparison.json`, `gate` learns to recognize evidence. `fixed_direction` uses the same direction scores without training that second classifier. All seven new fits hold out one writing session at a time. Their scores describe development on the old test, not performance on another test.
+
+To refit, keep the features from `training.preferences read`. Run `training.basis check` and `training.basis read`, then compare `"$P/basis/answers.json"` with the [published scores](../benchmarks/affect/preferences/basis/answers.json). The fit checks those scores against the local features. Run `"$M" -m training.evidence_fit train`, then pass `--training "$P/evidence_fit/training.json"` to `training.evidence_fit compare`.
+
+#### Test the evidence questions on new situations
+
+The [second test](current.md) uses [144 different passages](../data/affect/current.tsv). Run the scoring on CPU without weights or a network connection. Print one of three packets to see what each outside reader received.
+
+```sh
+M=.cache/mlx/bin/python
+P=.cache/goemotions/focus/conditions/preferences
+"$M" -m training.current questions --packet 1
+"$M" -m training.current compare
+cmp "$P/current/comparison.json" benchmarks/affect/current/comparison.json
+```
+
+To repeat inference, keep the original classifier files from `training.preferences fit`. `read` verifies both against the recorded digests. A different fit can't reproduce this exact comparison. Run `check` to verify the token limit and answer boundaries. The decoder scores 144 direct questions, 288 reminder questions and 1,152 questions about evidence and direction, including controls.
+
+```sh
+"$M" -m training.current check
+"$M" -m training.current read
+cmp "$P/current/local.json" benchmarks/affect/current/answers/local.json
+```
+
+`source` uses four orders of the evidence question and two orders of the direction question. `old_presence` keeps the direct question's decision about whether to answer. `old_direction` keeps its choice between a wish and an aversion. `binary` reduces the evidence question to two options. `first` uses one evidence order. The [scoring rules](current.md#what-would-count-as-a-gain) keep these controls separate from the earlier readers and the outside models.
+
+#### Train on one set of situations and predict the other
+
+The [transfer test](strength.md) uses both sets as development data. It keeps the choice between a wish and an aversion fixed and learns when to withhold that choice. To fit the fourteen classifiers on CPU, use the Python environment with PyTorch. The inputs are the published scores, so you don't need the decoder.
+
+```sh
+python -m training.strength
+```
+
+Compare `totals` and `checks` in `.cache/goemotions/focus/conditions/preferences/strength/comparison.json` with the [recorded results](../benchmarks/affect/current/strength/comparison.json). Each `panels` entry names the set it trained on. Check both directions separately before using the total. Keep the fitted weights local.
 
 ### Check six questions about the speaker and other people
 
@@ -352,6 +722,20 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -k test_call_scores_replay -v
 ```
+
+### Check later answers to the same calls
+
+The original rankings keep the responses available at the time. The [later comparison](../benchmarks/later/) reuses the two published sets of 274 single calls. Only readers missing from each round took that round again. No new answers enter training, the CSV, or the original rankings.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -k test_later_answers -v
+```
+
+This check rebuilds both question packets, verifies the published hashes, and pairs each response with the saved Socialite decision. In [the results](../benchmarks/later/scores.json), `gained` counts calls only Socialite got right. `lost` counts those only the other reader got right. `missing` lists readers without a complete run. These scripts and answers were already public, so this comparison can't measure generalization to unseen calls.
+
+For each round, `simultaneous_95_pp` compares Socialite with every outside reader who finished that round. All readers share the same 10,000 samples of 141 playful and 133 serious calls, drawn with replacement. For each sample we measure how far each gap moved from its original value. We take the largest absolute movement across readers. The 95th percentile of those maxima gives the margin on either side of each gap. The check also reproduces the original unadjusted intervals.
+
+Each round came from six writing sessions. In `without_writer_pp`, each key identifies the session we left out. Each value gives Socialite's lead or deficit in percentage points after recalculating both rates on the other five sessions. These six omissions show whether a comparison depends on one writer. They aren't confidence intervals.
 
 ### Check whether a different cutoff could close the gap
 
