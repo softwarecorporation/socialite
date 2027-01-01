@@ -11,7 +11,8 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import attribution, components, composition, directness, joint, mean_update, projection, quotes, signal_comparison
+from training import (attribution, components, composition, directness, fields, joint, mean_update,
+                      projection, quotes, signal_comparison, withdraw)
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -141,6 +142,12 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(reports[split]["split_sha256"], digest(path))
             self.assertEqual(reports[split]["evidence_sha256"], fit["reader_sha256"])
         self.assertEqual(mean_update.summarize(**reports), json.loads((merged / "selection.json").read_bytes()))
+
+    def test_weighted_fields_replay_each_seed_against_the_matching_control(self):
+        folder = directness.ROOT / "fields"
+        self.assertEqual(fields.compare(folder), json.loads((folder / "comparison.json").read_bytes()))
+        folder = directness.ROOT / "withdraw"
+        self.assertEqual(withdraw.compare(folder / "roles.json"), json.loads((folder / "comparison.json").read_bytes()))
 
     def test_additional_writing_uses_the_same_training_budget_as_repetition(self):
         folder = directness.ROOT / "additional"

@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -92,16 +93,29 @@ def anchors(encoder, rows, states, source):
     return frozen
 
 
-def objective(view, state, target, rival, mean_length=None, anchor=None):
+def field_weights(tokenizer, answer):
+    """Double the first three values of each record, preserving total answer weight."""
+    strings = list(re.finditer(r'"(?:[^"\\]|\\.)*"', answer))
+    if [json.loads(m[0]) for m in strings] != [s for item in json.loads(answer) for s in item]:
+        raise ValueError("Could not locate all answer fields")
+    spans = [(m.start() + 1, m.end() - 1) for i, m in enumerate(strings) if i % 5 < 3]
+    offsets = tokenizer.encode(answer, add_special_tokens=False).offsets
+    weights = [1 + any(a < end and b > start for start, end in spans) for a, b in offsets]
+    weights.append(1)  # The stop token is outside the JSON.
+    return np.array(weights, dtype=np.float32) * (len(weights) / sum(weights))
+
+
+def objective(view, state, target, rival, mean_length=None, anchor=None, weights=None):
     import mlx.core as mx
     from mlx import nn
 
     logits = next_logits(view, state, len(target))
     losses = nn.losses.cross_entropy(logits, mx.array(target), reduction="none")
+    weighted = losses if weights is None else losses * weights
     if anchor is not None:
-        losses = losses + mx.maximum(0.0, losses - anchor)
+        weighted = weighted + mx.maximum(0.0, losses - anchor)
     # Gradients are averaged over passages below. Normalize only the token loss.
-    loss = losses.mean() if mean_length is None else losses.sum() / mean_length
+    loss = weighted.mean() if mean_length is None else weighted.sum() / mean_length
     if rival is not None:
         pivot, other = rival
         margin = logits[pivot, target[pivot]] - logits[pivot, other]
@@ -126,7 +140,14 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DA
     print(recipe, seed, params_count, "trainable parameters", flush=True)
     optimizer = optim.AdamW(learning_rate=0.0008 if recipe != "wide" else 0.0004, weight_decay=0.01)
     gradient = nn.value_and_grad(adapter, objective)
-    frozen = anchors(encoder, rows, states, source) if recipe == "retain" else {}
+    frozen = anchors(encoder, rows, states, source) if recipe in ("retain", "fields") else {}
+    weights = {}
+    if recipe == "fields":
+        with source.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                weights[row["id"]] = mx.array(field_weights(encoder.tokenizer, row["answer"]))
+        if weights.keys() != rows.keys() or any(len(weights[k]) != len(rows[k][1]) for k in rows):
+            raise ValueError("Misaligned token weights")
     details = dict(recipe=recipe, seed=seed, trainable=params_count, revision=REVISIONS["9B"],
                    train_sha256=digest(source), epochs=[])
     directory = output / f"{recipe}-{seed}"
@@ -136,12 +157,12 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DA
         losses, norms = [], []
         for start in range(0, len(order), BATCH):
             batch = order[start:start + BATCH]
-            mean_length = sum(len(rows[k][1]) for k in batch) / len(batch) if recipe in RETENTION else None
+            mean_length = sum(len(rows[k][1]) for k in batch) / len(batch) if recipe in RETENTION or weights else None
             total = None
             for key in batch:
                 target = rows[key][1]
                 rival = rivals.get(key) if recipe != "attention" else None
-                loss, grad = gradient(view, states[key], target, rival, mean_length, frozen.get(key))
+                loss, grad = gradient(view, states[key], target, rival, mean_length, frozen.get(key), weights.get(key))
                 total = grad if total is None else tree_map(lambda a, b: a + b, total, grad)
                 mx.eval(loss, total)
                 losses.append(loss.item())
