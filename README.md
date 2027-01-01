@@ -12,6 +12,7 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 | Ask | Use | Inspect the answers |
 | --- | --- | --- |
 | Who feels, wants or needs what? | `signals` | [Read the evidence](https://socialite.tsc.hk/#signals) and [compare the readers](https://socialite.tsc.hk/#exchanges) |
+| What does one marked phrase mean to the writer? | `training.reprise` | [Compare four meanings of the same words](https://socialite.tsc.hk/#reprise) |
 | Would they choose to do it? | `preference` | [See who picked the price tags](https://socialite.tsc.hk/#choice) |
 | Do they want it or do they need it? | `training.conditions` | [Change the constraint, keep the wish](https://socialite.tsc.hk/#requirements) |
 | Why did that news matter to this person? | `training.stakes` | [Change the opening, keep the ending](https://socialite.tsc.hk/#stakes) |
@@ -43,6 +44,21 @@ printf '%s\n' 'Stove or kettle for tea in the ferry canteen? “The kettle.” B
 Mum suggested it. I’m excited about it. I’d choose it for the view. We can’t reach the wedding on time without it. Those are four different readings of [the same phrase](data/affect/frames.tsv). The reader saw just one note at a time.
 
 We trained a filter on the 72 notes above. It stopped all 24 false attributions in [24 new situations](benchmarks/affect/frames/) but rejected 29 genuine views. It got all four readings right in **7 situations**, compared with eight for the direct question and 23 or 24 for the three outside readers.
+
+## What changes when the reader learns all four meanings together?
+
+We turned those 96 notes into training data. One local 9B decoder reads each note with the phrase hidden and visible. A linear classifier then chooses among four answers. Here is what it returned for [four new notes about a library](data/affect/reprise.tsv#L11), one at a time.
+
+| What the writer says about “the old date stamp” | Reading |
+| --- | --- |
+| Scratch that. I’d keep the lending records instead. | `none` |
+| It’s making me cry into my sleeve. Mum used it every morning for thirty years. | `feeling` |
+| They offered me a bookend. I’ll take the stamp for Mum’s sake. | `wish` |
+| Without it I can’t make a comparison print. | `need` |
+
+On the [same 96 fresh notes](benchmarks/affect/reprise/), the new reader got **93 right**, the two-stage filter 77 and the direct question 84. It solved 21 of 24 whole situations. GPT-6.2 Astra, Claude Opus 5.5 and GLM 5.3 each solved 24. The new reader made one unsupported claim and twice mistook a wish or need for a feeling. The improvement missed our statistical criteria.
+
+[Try it locally](training/README.md#train-the-four-answers-together). These are forced choices on marked phrases in fiction. The reader doesn’t find the phrases itself. It doesn’t change `signals`, store a memory or authorize an action.
 
 ## Would Celia still need the machine if the courier came later?
 

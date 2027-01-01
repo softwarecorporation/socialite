@@ -111,6 +111,10 @@ Each row of [the first set](affect/frames.tsv) contains four notes. The marked p
 
 GPT-6.1 Sol wrote A, C, E, G, I and K. Grok 4.6 wrote B, D, F, H, J and L. Each letter used a separate session. We edited the notes before prediction. None of the 96 notes matched the 67,749 earlier strings we checked after normalization. The [filter](../training/frames.md) learned from the previous 72 notes. No outside answers entered training.
 
+For [the second set](affect/reprise.tsv), we kept the same mix of writing models but used twelve new sessions, [different settings](../training/reprise_writers.md) and a different shuffle. This time the first situation in each session carries the distraction. We edited the notes before prediction. None matched the 67,845 earlier strings we checked, and no marked phrase repeated from either previous test. After hiding the phrase, the 96 notes were still distinct from one another and from all 248 earlier training messages.
+
+The [four-way fit](../training/reprise.md) used the intended labels from the first set. That makes the first set training material for this comparison. The two sets share an editor, two writing models and a similar brief. Holding out phrases and settings doesn’t rule out shared writing habits.
+
 ### What if a practical requirement stays the same?
 
 Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.

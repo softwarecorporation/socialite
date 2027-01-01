@@ -424,6 +424,27 @@ cmp .cache/affect/frames/local.json benchmarks/affect/frames/answers/local.json
 
 The digest from `fit` should match `fit` in the comparison. Pipe a single note with one marked phrase to `python -m training.frames try` to compare the direct question, split question and both trained filters. This reads the note six times without saving it.
 
+#### Train the four answers together
+
+The [joint reader](reprise.md) uses the first 96 notes as training data and tests on [96 different notes](../data/affect/reprise.tsv). To use it locally after [MLX setup](../README.md#read-an-exchange-locally), run `prepare` once. This generates 384 readings of the public training notes. It saves those features locally and prints a digest of the fits. `try` uses four passes per note. It neither stores the note nor compares it with other test cases.
+
+```sh
+python -m training.reprise prepare
+printf '%s\n' 'I said we ought to save “the old date stamp” when the library moves. Scratch that. I’d keep the lending records instead.' | python -m training.reprise try
+```
+
+To replay the [recorded comparison](../benchmarks/affect/reprise/) on CPU, skip `prepare` and run:
+
+```sh
+python -m training.reprise compare
+for file in comparison readings; do
+    cmp ".cache/affect/reprise/$file.json" "benchmarks/affect/reprise/$file.json"
+done
+python -m unittest discover -s tests -k test_four_context -v
+```
+
+For all 17 local rules, run `python -m training.meaning read` and `python -m training.reprise prepare` first. Then run `python -m training.reprise read` and compare `.cache/affect/reprise/local.json` with the [first local readings](../benchmarks/affect/reprise/answers/local.json). This full test uses 576 prompts, including the question that only the earlier rules use. The fitted weights stay local. `questions --packet 1` through `4` reproduce the shuffled outside inputs just as in the first test.
+
 #### Keep the requirement fixed
 
 The [practical notes](roles.md) test all five feelings. On CPU, refit the five rules on earlier writing, check the digest of the coefficients and replay all readers. The [second study](direction.md) checks the decisions of four more fits on the same messages. Replaying its measurements does not refit those four models.
