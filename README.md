@@ -17,6 +17,7 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 | Why did that news matter to this person? | `training.stakes` | [Change the opening, keep the ending](https://socialite.tsc.hk/#stakes) |
 | Can a story convey pride without saying “proud”? | `training.masked` | [Compare twelve feelings with two specialists](https://socialite.tsc.hk/#hidden-feelings) |
 | Can the writer feel two things at once? | `writer --multiple` | [Move the nerves from the director to the writer](https://socialite.tsc.hk/#voices) |
+| Does the writer share someone else’s joy? | `training.sharing` | [Add three words to a bookbinder’s note](https://socialite.tsc.hk/#sharing) |
 | Which reaction belongs to the writer? | `writer` | [Swap two people's reactions](https://socialite.tsc.hk/#writer) |
 | Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
 | Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
@@ -101,7 +102,11 @@ The experimental command checks the writer’s **current** feelings. It asks abo
 
 On [80 new fictional pairs](benchmarks/affect/voices/), asking about the writer raised macro F1 from **71.45 to 88.27** compared with `emotions --broad`. It got every label right in both messages of **48 pairs**, up from 10. All eleven outside readers solved more pairs, from 62 to 80. [Check each answer](https://socialite.tsc.hk/#voices), including the mistakes.
 
+On [80 different pairs](benchmarks/affect/sharing/), we asked who felt it: the writer, someone else, both or neither. After setting cutoffs on 60 separate messages, four choices solved **53 pairs**, compared with 42 for `writer --multiple` and eight for `emotions --broad`. Seven outside readers solved all 80. The four-choice rule missed 15 fewer feelings than `writer --multiple` but added one more unsupported label. The adjusted interval included a tie, so the command still asks yes or no.
+
 **The gain didn’t carry over to human comments.** On [256 English BRIGHTER comments](benchmarks/affect/voices/#the-writer-question-missed-more-feelings-in-human-comments), the writer question added 84 fewer labels the raters hadn’t picked but missed 79 more that they had. It scored 45.45, compared with 52.09 for `emotions --broad`, 55.54 for Socialite’s combined scores and 57.49 for VvG-1’s combined scores. Keep the two tasks separate: people can recognize fear in a story without the writer saying they feel it now.
+
+We then asked [what the speaker might have felt](benchmarks/affect/voices/#asking-what-the-speaker-might-have-felt-recovered-more-fear). The score rose to **56.71** on the same comments. On [384 different comments](https://socialite.tsc.hk/#speaker-comments), the new question scored **61.08**. The strongest classifier settings were Socialite’s mean at 60.60 and VvG-1’s maximum at 60.32. Neither gap established a lead. The question took ten readings per comment instead of one.
 
 ## Who laughed when the lift lurched?
 

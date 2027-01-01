@@ -53,7 +53,9 @@ We drew 50,000 paired samples of the eight writing sessions. For each candidate 
 
 ## The writer question missed more feelings in human comments
 
-We ran the same question on [a random sample of 256 English BRIGHTER comments](../../../training/comments.md). Judging a writer’s current feelings differs from marking any emotion a reader perceives. The writer question agreed exactly with the raters on three more comments than Socialite’s original maximum. It added 84 fewer labels and **missed 79 more**. The largest drop was in fear. Of 141 comments where raters marked fear, the writer question found 26, the maximum found 74 and combining related scores found 86.
+We ran the same question on [a random sample of 256 English BRIGHTER comments](../../../training/comments.md). [BRIGHTER asks](https://arxiv.org/html/2502.11926v4#A3.SS1) what the speaker might have felt. Raters can infer fear from an event alone. Our question requires evidence that the writer feels it now. Neither task verifies what someone actually felt.
+
+The writer question agreed exactly with the raters on three more comments than Socialite’s original maximum. It added 84 fewer labels and **missed 79 more**. The largest drop was in fear. Of 141 comments where raters marked fear, the writer question found 26, the maximum found 74 and combining related scores found 86.
 
 The gain on fiction **didn’t carry over**. The gap to the original maximum was inconclusive. The writer question trailed Socialite’s combined scores, both VvG-1 settings, and the combined scores of EmoAxis and Cirimus ModernBERT base even after adjustment. It beat only the version of the same question that offers “no” first.
 
@@ -82,3 +84,39 @@ Each classifier used its earlier cutoffs from GoEmotions. “Maximum” uses the
 | Writer, no first | 40.75 | 39.54 | 67 | 34 | 281 | +0.72 to +9.89 |
 
 We kept duplicate comments together in 250 groups for 25,000 paired bootstrap draws. We adjusted for 18 comparisons. This sample is new to the writer question, but the classifiers had already run on [the full panel](../within_group/). No outside service saw a comment. The [results](comments.json) contain aggregates only.
+
+## Asking what the speaker might have felt recovered more fear
+
+“The lift dropped two floors before it stopped.” A reader could infer fear from the event. The sentence leaves open whether the speaker feels afraid now. We [changed the question](../../../training/perceived.md) to follow BRIGHTER’s instructions, described each emotion and asked whether it was present or absent in the speaker’s account. We switched the answer order and combined both readings. That takes ten readings per comment, compared with one for a classifier.
+
+On the original 256 comments this question found **74 of 141** fear labels, up from 26. Across the five feelings it missed 82 fewer labels and added 59 more unsupported ones. Exact matches rose from 70 to 77. Macro F1 rose from 45.45 to **56.71**. The adjusted 95% interval for the gain was +2.57 to +20.42 points. We changed several parts of the question together. We can’t say which part helped.
+
+### On 384 different comments the gap to the classifiers was inconclusive
+
+We selected these comments without looking at the labels, excluding any match to the first sample after normalization. We did not use either sample to set cutoffs. The classifiers had already seen the full panel at evaluation time. Their cutoffs come from GoEmotions. This is a follow-up on the same source.
+
+| Reader | Macro F1 /100 | Micro F1 /100 | Exact /384 | Extra | Missed | Gap interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Speaker, present first | 64.00 | 64.61 | 120 | 201 | 223 | −6.51 to +0.62 |
+| Speaker, both orders | 61.08 | 61.58 | 119 | 134 | 279 | Reference |
+| Socialite, combined | 60.16 | 62.47 | 101 | 154 | 263 | −6.55 to +8.02 |
+| VvG-1, combined | 60.02 | 62.69 | 109 | 161 | 258 | −6.79 to +8.35 |
+| Socialite, maximum | 59.59 | 61.61 | 98 | 183 | 257 | −5.57 to +8.45 |
+| Speaker, absent first | 55.69 | 55.80 | 110 | 98 | 336 | +1.84 to +9.54 |
+
+We chose to combine both orders before seeing any answers. Putting “present” first alone produced the highest macro F1 here, but it added 67 more unsupported labels. Compared with Socialite’s maximum, the two-order question got 21 more comments exactly right, missed 22 more individual labels and scored slightly lower on micro F1. **We kept the packaged reader unchanged.**
+
+Each cell below gives macro F1 on those same 384 comments. “Combined” pools the scores with noisy OR. “Direct” takes the score for the group’s own name. The other two columns use the maximum or mean of the related scores.
+
+| Reader | Combined | Maximum | Direct | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Socialite | 60.16 | 59.59 | 53.55 | 60.60 |
+| VvG-1 | 60.02 | 60.32 | 60.30 | 59.51 |
+| EmoAxis | 57.07 | 52.95 | 53.35 | 58.14 |
+| SamLowe RoBERTa | 56.50 | 53.96 | 51.92 | 55.43 |
+| Cirimus UltraBERT | 55.84 | 54.20 | 54.25 | 55.44 |
+| Cirimus ModernBERT base | 55.04 | 53.88 | 53.71 | 55.12 |
+| Fyaronskiy ModernBERT large | 54.51 | 53.93 | 53.22 | 53.99 |
+| Cirimus ModernBERT large | 53.55 | 50.90 | 54.41 | 53.81 |
+
+The gap intervals subtract each row from the two-order question. We drew 25,000 paired samples of the 374 distinct text groups in the main comparison and 250 in the replay, adjusting for 34 and 35 comparisons respectively. The question didn’t establish a lead over all four rules of any classifier. [Reproduce the comparison](../../../training/README.md#ask-what-the-speaker-might-have-felt) or inspect [both sets of aggregate counts and intervals](perceived.json).

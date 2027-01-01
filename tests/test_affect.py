@@ -13,7 +13,7 @@ from socialite.assets import digest
 from socialite.context import REVISIONS
 from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, eight, emobench_score,
                       events, focus_exam, fortunes, masked_score, opinion, preferences, priority, reaction_rank, reactions,
-                      replies, routes, scene_score, stakes, stakes_reader, strength, together, try_preference, voices,
+                      replies, routes, scene_score, sharing, stakes, stakes_reader, strength, together, try_preference, voices,
                       within_group)
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
@@ -113,6 +113,21 @@ class EmotionTests(unittest.TestCase):
         for logits, bits in zip(saved["logits"], readings["question"], strict=True):
             labels = [k for k, bit in zip(writer.GROUPS, bits, strict=True) if bit == "1"]
             self.assertEqual(writer.multiple(np.reshape(logits, (10, 2))), labels)
+
+    def test_shared_feelings_replay_keeps_pair_versions_and_calibration_apart(self):
+        train, labels = sharing.calibration(sharing.CALIBRATION)
+        texts, gold = voices.writing(sharing.DATA)
+        self.assertEqual(len({" ".join(t.casefold().split()) for t in train + texts}), 220)
+        seen = []
+        for number in (1, 2):
+            rows = sharing.packet(texts, number).strip().split("\n\n")[1:]
+            indices = [texts.index(json.loads(row[4:])) for row in rows]
+            self.assertEqual(sorted(i // 2 for i in indices), list(range(80)))
+            seen.extend(indices)
+        self.assertEqual(sorted(seen), list(range(160)))
+        report, readings = sharing.compare(train, labels, texts, gold, sharing.BENCH / "answers")
+        self.assertEqual(report, json.loads((sharing.BENCH / "comparison.json").read_bytes()))
+        self.assertEqual(readings, json.loads((sharing.BENCH / "readings.json").read_bytes()))
 
     def test_writer_comparison_replays_both_anonymous_batches(self):
         directory = Path("benchmarks/affect/focus")

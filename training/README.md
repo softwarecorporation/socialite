@@ -11,6 +11,7 @@ The emotion tests answer different questions. Use the same test for both models 
 | What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
 | Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
 | Can the writer express two feelings at once? | [Change one feeling in a pair](voices.md) and [replay all the readings](#check-several-feelings-in-one-message) |
+| Can two people share a feeling? | [Four possible answers](sharing.md) and [the comparison with yes or no](#change-who-feels-it) |
 | Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
 | What made the person feel that way? | [Paired answers on EmoBench](emobench.md) and [the exact questions and order](#recreate-the-emotion-and-cause-comparison) |
@@ -286,6 +287,30 @@ cmp .cache/affect/voices/local.json benchmarks/affect/voices/answers/local.json
 
 The [answer files](../benchmarks/affect/voices/answers/) preserve the outside sessions. To score another run, put your `local.json` and the reader folders together in a separate directory and pass it to `compare --answers`. Missing packets don't earn a score. Use the same complete roster for a direct comparison of adjusted intervals. `qualified.question` checks the optional command against the original maximum, combined scores and single orders. `orders_helped` checks a different claim: whether both orders beat each order alone.
 
+#### Change who feels it
+
+The [second set of pairs](../data/affect/sharing.tsv) tests whether the writer shares a reaction, takes someone else's place, or feels something that neither person felt before. The [60 calibration messages](../data/affect/sharing_calibration.tsv) come from four different writing sessions. Replay the comparison on a CPU:
+
+```sh
+python -m training.sharing compare
+for file in comparison readings; do
+    cmp ".cache/affect/sharing/$file.json" "benchmarks/affect/sharing/$file.json"
+done
+python -m unittest discover -s tests -k test_shared_feelings -v
+```
+
+`schedule` lists the changes in file order: `S` for shared, `M` for moved and `T` for a change of time or scope. `readings.json` uses the same five bits as the first test. `people` counts the strongest of the four answers for the feeling that changes. Columns mean writer alone, both, someone else alone, neither and tie. The [scoring rule](sharing.md) uses both answers that include the writer.
+
+To check the [outside packets](../benchmarks/affect/sharing/answers/), run `python -m training.sharing questions --packet 1 | shasum -a 256` and repeat with `2`. Compare the digests with `source.packets`. To repeat the 4,400 questions and 160 original readings locally, run these commands in the MLX environment:
+
+```sh
+python -m training.sharing check
+python -m training.sharing read
+cmp .cache/affect/sharing/local.json benchmarks/affect/sharing/answers/local.json
+```
+
+`read` writes the cutoffs before it reads the test pairs. To score different answers, use `compare --answers` with a directory containing `local.json` and one folder per outside reader. The comparison refits both sets of cutoffs from the calibration scores. It stops if they differ from the saved values.
+
 #### Compare with human ratings on the same comments
 
 The [transfer check](comments.md) draws 256 comments from the earlier English BRIGHTER test without using their labels. Reproduce the [eight sets of BRIGHTER scores](emotions.md#repeat-the-comparison-on-apple-silicon) and keep them in `.cache/`. Check the [source terms](../references.MD#what-emotions-do-readers-hear-in-a-comment) first. Run the following locally in the MLX environment:
@@ -298,6 +323,19 @@ cmp .cache/goemotions/focus/voice-comments/comparison.json benchmarks/affect/voi
 ```
 
 The first step verifies the revision, score files, comment order and all 2,560 question lengths. The second saves blocks of 64 readings and can resume. The last step scores the same five groups on the same comments for all 19 settings. `gaps` subtracts each row from `question`. `simultaneous` adjusts across all 18 differences. We publish [aggregate counts and intervals](../benchmarks/affect/voices/comments.json) only. Keep the comments, ratings and per-message files local.
+
+#### Ask what the speaker might have felt
+
+Keep the earlier score files and question blocks. The [perceived emotion test](perceived.md) first uses 384 different comments, then returns to the original 256. Neither sample sets a cutoff. Run locally:
+
+```sh
+python -m training.perceived check
+python -m training.perceived read
+python -m training.perceived compare
+cmp .cache/goemotions/focus/perceived/comparison.json benchmarks/affect/voices/perceived.json
+```
+
+`check` verifies all 6,400 questions and the eight classifiers. `read` saves blocks of 64 readings. `compare` checks the earlier decisions before scoring the replay. The [report](../benchmarks/affect/voices/perceived.json) gives the new sample under `main` and the original sample under `replay`. The intervals adjust for 34 and 35 comparisons respectively. `ahead` requires a lead over all four ways of combining a classifier’s scores. Keep these research inputs and individual predictions on your machine.
 
 ### Check the writer's own reaction
 

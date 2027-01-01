@@ -22,7 +22,7 @@ SPLIT = "voice-comments"
 OUTPUT = focus.OUTPUT / SPLIT
 
 
-def classifiers(texts, indices):
+def classifiers(texts, indices, rules=("maximum", "noisy_or")):
     previous = json.loads((BENCH / "brighter.json").read_bytes())
     calibration = BENCH / "calibration.json"
     records = json.loads(calibration.read_bytes())
@@ -35,14 +35,18 @@ def classifiers(texts, indices):
     for name, record in records.items():
         path = verify(SCORES / name / "brighter.npz", previous["readers"][name]["sha256"])
         values = within_group.readings(load(path, texts, record["revision"])[indices])
-        for rule in ("maximum", "noisy_or"):
+        for rule in rules:
             predictions[f"{name}/{rule}"] = values[rule] >= fit["cutoffs"][name][rule]
     return predictions
 
 
-def compare(texts, gold, logits, controls):
-    choices = np.array([[name in feelings for name in writer.GROUPS]
-                        for feelings in map(writer.multiple, logits)])
+def picks(logits):
+    return np.array([[name in feelings for name in writer.GROUPS]
+                     for feelings in map(writer.multiple, logits)])
+
+
+def measure(texts, gold, logits, controls):
+    choices = picks(logits)
     first = logits[:, ::2, 0] > logits[:, ::2, 1]
     reverse = logits[:, 1::2, 1] > logits[:, 1::2, 0]
     others = dict(first=first, reverse=reverse, **controls)
@@ -51,6 +55,11 @@ def compare(texts, gold, logits, controls):
     for name, values in dict(question=choices, **others).items():
         results[name] = dict(**affect.decisions(gold, values), extra=int((~gold & values).sum()),
                              missed=int((gold & ~values).sum()))
+    return results, gaps
+
+
+def compare(texts, gold, logits, controls):
+    results, gaps = measure(texts, gold, logits, controls)
     a, b = results["question"], results["socialite/maximum"]
     checks = dict(lead=gaps["socialite/maximum"]["simultaneous"][0] > 0, exact=a["exact"] > b["exact"],
                   micro=a["micro"] >= b["micro"], extra=a["extra"] <= b["extra"], missed=a["missed"] <= b["missed"])

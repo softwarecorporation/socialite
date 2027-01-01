@@ -1,0 +1,61 @@
+id	groups	message
+J01	none	The caretaker is furious about the torn balcony seats. I numbered each damaged row this morning and entered the upholstery measurements in our cinema restoration log.
+J02	none	Our electrician is nervous about working from the scaffold above the cinema aisle. I have her booked for Tuesday and the floor sanding scheduled for Wednesday.
+J03	none	I entered six rolls of admission tickets in the inventory while the archivist stood beside my desk, delighted that they'd survived in the cinema's basement cupboard.
+J04	none	I measured the doorway of the old projection booth for the removal crew. The projectionist is sad that the restoration plans replace that room with an accessible toilet.
+J05	none	The plasterer is baffled by a stencil beneath the cinema ceiling paint. I photographed its position, recorded the layer number and put the sample in a paper envelope.
+J06	anger	I keep crossing out the contractor's claim that these scratches were already on the restored cinema doors. The carpenter is furious too; we both watched his crew drag them across concrete.
+J07	fear	The rigger says he's frightened by the movement in the cinema's lighting gantry. I'm gripping the ladder so hard my fingers ache, unable to make myself climb another rung.
+J08	joy	The sign painter can't stop smiling at the restored cinema lettering. I've walked outside four times just to stand across the road and grin up at our work.
+J09	sadness	I'm disappointed that the original screen fabric crumbled during cleaning. Our conservator is upset about it too. I keep looking at the empty frame where we'd planned to hang it.
+J10	surprise	The tiler is bewildered by a second mosaic under the cinema foyer tiles. I'm equally puzzled: its pattern continues beneath a wall we'd documented as part of the original building.
+J11	anger,fear	I'm angry that the site manager removed the cinema scaffold's guardrail to save time. Standing on that platform now, I can't stop imagining my foot slipping over the edge.
+J12	fear,joy	I love watching the restored cinema organ rise from the pit during rehearsal. In ten minutes I have to demonstrate its controls to the funders, and my hands are shaking.
+J13	joy,sadness	I'm proud of the cinema seats I've reupholstered, running my palm over every finished seam. I miss my late father terribly today; we stripped the first row together.
+J14	sadness,surprise	I'm disappointed that the cinema's original curtains are beyond repair. Unfolding the last section, I found painted scenery on the reverse. I'm still trying to make sense of that.
+J15	surprise,anger	I can't make sense of the restoration invoices I found behind the cinema office radiator. They charge for replacing windows that were merely painted shut. That dishonesty makes me furious.
+K01	none	Our captain's furious that the league has us playing away three Sundays running. I put all three addresses in the team chat.
+K02	none	I picked up our team shirts before Saturday's match. Our treasurer loves the little embroidered pawns on the cuffs.
+K03	none	The new guy's nervous about playing with a clock for the first time. He's got White on board three this Saturday and I've got Black on four.
+K04	none	I'm opening the hall at eight on Sunday. The caretaker's dropping off six folding tables before we lay out the boards and pieces.
+K05	none	Our scorer's mortified about posting our 4–1 loss as a win. I entered the corrected score on the league site at noon.
+K06	anger	I'm sick of spectators gathering behind my chair to whisper about my position. The player across from me is fed up with them too.
+K07	fear	They've picked me for the tiebreak in the league final. My mouth's gone dry and I can barely hold the pen steady enough to fill in my scoresheet.
+K08	joy	Our captain's beaming over my first league win. I've played that little knight fork out on the kitchen table a dozen times now, grinning every time.
+K09	sadness	I miss Dad most on match days. Even now, when I finish a league game I turn to look for him by the tea urn.
+K10	surprise	I can't work out how the same player is listed on board two for both clubs this Sunday. Our match secretary's baffled too.
+K11	anger,joy	I'm still fuming at their captain for calling our bottom two boards dead weight. Just looking at the two wins beside our names on Sunday's match sheet gets me grinning all over again.
+K12	fear,sadness	I'm ashamed I missed the registration deadline. Our reserve is gutted she has to sit out Sunday's match, and I'm dreading telling the captain.
+K13	joy,surprise	I just spotted my own rook sacrifice in the league bulletin. Who sent it in? I'm so chuffed I've already shown it to three people on the bus.
+K14	sadness,anger	I'm gutted the league scrapped the women's prize just when I was a point clear. My nearest rival is every bit as angry as I am about the timing.
+K15	surprise,fear	I can't for the life of me work out why the arbiter wants a private word about yesterday's game. My stomach's in knots waiting for the phone to ring.
+L01	none	The driver is furious about the blocked loading bay. I've marked the furniture delivery as delayed and entered the side entrance dimensions on the dispatch sheet.
+L02	none	I have two dining tables scheduled for the upstairs flats this afternoon. The customer downstairs is delighted that her chairs arrived before lunch; her receipt is on my clipboard.
+L03	none	The new porter says he's nervous about tomorrow's wardrobe delivery. I assigned him the inventory check and put the lift operator's extension beside his name on the route sheet.
+L04	none	I've moved the sofa delivery to Thursday at the customer's request. She's disappointed about spending another evening on folding chairs. The revised slot runs from ten until noon.
+L05	none	The warehouse clerk is baffled by a dresser listed twice on our delivery manifest. I checked the order numbers: one entry is for collection, the other for delivery.
+L06	anger	Our installer is seething because dispatch sent another bookcase without its fittings. I've rewritten my reply three times to take out the swearing. That makes four incomplete deliveries this week.
+L07	fear	My hands keep shaking as I coordinate the piano delivery beneath a balcony with loose masonry. The driver is frightened too. I won't send anyone underneath until the area is cleared.
+L08	joy	The apprentice is beaming after coordinating her first full furniture route without help. I keep grinning at the board myself; every delivery landed in its slot, including that awkward corner sofa.
+L09	sadness	I'm disappointed that the donated beds won't reach the hostel for opening night. The manager sounds equally downcast. I've arranged delivery for Monday, but tonight's rooms will stay empty.
+L10	surprise	I can't make sense of the delivery photo: our oak cabinet is standing in a greenhouse. The recipient is just as baffled. His order gives a third-floor office address.
+L11	anger,sadness	I'm furious that our scheduler ignored the access notes again, and ashamed that I assured the customer we'd read them. Her armchair is back at the depot instead of beside her bed.
+L12	fear,surprise	I'm baffled that the delivery tracker shows our van across the river when the driver just called from outside. I'm also nervous about sending the crew into that building without confirmed access.
+L13	joy,anger	I'm pleased we got the replacement mattress delivered before bedtime. I'm still furious with the supervisor who told the customer to sleep on the floor rather than authorize the extra trip.
+L14	sadness,fear	I feel awful about booking the wrong truck for the nursing home's furniture move. Now I'm scared we'll miss their handover deadline; the correct vehicle hasn't left the depot yet.
+L15	surprise,joy	I had no idea the delivery crew could assemble that huge shelving unit in twenty minutes. I'm delighted with how it turned out, and the customer keeps smiling at her finished room.
+M01	none	Our guide is thrilled the old pump house will be open for Sunday’s history walk. I’ve added ten minutes to the timetable.
+M02	none	I counted 23 people at the start of the dockside walk. The other steward’s nervous about taking that many down the stone steps.
+M03	none	The baker’s annoyed about our mill walk blocking her doorway. I’ve moved the first stop to the other side of the street.
+M04	none	On the turnpike walk I pass round two photos of the tollgate, one taken before the road was widened and one after.
+M05	none	I worked at the foundry for nine years with my uncle. He still gets choked up when we reach its gates on the industrial history walk.
+M06	anger	I’m as fed up as our guide is with the coaches idling under the arch during the canal walk. You can barely hear her over the engines.
+M07	fear	Tomorrow’s my first time leading the courthouse walk. Just picturing all those faces turning to me on the steps makes my palms sweat.
+M08	joy	My sister’s delighted they’re using a photo of Gran’s shop on the high street walk. I keep pulling out the leaflet to grin at Gran in that enormous white apron.
+M09	sadness	I mispronounced the same surname six times on yesterday’s cemetery walk, right in front of the family. My ears are burning again just typing this.
+M10	surprise	Ever since the brewery walk I’ve been puzzling over that doorway halfway up the outside wall. Dad’s just as curious about where it led.
+M11	anger,surprise	I’ve only just twigged why the factory walk skips the yard where the strike began. The owner gets to approve the route. That makes me furious.
+M12	fear,anger	The walk leader’s worried about the loose stones in the castle passage. My stomach knots every time we take a group through there, and I’m sick of being told it’ll get fixed next week.
+M13	joy,fear	I’m over the moon they picked me to lead the smugglers’ walk. Going down into that unlit cellar on my own to set up still scares me silly.
+M14	sadness,joy	I miss my husband something awful on the seafront history walk, but I love hearing the new guides tell his story about the donkey that boarded a tram.
+M15	surprise,sadness	I can’t figure out why they printed new maps yesterday if the almshouse walk is cancelled for good. My neighbour’s heartbroken about losing that walk and I’m pretty gutted myself.

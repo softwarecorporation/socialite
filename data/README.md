@@ -79,6 +79,12 @@ We fixed the [comparison](../training/voices.md) before eight new sessions wrote
 
 We split each pair across two shuffled packets. An outside reader saw only the numbered messages and instructions. The [saved answers](../benchmarks/affect/voices/answers/) use five digits in the order anger, fear, joy, sadness and surprise. For example, `01100` means fear and joy. No message or answer from this exercise goes into training.
 
+### Does the writer share someone else’s reaction?
+
+The [second set of 80 pairs](affect/sharing.tsv) uses the same five groups and answer format. The writer shares another person’s reaction in 40 pairs, takes their place in 20, and starts expressing a feeling in the remaining 20. The [writing schedule](../training/sharing_writers.md) gives the order in each setting. The [comparison](../training/sharing.md) counts a pair only if both messages have every label right.
+
+Four other sessions wrote [60 calibration messages](affect/sharing_calibration.tsv). Only these messages and their intended groups set the cutoffs. We kept the [outside answers](../benchmarks/affect/sharing/answers/) separate from that decision. The [results](../benchmarks/affect/sharing/) identify the writing sessions and the limits of model-written tests.
+
 ### What if only one person's circumstances change?
 
 The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.
