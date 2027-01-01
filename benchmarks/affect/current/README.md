@@ -66,3 +66,18 @@ Each outside reader answered the direct question in three fresh sessions of 48 p
 The result qualifies the [experimental local command](../../../training/README.md#try-an-example-without-saving-the-passage). It needs a named person, goal and option. It doesn't establish necessity or permission, or change `signals`.
 
 [Inspect the first answers](answers/) · [Check every decision and interval](comparison.json) · [Repeat the comparison](../../../training/README.md#check-which-preference-still-holds)
+
+## Learning when to answer didn't travel well
+
+After the comparison, we used both sets of stories for development. We trained a classifier on one set to decide whether the person had expressed a preference, then asked it about the other set. The reader still chose between a wish and an aversion the same way. Training added two questions to the earlier six.
+
+| Stories the reader answered | Method | Situations /48 | Right /144 | Guesses /48 | Reversals /96 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First set | Evidence check | 30 | 123 | 15 | 2 |
+| First set | Trained on second set | 31 | 125 | 14 | 2 |
+| Second set | Evidence check | 38 | 133 | 6 | 0 |
+| Second set | Trained on first set | 36 | 131 | 3 | 1 |
+
+Training cut the number of guesses from 21 to 17. It also reversed one more preference. Both methods got 256 of 288 passages right. The classifier solved one fewer situation overall. Neither comparison established a lead after accounting for the eleven alternatives. We kept the six-question procedure.
+
+[Transfer rules](../../../training/strength.md) · [Decisions, controls and intervals](strength/comparison.json) · [Repeat the fits](../../../training/README.md#train-on-one-set-of-situations-and-predict-the-other)
