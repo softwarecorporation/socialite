@@ -120,3 +120,16 @@ Each cell below gives macro F1 on those same 384 comments. “Combined” pools 
 | Cirimus ModernBERT large | 53.55 | 50.90 | 54.41 | 53.81 |
 
 The gap intervals subtract each row from the two-order question. We drew 25,000 paired samples of the 374 distinct text groups in the main comparison and 250 in the replay, adjusting for 34 and 35 comparisons respectively. The question didn’t establish a lead over all four rules of any classifier. [Reproduce the comparison](../../../training/README.md#ask-what-the-speaker-might-have-felt) or inspect [both sets of aggregate counts and intervals](perceived.json).
+
+## A third vote changed individual labels but left the exact count unchanged
+
+Switching the order of “present” and “absent” changed 244 decisions on 170 of the 384 comments. The rule above adds both margins. Instead, we gave the same 9B model’s classifier the deciding vote whenever the answers disagreed. That got 145 of those 244 decisions right, up from 138. It corrected 54 mistakes and introduced 47 others.
+
+| BRIGHTER sample | Rule | Macro F1 | Exact | Extra | Missed | Adjusted difference in F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 384 | Add the margins | 61.08 | 119 | 134 | 279 | Reference |
+| 384 | Third vote | 61.09 | 119 | 122 | 284 | −3.68 to +3.65 |
+| 256 | Add the margins | 56.71 | 77 | 102 | 181 | Reference |
+| 256 | Third vote | 57.48 | 77 | 87 | 184 | −3.70 to +5.13 |
+
+These are two replays of known results. The classifier would add a reading on 170 and 114 comments respectively. Both samples lost some true labels and neither established a lead. We kept the original rule. The 95% intervals adjust for 35 and 36 comparisons within their samples. [Replay the vote](../../../training/README.md#replay-the-disagreements) or inspect the [counts by feeling and all comparisons](settle.json).
