@@ -12,6 +12,8 @@ The emotion tests answer different questions. Use the same test for both models 
 | Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
 | Can the writer express two feelings at once? | [Change one feeling in a pair](voices.md) and [replay all the readings](#check-several-feelings-in-one-message) |
 | Can two people share a feeling? | [Four possible answers](sharing.md) and [the comparison with yes or no](#change-who-feels-it) |
+| Can someone else’s reaction change the answer about the writer? | [The four versions](holder.md) and [the fitted combination](#vary-the-two-reactions-independently) |
+| Is the writer reading a line or admitting a feeling? | [The same words in different contexts](quoted.md) and [the replay](#keep-the-quotation-fixed) |
 | Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
 | What made the person feel that way? | [Paired answers on EmoBench](emobench.md) and [the exact questions and order](#recreate-the-emotion-and-cause-comparison) |
@@ -310,6 +312,45 @@ cmp .cache/affect/sharing/local.json benchmarks/affect/sharing/answers/local.jso
 ```
 
 `read` writes the cutoffs before it reads the test pairs. To score different answers, use `compare --answers` with a directory containing `local.json` and one folder per outside reader. The comparison refits both sets of cutoffs from the calibration scores. It stops if they differ from the saved values.
+
+#### Vary the two reactions independently
+
+The [four-version test](holder.md) asks about one specified feeling. Replay it on CPU using the [saved answers](../benchmarks/affect/holder/answers/). The comparison fits the three logistic rules again using only the earlier [60 calibration messages](../data/affect/sharing_calibration.tsv) and their local readings.
+
+```sh
+python -m training.holder compare
+for file in comparison readings; do
+    cmp ".cache/affect/holder/$file.json" "benchmarks/affect/holder/$file.json"
+done
+python -m unittest discover -s tests -k test_holder_replay -v
+```
+
+`readings.json` lists 160 decisions per reader, four per [situation](../data/affect/holder.tsv). The order is neither, other person alone, writer alone, both. The intended answers are `0 0 1 1`. A `-1` counts as an error. `unstable` counts pairs where only the other person’s reaction changes and the reader switches answers or gives an invalid one.
+
+To check the four packets, compare `python -m training.holder questions --packet 1 | shasum -a 256` through packet 4 with `source.packets`. To repeat the 640 questions and 160 original readings in the MLX environment:
+
+```sh
+python -m training.holder check
+python -m training.holder read
+cmp .cache/affect/holder/local.json benchmarks/affect/holder/answers/local.json
+```
+
+Use `compare --answers` to score a different directory containing `local.json` and the outside reader folders. The [report](../benchmarks/affect/holder/) distinguishes a gain from changing the question from a gain due to fitting two weights together.
+
+#### Keep the quotation fixed
+
+The [quotation test](quoted.md) uses the same nine local rules, with four choices and the earlier cutoffs as the proposed rule. It keeps each quote intact in all four versions. Replay the [first answers](../benchmarks/affect/quoted/answers/) on CPU:
+
+```sh
+python -m training.holder compare --study quoted
+for file in comparison readings; do
+    cmp ".cache/affect/quoted/$file.json" "benchmarks/affect/quoted/$file.json"
+done
+```
+
+For either study, `compare` refits the three logistic rules from the earlier calibration readings and checks the SHA-256 of the fitted values in `answers/local.json`. We keep those coefficients local. To repeat question generation, the token check or inference, use the same `training.holder` commands above with `--study quoted`. The new packets and file paths use `quoted` instead of `holder`.
+
+In [the report](../benchmarks/affect/quoted/), `changed` counts correct switches when the meaning of the quotation changes. `unstable` counts switches when only the companion changes. `exchange` enumerates all ways to swap two readers’ results by writing session. The story order follows the [writing schedule](quoted_writers.md).
 
 #### Compare with human ratings on the same comments
 

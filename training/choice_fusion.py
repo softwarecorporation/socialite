@@ -22,19 +22,19 @@ COLUMNS = [LABELS.index(k) for k in eight.CHOICES]
 VIEWS = ("socialite", "qwen")
 
 
-def optimize(x, gold, balanced):
+def optimize(x, gold, balanced, *, classes=N):
     """One shared slope per view and one intercept per answer, fit in double precision."""
     rows = len(gold)
-    if (x.ndim != 3 or x.shape[:2] != (rows, N) or not np.isfinite(x).all()
-            or not np.array_equal(np.unique(gold), np.arange(N))):
+    if (x.ndim != 3 or x.shape[:2] != (rows, classes) or not np.isfinite(x).all()
+            or not np.array_equal(np.unique(gold), np.arange(classes))):
         raise ValueError("Expected every feeling and a complete score matrix")
-    target = np.eye(N)[gold]
-    mass = 1 / (N * np.bincount(gold)[gold]) if balanced else np.full(rows, 1 / rows)
+    target = np.eye(classes)[gold]
+    mass = 1 / (classes * np.bincount(gold)[gold]) if balanced else np.full(rows, 1 / rows)
     centered = x - x.mean(axis=1, keepdims=True)
     rms = np.sqrt(np.mean(np.square(centered), axis=(0, 1)))
     if not np.all(rms > 0):
         raise ValueError("A view never distinguishes any choices")
-    design = np.concatenate([centered / rms, np.broadcast_to(np.eye(N), (rows, N, N))], axis=2)
+    design = np.concatenate([centered / rms, np.broadcast_to(np.eye(classes), (rows, classes, classes))], axis=2)
 
     def objective(beta):
         z = design @ beta
@@ -48,7 +48,7 @@ def optimize(x, gold, balanced):
         value, p = objective(beta)
         gradient = np.einsum("i,ij,ijk->k", mass, p - target, design) + beta / rows
         if np.max(np.abs(gradient)) < 1e-9:
-            return dict(slopes=(beta[:-N] / rms).tolist(), bias=beta[-N:].tolist())
+            return dict(slopes=(beta[:-classes] / rms).tolist(), bias=beta[-classes:].tolist())
         residual = design - np.einsum("ij,ijk->ik", p, design)[:, None, :]
         flat = residual.reshape(-1, len(beta))
         hessian = np.dot(flat.T, flat * (mass[:, None] * p).reshape(-1, 1)) + np.eye(len(beta)) / rows

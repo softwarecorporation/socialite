@@ -85,6 +85,18 @@ The [second set of 80 pairs](affect/sharing.tsv) uses the same five groups and a
 
 Four other sessions wrote [60 calibration messages](affect/sharing_calibration.tsv). Only these messages and their intended groups set the cutoffs. We kept the [outside answers](../benchmarks/affect/sharing/answers/) separate from that decision. The [results](../benchmarks/affect/sharing/) identify the writing sessions and the limits of model-written tests.
 
+### Can the other person change the answer about the writer?
+
+Each [situation](affect/holder.tsv) has a common opening. Append one sentence for the writer (`w0` or `w1`) and one for someone else (`o0` or `o1`) in the order given by `first`. A `1` supplies evidence of the named feeling. We keep the two sentences independent, so swapping just one changes only one person’s reaction. The [four versions](../training/holder.md) go to four different outside sessions per reader.
+
+We requested GPT-6.3 Astra for settings A, B, G and H and GPT-6.1 Sol for C through F. We reviewed the writing against the [brief](../training/holder_writers.md) and clarified ambiguous cues before prediction. None of the 160 messages matched the 66,399 earlier strings we checked after normalization. That check can’t rule out similar situations or writing styles. No test answers entered training.
+
+### Who meant the words in quotes?
+
+In the [quotation test](affect/quoted.tsv), `w0` and `w1` contain the same first-person line. Only `w1` uses it to express the writer’s current feeling. In `w0` someone else says it, the writer no longer feels that way, the line is a performance, or the writer is imagining a possibility. The [schedule](../training/quoted_writers.md) assigns ten stories to each change and sets the order of the companion’s cue. Each story has four versions just as above.
+
+We requested GPT-6.1 Sol for A, C, F and H and GPT-6.3 Astra for B, D, E and G. We reviewed and edited the fiction before any predictions. We checked all 40 quotations for duplicates and all 160 messages against 66,761 earlier strings. We found no normalized text matches. Related models can still share a style. The answers reflect the writing assignments, not human judgments.
+
 ### What if only one person's circumstances change?
 
 The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.

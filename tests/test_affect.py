@@ -12,9 +12,9 @@ from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
 from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, eight, emobench_score,
-                      events, focus_exam, fortunes, masked_score, opinion, preferences, priority, reaction_rank, reactions,
-                      replies, routes, scene_score, sharing, stakes, stakes_reader, strength, together, try_preference, voices,
-                      within_group)
+                      events, focus_exam, fortunes, holder, masked_score, opinion, preferences, priority, reaction_rank,
+                      reactions, replies, routes, scene_score, sharing, stakes, stakes_reader, strength, together,
+                      try_preference, voices, within_group)
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
 from training.group_cutoffs import balanced
@@ -128,6 +128,25 @@ class EmotionTests(unittest.TestCase):
         report, readings = sharing.compare(train, labels, texts, gold, sharing.BENCH / "answers")
         self.assertEqual(report, json.loads((sharing.BENCH / "comparison.json").read_bytes()))
         self.assertEqual(readings, json.loads((sharing.BENCH / "readings.json").read_bytes()))
+
+    def test_holder_replay_separates_all_four_versions_and_refits_from_calibration(self):
+        for study in ("holder", "quoted"):
+            with self.subTest(study=study):
+                messages = holder.writing(study)
+                seen = []
+                for n in range(1, 5):
+                    rows = holder.packet(study, messages, n).strip().split("\n\n")[1:]
+                    ids = []
+                    for line in rows:
+                        group, quote = line[4:].split(": ", 1)
+                        ids.append(messages.index((group, json.loads(quote))))
+                    self.assertEqual(sorted(i // 4 for i in ids), list(range(40)))
+                    seen.extend(ids)
+                self.assertEqual(sorted(seen), list(range(160)))
+                bench = holder.BENCH / study
+                report, readings = holder.compare(study, messages, bench / "answers")
+                self.assertEqual(report, json.loads((bench / "comparison.json").read_bytes()))
+                self.assertEqual(readings, json.loads((bench / "readings.json").read_bytes()))
 
     def test_writer_comparison_replays_both_anonymous_batches(self):
         directory = Path("benchmarks/affect/focus")
