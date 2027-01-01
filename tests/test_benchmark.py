@@ -11,7 +11,7 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import (attribution, components, composition, directness, fields, joint, mean_update,
+from training import (attribution, components, composition, directness, fields, joint, later_calls, mean_update,
                       projection, quotes, signal_comparison, withdraw)
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
@@ -245,6 +245,20 @@ class BenchmarkTests(unittest.TestCase):
                 record = Path(f"benchmarks/{dataset}/answers/README.md").read_text(encoding="utf-8")
                 data = subprocess.check_output([sys.executable, "-m", "training.calls", "--questions", *flags])
                 self.assertIn(hashlib.sha256(data).hexdigest(), record)
+
+    def test_later_answers_only_fill_gaps_in_the_original_call_tests(self):
+        saved = json.loads((later_calls.ROOT / "scores.json").read_bytes())
+        for name, folder in (("contrast", FOLLOWUP / "regression"), ("replication", FOLLOWUP)):
+            result = later_calls.compare(name)
+            self.assertEqual(result, saved[name])
+            original = json.loads((folder / "calls.json").read_bytes())
+            self.assertFalse(result["models"].keys() & original["models"].keys())
+            self.assertNotIn("socialite/full", result["models"])
+            for run in result["models"].values():
+                local = original["models"]["socialite/full"]["decisions"]
+                disagreements = sum(a != b for a, b in zip(local, run["decisions"], strict=True))
+                gap = run["reader_minus_model"]
+                self.assertEqual(gap["gained"] + gap["lost"], disagreements)
 
     def test_call_scores_replay_from_saved_probabilities_and_blind_answers(self):
         # A CPU-only checkout can verify the comparisons without generating new responses.
