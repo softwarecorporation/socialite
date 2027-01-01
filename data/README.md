@@ -97,6 +97,8 @@ In the [quotation test](affect/quoted.tsv), `w0` and `w1` contain the same first
 
 We requested GPT-6.1 Sol for A, C, F and H and GPT-6.3 Astra for B, D, E and G. We reviewed and edited the fiction before any predictions. We checked all 40 quotations for duplicates and all 160 messages against 66,761 earlier strings. We found no normalized text matches. Related models can still share a style. The answers reflect the writing assignments, not human judgments.
 
+For the [written statements](affect/stance.tsv), eight GPT-6.1 Sol sessions used the [same four versions](../training/stance_writers.md) in 40 new situations. Every opening adds an independent wish or practical need. We edited the framing before prediction. The [five new fits](../training/stance.md) learned from the two preceding sets of stories, which now count as development material. No outside answers went into training.
+
 ### What if a practical requirement stays the same?
 
 Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.

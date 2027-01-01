@@ -130,7 +130,7 @@ class EmotionTests(unittest.TestCase):
         self.assertEqual(readings, json.loads((sharing.BENCH / "readings.json").read_bytes()))
 
     def test_holder_replay_separates_all_four_versions_and_refits_from_calibration(self):
-        for study in ("holder", "quoted"):
+        for study in ("holder", "quoted", "stance"):
             with self.subTest(study=study):
                 messages = holder.writing(study)
                 seen = []

@@ -353,6 +353,32 @@ For either study, `compare` refits the three logistic rules from the earlier cal
 
 In [the report](../benchmarks/affect/quoted/), `changed` counts correct switches when the meaning of the quotation changes. `unstable` counts switches when only the companion changes. `exchange` enumerates all ways to swap two readers’ results by writing session. The story order follows the [writing schedule](quoted_writers.md).
 
+#### Train on ordinary and quoted stories
+
+The [written statements test](stance.md) uses the previous two studies for training. On CPU, replay the [five new sets of decisions](../benchmarks/affect/stance/decisions.json), refit the earlier logistic controls and score them alongside the outside readers:
+
+```sh
+python -m training.holder compare --study stance
+for file in comparison readings; do
+    cmp ".cache/affect/stance/$file.json" "benchmarks/affect/stance/$file.json"
+done
+python -m unittest discover -s tests -k test_holder_replay -v
+```
+
+To retrain, use the MLX environment and keep the cached states for all three studies. The following commands check each set of local answers before fitting. The five fits use the first 320 messages for training or a subset of them. They predict the final 160 separately, without consulting the other versions of each story.
+
+```sh
+for study in holder quoted stance; do
+    python -m training.holder check --study "$study"
+    python -m training.holder read --study "$study"
+    cmp ".cache/affect/$study/local.json" "benchmarks/affect/$study/answers/local.json"
+done
+python -m training.stance
+cmp .cache/affect/stance/decisions.json benchmarks/affect/stance/decisions.json
+```
+
+The [comparison](../benchmarks/affect/stance/) uses the same four message positions and four kinds of quotation as before. `candidate` is the paired fit using both internal states and both answer margins. `unpaired` drops the training pairs. `ordinary` drops quoted training examples. `states` and `margins` each omit one source of information. The coefficients and continuous scores in `verify.npz` stay local.
+
 #### Keep the requirement fixed
 
 The [practical notes](roles.md) test all five feelings. On CPU, refit the five rules on earlier writing, check the digest of the coefficients and replay all readers. The [second study](direction.md) checks the decisions of four more fits on the same messages. Replaying its measurements does not refit those four models.

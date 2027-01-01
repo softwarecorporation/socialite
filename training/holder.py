@@ -19,7 +19,7 @@ from training.replay import write
 DATA = Path("data/affect")
 BENCH = Path("benchmarks/affect")
 ROOT = CACHE / "affect"
-PRIMARY = {"holder": "fitted", "quoted": "roles_cutoffs"}
+PRIMARY = {"holder": "fitted", "quoted": "roles_cutoffs", "stance": "candidate"}
 FRAMES = ("speaker", "time", "performance", "possibility")
 CALIBRATION = sharing.BENCH / "answers/local.json"
 OUTSIDE = ("gpt-6.2-astra", "opus-5.5", "glm-5.3")
@@ -39,7 +39,7 @@ def writing(study):
                 or first != ("writer" if writer_first else "other")
                 or any(not s or s.strip() != s for s in (opening, w0, w1, o0, o1))):
             raise ValueError(f"Wrong situation or cue order on row {i + 1}")
-        if study == "quoted":
+        if study in ("quoted", "stance"):
             quotes = [re.findall("“([^“”]+)”", s) for s in (opening, w0, w1, o0, o1)]
             if len(quotes[1]) != 1 or quotes != [[], quotes[1], quotes[1], [], []]:
                 raise ValueError(f"Expected the same quotation twice in {key}")
@@ -175,7 +175,7 @@ def measure(study, answers):
                   by_writer=solved.reshape(8, 5).sum(1).tolist(), invalid=int((rows < 0).sum()),
                   other_errors=int((~correct[:, 1]).sum()), both_errors=int((~correct[:, 3]).sum()),
                   unstable=int(unstable.sum()))
-    if study == "quoted":
+    if study in ("quoted", "stance"):
         counts["changed"] = int((correct[:, :2] & correct[:, 2:]).sum())
         counts["right_by_writer"] = correct.reshape(8, 20).sum(1).tolist()
         # The writing schedule cycles through the four frames across session boundaries.
@@ -188,6 +188,18 @@ def compare(study, messages, folder):
     path = folder / "local.json"
     record = json.loads(path.read_bytes())
     local = decisions(study, messages, record)
+    if study == "stance":
+        from training.stance import VIEWS as state_views
+
+        fitted = folder.parent / "decisions.json"
+        extra = json.loads(fitted.read_bytes())
+        if set(extra) != set(state_views):
+            raise ValueError("Expected the five written-quotation rules")
+        for name, rows in extra.items():
+            values = np.asarray(rows)
+            if values.shape != (160,) or values.dtype.kind != "i" or not np.isin(values, [0, 1]).all():
+                raise ValueError(f"Invalid decisions for {name}")
+            local[name] = values
     other, hashes, missing = {}, {}, {}
     for name in OUTSIDE:
         files = [folder / name / f"{n}.txt" for n in range(1, 5)]
@@ -213,12 +225,18 @@ def compare(study, messages, folder):
             gaps[name] = dict(delta=float(diff.sum() / 40), interval=bounds[:2].tolist(),
                               simultaneous=bounds[2:].tolist(), omit_one=omit.tolist())
             leads[name] = bool(bounds[2] > 0 and min(omit) > 0 and candidate["correct"] >= control["correct"])
-            if study == "quoted":
+            if study in ("quoted", "stance"):
                 signs = np.array(list(product((-1, 1), repeat=len(diff))))
                 p = float(np.mean(np.abs((signs * diff).sum(1)) >= abs(diff.sum())))
                 gaps[name]["exchange"] = p
                 leads[name] &= p <= (.05 / len(other) if name in other else .05)
-    if study == "quoted":
+    if study == "stance":
+        checks = {k: leads[k] for k in ("maximum", "binary", "roles_cutoffs", "fitted")}
+        checks.update({k: candidate[k] <= results["binary"][k] for k in ("other_errors", "both_errors", "unstable")})
+        contributions = dict(pairing_helped=leads["unpaired"], states_helped=leads["margins"],
+                             quotes_helped=leads["ordinary"], decisions=digest(fitted),
+                             training={s: digest(BENCH / s / "answers/local.json") for s in ("holder", "quoted")})
+    elif study == "quoted":
         binary = results["binary"]
         checks = dict(lead=leads["maximum"] and leads["binary"], changed=candidate["changed"] >= binary["changed"],
                       attribution=all(candidate[e] <= binary[e] for e in ("other_errors", "both_errors", "unstable")))

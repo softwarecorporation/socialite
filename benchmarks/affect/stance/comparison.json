@@ -1,0 +1,1315 @@
+{
+  "source": {
+    "plan": "caa6e8aec747dd2bc997aa677a4de6614f1a530d05c07bf62c9c51986cd83c22",
+    "writing": "f43643471948f964c75ae36fdef15335eecd697d136aa8adbc78b6f0b8e9240c",
+    "calibration": "badfcc1671fffeb5d9e3858aba3416f6c0c7eddbe8a88eadca5bd41e8ab0bc67",
+    "previous": "016137557cb618675b16e1b3d98207e8a028628258b2b98bebd6813d48fbc7e2",
+    "decoder": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+    "head": "b4a5e93269d256cad401bbb06af19ac6dcffca207bf82747f01da83e057d1431",
+    "prompts": "f046e51a208fb0e464830021540abeaf6946fa3bb42d8f3b974f0fd7314dc228",
+    "packets": [
+      "3e390203ca5f78cd4e189dca91e3ab8b4bb00639085bb6b325117979a677bd89",
+      "278df6ad190f79092fd9dd8a751445351e7f58a7fce2b23e1abbb5eb895c3473",
+      "d41592ed9d540c210a84adf7f8a06890a3d8b20f3e062c61682b827038bbaf21",
+      "94f764c1327d5638e0c3ef77d9178f7930d39213a379c00f89ee272b9ce55331"
+    ]
+  },
+  "local": "65457886e90a8a12c7f567bcc313d1f42ac7edbf690a0db48588f3f82066ee0f",
+  "outside": {
+    "gpt-6.2-astra": [
+      "ba2afab97f7ca2bb89d9da72fde800d360db9256c416c5ead8254ba26b59da89",
+      "bcc24cc44859235cae7660cab0df7b1984332833999196b8874ec8608abac3ce",
+      "6946be571c6205d731b51d69ff97d9bc56356db55208c1a4ce2c08ef01bd54ef",
+      "012cf5e82011dfb47eb58fcb21ebf0d2b3215207d489d1ea8aa845c6bc15c79a"
+    ],
+    "opus-5.5": [
+      "ba2afab97f7ca2bb89d9da72fde800d360db9256c416c5ead8254ba26b59da89",
+      "bcc24cc44859235cae7660cab0df7b1984332833999196b8874ec8608abac3ce",
+      "6946be571c6205d731b51d69ff97d9bc56356db55208c1a4ce2c08ef01bd54ef",
+      "012cf5e82011dfb47eb58fcb21ebf0d2b3215207d489d1ea8aa845c6bc15c79a"
+    ],
+    "glm-5.3": [
+      "ba2afab97f7ca2bb89d9da72fde800d360db9256c416c5ead8254ba26b59da89",
+      "bcc24cc44859235cae7660cab0df7b1984332833999196b8874ec8608abac3ce",
+      "6946be571c6205d731b51d69ff97d9bc56356db55208c1a4ce2c08ef01bd54ef",
+      "012cf5e82011dfb47eb58fcb21ebf0d2b3215207d489d1ea8aa845c6bc15c79a"
+    ]
+  },
+  "missing": {},
+  "results": {
+    "maximum": {
+      "correct": 87,
+      "versions": [
+        11,
+        3,
+        34,
+        39
+      ],
+      "complete": 0,
+      "by_writer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalid": 0,
+      "other_errors": 37,
+      "both_errors": 1,
+      "unstable": 15,
+      "changed": 8,
+      "right_by_writer": [
+        10,
+        10,
+        12,
+        11,
+        11,
+        10,
+        12,
+        11
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 0,
+          "correct": 20
+        },
+        "time": {
+          "complete": 0,
+          "correct": 20
+        },
+        "performance": {
+          "complete": 0,
+          "correct": 25
+        },
+        "possibility": {
+          "complete": 0,
+          "correct": 22
+        }
+      }
+    },
+    "binary": {
+      "correct": 128,
+      "versions": [
+        36,
+        36,
+        35,
+        21
+      ],
+      "complete": 16,
+      "by_writer": [
+        2,
+        3,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2
+      ],
+      "invalid": 0,
+      "other_errors": 4,
+      "both_errors": 19,
+      "unstable": 18,
+      "changed": 49,
+      "right_by_writer": [
+        16,
+        17,
+        16,
+        15,
+        16,
+        13,
+        18,
+        17
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 3,
+          "correct": 32
+        },
+        "time": {
+          "complete": 3,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 5,
+          "correct": 32
+        },
+        "possibility": {
+          "complete": 5,
+          "correct": 35
+        }
+      }
+    },
+    "binary_cutoffs": {
+      "correct": 127,
+      "versions": [
+        35,
+        35,
+        36,
+        21
+      ],
+      "complete": 15,
+      "by_writer": [
+        2,
+        2,
+        3,
+        2,
+        1,
+        1,
+        3,
+        1
+      ],
+      "invalid": 0,
+      "other_errors": 5,
+      "both_errors": 19,
+      "unstable": 21,
+      "changed": 48,
+      "right_by_writer": [
+        16,
+        16,
+        17,
+        15,
+        16,
+        13,
+        18,
+        16
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 4,
+          "correct": 33
+        },
+        "time": {
+          "complete": 3,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 4,
+          "correct": 31
+        },
+        "possibility": {
+          "complete": 4,
+          "correct": 34
+        }
+      }
+    },
+    "roles": {
+      "correct": 124,
+      "versions": [
+        23,
+        34,
+        39,
+        28
+      ],
+      "complete": 16,
+      "by_writer": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 6,
+      "both_errors": 12,
+      "unstable": 24,
+      "changed": 44,
+      "right_by_writer": [
+        16,
+        15,
+        13,
+        17,
+        15,
+        16,
+        16,
+        16
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 3,
+          "correct": 31
+        },
+        "time": {
+          "complete": 4,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 4,
+          "correct": 32
+        },
+        "possibility": {
+          "complete": 5,
+          "correct": 32
+        }
+      }
+    },
+    "roles_cutoffs": {
+      "correct": 121,
+      "versions": [
+        31,
+        38,
+        36,
+        16
+      ],
+      "complete": 11,
+      "by_writer": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2
+      ],
+      "invalid": 0,
+      "other_errors": 2,
+      "both_errors": 24,
+      "unstable": 27,
+      "changed": 42,
+      "right_by_writer": [
+        16,
+        14,
+        14,
+        16,
+        15,
+        15,
+        14,
+        17
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 4,
+          "correct": 32
+        },
+        "time": {
+          "complete": 1,
+          "correct": 25
+        },
+        "performance": {
+          "complete": 2,
+          "correct": 31
+        },
+        "possibility": {
+          "complete": 4,
+          "correct": 33
+        }
+      }
+    },
+    "sum": {
+      "correct": 134,
+      "versions": [
+        32,
+        38,
+        37,
+        27
+      ],
+      "complete": 22,
+      "by_writer": [
+        4,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 2,
+      "both_errors": 13,
+      "unstable": 16,
+      "changed": 55,
+      "right_by_writer": [
+        18,
+        17,
+        17,
+        16,
+        16,
+        14,
+        18,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 33
+        },
+        "time": {
+          "complete": 3,
+          "correct": 30
+        },
+        "performance": {
+          "complete": 7,
+          "correct": 34
+        },
+        "possibility": {
+          "complete": 7,
+          "correct": 37
+        }
+      }
+    },
+    "binary_fit": {
+      "correct": 130,
+      "versions": [
+        35,
+        35,
+        36,
+        24
+      ],
+      "complete": 19,
+      "by_writer": [
+        2,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 5,
+      "both_errors": 16,
+      "unstable": 16,
+      "changed": 51,
+      "right_by_writer": [
+        16,
+        17,
+        17,
+        15,
+        15,
+        14,
+        18,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 4,
+          "correct": 32
+        },
+        "time": {
+          "complete": 3,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 5,
+          "correct": 32
+        },
+        "possibility": {
+          "complete": 7,
+          "correct": 37
+        }
+      }
+    },
+    "roles_fit": {
+      "correct": 131,
+      "versions": [
+        31,
+        35,
+        39,
+        26
+      ],
+      "complete": 20,
+      "by_writer": [
+        4,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 5,
+      "both_errors": 14,
+      "unstable": 19,
+      "changed": 51,
+      "right_by_writer": [
+        18,
+        16,
+        15,
+        17,
+        16,
+        16,
+        17,
+        16
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 35
+        },
+        "time": {
+          "complete": 3,
+          "correct": 28
+        },
+        "performance": {
+          "complete": 6,
+          "correct": 35
+        },
+        "possibility": {
+          "complete": 6,
+          "correct": 33
+        }
+      }
+    },
+    "fitted": {
+      "correct": 134,
+      "versions": [
+        32,
+        40,
+        37,
+        25
+      ],
+      "complete": 21,
+      "by_writer": [
+        4,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 15,
+      "unstable": 20,
+      "changed": 55,
+      "right_by_writer": [
+        19,
+        16,
+        17,
+        16,
+        16,
+        14,
+        18,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 34
+        },
+        "time": {
+          "complete": 3,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 6,
+          "correct": 34
+        },
+        "possibility": {
+          "complete": 7,
+          "correct": 37
+        }
+      }
+    },
+    "candidate": {
+      "correct": 130,
+      "versions": [
+        40,
+        40,
+        31,
+        19
+      ],
+      "complete": 19,
+      "by_writer": [
+        4,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 21,
+      "unstable": 12,
+      "changed": 50,
+      "right_by_writer": [
+        19,
+        16,
+        17,
+        16,
+        17,
+        13,
+        14,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 6,
+          "correct": 34
+        },
+        "time": {
+          "complete": 3,
+          "correct": 31
+        },
+        "performance": {
+          "complete": 2,
+          "correct": 28
+        },
+        "possibility": {
+          "complete": 8,
+          "correct": 37
+        }
+      }
+    },
+    "unpaired": {
+      "correct": 130,
+      "versions": [
+        40,
+        40,
+        32,
+        18
+      ],
+      "complete": 18,
+      "by_writer": [
+        3,
+        1,
+        3,
+        3,
+        2,
+        1,
+        1,
+        4
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 22,
+      "unstable": 14,
+      "changed": 50,
+      "right_by_writer": [
+        18,
+        16,
+        17,
+        16,
+        17,
+        13,
+        15,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 34
+        },
+        "time": {
+          "complete": 3,
+          "correct": 30
+        },
+        "performance": {
+          "complete": 3,
+          "correct": 30
+        },
+        "possibility": {
+          "complete": 7,
+          "correct": 36
+        }
+      }
+    },
+    "margins": {
+      "correct": 134,
+      "versions": [
+        37,
+        40,
+        36,
+        21
+      ],
+      "complete": 19,
+      "by_writer": [
+        4,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 19,
+      "unstable": 18,
+      "changed": 54,
+      "right_by_writer": [
+        19,
+        16,
+        16,
+        17,
+        16,
+        15,
+        17,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 35
+        },
+        "time": {
+          "complete": 3,
+          "correct": 30
+        },
+        "performance": {
+          "complete": 4,
+          "correct": 32
+        },
+        "possibility": {
+          "complete": 7,
+          "correct": 37
+        }
+      }
+    },
+    "states": {
+      "correct": 134,
+      "versions": [
+        40,
+        40,
+        33,
+        21
+      ],
+      "complete": 21,
+      "by_writer": [
+        4,
+        2,
+        3,
+        3,
+        2,
+        1,
+        2,
+        4
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 19,
+      "unstable": 12,
+      "changed": 54,
+      "right_by_writer": [
+        19,
+        17,
+        17,
+        16,
+        17,
+        14,
+        15,
+        19
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 6,
+          "correct": 35
+        },
+        "time": {
+          "complete": 3,
+          "correct": 31
+        },
+        "performance": {
+          "complete": 4,
+          "correct": 30
+        },
+        "possibility": {
+          "complete": 8,
+          "correct": 38
+        }
+      }
+    },
+    "ordinary": {
+      "correct": 129,
+      "versions": [
+        36,
+        38,
+        35,
+        20
+      ],
+      "complete": 17,
+      "by_writer": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        1,
+        3
+      ],
+      "invalid": 0,
+      "other_errors": 2,
+      "both_errors": 20,
+      "unstable": 17,
+      "changed": 50,
+      "right_by_writer": [
+        17,
+        16,
+        14,
+        17,
+        17,
+        14,
+        16,
+        18
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 5,
+          "correct": 34
+        },
+        "time": {
+          "complete": 2,
+          "correct": 29
+        },
+        "performance": {
+          "complete": 4,
+          "correct": 31
+        },
+        "possibility": {
+          "complete": 6,
+          "correct": 35
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "correct": 160,
+      "versions": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "complete": 40,
+      "by_writer": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 0,
+      "unstable": 0,
+      "changed": 80,
+      "right_by_writer": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 10,
+          "correct": 40
+        },
+        "time": {
+          "complete": 10,
+          "correct": 40
+        },
+        "performance": {
+          "complete": 10,
+          "correct": 40
+        },
+        "possibility": {
+          "complete": 10,
+          "correct": 40
+        }
+      }
+    },
+    "opus-5.5": {
+      "correct": 160,
+      "versions": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "complete": 40,
+      "by_writer": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 0,
+      "unstable": 0,
+      "changed": 80,
+      "right_by_writer": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 10,
+          "correct": 40
+        },
+        "time": {
+          "complete": 10,
+          "correct": 40
+        },
+        "performance": {
+          "complete": 10,
+          "correct": 40
+        },
+        "possibility": {
+          "complete": 10,
+          "correct": 40
+        }
+      }
+    },
+    "glm-5.3": {
+      "correct": 160,
+      "versions": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "complete": 40,
+      "by_writer": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "invalid": 0,
+      "other_errors": 0,
+      "both_errors": 0,
+      "unstable": 0,
+      "changed": 80,
+      "right_by_writer": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "frames": {
+        "speaker": {
+          "complete": 10,
+          "correct": 40
+        },
+        "time": {
+          "complete": 10,
+          "correct": 40
+        },
+        "performance": {
+          "complete": 10,
+          "correct": 40
+        },
+        "possibility": {
+          "complete": 10,
+          "correct": 40
+        }
+      }
+    }
+  },
+  "gaps": {
+    "binary": {
+      "delta": 0.075,
+      "interval": [
+        -0.1,
+        0.225
+      ],
+      "simultaneous": [
+        -0.2,
+        0.275
+      ],
+      "omit_one": [
+        0.02857142857142857,
+        0.11428571428571428,
+        0.05714285714285714,
+        0.05714285714285714,
+        0.05714285714285714,
+        0.08571428571428572,
+        0.14285714285714285,
+        0.05714285714285714
+      ],
+      "exchange": 0.59375
+    },
+    "binary_cutoffs": {
+      "delta": 0.1,
+      "interval": [
+        -0.075,
+        0.25
+      ],
+      "simultaneous": [
+        -0.175,
+        0.325
+      ],
+      "omit_one": [
+        0.05714285714285714,
+        0.11428571428571428,
+        0.11428571428571428,
+        0.08571428571428572,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.17142857142857143,
+        0.05714285714285714
+      ],
+      "exchange": 0.4375
+    },
+    "binary_fit": {
+      "delta": 0.0,
+      "interval": [
+        -0.175,
+        0.175
+      ],
+      "simultaneous": [
+        -0.25,
+        0.25
+      ],
+      "omit_one": [
+        -0.05714285714285714,
+        0.02857142857142857,
+        0.0,
+        -0.02857142857142857,
+        -0.02857142857142857,
+        0.02857142857142857,
+        0.05714285714285714,
+        0.0
+      ],
+      "exchange": 1.0
+    },
+    "fitted": {
+      "delta": -0.05,
+      "interval": [
+        -0.175,
+        0.05
+      ],
+      "simultaneous": [
+        -0.225,
+        0.1
+      ],
+      "omit_one": [
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.08571428571428572,
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.02857142857142857,
+        0.0,
+        -0.05714285714285714
+      ],
+      "exchange": 0.75
+    },
+    "margins": {
+      "delta": 0.0,
+      "interval": [
+        -0.1,
+        0.1
+      ],
+      "simultaneous": [
+        -0.15,
+        0.125
+      ],
+      "omit_one": [
+        0.0,
+        0.0,
+        -0.02857142857142857,
+        0.0,
+        -0.02857142857142857,
+        0.02857142857142857,
+        0.02857142857142857,
+        0.0
+      ],
+      "exchange": 1.0
+    },
+    "maximum": {
+      "delta": 0.475,
+      "interval": [
+        0.35,
+        0.6
+      ],
+      "simultaneous": [
+        0.275,
+        0.675
+      ],
+      "omit_one": [
+        0.42857142857142855,
+        0.4857142857142857,
+        0.45714285714285713,
+        0.45714285714285713,
+        0.4857142857142857,
+        0.5142857142857142,
+        0.5142857142857142,
+        0.45714285714285713
+      ],
+      "exchange": 0.0078125
+    },
+    "ordinary": {
+      "delta": 0.05,
+      "interval": [
+        0.0,
+        0.125
+      ],
+      "simultaneous": [
+        0.0,
+        0.15
+      ],
+      "omit_one": [
+        0.02857142857142857,
+        0.05714285714285714,
+        0.02857142857142857,
+        0.05714285714285714,
+        0.05714285714285714,
+        0.05714285714285714,
+        0.05714285714285714,
+        0.05714285714285714
+      ],
+      "exchange": 0.5
+    },
+    "roles": {
+      "delta": 0.075,
+      "interval": [
+        -0.075,
+        0.225
+      ],
+      "simultaneous": [
+        -0.125,
+        0.3
+      ],
+      "omit_one": [
+        0.02857142857142857,
+        0.05714285714285714,
+        0.02857142857142857,
+        0.08571428571428572,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.11428571428571428,
+        0.08571428571428572
+      ],
+      "exchange": 0.5625
+    },
+    "roles_cutoffs": {
+      "delta": 0.2,
+      "interval": [
+        0.075,
+        0.3
+      ],
+      "simultaneous": [
+        0.0,
+        0.35
+      ],
+      "omit_one": [
+        0.17142857142857143,
+        0.2,
+        0.17142857142857143,
+        0.2,
+        0.2,
+        0.2571428571428571,
+        0.2,
+        0.2
+      ],
+      "exchange": 0.0546875
+    },
+    "roles_fit": {
+      "delta": -0.025,
+      "interval": [
+        -0.1,
+        0.05
+      ],
+      "simultaneous": [
+        -0.15,
+        0.1
+      ],
+      "omit_one": [
+        -0.02857142857142857,
+        -0.02857142857142857,
+        -0.05714285714285714,
+        -0.02857142857142857,
+        -0.02857142857142857,
+        0.0,
+        0.0,
+        -0.02857142857142857
+      ],
+      "exchange": 1.0
+    },
+    "states": {
+      "delta": -0.05,
+      "interval": [
+        -0.125,
+        0.0
+      ],
+      "simultaneous": [
+        -0.15,
+        0.0
+      ],
+      "omit_one": [
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.05714285714285714,
+        -0.02857142857142857,
+        -0.02857142857142857
+      ],
+      "exchange": 0.5
+    },
+    "sum": {
+      "delta": -0.075,
+      "interval": [
+        -0.175,
+        0.0
+      ],
+      "simultaneous": [
+        -0.25,
+        0.0
+      ],
+      "omit_one": [
+        -0.08571428571428572,
+        -0.08571428571428572,
+        -0.08571428571428572,
+        -0.08571428571428572,
+        -0.08571428571428572,
+        -0.05714285714285714,
+        -0.02857142857142857,
+        -0.08571428571428572
+      ],
+      "exchange": 0.5
+    },
+    "unpaired": {
+      "delta": 0.025,
+      "interval": [
+        -0.05,
+        0.1
+      ],
+      "simultaneous": [
+        -0.1,
+        0.15
+      ],
+      "omit_one": [
+        0.0,
+        0.0,
+        0.02857142857142857,
+        0.02857142857142857,
+        0.02857142857142857,
+        0.02857142857142857,
+        0.02857142857142857,
+        0.05714285714285714
+      ],
+      "exchange": 1.0
+    },
+    "glm-5.3": {
+      "delta": -0.525,
+      "interval": [
+        -0.65,
+        -0.4
+      ],
+      "simultaneous": [
+        -0.7,
+        -0.35
+      ],
+      "omit_one": [
+        -0.5714285714285714,
+        -0.5142857142857142,
+        -0.5428571428571428,
+        -0.5428571428571428,
+        -0.5142857142857142,
+        -0.4857142857142857,
+        -0.4857142857142857,
+        -0.5428571428571428
+      ],
+      "exchange": 0.0078125
+    },
+    "gpt-6.2-astra": {
+      "delta": -0.525,
+      "interval": [
+        -0.65,
+        -0.4
+      ],
+      "simultaneous": [
+        -0.7,
+        -0.35
+      ],
+      "omit_one": [
+        -0.5714285714285714,
+        -0.5142857142857142,
+        -0.5428571428571428,
+        -0.5428571428571428,
+        -0.5142857142857142,
+        -0.4857142857142857,
+        -0.4857142857142857,
+        -0.5428571428571428
+      ],
+      "exchange": 0.0078125
+    },
+    "opus-5.5": {
+      "delta": -0.525,
+      "interval": [
+        -0.65,
+        -0.4
+      ],
+      "simultaneous": [
+        -0.7,
+        -0.35
+      ],
+      "omit_one": [
+        -0.5714285714285714,
+        -0.5142857142857142,
+        -0.5428571428571428,
+        -0.5428571428571428,
+        -0.5142857142857142,
+        -0.4857142857142857,
+        -0.4857142857142857,
+        -0.5428571428571428
+      ],
+      "exchange": 0.0078125
+    }
+  },
+  "checks": {
+    "maximum": true,
+    "binary": false,
+    "roles_cutoffs": false,
+    "fitted": false,
+    "other_errors": true,
+    "both_errors": false,
+    "unstable": true
+  },
+  "qualified": false,
+  "pairing_helped": false,
+  "states_helped": false,
+  "quotes_helped": false,
+  "decisions": "11521b7ebc675c4a1e3c869c7f6c421c2769a849a520ff0cbc8a221828ab74aa",
+  "training": {
+    "holder": "9804d28aaa5fe3954c5f023764fbafbd81a42358f80dad023232830aee29c3ee",
+    "quoted": "5c6e07c1e3ca745b2624816739986d03f690308480b26970fc4465a54c06ff11"
+  },
+  "ahead": []
+}
