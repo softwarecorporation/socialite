@@ -113,3 +113,22 @@ The last row was our candidate. We left the answer open whenever the six orders 
 The candidate found 54 more requirements than the direct question. Its recall rose by 37.50 percentage points, with an adjusted 95% interval of +21.53 to +50.69. But it exceeded our limit of seven false requirements. Compared with averaging the six scores, requiring agreement removed 43 false requirements at the cost of 37 real ones and 39 correct answers overall.
 
 The first named order scored 337, the best of the six. Another order scored 248. The local reader tied its top scores on 165 of the 2,592 named questions. We broke ties in the fixed order “required”, “replaceable”, “unknown” before checking agreement. [All the votes and comparisons](routes/comparison.json) are available. None of these rules changed the note reader.
+
+## Giving the hardest mistakes more weight still missed 85 requirements
+
+Could we keep the extra clues about substitutes without making so many false claims? We [trained six classifiers](../../../training/priority.md) to rank genuine requirements above other cases. We tested one writing session at a time. None of its passages entered the fit or helped set its cutoff. The classifiers kept the earlier reader’s decision between “a substitute works” and “unclear” whenever they didn’t find a requirement.
+
+| Training rule | Correct /432 | Triples /144 | Requirements found /144 | False requirements /288 | False alternatives /288 | Open cases recognized /144 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four questions, individual | 278 | 23 | 37 | 6 | 45 | 129 |
+| Four questions, all comparisons | 278 | 23 | 37 | 6 | 45 | 129 |
+| Four questions, hard comparisons | 278 | 24 | 37 | 6 | 45 | 129 |
+| With substitutes, individual | 296 | 40 | 55 | 8 | 45 | 129 |
+| With substitutes, all comparisons | 298 | 41 | 56 | 7 | 44 | 130 |
+| With substitutes, hard comparisons | 301 | 43 | 59 | 8 | 45 | 130 |
+
+The last row was the candidate. It called seven optional actions essential and made one more claim without enough information. Of the 85 real requirements it missed, it called 32 optional and left 53 open. Changing only what someone wanted changed its answer about necessity in 28 of 144 groups.
+
+It found **59 requirements at eight false claims**. We needed at least 72 at seven or fewer. Compared with asking what happens without the option, the adjusted 95% interval for the change in recall ran from −5.56 to +29.86 points. We can't credit the weighting or the extra questions with a reliable gain.
+
+The candidate ranked a real requirement above both other versions of the same passage 141 times out of 144. Even choosing a single cutoff with all the answers visible would recover only 61 at seven false claims. The [216 fits and held-out results](priority/comparison.json) show why these scores still aren't safe to use as a decision rule across different situations.
