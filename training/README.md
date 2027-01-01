@@ -240,6 +240,22 @@ M=.cache/mlx/bin/python
 
 Keep the feature identifiers and coefficients local. Matching an identifier against a dictionary can reveal a word. Publish only the [aggregate results](../benchmarks/affect/lexical/). We stopped at validation because the correction lowered average precision in all three runs.
 
+### Can other ratings help with a difficult label?
+
+We chose [four related scores](related.md) for each of the 28 labels. For example, if people often marked two feelings together, one score could help predict the other. The choice came from training comments only. We kept every comment out of the fit that supplied its own scores.
+
+First [recreate the held-out training predictions](continuation.md#thirty-more-epochs-did-not-close-the-gap) and the [original vote counts](emotions.md#what-the-reader-learns-from-disagreement). With those files in place, run:
+
+```sh
+python -m training.related fit
+python -m training.related compare
+for file in 42 43 44 comparison; do
+    cmp ".cache/goemotions/related/$file.json" "benchmarks/affect/related/$file.json"
+done
+```
+
+The [three runs](../benchmarks/affect/related/) got 3 fewer, 10 more and 36 fewer complete sets right on the 7,086 comments with several labels. Mean average precision fell in every run. The adjustment stopped here. The public files contain aggregate results and checksums only.
+
 ### Check several feelings in one message
 
 The [writer comparison](voices.md) checks five groups independently. To replay all seven local rules and eleven completed outside readers on CPU, run:

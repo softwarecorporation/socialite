@@ -189,6 +189,8 @@ For the [withholding experiment](training/caution.md), we used the competing-lab
 
 For comments with several labels, [Dembczyński et al.](https://doi.org/10.1007/s10994-012-5285-8) describe using one label’s score to correct another. Following the distinction in [Senge et al.](https://arxiv.org/abs/1906.02915), our [corrections](training/other_scores.md) used predictions only on writing the base classifier had not trained on.
 
+[Tsoumakas et al.](https://mklab.iti.gr/files/ecml09_mld.pdf) selected a few related labels for each prediction. [Davani et al.](https://aclanthology.org/2022.tacl-1.6.pdf) studied how individual raters disagree. We [selected four other emotion scores](training/related.md) using the fraction of raters who chose each label on the training comments. We didn't model individual raters or use either paper’s data or weights.
+
 ### How do two people react to the same event?
 
 [CHIARO](https://github.com/cincynlp/Chiaro/tree/a1a3616dd88ba68b7e15087052116987aa06e151) by Divyesh Bommana, Mohammad Saim and Tianyu Jiang uses GPT-5.2 to turn Reddit narratives into scenes. Two people labeled the reactions and resolved differences together. The [license](https://github.com/cincynlp/Chiaro/blob/a1a3616dd88ba68b7e15087052116987aa06e151/LICENSE) covers the `data/` directory under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code under MIT. We [turn each training scene into two questions](training/scene.md), one per role, and fit a reader to the human labels. We don't retrieve the original posts or republish the scenes.
