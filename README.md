@@ -38,6 +38,12 @@ printf '%s\n' 'Stove or kettle for tea in the ferry canteen? “The kettle.” B
 # {"quote": "The kettle.", "direct": "wish", "split": "wish", "forced_choice": true}
 ```
 
+## When does “the sleeper carriage” become a need?
+
+Mum suggested it. I’m excited about it. I’d choose it for the view. We can’t reach the wedding on time without it. Those are four different readings of [the same phrase](data/affect/frames.tsv). The reader saw just one note at a time.
+
+We trained a filter on the 72 notes above. It stopped all 24 false attributions in [24 new situations](benchmarks/affect/frames/) but rejected 29 genuine views. It got all four readings right in **7 situations**, compared with eight for the direct question and 23 or 24 for the three outside readers.
+
 ## Would Celia still need the machine if the courier came later?
 
 Celia wants to use a folding machine. Folding by hand takes thirty minutes. If the courier arrives in twelve minutes, the machine is essential. If he arrives in forty, she can choose. Her wish stays the same.

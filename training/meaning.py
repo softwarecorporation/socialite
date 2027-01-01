@@ -87,10 +87,14 @@ def options(choices):
     return "\n".join(f"{c}. {s}" for c, s in zip("ABCD", choices))
 
 
-def packet(texts, n):
+def render_packet(texts, indices):
     return (f"{DIRECT}\n{options(QUESTIONS['direct'][1])}\n"
             "Judge each note independently. Give only its three-digit number, a space and one letter per line.\n\n"
-            + "\n".join(f"{j:03} {texts[i]}" for j, i in enumerate(order(n), 1)) + "\n")
+            + "\n".join(f"{j:03} {texts[i]}" for j, i in enumerate(indices, 1)) + "\n")
+
+
+def packet(texts, n):
+    return render_packet(texts, order(n))
 
 
 def questions(texts, earlier):
@@ -122,21 +126,33 @@ def source(texts):
                 packets=[sha256(packet(texts, n).encode()).hexdigest() for n in (1, 2)])
 
 
-def transfer(hidden, margin):
-    parts = []
-    for values in (hidden, margin[:, None]):
-        centered = values - values[:80].mean(0)
-        scale = np.sqrt(np.square(centered[:80]).sum() / 80)
+def fit_ownership(blocks, target, *, paired=True):
+    """Fit on adjacent pairs, then fold the training means and scales into one decision."""
+    parts, means, scales = [], [], []
+    for values in blocks:
+        mean = values.mean(0)
+        centered = values - mean
+        scale = np.sqrt(np.square(centered).sum() / len(target))
         if not np.isfinite(scale) or scale <= 0:
             raise ValueError("Constant or invalid training features")
         parts.append(centered / scale)
-    x = np.column_stack(parts)
-    train = np.vstack((x[:80], x[1:80:2] - x[:80:2]))
-    y = np.concatenate((np.tile([-.5, .5], 40), np.ones(40)))
-    kernel = np.dot(train, train.T) + np.eye(120)
+        means.append(mean)
+        scales.append(np.full(len(mean), scale))
+    train = np.column_stack(parts)
+    y = target - .5
+    if paired:
+        train = np.vstack((train, train[1::2] - train[::2]))
+        y = np.concatenate((y, y[1::2] - y[::2]))
+    kernel = np.dot(train, train.T) + np.eye(len(y))
     dual = np.linalg.solve(kernel, y)
     np.testing.assert_allclose(np.dot(kernel, dual), y, atol=1e-9, rtol=0)
-    scores = np.dot(x[80:], np.dot(train.T, dual))
+    slopes = np.dot(train.T, dual) / np.concatenate(scales)
+    return slopes, np.dot(np.concatenate(means), slopes)
+
+
+def attribution(blocks, fit):
+    slopes, threshold = fit
+    scores = np.dot(np.column_stack(blocks), slopes) - threshold
     if not np.isfinite(scores).all():
         raise ValueError("Invalid ownership score")
     return (scores > 0).astype(int)
@@ -150,7 +166,9 @@ def read(texts, encoder):
         scores = x[:, :, 4096:]
         if key == "source":
             margin = ((scores[:, 0, 1] - scores[:, 0, 0]) + (scores[:, 1, 0] - scores[:, 1, 1])) / 2
-            record["transfer"] = transfer(x[:, :, :4096].mean(1), margin).tolist()
+            hidden = x[:, :, :4096].mean(1)
+            fit = fit_ownership((hidden[:80], margin[:80, None]), np.tile([0, 1], 40))
+            record["transfer"] = attribution((hidden[80:], margin[80:, None]), fit).tolist()
             scores = scores[80:]
         record[key + "_scores"] = scores.tolist()
     return record

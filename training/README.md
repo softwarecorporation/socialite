@@ -403,6 +403,27 @@ cmp .cache/affect/meaning/local.json benchmarks/affect/meaning/answers/local.jso
 
 To compare the direct and split questions on your own note, pipe it to `python -m training.meaning try`. Mark one nonempty line with “curly quotes”. The command uses six readings, saves nothing and returns the marked words with two forced choices. It doesn't run the trained comparison. `none` means the reader didn't attribute this line to the writer now. It says nothing about the rest of the note.
 
+#### Read one phrase in four contexts
+
+The [four-context test](frames.md) holds the marked phrase fixed across four notes. Replay all readers on CPU and compare the output with the [published results](../benchmarks/affect/frames/):
+
+```sh
+python -m training.frames compare
+for file in comparison readings; do
+    cmp ".cache/affect/frames/$file.json" "benchmarks/affect/frames/$file.json"
+done
+```
+
+Read each row left to right after the ID. The codes are the same as above. `python -m training.frames questions --packet 1` prints the first outside packet. Each of the four packets contains just one version of each phrase. The replay verifies the inputs and scores the recorded decisions. To regenerate the states and the fits on MLX, first run `python -m training.meaning read`, then:
+
+```sh
+python -m training.frames fit
+python -m training.frames read
+cmp .cache/affect/frames/local.json benchmarks/affect/frames/answers/local.json
+```
+
+The digest from `fit` should match `fit` in the comparison. Pipe a single note with one marked phrase to `python -m training.frames try` to compare the direct question, split question and both trained filters. This reads the note six times without saving it.
+
 #### Keep the requirement fixed
 
 The [practical notes](roles.md) test all five feelings. On CPU, refit the five rules on earlier writing, check the digest of the coefficients and replay all readers. The [second study](direction.md) checks the decisions of four more fits on the same messages. Replaying its measurements does not refit those four models.

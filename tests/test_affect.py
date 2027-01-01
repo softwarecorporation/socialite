@@ -12,7 +12,7 @@ from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
 from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, direction, eight, emobench_score,
-                      events, focus_exam, fortunes, holder, masked_score, meaning, opinion, preferences, priority, reaction_rank,
+                      events, focus_exam, fortunes, frames, holder, masked_score, meaning, opinion, preferences, priority, reaction_rank,
                       reactions, replies, roles, routes, scene_score, sharing, stakes, stakes_reader, strength, together,
                       try_preference, voices, within_group)
 from training.affect import average_precision, calibrate, comparison, decisions
@@ -160,6 +160,19 @@ class EmotionTests(unittest.TestCase):
         report, readings = meaning.compare(messages, gold, meaning.BENCH / "answers")
         self.assertEqual(report, json.loads((meaning.BENCH / "comparison.json").read_bytes()))
         self.assertEqual(readings, json.loads((meaning.BENCH / "readings.json").read_bytes()))
+
+    def test_four_context_replay_separates_versions_of_each_phrase(self):
+        messages = frames.writing()
+        seen = []
+        for n in range(1, 5):
+            notes = frames.packet(messages, n).split("\n\n")[1].splitlines()
+            indices = [messages.index(note[4:]) for note in notes]
+            self.assertEqual(sorted(i // 4 for i in indices), list(range(24)))
+            seen.extend(indices)
+        self.assertEqual(sorted(seen), list(range(96)))
+        report, readings = frames.compare(messages, frames.BENCH / "answers")
+        self.assertEqual(report, json.loads((frames.BENCH / "comparison.json").read_bytes()))
+        self.assertEqual(readings, json.loads((frames.BENCH / "readings.json").read_bytes()))
 
     def test_meaning_requires_one_unambiguous_line(self):
         self.assertEqual(meaning.quotation('He asked what was missing. “The kettle.”'), 'The kettle.')

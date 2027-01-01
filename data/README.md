@@ -105,6 +105,12 @@ Twelve new GPT-6.1 Sol sessions each wrote [three pairs](affect/meaning.tsv). We
 
 Each note marks exactly one line in curly quotes. In the first two pairs per session, only the second note gives the writer’s present view. In the third pair both do, but the line means something different. No full note matched the 67,641 prior strings we checked after normalization. Two short quotations repeated earlier wording. The [trained comparison](../training/meaning.md) used only the 80 writer clauses from the written statements above. None matched a new note after masking the quotation.
 
+### What if the same phrase has four readings?
+
+Each row of [the first set](affect/frames.tsv) contains four notes. The marked phrase conveys no current view, a feeling, a wish and a need, in that order. For the first column the [writing schedule](../training/frames_writers.md) assigns someone else’s answer, a withdrawn view, a fictional line or an answer to an event that never took place. A second, unrelated clue appears in the second situation of each session.
+
+GPT-6.1 Sol wrote A, C, E, G, I and K. Grok 4.6 wrote B, D, F, H, J and L. Each letter used a separate session. We edited the notes before prediction. None of the 96 notes matched the 67,749 earlier strings we checked after normalization. The [filter](../training/frames.md) learned from the previous 72 notes. No outside answers entered training.
+
 ### What if a practical requirement stays the same?
 
 Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.
