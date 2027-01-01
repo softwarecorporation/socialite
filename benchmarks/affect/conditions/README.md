@@ -132,3 +132,15 @@ The last row was the candidate. It called seven optional actions essential and m
 It found **59 requirements at eight false claims**. We needed at least 72 at seven or fewer. Compared with asking what happens without the option, the adjusted 95% interval for the change in recall ran from −5.56 to +29.86 points. We can't credit the weighting or the extra questions with a reliable gain.
 
 The candidate ranked a real requirement above both other versions of the same passage 141 times out of 144. Even choosing a single cutoff with all the answers visible would recover only 61 at seven false claims. The [216 fits and held-out results](priority/comparison.json) show why these scores still aren't safe to use as a decision rule across different situations.
+
+## A stricter question discarded every real requirement
+
+We revisited the **103 actions** that all six orders called essential, including the 19 mistakes. Could the reader prove the person needed that action? Could it show that another way would work? We asked about each conclusion twice, switching the order of yes and no. Both [four-question checks](../../../training/bridge.md) used 101,480 input tokens each. We left the other 329 decisions alone.
+
+| Check | Correct /432 | Triples /144 | Requirements found /144 | False requirements /288 | False alternatives /288 | Open cases recognized /144 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier agreement | 289 | 44 | 84 | 19 | 14 | 130 |
+| Do the facts support the conclusion? | 223 | 10 | 11 | 0 | 15 | 137 |
+| Is the argument complete without an extra fact? | 212 | 0 | 0 | 0 | 14 | 137 |
+
+Asking directly kept 11 real requirements, called one replaceable and left 91 cases open. Asking about missing facts left **all 103 open**. That got rid of the false claims by discarding every correct one too. Neither check qualified for a new test. [Replay the letter scores](../../../training/README.md#check-the-evidence-for-both-conclusions) or [inspect the decisions](bridge/comparison.json).
