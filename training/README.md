@@ -10,6 +10,7 @@ The emotion tests answer different questions. Use the same test for both models 
 | Which feelings does one comment express? | [28 labels, human votes and transfer to a second dataset](emotions.md) |
 | What if every reader must choose one answer? | [Eight feelings shared with the older models](eight.md) and [combining two readings from the same decoder](choice_fusion.md) |
 | Which reaction belongs to the writer? | [One question per message](focus.md), [64 role swaps](../benchmarks/affect/focus/) and [transfer to human comments](writer_transfer.md) |
+| Can the writer express two feelings at once? | [Change one feeling in a pair](voices.md) and [replay all the readings](#check-several-feelings-in-one-message) |
 | Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
 | What made the person feel that way? | [Paired answers on EmoBench](emobench.md) and [the exact questions and order](#recreate-the-emotion-and-cause-comparison) |
@@ -238,6 +239,49 @@ M=.cache/mlx/bin/python
 `fit` uses one CPU thread. It fits the text-only control once, then fits three corrections for each seed. To repeat one fit, pass both `--seeds 42` and `--arms joint`, replacing the seed and method as needed. The comparison checks the base weights and repeats their validation scores before applying a correction. In `.cache/goemotions/lexical/comparison.json`, `changes` subtracts each control from `joint` before averaging over seeds. `mixed_exact` counts whole comments with several labels, not individual feelings.
 
 Keep the feature identifiers and coefficients local. Matching an identifier against a dictionary can reveal a word. Publish only the [aggregate results](../benchmarks/affect/lexical/). We stopped at validation because the correction lowered average precision in all three runs.
+
+### Check several feelings in one message
+
+The [writer comparison](voices.md) checks five groups independently. To replay all seven local rules and eleven completed outside readers on CPU, run:
+
+```sh
+python -m training.voices compare
+for file in comparison readings; do
+    cmp ".cache/affect/voices/$file.json" "benchmarks/affect/voices/$file.json"
+done
+python -m unittest discover -s tests -k test_writer_multiple -v
+```
+
+`readings.json` puts each reader’s answers back in [file order](../data/affect/voices.tsv), with `without` first. The five bits mean anger, fear, joy, sadness and surprise. `null` marks an invalid answer. Check `source.packets` in [comparison.json](../benchmarks/affect/voices/comparison.json) against the two hashes below. The packets contain no answer key.
+
+```sh
+for n in 1 2; do
+    python -m training.voices questions --packet "$n" | shasum -a 256
+done
+```
+
+To repeat the local readings after [setup](../README.md#read-an-exchange-locally), run the following commands in the MLX environment. The checks include the answer token boundaries. `read` uses the same decoder for the 28 label scores and ten yes-or-no readings per message. It reads one message at a time. It never calls an outside service.
+
+```sh
+python -m training.voices check
+python -m training.voices read
+cmp .cache/affect/voices/local.json benchmarks/affect/voices/answers/local.json
+```
+
+The [answer files](../benchmarks/affect/voices/answers/) preserve the outside sessions. To score another run, put your `local.json` and the reader folders together in a separate directory and pass it to `compare --answers`. Missing packets don't earn a score. Use the same complete roster for a direct comparison of adjusted intervals. `qualified.question` checks the optional command against the original maximum, combined scores and single orders. `orders_helped` checks a different claim: whether both orders beat each order alone.
+
+#### Compare with human ratings on the same comments
+
+The [transfer check](comments.md) draws 256 comments from the earlier English BRIGHTER test without using their labels. Reproduce the [eight sets of BRIGHTER scores](emotions.md#repeat-the-comparison-on-apple-silicon) and keep them in `.cache/`. Check the [source terms](../references.MD#what-emotions-do-readers-hear-in-a-comment) first. Run the following locally in the MLX environment:
+
+```sh
+python -m training.comments check
+python -m training.comments read
+python -m training.comments compare
+cmp .cache/goemotions/focus/voice-comments/comparison.json benchmarks/affect/voices/comments.json
+```
+
+The first step verifies the revision, score files, comment order and all 2,560 question lengths. The second saves blocks of 64 readings and can resume. The last step scores the same five groups on the same comments for all 19 settings. `gaps` subtracts each row from `question`. `simultaneous` adjusts across all 18 differences. We publish [aggregate counts and intervals](../benchmarks/affect/voices/comments.json) only. Keep the comments, ratings and per-message files local.
 
 ### Check the writer's own reaction
 
@@ -480,6 +524,17 @@ If `qualified` is false in the substitute comparison, keep its cached scores and
 
 In `.cache/goemotions/focus/conditions/priority/comparison.json`, compare `extra_hard` with `extra_all` to isolate the effect of giving difficult cases more weight. Compare it with `base_hard` to check whether asking about substitutes helps. Each score in `results` uses a cutoff fitted without that writing session. `order` shows what a cutoff could do with the answers visible. Keep those numbers separate.
 
+#### Check the evidence for both conclusions
+
+The [missing-premise experiment](bridge.md) revisits only the 103 actions the earlier vote called essential. To repeat the comparison on CPU, use the saved [letter scores](../benchmarks/affect/conditions/bridge/answers.json):
+
+```sh
+python -m training.bridge compare
+cmp .cache/goemotions/focus/conditions/bridge/comparison.json benchmarks/affect/conditions/bridge/comparison.json
+```
+
+For fresh readings run `python -m training.bridge check`, then `python -m training.bridge read` in the MLX environment. Pass `--answers .cache/goemotions/focus/conditions/bridge/answers.json` to `compare`. Each row of `audit.by_truth` counts support for neither conclusion, only a requirement, only an alternative or both, in that order. [See how many real requirements each check discarded](../benchmarks/affect/conditions/#a-stricter-question-discarded-every-real-requirement).
+
 ### Check which preference still holds
 
 To rescore the [saved answers](../benchmarks/affect/preferences/answers/) on CPU, run the following commands. The first prints one packet of 48 questions. No packet includes two versions of a situation.
@@ -616,6 +671,31 @@ The last method got 435 of 640 training passages right when each writer's work w
 We also [compared competing readings of the same quote](alternatives.md). This time the question was whether to change a claim from implied to stated. The new check accepted both the right person and the right kind of claim in 120 of 222 supported cases. It also accepted 11 unsupported alternatives. On the 96 development passages it upgraded six claims using context. **One of those six was unsupported.** We kept the existing reader.
 
 We tried [matching curly and straight quotes](recover.md) before discarding an entire reading. This recovered eight responses, all from the same writing session. Even with the earlier whole-passage check, it got 65 of 96 passages and 11 of 20 pairs right. The minimums were 66 and 12.
+
+### Interpret a short answer in context
+
+“The early ferry.” Which boat do you want, or which boat do you need to catch? We asked about the speaker’s current feeling, wish or requirement on [39 short replies](replies.md) from the two development sets. Each reader had to get all the speaker’s kinds right. We didn't grade the quote or the interpretation. Each of 15 repeated replies required a different answer after the question changed.
+
+| Reading | Later /34 | Earlier /5 | Both right on switches /15 | Extra claims | Missed claims | False needs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `signals` | 25 | 5 | 9 | 4 | 2 | 0 |
+| Six questions, raw | 22 | 3 | 9 | 11 | 3 | 1 |
+| Six questions, trained | 29 | 5 | 11 | 4 | 1 | 2 |
+| Complete the reply | 26 | 4 | 8 | 9 | 0 | 0 |
+| Read the exchange directly | 25 | 4 | 8 | 10 | 0 | 0 |
+| Reply alone | 13 | 2 | 0 | 10 | 14 | 0 |
+| Previous turn alone | 15 | 2 | 0 | 0 | 22 | 0 |
+
+Filling in the missing words found all 22 intended claims. It also invented nine, including two feelings that belonged to someone else. It tied `signals` at 30 of 39, below the minimum of 33. The trained comparison got 34 right but invented two needs. We kept the original reader. An abstention counts as a wrong reply even if the speaker made no claim. `signals` abstained four times.
+
+To replay the [saved scores](../benchmarks/affect/replies/answers.json) and all four answer orders on CPU:
+
+```sh
+python -m training.replies compare
+cmp .cache/affect/replies/comparison.json benchmarks/affect/replies/comparison.json
+```
+
+For a new run, first reproduce the [six questions](#check-six-questions-about-the-speaker-and-other-people) and keep their local training and development files. Run `python -m training.replies check` and `python -m training.replies read` on the same decoder. Then pass `--answers .cache/affect/replies/answers.json` to `compare`. The [results](../benchmarks/affect/replies/comparison.json) put each reader’s three decisions in feeling, wish and requirement order. A `null` means the reader abstained.
 
 ### Ask who would benefit
 

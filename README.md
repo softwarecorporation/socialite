@@ -16,6 +16,7 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 | Do they want it or do they need it? | `training.conditions` | [Change the constraint, keep the wish](https://socialite.tsc.hk/#requirements) |
 | Why did that news matter to this person? | `training.stakes` | [Change the opening, keep the ending](https://socialite.tsc.hk/#stakes) |
 | Can a story convey pride without saying “proud”? | `training.masked` | [Compare twelve feelings with two specialists](https://socialite.tsc.hk/#hidden-feelings) |
+| Can the writer feel two things at once? | `writer --multiple` | [Move the nerves from the director to the writer](https://socialite.tsc.hk/#voices) |
 | Which reaction belongs to the writer? | `writer` | [Swap two people's reactions](https://socialite.tsc.hk/#writer) |
 | Which feelings come across in a comment? | `emotions` | [Compare 28 labels and try the eight-choice test](https://socialite.tsc.hk/#emotions) |
 | Is the last remark playful or serious? | `call` | [Read the calls](https://socialite.tsc.hk/#calls) |
@@ -81,6 +82,26 @@ Writers described an event in response to an emotion prompt. With emotion words 
 Macro F1 gives each of twelve choices equal weight. The [adjusted intervals](benchmarks/affect/masked/) support a lead over XLM-R. They leave the difference with DeBERTa-v3 unresolved. The simpler classifier did well enough that we can't credit the extra event ratings for the improvement.
 
 On 360 of these accounts with seven choices shared by the earlier readers, the selected classifier matched 246 prompts. The packaged `writer` got 210 and Pipecat Tone got 100. We used these accounts only for aggregate research. We publish the [training recipe](training/README.md#compare-twelve-feelings-on-masked-accounts) and [counts](benchmarks/affect/masked/comparison.json), without the stories or weights.
+
+## Who’s nervous about the crossing?
+
+| Message | `writer --multiple` |
+| --- | --- |
+| I’m proud of the boat we restored. My brother is nervous about the crossing. | `joy` |
+| I’m proud of the boat we restored. I’m nervous about the crossing. | `fear`, `joy` |
+| My brother is proud of the boat we restored. I wrote down the departure time. | `[]` |
+
+After [setup](#read-an-exchange-locally), try the second message:
+
+```sh
+python -m socialite.context writer --multiple "I’m proud of the boat we restored. I’m nervous about the crossing."
+```
+
+The experimental command checks the writer’s **current** feelings. It asks about anger, fear, joy, sadness and surprise twice each, reversing the order of yes and no. Pride counts toward joy. An empty list means the reader found no match among these five groups. It doesn't mean the person feels nothing.
+
+On [80 new fictional pairs](benchmarks/affect/voices/), asking about the writer raised macro F1 from **71.45 to 88.27** compared with `emotions --broad`. It got every label right in both messages of **48 pairs**, up from 10. All eleven outside readers solved more pairs, from 62 to 80. [Check each answer](https://socialite.tsc.hk/#voices), including the mistakes.
+
+**The gain didn’t carry over to human comments.** On [256 English BRIGHTER comments](benchmarks/affect/voices/#the-writer-question-missed-more-feelings-in-human-comments), the writer question added 84 fewer labels the raters hadn’t picked but missed 79 more that they had. It scored 45.45, compared with 52.09 for `emotions --broad`, 55.54 for Socialite’s combined scores and 57.49 for VvG-1’s combined scores. Keep the two tasks separate: people can recognize fear in a story without the writer saying they feel it now.
 
 ## Who laughed when the lift lurched?
 
@@ -163,11 +184,12 @@ We also tried [asking about the speaker and other people separately](training/RE
 
 ## Can a comment express more than one feeling?
 
-“I'm delighted we sold out and nervous about tomorrow's orders.” The two ways of reading the same sentence disagree. `signals` quotes both “delighted we sold out” and “nervous about tomorrow's orders.” **`emotions` misses both.** None of its 28 scores passes the cutoff for that label, so it returns `[]`. That differs from choosing `neutral`.
+“I'm delighted we sold out and nervous about tomorrow's orders.” `signals` quotes both “delighted we sold out” and “nervous about tomorrow's orders.” **`emotions` misses both.** None of its 28 scores passes the cutoff for that label, so it returns `[]`. That differs from choosing `neutral`. On the same message, `writer --multiple` picks fear and joy.
 
 ```sh
 python -m socialite.context signals "I'm delighted we sold out and nervous about tomorrow's orders."
 python -m socialite.context emotions "I'm delighted we sold out and nervous about tomorrow's orders."
+python -m socialite.context writer --multiple "I'm delighted we sold out and nervous about tomorrow's orders."
 ```
 
 Now try “Lina is proud of the new bread. I want to try a slice. Jo needs the ingredients list first.” `emotions` returns `pride`. `signals` attributes the pride to Lina, the wish to taste the bread to the writer and the need for a list to Jo. Neither reading establishes consent.
@@ -306,7 +328,7 @@ On those same 63 irony pairs, [asking only whether the remark was playful or ser
 
 On Apple silicon, run these commands from the repository root with Python 3.12. The first setup verifies **5,970,213,746 bytes** (5.97 GB or 5.56 GiB) across two weight files, the tokenizer and the configuration. The files include vision weights, although Socialite reads only text. Download size excludes Python dependencies and does not measure memory use.
 
-The commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together, 1,379,950 bytes for the emotion classifier and its 28 cutoffs, and 266,908 bytes for `writer`. The experimental preference check uses the same model without extra weights. [Check the sizes yourself](training/README.md#check-the-model-size).
+The commands share one 8.95-billion-parameter text model. The checkout includes 428,458 bytes for intent and playfulness together, 1,379,950 bytes for the emotion classifier and its 28 cutoffs, and 266,908 bytes for the eight-way `writer`. The experimental `preference` and `writer --multiple` checks use the same model without extra weights. [Check the sizes yourself](training/README.md#check-the-model-size).
 
 ```sh
 python3.12 -m venv .cache/mlx
@@ -335,6 +357,8 @@ for item in result["signals"]:
 
 comment = reader.emotions("I'm delighted we sold out and nervous about tomorrow's orders.")
 print(comment["emotions"])
+print(reader.writer("I’m proud of the boat we restored. I’m nervous about the crossing.",
+                    multiple=True)["writer_emotions"])  # ['fear', 'joy']
 
 shift = {"person": "Mina", "goal": "help at the fair", "option": "work the morning shift",
          "passage": "Mina says she would rather work any shift except mornings."}
@@ -346,6 +370,8 @@ print(reader.preference(shift)["preference"])  # avoid
 `preference(item)` asks about one person and one option you supply. It returns `prefer`, `avoid` or `unclear` in the `preference` field. Use `signals` when you need the words behind a reading.
 
 `writer(text)` takes one message. It returns `choice`, `question_choice` and `forced_choice: true`. The options are neutral, joy, amusement, anger, sadness, fear, surprise and disgust. If the two answers agree, they can still both be wrong. They use the same model and the same question.
+
+`writer(text, multiple=True)` returns a list in `writer_emotions` instead. It runs ten short questions on the 9B decoder. It supplies no quotes and saves no memory. Use `signals` for evidence or to distinguish several people in a note.
 
 `emotions(text)` takes one comment without a previous turn. It returns the selected labels in `emotions` and all 28 raw scores in `scores`. A score is neither a diagnosis nor the probability that somebody feels that way. The [training comparison](training/emotions.md) explains whose judgments the classifier learned from.
 
