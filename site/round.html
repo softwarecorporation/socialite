@@ -14,6 +14,17 @@
     <p class="note" id="{{round}}-scoring">The average gives playful and serious remarks equal weight. The last column counts pairs where the reader got both meanings right. {{roundNote}} <a href="#note-test">Socialite + note</a> is a separate experiment.</p>
     <div class="caption"><a href="#call-controls" data-browse>Browse these calls ↓</a><a href="scores.csv" download="socialite-scores.csv">Download scores (CSV) ↓</a></div>
   </div>
+  <details class="replays">
+    <summary>How did the other models do on the same calls?</summary>
+    <p>These readers didn’t finish the original run. We asked them again after publishing the scripts. We kept Socialite’s original answers and scored the same 274 calls. The later sessions didn’t read the pairs.</p>
+    <table aria-label="{{title}}: later answers on the published calls">
+      <thead><tr><th scope="col">Reader</th><th scope="col">Average</th><th scope="col">Only Socialite right</th><th scope="col">Only other right</th></tr></thead>
+      <tbody>{{replays}}</tbody>
+    </table>
+    <p>Socialite scored {{average}}. The last two columns count disagreements. Select a reader to see the calls. The questions and answers were already public, so we keep these results separate.</p>
+    <p><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/later">Compare all readers with adjusted intervals ↗</a> · <a href="later.json" download="socialite-replays.json">Download later answers ↓</a></p>
+    <p class="replay-error" role="alert" hidden>The later answers didn’t load. <a href="./">Try again</a> or download the answers above.</p>
+  </details>
   <details class="differences">
     <summary>How close are the scores?</summary>
     <p>Positive numbers favor the selected reader. We subtract before rounding. If the 95% interval underneath includes zero, these examples don’t establish a clear lead. The second column of scores compares the individual answers in the 80 pairs.</p>

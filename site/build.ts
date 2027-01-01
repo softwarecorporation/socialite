@@ -3,26 +3,33 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { cp, mkdir } from "node:fs/promises";
 import { renderToString } from "@tschk/moonshine-dom/ssr";
-import { calls, conversation, firstCall } from "./calls";
-import { emotionReport, exchangeReport, focusReport, sceneReport, speakerReport } from "./emotion-report";
+import { additionalReaders, calls, conversation, firstCall } from "./calls";
+import { choices as parseChoices, choiceView } from "./choices";
+import { causeReport, emotionReport, exchangeReport, focusReport, preferenceReport, requirementReport,
+  sceneReport, speakerReport, stakesReport } from "./emotion-report";
 import { emotionView, reactionView } from "./emotions";
 import { chart, detail, example, initial, rate, results } from "./readings";
+import { requirementView } from "./requirements";
 import { passages, passageView } from "./signals";
+import { stakesView } from "./stakes";
 
 const crepus = process.env.CREPUS ?? "crepus";
 const version = (await $`${crepus} --version`.text()).trim();
 assert.equal(version, "crepus 0.16.5", "Set CREPUS to the 0.16.5 binary");
-for (const view of ["chart", "examples", "call", "passages", "emotions", "focus"]) {
+for (const view of ["chart", "examples", "call", "passages", "emotions", "focus", "stakes", "requirements", "choices"]) {
   for (const target of ["moonshine-ssr", "moonshine-dom"]) {
     await $`${crepus} web build --site site --entry ${view}.crepus --emit ${target} --out-dir .cache/${view}`;
   }
 }
 const { default: Chart } = await import("../.cache/chart/CrepusEmit.moonshine-ssr");
+const { default: Choices } = await import("../.cache/choices/CrepusEmit.moonshine-ssr");
 const { default: Emotions } = await import("../.cache/emotions/CrepusEmit.moonshine-ssr");
 const { default: Examples } = await import("../.cache/examples/CrepusEmit.moonshine-ssr");
 const { default: Focus } = await import("../.cache/focus/CrepusEmit.moonshine-ssr");
 const { default: Call } = await import("../.cache/call/CrepusEmit.moonshine-ssr");
 const { default: Passages } = await import("../.cache/passages/CrepusEmit.moonshine-ssr");
+const { default: Requirements } = await import("../.cache/requirements/CrepusEmit.moonshine-ssr");
+const { default: Stakes } = await import("../.cache/stakes/CrepusEmit.moonshine-ssr");
 
 const out = "dist";
 const folder = "benchmarks/contrast";
@@ -46,6 +53,16 @@ assert.deepEqual(grounded.state_sha256.intent, selection.state_sha256.intent);
 assert.equal(grounded.fits[0].reader_sha256, new Bun.CryptoHasher("sha256").update(await Bun.file(`${followup}/grounded/seeds/42.npz`).bytes()).digest("hex"));
 assert.equal(current.fits[0].reader_sha256, new Bun.CryptoHasher("sha256").update(await Bun.file("socialite/context.npz").bytes()).digest("hex"));
 assert.equal(current.judge.sha256, new Bun.CryptoHasher("sha256").update(await Bun.file(`${followup}/seeds/judge-42.npz`).bytes()).digest("hex"));
+async function checkAnswers(path: string, run: { sha256: string; decisions: string }) {
+  const answers = await Bun.file(path).text();
+  assert.equal(run.sha256, new Bun.CryptoHasher("sha256").update(answers).digest("hex"));
+  const decisions = answers.trim().split("\n").sort().map((line, index) => {
+    assert.equal(line.slice(0, 4), `${String(index + 1).padStart(3, "0")} `);
+    return line.slice(4);
+  });
+  assert.equal(run.decisions, decisions.join(""));
+}
+
 async function trial(name: string, round?: "contrast" | "replication") {
   const root = !round ? folder : round === "replication" ? followup : `${followup}/regression`;
   const result = await Bun.file(`${root}/${name}.json`).json();
@@ -70,13 +87,7 @@ async function trial(name: string, round?: "contrast" | "replication") {
     const answersRoot = round === "replication" ? `${followup}/answers` : `${folder}/answers/${name}`;
     for (const key of Object.keys(result.models)) {
       if (key.includes("/")) continue;
-      const answers: string = await Bun.file(`${answersRoot}/${key}.txt`).text();
-      assert.equal(result.models[key].sha256, new Bun.CryptoHasher("sha256").update(answers).digest("hex"));
-      const decisions = answers.trim().split("\n").sort().map((line, index) => {
-        assert.equal(line.slice(0, 4), `${String(index + 1).padStart(3, "0")} `);
-        return line.slice(4);
-      });
-      assert.equal(result.models[key].decisions, decisions.join(""));
+      await checkAnswers(`${answersRoot}/${key}.txt`, result.models[key]);
     }
   } else {
     assert.equal(result.reader.sha256, selected.reader_sha256);
@@ -217,13 +228,30 @@ function wilson(correct: number, total: number) {
 }
 
 const csv = ["round,model,balanced_accuracy_pct,playful_caught_pct,serious_correct_pct,playful_caught,playful,serious_correct,serious,pairs_solved,pairs,jokes_missed,jokes,sarcasm_missed,sarcasm,serious_missed,playful_95_low_pct,playful_95_high_pct,serious_95_low_pct,serious_95_high_pct"];
+// Keep the live report linked to the code and data it was built from.
+const revision = existsSync(".git") ? (await $`git rev-parse HEAD`.text()).trim() : "main";
 const template = await Bun.file("site/round.html").text();
+const later = await Bun.file("benchmarks/later/scores.json").json();
 async function scoreboard(round: "replication" | "contrast") {
   const binary = await trial("calls", round);
   const history = await trial("history", round);
-  const singles = calls(binary);
+  const replay = later[round];
+  const path = round === "replication" ? followup : `${followup}/regression`;
+  assert.equal(replay.original, new Bun.CryptoHasher("sha256").update(await Bun.file(`${path}/calls.json`).bytes()).digest("hex"));
+  const singles = calls(binary, replay);
   const pairs = calls(history);
   assert.deepEqual([singles.jokes, singles.serious, pairs.groups.length, pairs.paired], [141, 133, 80, true]);
+  const replays: string[] = [];
+  for (const row of singles.later) {
+    const run = replay.models[row.key];
+    await checkAnswers(`benchmarks/later/answers/${round}/${row.key}.txt`, run);
+    const match = conversation(singles, { ...firstCall(singles), against: row.key });
+    assert.equal(match.gains, run.reader_minus_model.gained);
+    assert.equal(match.losses, run.reader_minus_model.lost);
+    replays.push(`<tr><th scope="row"><a href="#call-controls" data-replay="${row.key}">${row.name.replace(" (replay)", "")}</a></th>`
+      + `<td>${callScore(row.average)}</td><td>${match.gains}</td><td>${match.losses}</td></tr>`);
+  }
+  assert.equal(replays.length + replay.missing.length, singles.fresh ? 5 : 3);
   for (const [test, result] of [[singles, binary], [pairs, history]] as const) {
     for (const model of [test.primary, test.note]) {
       const run = result.models[model.key];
@@ -284,7 +312,7 @@ async function scoreboard(round: "replication" | "contrast") {
     else outsideRight++;
   }
   const html = fill(template, new Map([
-    ["round", round], ["title", singles.fresh ? "New calls" : "First calls"],
+    ["revision", revision], ["round", round], ["title", singles.fresh ? "New calls" : "First calls"],
     ["low", callScore(Math.min(...omissions))], ["high", callScore(Math.max(...omissions))],
     ["outside", String(outside.length)], ["minLead", Math.min(...leads).toFixed(2)],
     ["maxLead", Math.max(...leads).toFixed(2)],
@@ -293,6 +321,7 @@ async function scoreboard(round: "replication" | "contrast") {
     ["roundNote", singles.fresh ? "We set these calls aside before changing the reader. Only the local readers took the new pairs test."
       : "We knew the first results when we changed Socialite. This replay checks earlier mistakes, not performance on unseen calls."],
     ["mistakes", mistakes.join("")], ["intervals", intervals.join("")],
+    ["replays", replays.join("")],
     ["rankings", rows.join("")], ["gaps", gaps(singles.primary.key, "reader_minus_model")],
     ["noteGaps", gaps(singles.note.key, "grounded_minus_model")], ["caught", String(singles.primary.caught)],
     ["direct", String(singles.primary.direct)], ["average", callScore(singles.primary.average)],
@@ -302,9 +331,11 @@ async function scoreboard(round: "replication" | "contrast") {
 const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("replication");
 const previous = await scoreboard("contrast");
 const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
-const [feelings, exchanges, focus, scenes, speakers] = await Promise.all([
+const storyReaders = [...outsideReaders, ...additionalReaders];
+const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios] = await Promise.all([
   emotionReport(outsideReaders), exchangeReport(outsideReaders), focusReport(outsideReaders), sceneReport(outsideReaders),
-  speakerReport(),
+  speakerReport(), stakesReport(storyReaders), causeReport(), preferenceReport(storyReaders, "preferences"),
+  preferenceReport(storyReaders, "current"), requirementReport(),
 ]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
@@ -403,14 +434,20 @@ const scores = [
   ["Socialite", report.full], ["Reply alone", report.alone], ["Socialite v1", report.prior], ["Simpler model", report.control],
 ] as const;
 const { gained, lost, paired_95_pp } = reader.context_effect;
-// Keep the live report linked to the code and data it was built from.
-const revision = existsSync(".git") ? (await $`git rev-parse HEAD`.text()).trim() : "main";
 const fields = new Map<string, string>([
   ...feelings.fields,
   ...exchanges.fields,
   ...focus.fields,
   ...scenes,
   ...speakers,
+  ...stories.fields,
+  ...causes,
+  ...preferences.fields,
+  ...choices.fields,
+  ...scenarios.fields,
+  ["choiceBrowser", renderToString(() => Choices({ scope: choiceView(parseChoices(choices.data)) }))],
+  ["requirementBrowser", renderToString(() => Requirements({ scope: requirementView(scenarios.examples) }))],
+  ["stakesBrowser", renderToString(() => Stakes({ scope: stakesView(stories.examples) }))],
   ["focusBrowser", renderToString(() => Focus({ scope: reactionView(focus.examples) }))],
   ["emotionBrowser", renderToString(() => Emotions({ scope: emotionView(feelings.examples) }))],
   ["revision", revision],
@@ -505,7 +542,11 @@ await Bun.write(`${out}/signals.json`, JSON.stringify(signalRows));
 await Bun.write(`${out}/exchanges.json`, JSON.stringify(exchanges.data));
 await Bun.write(`${out}/emotions.json`, JSON.stringify(feelings.data));
 await Bun.write(`${out}/focus.json`, JSON.stringify(focus.data));
+await Bun.write(`${out}/stakes.json`, JSON.stringify(stories.data));
+await Bun.write(`${out}/requirements.json`, JSON.stringify(scenarios.data));
+await Bun.write(`${out}/choices.json`, JSON.stringify(choices.data));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
+await cp("benchmarks/later/scores.json", `${out}/later.json`);
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);
 for (const name of ["calls", "history"]) {
   await cp(`${followup}/${name}.json`, `${out}/${name}.json`);

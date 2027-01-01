@@ -8,6 +8,11 @@ const names = new Map([
   ["haiku-5.5", "Claude Haiku 5.5"], ["kimi-k3.1-pro", "Kimi K3.1 Pro"],
   ["mimo-v2.6-pro", "MiMo V2.6 Pro"], ["opus-5.5", "Claude Opus 5.5"],
 ]);
+export const additionalReaders = [
+  { key: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash" },
+  { key: "grok-4.7", name: "Grok 4.7" },
+  { key: "muse-wonder-1.0", name: "Muse Wonder" },
+];
 const checks = new Map([
   ["socialite/last", "Last turn only"], ["socialite/alone", "Reply alone"], ["socialite/intent", "Intent scores"],
   ["judge/native", "Qwen’s next letter"], ["judge/fitted", "Same prompt, trained classifier"],
@@ -24,7 +29,7 @@ function validCall(value: unknown): value is Call {
     && "intent" in value && ["literal", "joke", "sarcasm"].some(intent => value.intent === intent);
 }
 
-export function calls(report: unknown) {
+export function calls(report: unknown, replay?: unknown) {
   if (!report || typeof report !== "object" || !("cases" in report) || !Array.isArray(report.cases)
       || !report.cases.every(validCall) || !("models" in report) || !report.models || typeof report.models !== "object"
       || !("split" in report) || typeof report.split !== "string"
@@ -49,9 +54,20 @@ export function calls(report: unknown) {
 
   const ranks = [];
   const controls = [];
+  const later = [];
+  let added: object = {};
+  if (replay !== undefined) {
+    if (paired || !replay || typeof replay !== "object" || !("models" in replay)
+        || !replay.models || typeof replay.models !== "object") throw new Error("Invalid call replay");
+    added = replay.models;
+  }
   const repeats = new Map<string, string[]>();
-  for (const [key, run] of Object.entries(report.models)) {
-    const name = names.get(key) ?? checks.get(key);
+  for (const [key, run] of [...Object.entries(report.models), ...Object.entries(added)]) {
+    const late = Object.hasOwn(added, key);
+    if (late && Object.hasOwn(report.models, key)) throw new Error(`Duplicate replay: ${key}`);
+    const name = late ? additionalReaders.find(r => r.key === key)?.name ?? (key.startsWith("gemini-") && names.get(key))
+      : names.get(key) ?? checks.get(key);
+    if (late && !name) throw new Error(`Unknown replay reader: ${key}`);
     const repeat = /^(socialite|grounded)\/seed-4[3-6]$/.exec(key);
     if (!name && !repeat && key.includes("/")) continue; // Extra CPU controls are download-only.
     const record: unknown = run;
@@ -95,7 +111,8 @@ export function calls(report: unknown) {
       if (paired) ordered = switches.filter(([a, b]) => gold[a] === "J" ? play[a] > play[b] : play[b] > play[a]).length;
     }
     const row = { key, name, answers, caught, direct, both, complete, constant, average, confidence, ordered };
-    if (checks.has(key)) controls.push(row);
+    if (late) later.push({ ...row, name: `${name} (replay)` });
+    else if (checks.has(key)) controls.push(row);
     else ranks.push(row);
   }
   if (controls.length !== checks.size) throw new Error("Missing reader in the comparison");
@@ -116,7 +133,7 @@ export function calls(report: unknown) {
   const note = local("grounded/full");
   ranks.sort((a, b) => b.average - a.average || a.name.localeCompare(b.name, "en"));
   const test = crossed ? "crossed" : (fresh ? "" : "first-") + (paired ? "history" : "calls");
-  return { test, cases, groups, fresh, paired, crossed, gold, jokes, serious, ranks, controls, primary, note };
+  return { test, cases, groups, fresh, paired, crossed, gold, jokes, serious, ranks, later, controls, primary, note };
 }
 
 type Calls = ReturnType<typeof calls>;
@@ -129,7 +146,8 @@ export function firstCall(report: Calls) {
 export function conversation(report: Calls, selection: ReturnType<typeof firstCall>) {
   const { cases, gold, groups } = report;
   const primary = selection.note ? report.note : report.primary;
-  const other = [...report.ranks, ...report.controls].find(r => r.key === selection.against);
+  const readers = [...report.ranks, ...report.later];
+  const other = [...readers, ...report.controls].find(r => r.key === selection.against);
   if (!other || primary.key === other.key) throw new Error("Unknown comparison");
   const counts = { both: 0, neither: 0, gains: 0, losses: 0 };
   const outcomes = gold.map((answer, i) => {
@@ -174,8 +192,8 @@ export function conversation(report: Calls, selection: ReturnType<typeof firstCa
       opponent: other.name, correct: other.answers[n] === gold[n],
       choice: label(other.answers[n]) + (other.confidence ? ` (${rate(other.confidence[n], 1)})` : ""),
       answers: ["J", "S"].map(code => {
-        const readers = report.ranks.filter(row => row.answers[n] === code).map(row => row.name);
-        return { choice: label(code), count: readers.length, names: readers.join(", ") };
+        const votes = readers.filter(row => row.answers[n] === code).map(row => row.name);
+        return { choice: label(code), count: votes.length, names: votes.join(", ") };
       }).filter(answer => answer.count),
     })),
   };

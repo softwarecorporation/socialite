@@ -2,14 +2,20 @@ import { render } from "@tschk/moonshine-dom/dom";
 import { createMemo, createSignal } from "@tschk/moonshine-dom/reactive";
 import Call from "../.cache/call/CrepusEmit.moonshine-dom";
 import Chart from "../.cache/chart/CrepusEmit.moonshine-dom";
+import Choices from "../.cache/choices/CrepusEmit.moonshine-dom";
 import Emotions from "../.cache/emotions/CrepusEmit.moonshine-dom";
 import Examples from "../.cache/examples/CrepusEmit.moonshine-dom";
 import Focus from "../.cache/focus/CrepusEmit.moonshine-dom";
 import Passages from "../.cache/passages/CrepusEmit.moonshine-dom";
+import Requirements from "../.cache/requirements/CrepusEmit.moonshine-dom";
+import Stakes from "../.cache/stakes/CrepusEmit.moonshine-dom";
 import { calls, conversation, firstCall } from "./calls";
+import { choices, choiceView } from "./choices";
 import { emotions, emotionView, reactions, reactionView } from "./emotions";
 import { type Baseline, chart, detail, example, initial, results } from "./readings";
+import { requirements, requirementView } from "./requirements";
 import { exchanges, passages, signalView } from "./signals";
+import { stakes, stakesView } from "./stakes";
 
 async function load(name: string): Promise<unknown> {
   const response = await fetch(`${name}.json`);
@@ -63,6 +69,15 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
     if (query.get("sort") === score) sort(false);
   }
   document.querySelector(`#${id} [data-browse]`)?.addEventListener("click", () => browse(paired));
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(`#${id} [data-replay]`)) {
+    const row = singles.later.find(r => r.key === link.dataset.replay);
+    if (!row) {
+      link.replaceWith(link.textContent ?? "");
+      document.querySelector(`#${id} .replay-error`)?.removeAttribute("hidden");
+      continue;
+    }
+    link.addEventListener("click", () => browse(false, row.key));
+  }
   for (const { key, name, row, both } of rows) {
     if (key === singles.primary.key) continue;
     const cell = row.cells[0];
@@ -75,7 +90,7 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
   }
 }
 
-function browse<T>(id: "signal" | "emotion" | "focus", rows: T | null, component: typeof Passages,
+function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement" | "choice", rows: T | null, component: typeof Passages,
                    view: (rows: T, group?: string, index?: number, expanded?: boolean, against?: string) => object) {
   const browser = document.getElementById(`${id}-browser`);
   if (!browser || !rows) {
@@ -87,22 +102,24 @@ function browse<T>(id: "signal" | "emotion" | "focus", rows: T | null, component
   }
   const [page, change] = createSignal<{ group?: string; index: number; expanded?: boolean; against?: string }>({ index: 0 });
   const turn = (step: number) => change(p => ({ ...p, index: p.index + step }));
+  function pick(event: Event, field: "group" | "against") {
+    const select = event.currentTarget;
+    // Changing the circumstances keeps the same story. Filters change the list itself.
+    if (select instanceof HTMLSelectElement) {
+      const sameList = id === "requirement" || (id === "choice" && field === "against");
+      change(p => ({ ...p, [field]: select.value, index: sameList ? p.index : 0 }));
+    }
+  }
   browser.replaceChildren();
   render(() => component({
     scope: createMemo(() => view(rows, page().group, page().index, page().expanded, page().against)),
     handlers: {
       prev: () => turn(-1), next: () => turn(1),
-      compare(event: Event) {
-        const field = event.currentTarget;
-        if (field instanceof HTMLSelectElement) change(p => ({ ...p, against: field.value, index: 0 }));
-      },
+      compare: (event: Event) => pick(event, "against"),
+      choose: (event: Event) => pick(event, "group"),
       expand(event: Event) {
         const field = event.currentTarget;
         if (field instanceof HTMLInputElement) change(p => ({ ...p, expanded: field.checked }));
-      },
-      choose(event: Event) {
-        const field = event.currentTarget;
-        if (field instanceof HTMLSelectElement) change(p => ({ ...p, group: field.value, index: 0 }));
       },
     },
   }), browser);
@@ -114,13 +131,29 @@ function browse<T>(id: "signal" | "emotion" | "focus", rows: T | null, component
 }
 
 async function start() {
-  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus] = await Promise.all([
-    load("readings").then(results), load("calls").then(calls), load("history").then(calls),
-    load("first-calls").then(calls), load("first-history").then(calls), load("crossed").then(calls),
+  const later = load("later").then(value => {
+    if (!value || typeof value !== "object" || !("replication" in value) || !("contrast" in value)) throw new Error("Missing replays");
+    return value;
+  }).catch(() => null);
+  const singlesFor = async (file: string, round: "replication" | "contrast") => {
+    const [report, replay] = await Promise.all([load(file), later]);
+    try {
+      return calls(report, replay?.[round]);
+    } catch {
+      // A stale follow-up must not hide the original controls or rankings.
+      return calls(report);
+    }
+  };
+  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus, stories, scenarios, preferences] = await Promise.all([
+    load("readings").then(results), singlesFor("calls", "replication"), load("history").then(calls),
+    singlesFor("first-calls", "contrast"), load("first-history").then(calls), load("crossed").then(calls),
     Promise.all([load("signals").then(passages), load("exchanges").then(exchanges)])
       .then(([first, revised]) => ({ first, revised })).catch(() => null),
     load("emotions").then(emotions).catch(() => null),
     load("focus").then(reactions).catch(() => null),
+    load("stakes").then(stakes).catch(() => null),
+    load("requirements").then(requirements).catch(() => null),
+    load("choices").then(choices).catch(() => null),
   ]);
   const explorer = document.getElementById("explorer");
   const figure = document.getElementById("report");
@@ -147,6 +180,7 @@ async function start() {
         return group;
       };
       against.replaceChildren(options("Other readers", suite.ranks), options("Socialite checks", suite.controls));
+      if (suite.later.length) against.append(options("Later answers", suite.later));
     }
     against.value = opponent === chosen.key ? (note ? suite.primary.key : suite.note.key) : opponent;
     if (!against.value) against.value = firstCall(suite).against;
@@ -256,11 +290,17 @@ async function start() {
   browse("signal", notes, Passages, signalView);
   browse("emotion", messages, Emotions, emotionView);
   browse("focus", focus, Focus, reactionView);
-  const comparison = document.querySelector<HTMLSelectElement>("#focus-against");
-  if (focus && comparison) {
+  browse("stakes", stories, Stakes, stakesView);
+  browse("requirement", scenarios, Requirements, requirementView);
+  browse("choice", preferences, Choices, choiceView);
+  for (const [id, options, initial] of [["focus", focus?.readers, "Socialite"],
+    ["choice", preferences?.readers, preferences?.readers[0]],
+    ["stakes", stories?.readers, stories?.readers[0]]] as const) {
+    const comparison = document.querySelector<HTMLSelectElement>(`#${id}-against`);
+    if (!options || !comparison || !initial) continue;
     // Crepuscularity 0.16.5 only accepts static options inside a picker.
-    comparison.replaceChildren(...focus.readers.map(name => new Option(name, name)));
-    comparison.value = "Socialite";
+    comparison.replaceChildren(...options.map(name => new Option(name, name)));
+    comparison.value = initial;
   }
 
   const pair = Number(query.get("pair"));

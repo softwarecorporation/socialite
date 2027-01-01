@@ -1,0 +1,41 @@
+div filters
+  label by-writing
+    "Personal preference"
+    picker #requirement-set aria-label="Personal preference" bind=group @change=choose
+      option value="0" "Wants to"
+      option value="1" "Would rather not"
+      option value="2" "Doesn’t say"
+  label by-writing
+    "Another way to do it"
+    picker #requirement-alternative aria-label="Another way to do it" bind=against @change=compare
+      option value="0" "None works"
+      option value="1" "One works"
+      option value="2" "Not enough information"
+  div pager
+    button #requirement-prev aria-label="Previous situation" @click=prev "←"
+    span #requirement-position "{position}"
+    button #requirement-next aria-label="Next situation" @click=next "→"
+div #requirement-result
+  div situation
+    div "{opening}"
+    div "{first}"
+    div "{second}"
+  div option-question "Does {person} want to {option}? Is it essential to {goal}?"
+  div answers
+    div intended
+      strong "Writer"
+      span "{intended}"
+    for pick in picks
+      div decision
+        strong "{pick.name}"
+        div
+          if pick.wishRight
+            span correct "{pick.view} ✓"
+          else
+            span missed "{pick.view} ✕"
+          " · "
+          if pick.needRight
+            span correct "{pick.constraint} ✓"
+          else
+            span missed "{pick.constraint} ✕"
+  div story-id "Situation {id}"
