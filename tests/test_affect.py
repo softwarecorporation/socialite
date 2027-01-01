@@ -11,9 +11,9 @@ from socialite import affect, preference, query, writer
 from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
-from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, eight, emobench_score,
+from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, direction, eight, emobench_score,
                       events, focus_exam, fortunes, holder, masked_score, opinion, preferences, priority, reaction_rank,
-                      reactions, replies, routes, scene_score, sharing, stakes, stakes_reader, strength, together,
+                      reactions, replies, roles, routes, scene_score, sharing, stakes, stakes_reader, strength, together,
                       try_preference, voices, within_group)
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
@@ -147,6 +147,24 @@ class EmotionTests(unittest.TestCase):
                 report, readings = holder.compare(study, messages, bench / "answers")
                 self.assertEqual(report, json.loads((bench / "comparison.json").read_bytes()))
                 self.assertEqual(readings, json.loads((bench / "readings.json").read_bytes()))
+
+    def test_practical_notes_replay_fits_and_paired_decisions(self):
+        messages, gold = voices.writing(roles.DATA)
+        seen = []
+        for n in (1, 2):
+            rows = roles.packet(messages, n).strip().split("\n\n")[1:]
+            ids = [messages.index(json.loads(line[4:])) for line in rows]
+            self.assertEqual(sorted(i // 2 for i in ids), list(range(80)))
+            seen.extend(ids)
+        self.assertEqual(sorted(seen), list(range(160)))
+        report, readings = roles.compare(messages, gold, roles.BENCH / "answers")
+        self.assertEqual(report, json.loads((roles.BENCH / "comparison.json").read_bytes()))
+        self.assertEqual(readings, json.loads((roles.BENCH / "readings.json").read_bytes()))
+        path = direction.BENCH / "decisions.json"
+        report, combined = direction.compare(path)
+        self.assertEqual(report, json.loads((direction.BENCH / "comparison.json").read_bytes()))
+        readings["logistic"] = readings.pop("candidate")
+        self.assertEqual(combined, readings | json.loads(path.read_bytes()))
 
     def test_writer_comparison_replays_both_anonymous_batches(self):
         directory = Path("benchmarks/affect/focus")

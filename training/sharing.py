@@ -79,11 +79,11 @@ def source(train, texts):
                 packets=[sha256(packet(texts, n).encode()).hexdigest() for n in (1, 2)])
 
 
-def read(split, texts, reader):
+def read(split, texts, reader, *, study="sharing"):
     output = {}
     for key, (letters, prompts) in inputs(texts).items():
         width = len(letters)
-        blocks = focus.state_blocks(f"sharing-{split}-{key}", prompts, reader.encoder, render=str, answers=letters)
+        blocks = focus.state_blocks(f"{study}-{split}-{key}", prompts, reader.encoder, render=str, answers=letters)
         values = np.concatenate([b[:, -width:] for b in blocks])
         output[key] = values.reshape(len(texts), 5, 2, width).tolist()
     if split == "test":
@@ -123,13 +123,13 @@ def fit(record, labels):
     return cutoffs
 
 
-def by_change(gold, predicted):
+def by_change(gold, predicted, changes):
     same = (gold == predicted).reshape(80, 2, 5)
     changed = gold[1::2] & ~gold[::2]
     caught = (same.all(1) & changed).any(1)
     missed = (~predicted[1::2] & changed).any(1)
-    return {k: dict(pairs=int(same[CHANGES == k].all((1, 2)).sum()), caught=int(caught[CHANGES == k].sum()),
-                    missed=int(missed[CHANGES == k].sum())) for k in PEOPLE}
+    return {k: dict(pairs=int(same[changes == k].all((1, 2)).sum()), caught=int(caught[changes == k].sum()),
+                    missed=int(missed[changes == k].sum())) for k in PEOPLE}
 
 
 def attribution(gold, pooled):
@@ -138,6 +138,36 @@ def attribution(gold, pooled):
     top = pooled[changed] == pooled[changed].max(1, keepdims=True)
     chosen = np.where(top.sum(1) == 1, top.argmax(1), 4)
     return {name: np.bincount(chosen[wanted == i], minlength=5).tolist() for i, name in enumerate(ROLES)}
+
+
+def evaluate(gold, local, folder, *, readers, order, changes):
+    """Score each reader on identical pairs and resample whole writing sessions together."""
+    other, files, missing = {}, {}, {}
+    for name in readers:
+        paths = [folder / name / f"{n}.txt" for n in (1, 2)]
+        absent = [p.name for p in paths if not p.is_file()]
+        if absent:
+            missing[name] = absent
+        else:
+            files[name] = [digest(p) for p in paths]
+            other[name] = voices.outside(folder / name)[np.argsort(order)]
+    draws = np.random.default_rng(1776).integers(8, size=(50000, 8))
+    weights = np.vstack([np.stack([(draws == i).sum(1) for i in range(8)], axis=1), 1 - np.eye(8, dtype=int)])
+    results, estimates, readings = {}, {}, {}
+    for name, answers in {**local, **other}.items():
+        results[name], choices = voices.measure(gold, answers)
+        results[name]["changes"] = by_change(gold, choices, changes)
+        estimates[name] = voices.samples(gold, choices, weights)
+        readings[name] = [None if (row < 0).any() else "".join(map(str, row.astype(int))) for row in answers]
+    gaps = {}
+    for family in (local.keys() - {"candidate"}, other.keys()):
+        for name in sorted(family):
+            difference = estimates["candidate"] - estimates[name]
+            tail = .025 / len(family)
+            bounds = np.quantile(difference[:-8], [.025, .975, tail, 1 - tail])
+            gaps[name] = dict(delta=results["candidate"]["macro"] - results[name]["macro"], interval=bounds[:2].tolist(),
+                              simultaneous=bounds[2:].tolist(), omit_one=difference[-8:].tolist())
+    return results, readings, gaps, files, missing
 
 
 def compare(train, calibration_labels, texts, gold, folder):
@@ -155,32 +185,9 @@ def compare(train, calibration_labels, texts, gold, folder):
                  candidate=values["roles"] > cutoffs["roles"])
     if not np.array_equal(local["binary"], original["question"]):
         raise ValueError("Writer baseline changed")
-    other, files, missing = {}, {}, {}
-    for name in voices.OUTSIDE:
-        paths = [folder / name / f"{n}.txt" for n in (1, 2)]
-        absent = [p.name for p in paths if not p.is_file()]
-        if absent:
-            missing[name] = absent
-        else:
-            files[name] = [digest(p) for p in paths]
-            other[name] = voices.outside(folder / name)[np.argsort(ORDER)]
-    draws = np.random.default_rng(1776).integers(8, size=(50000, 8))
-    weights = np.vstack([np.stack([(draws == i).sum(1) for i in range(8)], axis=1), 1 - np.eye(8, dtype=int)])
-    results, estimates, readings = {}, {}, {}
-    for name, answers in {**local, **other}.items():
-        results[name], choices = voices.measure(gold, answers)
-        results[name]["changes"] = by_change(gold, choices)
-        estimates[name] = voices.samples(gold, choices, weights)
-        readings[name] = [None if (row < 0).any() else "".join(map(str, row.astype(int))) for row in answers]
-    gaps = {}
+    results, readings, gaps, files, missing = evaluate(gold, local, folder, readers=voices.OUTSIDE,
+                                                       order=ORDER, changes=CHANGES)
     candidate, binary = results["candidate"], results["binary"]
-    for family in (local.keys() - {"candidate"}, other.keys()):
-        for name in sorted(family):
-            difference = estimates["candidate"] - estimates[name]
-            tail = .025 / len(family)
-            bounds = np.quantile(difference[:-8], [.025, .975, tail, 1 - tail])
-            gaps[name] = dict(delta=candidate["macro"] - results[name]["macro"], interval=bounds[:2].tolist(),
-                              simultaneous=bounds[2:].tolist(), omit_one=difference[-8:].tolist())
     leads = {k: g["simultaneous"][0] > 0 for k, g in gaps.items()}
     checks = dict(lead=leads["binary"] and leads["maximum"],
                   stable=all(min(gaps[k]["omit_one"]) > 0 for k in ("binary", "maximum")),
@@ -193,7 +200,7 @@ def compare(train, calibration_labels, texts, gold, folder):
                 people=attribution(gold, pooled), results=results, gaps=gaps, checks=checks, qualified=all(checks.values()),
                 question_helped=leads["binary_fit"] and candidate["pairs"] >= results["binary_fit"]["pairs"],
                 calibration_helped=leads["roles"] and candidate["pairs"] >= results["roles"]["pairs"],
-                ahead=[k for k in other if leads[k] and candidate["pairs"] > results[k]["pairs"]]), readings
+                ahead=[k for k in files if leads[k] and candidate["pairs"] > results[k]["pairs"]]), readings
 
 
 if __name__ == "__main__":

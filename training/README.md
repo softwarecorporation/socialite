@@ -14,6 +14,7 @@ The emotion tests answer different questions. Use the same test for both models 
 | Can two people share a feeling? | [Four possible answers](sharing.md) and [the comparison with yes or no](#change-who-feels-it) |
 | Can someone else’s reaction change the answer about the writer? | [The four versions](holder.md) and [the fitted combination](#vary-the-two-reactions-independently) |
 | Is the writer reading a line or admitting a feeling? | [The same words in different contexts](quoted.md) and [the replay](#keep-the-quotation-fixed) |
+| What if the task stays the same but the writer changes their mind? | [Two questions about each feeling](roles.md), [internal states](direction.md) and [both replays](#keep-the-requirement-fixed) |
 | Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
 | What made the person feel that way? | [Paired answers on EmoBench](emobench.md) and [the exact questions and order](#recreate-the-emotion-and-cause-comparison) |
@@ -352,6 +353,35 @@ For either study, `compare` refits the three logistic rules from the earlier cal
 
 In [the report](../benchmarks/affect/quoted/), `changed` counts correct switches when the meaning of the quotation changes. `unstable` counts switches when only the companion changes. `exchange` enumerates all ways to swap two readers’ results by writing session. The story order follows the [writing schedule](quoted_writers.md).
 
+#### Keep the requirement fixed
+
+The [practical notes](roles.md) test all five feelings. On CPU, refit the five rules on earlier writing, check the digest of the coefficients and replay all readers. The [second study](direction.md) checks the decisions of four more fits on the same messages. Replaying its measurements does not refit those four models.
+
+```sh
+python -m training.roles compare
+for file in comparison readings; do
+    cmp ".cache/affect/roles/$file.json" "benchmarks/affect/roles/$file.json"
+done
+python -m training.direction compare
+cmp .cache/affect/direction/comparison.json benchmarks/affect/roles/direction/comparison.json
+python -m unittest discover -s tests -k test_practical_notes -v
+```
+
+For each packet, compare `python -m training.roles questions --packet 1 | shasum -a 256` and its counterpart for `2` with `source.packets`. The [first answers](../benchmarks/affect/roles/answers/) are in shuffled order. In [readings.json](../benchmarks/affect/roles/readings.json), answers follow the [notes](../data/affect/roles.tsv) and the five bits follow the earlier order. `first_extra` counts first messages with any unsupported group. The schedule follows the [writing assignments](roles_writers.md).
+
+To recreate the four state fits, first run `training.sharing read` as above and keep its local blocks. Use the MLX environment:
+
+```sh
+python -m training.roles check
+python -m training.roles read
+cmp .cache/affect/roles/local.json benchmarks/affect/roles/answers/local.json
+python -m training.direction train
+cmp .cache/affect/direction/decisions.json benchmarks/affect/roles/direction/decisions.json
+python -m training.direction compare --decisions .cache/affect/direction/decisions.json
+```
+
+Training checks the original scores against all 7,600 cached questions. The fitted coefficients and individual state vectors stay local. `candidate` names the rule being tested in each report. The first candidate appears as `logistic` in the second comparison.
+
 #### Compare with human ratings on the same comments
 
 The [transfer check](comments.md) draws 256 comments from the earlier English BRIGHTER test without using their labels. Reproduce the [eight sets of BRIGHTER scores](emotions.md#repeat-the-comparison-on-apple-silicon) and keep them in `.cache/`. Check the [source terms](../references.MD#what-emotions-do-readers-hear-in-a-comment) first. Run the following locally in the MLX environment:
@@ -377,6 +407,17 @@ cmp .cache/goemotions/focus/perceived/comparison.json benchmarks/affect/voices/p
 ```
 
 `check` verifies all 6,400 questions and the eight classifiers. `read` saves blocks of 64 readings. `compare` checks the earlier decisions before scoring the replay. The [report](../benchmarks/affect/voices/perceived.json) gives the new sample under `main` and the original sample under `replay`. The intervals adjust for 34 and 35 comparisons respectively. `ahead` requires a lead over all four ways of combining a classifier’s scores. Keep these research inputs and individual predictions on your machine.
+
+#### Replay the disagreements
+
+Keep the local scores from the previous two steps. The [third vote](settle.md) uses the same 9B model’s classifier only where the two answer orders disagree. No new inference or fitting is necessary.
+
+```sh
+python -m training.settle
+cmp .cache/goemotions/focus/perceived/settle.json benchmarks/affect/voices/settle.json
+```
+
+The [counts](../benchmarks/affect/voices/settle.json) use anger, fear, joy, sadness and surprise in that order. `changes.right` counts correct answers among disagreements only. `corrected` and `spoiled` compare the vote with adding both margins. Both samples are replays.
 
 ### Check the writer's own reaction
 

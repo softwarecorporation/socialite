@@ -97,6 +97,12 @@ In the [quotation test](affect/quoted.tsv), `w0` and `w1` contain the same first
 
 We requested GPT-6.1 Sol for A, C, F and H and GPT-6.3 Astra for B, D, E and G. We reviewed and edited the fiction before any predictions. We checked all 40 quotations for duplicates and all 160 messages against 66,761 earlier strings. We found no normalized text matches. Related models can still share a style. The answers reflect the writing assignments, not human judgments.
 
+### What if a practical requirement stays the same?
+
+Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.
+
+Both [fitting experiments](../benchmarks/affect/roles/) use the same notes. The 60 earlier calibration messages and 160 earlier shared-feeling messages became the training set for both. No new test message or outside answer entered the fit. The writers shared a model and an editor, so the eight sessions can make similar choices.
+
 ### What if only one person's circumstances change?
 
 The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.
