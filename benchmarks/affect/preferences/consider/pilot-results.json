@@ -1,0 +1,234 @@
+{
+  "answers": "2d7ff4c1a42198fe4c5e768b3ed154cc4febdb05313ba0a19589863aa7fda9d7",
+  "results": {
+    "question": {
+      "complete": 1,
+      "correct": 17,
+      "invented": 7,
+      "opposite": 0,
+      "invalid": 0,
+      "unsupported_wishes": 5,
+      "unsupported_aversions": 2,
+      "missed": 0,
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          1,
+          0
+        ]
+      ],
+      "decisions": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "scores": {
+      "complete": 5,
+      "correct": 21,
+      "invented": 2,
+      "opposite": 0,
+      "invalid": 0,
+      "unsupported_wishes": 1,
+      "unsupported_aversions": 1,
+      "missed": 1,
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          6,
+          0
+        ]
+      ],
+      "decisions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    "combined": {
+      "complete": 4,
+      "correct": 20,
+      "invented": 3,
+      "opposite": 0,
+      "invalid": 0,
+      "unsupported_wishes": 1,
+      "unsupported_aversions": 2,
+      "missed": 1,
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          5,
+          0
+        ]
+      ],
+      "decisions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "longer": {
+      "complete": 1,
+      "correct": 7,
+      "invented": 0,
+      "opposite": 0,
+      "invalid": 17,
+      "unsupported_wishes": 0,
+      "unsupported_aversions": 0,
+      "missed": 10,
+      "confusion": [
+        [
+          3,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          3,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          7
+        ]
+      ],
+      "decisions": [
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        2,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1
+      ]
+    }
+  },
+  "gaps": {},
+  "checks": {
+    "feasible": false
+  },
+  "qualified": false
+}

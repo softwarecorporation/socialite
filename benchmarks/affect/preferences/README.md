@@ -86,3 +86,18 @@ The new [evidence check](../../../training/basis.md) distinguishes a personal vi
 The [trained decision](../../../training/evidence_fit.md) held out one writing session at a time. It solved one more situation than its shuffled control, but made six unsupported positive claims to that control's five. It also found only 43 wishes and 41 aversions, short of the required 45 and 42. We kept that fit out of further testing. Only the six-question procedure qualified for a fresh comparison.
 
 [Evidence decisions and paired intervals](basis/comparison.json) · [All 56 fits](evidence_fit/training.json) · [Results by writing session](evidence_fit/comparison.json)
+
+## Extra time helped one answer but cost eleven others
+
+We gave the same direct question up to 2,048 extra tokens on one situation from each writing session. The longer reader finished **seven of 24 passages**. It got all seven right. On the other 17 it reached the limit. We counted each unfinished answer as wrong, including seven cases where the right answer was “unclear.”
+
+| Same eight situations | All three right | Right out of 24 | Unfinished |
+| --- | ---: | ---: | ---: |
+| Direct question | 1 | 17 | 0 |
+| Trained on answer scores | 5 | 21 | 0 |
+| Trained on answer scores and internal state | 4 | 20 | 0 |
+| Direct question with extra tokens | 1 | 7 | 17 |
+
+The two direct readers solved different situations. Extra time fixed one passage and lost eleven that the immediate answer got right. At least 23 readings had to finish before we could extend the [pilot](../../../training/consider.md). We stopped at eight situations. This tests greedy decoding under a fixed limit. It doesn't tell us how often an unrestricted or sampled response would be right.
+
+[First attempts](consider/pilot.json) · [Scores and stopping rule](consider/pilot-results.json) · [Replay on CPU](../../../training/README.md#allow-more-time-before-the-same-decision)
