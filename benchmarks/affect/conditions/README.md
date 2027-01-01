@@ -90,3 +90,26 @@ The model often recognized which deadline made the machine essential. Its scores
 For the first column we held the person's preference fixed. The real requirement had to score above both the working alternative and the unresolved case. The next column requires all three real requirements to outrank the other six versions, even when the person's wishes differ.
 
 One global cutoff found at most 61 real requirements, short of the minimum of 72. A different cutoff for each writing session could find up to 85 at the same total cost. That calculation uses each session's answers twice, to choose its cutoff and to allocate the seven mistakes. It doesn't give a cutoff for a new writer. [Check every error budget from zero to seven](order.json).
+
+## Agreement still left 19 false requirements
+
+We [asked what would still work](../../../training/routes.md) if the person couldn't take the proposed action. Each question offered three answers. Every other route fails, a substitute works, or a missing fact could change the answer. We tried the same definitions with and without short names. We changed the order six ways, keeping the passage fixed.
+
+| How the reader checked the alternatives | Correct /432 | Triples /144 | Requirements found /144 | False requirements /288 | False alternatives /288 | Open cases recognized /144 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 194 | 6 | 30 | 7 | 230 | 23 |
+| Ask what happens without it | 237 | 19 | 43 | 12 | 176 | 56 |
+| Fit with matched groups | 283 | 28 | 44 | 6 | 47 | 129 |
+| Fit with shuffled groups | 301 | 37 | 58 | 7 | 45 | 131 |
+| Definitions, first order | 289 | 48 | 115 | 65 | 78 | 64 |
+| Definitions, mean | 292 | 48 | 122 | 78 | 62 | 60 |
+| Definitions, unanimous | 277 | 36 | 75 | 16 | 8 | 133 |
+| Names, first order | 337 | 72 | 120 | 58 | 37 | 112 |
+| Names, mean | 328 | 69 | 121 | 62 | 42 | 96 |
+| Names, unanimous | 289 | 44 | 84 | 19 | 14 | 130 |
+
+The last row was our candidate. We left the answer open whenever the six orders disagreed. They disagreed on **210 of 432 passages**, including 53 requirements and 57 working alternatives. Of the 19 false requirements that survived, 12 had a working alternative and seven lacked enough information. Changing only what someone wanted changed the answer about necessity in 36 of 144 groups.
+
+The candidate found 54 more requirements than the direct question. Its recall rose by 37.50 percentage points, with an adjusted 95% interval of +21.53 to +50.69. But it exceeded our limit of seven false requirements. Compared with averaging the six scores, requiring agreement removed 43 false requirements at the cost of 37 real ones and 39 correct answers overall.
+
+The first named order scored 337, the best of the six. Another order scored 248. The local reader tied its top scores on 165 of the 2,592 named questions. We broke ties in the fixed order “required”, “replaceable”, “unknown” before checking agreement. [All the votes and comparisons](routes/comparison.json) are available. None of these rules changed the note reader.
