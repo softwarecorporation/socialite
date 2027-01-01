@@ -12,7 +12,7 @@ import { chart, detail, example, initial, rate, results } from "./readings";
 import { requirementView } from "./requirements";
 import { passages, passageView } from "./signals";
 import { stakesView } from "./stakes";
-import { voiceReport } from "./voice-report";
+import { lineReport, voiceReport } from "./voice-report";
 import { voiceView } from "./voices";
 
 const crepus = process.env.CREPUS ?? "crepus";
@@ -340,11 +340,11 @@ const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("
 const previous = await scoreboard("contrast");
 const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
 const storyReaders = [...outsideReaders, ...additionalReaders];
-const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios, voices, sharing] = await Promise.all([
+const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios, voices, sharing, lines] = await Promise.all([
   emotionReport(outsideReaders), exchangeReport(outsideReaders), focusReport(outsideReaders), sceneReport(outsideReaders),
   speakerReport(), stakesReport(storyReaders), causeReport(), preferenceReport(storyReaders, "preferences"),
   preferenceReport(storyReaders, "current"), requirementReport(),
-  voiceReport(storyReaders, "voices"), voiceReport(storyReaders, "sharing"),
+  voiceReport(storyReaders, "voices"), voiceReport(storyReaders, "sharing"), lineReport(storyReaders),
 ]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
@@ -456,6 +456,8 @@ const fields: [string, string][] = [
   ...scenarios.fields,
   ...voices.fields,
   ...sharing.fields,
+  ...lines.fields,
+  ["lineBrowser", renderToString(() => Voices({ scope: voiceView(lines.examples) }))],
   ["voiceBrowser", renderToString(() => Voices({ scope: voiceView(voices.examples) }))],
   ["sharingBrowser", renderToString(() => Voices({ scope: voiceView(sharing.examples) }))],
   ["choiceBrowser", renderToString(() => Choices({ scope: choiceView(parseChoices(choices.data)) }))],
@@ -560,6 +562,7 @@ await Bun.write(`${out}/requirements.json`, JSON.stringify(scenarios.data));
 await Bun.write(`${out}/choices.json`, JSON.stringify(choices.data));
 await Bun.write(`${out}/voices.json`, JSON.stringify(voices.data));
 await Bun.write(`${out}/sharing.json`, JSON.stringify(sharing.data));
+await Bun.write(`${out}/lines.json`, JSON.stringify(lines.data));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
 await cp("benchmarks/later/scores.json", `${out}/later.json`);
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);

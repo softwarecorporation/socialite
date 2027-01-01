@@ -92,7 +92,7 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
   }
 }
 
-function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement" | "choice" | "voice" | "sharing", rows: T | null, component: typeof Passages,
+function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement" | "choice" | "voice" | "sharing" | "line", rows: T | null, component: typeof Passages,
                    view: (rows: T, group?: string, index?: number, expanded?: boolean, against?: string) => object) {
   const browser = document.getElementById(`${id}-browser`);
   if (!browser || !rows) {
@@ -108,7 +108,7 @@ function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement"
     const select = event.currentTarget;
     // Changing the circumstances keeps the same story. Filters change the list itself.
     if (select instanceof HTMLSelectElement) {
-      const sameList = id === "requirement" || (field === "against" && ["choice", "voice", "sharing"].includes(id));
+      const sameList = id === "requirement" || (field === "against" && ["choice", "voice", "sharing", "line"].includes(id));
       change(p => ({ ...p, [field]: select.value, index: sameList ? p.index : 0 }));
     }
   }
@@ -146,7 +146,7 @@ async function start() {
       return calls(report);
     }
   };
-  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus, stories, scenarios, preferences, writers, sharing] = await Promise.all([
+  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus, stories, scenarios, preferences, writers, sharing, lines] = await Promise.all([
     load("readings").then(results), singlesFor("calls", "replication"), load("history").then(calls),
     singlesFor("first-calls", "contrast"), load("first-history").then(calls), load("crossed").then(calls),
     Promise.all([load("signals").then(passages), load("exchanges").then(exchanges)])
@@ -158,6 +158,7 @@ async function start() {
     load("choices").then(choices).catch(() => null),
     load("voices").then(voices).catch(() => null),
     load("sharing").then(data => voices(data, "sharing")).catch(() => null),
+    load("lines").then(data => voices(data, "meaning")).catch(() => null),
   ]);
   const explorer = document.getElementById("explorer");
   const figure = document.getElementById("report");
@@ -299,9 +300,11 @@ async function start() {
   browse("choice", preferences, Choices, choiceView);
   browse("voice", writers, Voices, voiceView);
   browse("sharing", sharing, Voices, voiceView);
+  browse("line", lines, Voices, voiceView);
   for (const [id, options, initial] of [["focus", focus?.readers, "Socialite"],
     ["voice", writers?.readers, writers?.readers[0]],
     ["sharing", sharing?.readers, sharing?.readers[0]],
+    ["line", lines?.readers, lines?.readers[0]],
     ["choice", preferences?.readers, preferences?.readers[0]],
     ["stakes", stories?.readers, stories?.readers[0]]] as const) {
     const comparison = document.querySelector<HTMLSelectElement>(`#${id}-against`);

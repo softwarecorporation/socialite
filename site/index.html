@@ -148,7 +148,7 @@
       <p>“The chest waders.” For a portrait, they’re a preference. To cross waist-deep water safely, they’re a requirement. The revised reader got both right. We gave each reader <a href="#signal-browser" data-set="switches">40 pairs with identical replies</a> and 80 other exchanges.</p>
       <p>We taught Socialite to check whether a claim still applies and whether the person said it outright. The revision matched <strong>{{exchangeCorrect}} of 160</strong> exchanges, up from {{exchangeBefore}}. <a href="#signal-browser" data-set="changes">See which answers changed.</a></p>
       <p><strong>We kept the original reader.</strong> The revision made two unsupported claims sound more certain. When someone read Mum’s text aloud, it treated Mum’s joy as the speaker’s own stated feeling.</p>
-      <p>We also tested <a href="#preferences">who wants what</a>, <a href="#choice">whose choice it was</a> and <a href="#requirements">what they can do without</a> separately.</p>
+      <p>We also tested <a href="#preferences">who wants what</a>, <a href="#choice">whose choice it was</a> and <a href="#requirements">what they can do without</a> separately. What if we tell the reader <a href="#quotation">which words to interpret</a>?</p>
       <div class="leaderboard">
         <table aria-label="Complete readings on 160 new exchanges" aria-describedby="exchange-scoring">
           <thead><tr><th scope="col">Reader</th><th scope="col">Complete</th><th scope="col">Both<br>right</th><th scope="col">Several<br>signals</th></tr></thead>
@@ -232,6 +232,58 @@
         <a href="exchanges.json" download="socialite-exchanges.json">160 exchanges ↓</a>
         <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/passages">First answers ↗</a>
         <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/exam.md">Test and review ↗</a>
+      </div>
+    </section>
+
+    <section class="story" id="quotation" aria-labelledby="line-title">
+      <h2 id="line-title">What does “The kettle” mean?</h2>
+      <p>When the stove breaks, the kettle is the only way to make tea. When both work, it’s a choice. We kept the words in quotes and changed the rest of the note.</p>
+      <p>We tried splitting the question in two. First cover the quoted words. Does the writer stand by them now? Then uncover them. Do they express a feeling, a wish or a need?</p>
+      <div id="line-browser" class="voice-browser">{{lineBrowser}}</div>
+      <p id="line-unavailable" role="alert" hidden>The other notes couldn’t load. <button type="button">Try again</button></p>
+      <p>The split question got both notes right in <strong>{{lineSplit}} of 36 pairs</strong>. Asking directly got {{lineDirect}}. Training on <a href="#stance">earlier quotations about feelings</a> got {{lineFit}}. The reader saw one note at a time, with the words to interpret already marked.</p>
+      <details id="line-scores">
+        <summary>Compare the readers on the same 72 notes</summary>
+        <p id="line-scoring">“Pairs” counts two correct answers. In 24 pairs the writer stands by the words in only one note. In 12 the meaning changes. “Right” counts individual notes. “Extra” counts times a reader gave the writer a view they didn’t hold.</p>
+        <div class="leaderboard">
+          <table aria-label="Who means the quoted words, and what do they mean?" aria-describedby="line-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">Pairs</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Right</th><th scope="col">Extra</th></tr></thead>
+            <tbody>{{lineRows}}</tbody>
+          </table>
+        </div>
+        <p>The direct question takes two readings with the answers in opposite orders. The split question takes four. “Visible line” also takes four but uses the direct question to check whose view it is. “First order” and “reverse order” each try the split question one way.</p>
+        <p>Twelve AI writing sessions supplied the situations and intended answers. Outside readers saw 36 unrelated notes together. Gemini 4 Neon and Hydrogen were unavailable. The test can’t tell us how often people express these things in everyday messages.</p>
+      </details>
+      <p>Splitting the question discarded 30 of 48 genuine views. Asking directly made the opposite mistake: it attributed 22 of the other 24 lines to the writer. What happens when the same phrase can mean any of the four things?</p>
+      <details id="frames">
+        <summary>When does “the sleeper carriage” become a need?</summary>
+        <p>Mum suggested it. I’m excited about it. I’d pick it for the view. We can’t reach the wedding on time without it. A filter trained on the 72 notes above recognized all four uses of “the sleeper carriage”. It did that for only <strong>7 of 24 phrases</strong>.</p>
+        <p id="frames-scoring">We showed one note at a time to the local model. “All 4” counts four correct readings of the same phrase. “Right” counts notes out of 96. “Extra” counts views the writer didn’t hold, “Missed” counts real views the reader rejected and “Kind” counts mix-ups between feelings, wishes and needs.</p>
+        <div class="leaderboard">
+          <table aria-label="Four meanings of each phrase, first test" aria-describedby="frames-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">All 4</th><th scope="col">Right</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Kind</th></tr></thead>
+            <tbody>{{frameRows}}</tbody>
+          </table>
+        </div>
+        <p>The two-stage filter rejected all 24 unsupported claims, but it also rejected 29 genuine views. The three outside readers saw one version per phrase in each of four separate sessions. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/frames">Check the 96 notes and the errors ↗</a></p>
+      </details>
+      <p>We used those 96 notes to teach one local model to choose among all four meanings at once. On <strong>96 new notes</strong> it got 93 right. The previous filter got 77, asking directly got 84 and each of three outside readers got 96.</p>
+      <details id="reprise">
+        <summary>What did the reader make of “the old date stamp”?</summary>
+        <p>One writer takes back a suggestion to save it. Another cries because Mum used it every morning. A third picks it over a bookend. A fourth can’t match a smudge without it. The new reader got all four right for this phrase and 20 others.</p>
+        <p id="reprise-scoring">“All 4” counts phrases with four correct answers out of 24. “Right” counts individual notes. “Extra” counts unsupported claims, “Missed” counts genuine views rejected and “Kind” counts mix-ups between feelings, wishes and needs.</p>
+        <div class="leaderboard">
+          <table aria-label="Four meanings of each phrase, fresh test after training" aria-describedby="reprise-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">All 4</th><th scope="col">Right</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Kind</th></tr></thead>
+            <tbody>{{repriseRows}}</tbody>
+          </table>
+        </div>
+        <p>All three mistakes were false readings of emotion. In one note, the writer dreaded walking home on ice. The inspector had to see the lot number on “the flour bin”. The reader labeled the bin a feeling instead of a practical requirement.</p>
+        <p>We kept this experiment out of the default reader. It assigned a fictional character’s view to the writer, and the gain over the old filter didn’t pass our statistical checks. These are AI-written notes with one phrase marked in advance. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/reprise">Read all three errors and replay the comparison ↗</a></p>
+      </details>
+      <div class="links">
+        <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/meaning">First readings and uncertainty ↗</a>
+        <a href="lines.json" download="socialite-lines.json">Notes and answers ↓</a>
       </div>
     </section>
 
@@ -422,6 +474,19 @@
         </div>
         <p>The rule we picked recognized 76 of 80 genuine reactions. It also took 21 of the other 80 quotations at face value. Acting and imagining a future reaction caused the most trouble in these AI-written stories.</p>
         <p><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/quoted">Compare performances, memories, possibilities and other people’s words ↗</a></p>
+      </details>
+      <details id="stance">
+        <summary>“I could dance all the way home.” Is that still true?</summary>
+        <p>A volunteer at an observatory remembers writing that line on the first night. The novelty has worn off. In another version the volunteer texts the line to a partner tonight. The new reader got the difference right until we made a colleague smile. Then it missed the volunteer’s joy.</p>
+        <p>We trained on the two previous sets of stories. We rewarded a change of answer when the writer’s feeling changed and a steady answer when only the colleague’s did. On 40 new stories, the reader rejected all 80 false claims but <strong>missed 30 of 80 genuine reactions</strong>. It solved 19 stories. Adding the scores without training solved 22.</p>
+        <p id="stance-scoring">“All 4” counts stories with four correct answers. “Right” counts answers out of 160. “Extra” counts mistakes when only the colleague reacts. “Missed” counts mistakes when both react. “Flips” counts answers that change when only the colleague’s reaction changes.</p>
+        <div class="leaderboard">
+          <table aria-label="Does a written line still express the writer’s feeling?" aria-describedby="stance-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">All 4</th><th scope="col">Right</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Flips</th></tr></thead>
+            <tbody>{{stanceRows}}</tbody>
+          </table>
+        </div>
+        <p>Each reader knew which feeling to look for. All three outside readers solved every story. We kept the default reader unchanged. <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/stance">See the writing, decisions and uncertainty ↗</a></p>
       </details>
       <details id="practical-notes">
         <summary>The organ needs a night to warm up. Who wants to play it now?</summary>
