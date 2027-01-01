@@ -1,0 +1,46 @@
+{
+  "training": "75ada9687b2517741cc0f7dfc32c63fc6dab7dc356d06af4fc36f5e13eb26b9c",
+  "plan": "085f4b721a922884ad7f1b75463024e835032429f449e6606ef5af4a7560eb4f",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "layer": 26,
+  "prompts": "ff2e01e27ea2a065f1ff4ae56252368941f3141d5e62798dcaaab0242cee1906",
+  "fits": {
+    "state": {
+      "loss": 150.7931506606638,
+      "residual": 1.9044912188891598e-07
+    },
+    "scores": {
+      "loss": 138.7441530042504,
+      "residual": 4.924303994867834e-07
+    },
+    "separate": {
+      "loss": 163.972555723317,
+      "residual": 1.0735742783651858e-07
+    },
+    "event_list": {
+      "loss": 122.33215665874293,
+      "residual": 2.4165624601391045e-07
+    },
+    "shuffle": {
+      "loss": 132.8671528165442,
+      "residual": 3.423178588399842e-07
+    },
+    "individual": {
+      "loss": 84.79665060403869,
+      "residual": 2.922344783939934e-07
+    },
+    "rank": {
+      "loss": 128.22880564702305,
+      "residual": 4.150505406030902e-08
+    },
+    "list": {
+      "loss": 71.9706400900109,
+      "residual": 1.1855449827402609e-07
+    },
+    "change": {
+      "loss": 78.19416851916259,
+      "residual": 5.738819062323097e-08
+    }
+  },
+  "weights": "4f1dd8f4c2580f2b18e55c28da7ad13f4ea5fc21b14fc1dcfb3e546dd1aa6bac"
+}
