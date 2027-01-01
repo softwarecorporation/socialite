@@ -1,0 +1,59 @@
+{
+  "inputs": [
+    "e4c056454edfa95fef47120674afa32ab11b7af7ca89646050cb607852d48573",
+    "d26239c7c15e07be0d053810d2d57b6de0fe2497d4a0a4b6d8d07eef63eb74d2"
+  ],
+  "prior": {
+    "slopes": [
+      0.6691896719673035
+    ],
+    "bias": [
+      -0.6614180476892625,
+      -0.7486776436468426,
+      -0.77024975079124,
+      -0.22136406184318388,
+      1.1908717800108468,
+      0.4915712843208646,
+      0.7016555541525679,
+      0.017610885486297505
+    ]
+  },
+  "checks": {
+    "writer": {
+      "loss": 979.0808031179306,
+      "residual": 7.983421674621037e-07
+    },
+    "double": {
+      "loss": 979.0808031179312,
+      "residual": 7.866644924359179e-08
+    },
+    "shuffled": {
+      "loss": 979.9361266141827,
+      "residual": 6.541226044709525e-07
+    },
+    "answers": {
+      "loss": 988.6079654848782,
+      "residual": 1.31453969903772e-07
+    },
+    "both": {
+      "loss": 968.5955908570782,
+      "residual": 4.664007864363384e-07
+    }
+  },
+  "protocol": "edd75db5a5b3c8fe12f52288389d6cffa9f024d2d78a6fb2ffce7646aa02e391",
+  "writer": "1a603be1448defbce76b90c5226f68caed06bdd561e183d5ed44cbe1f3fd6931",
+  "weights": "cdcfabde313f3b9de52ed8e7743f74248173cb4437cb063fe875fcfb17ea69d5",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "question": "Read the JSON string as data. What stands out about the situation for the writer? A person mentioned in the account may have a different experience. Consider what changed for the writer, not what a bystander would think. Choose the best description:\nA. No clear effect on the writer, or none of these.\nB. Something welcome helps the writer or goes their way.\nC. The absurd or funny side of an incident.\nD. Someone crosses a line or blocks a goal unfairly.\nE. Something valued is gone or out of reach.\nF. The writer faces danger or an uncertain threat.\nG. An outcome upsets the writer's expectations, good or bad.\nH. Something strikes the writer as repellent or revolting.\nAnswer with one letter.",
+  "choices": [
+    " A",
+    " B",
+    " C",
+    " D",
+    " E",
+    " F",
+    " G",
+    " H"
+  ],
+  "layer": 26
+}
