@@ -11,8 +11,8 @@ import numpy as np
 
 from socialite import INTENTS, context, signals
 from socialite.assets import ADAPTER, CACHE, FILES, assemble, digest
-from training import (attribution, components, composition, directness, fields, joint, later_calls, mean_update,
-                      projection, quotes, signal_comparison, withdraw)
+from training import (attribution, components, composition, directness, fields, hard_side, joint, later_calls,
+                      mean_update, projection, quotes, signal_comparison, withdraw)
 from training import signals as attributed
 from training.calls import answers, binary, conditions, metrics, ordered, score
 from training.data import FUSION_TESTS, REPLICATION, Turn, load
@@ -146,6 +146,7 @@ class BenchmarkTests(unittest.TestCase):
     def test_weighted_fields_replay_each_seed_against_the_matching_control(self):
         folder = directness.ROOT / "fields"
         self.assertEqual(fields.compare(folder), json.loads((folder / "comparison.json").read_bytes()))
+        self.assertEqual(hard_side.compare(folder), json.loads((folder / "hard.json").read_bytes()))
         folder = directness.ROOT / "withdraw"
         self.assertEqual(withdraw.compare(folder / "roles.json"), json.loads((folder / "comparison.json").read_bytes()))
 

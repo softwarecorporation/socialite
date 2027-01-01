@@ -36,13 +36,13 @@ def records(folder, recipe, seed):
     return log
 
 
-def train(encoder, seeds):
+def train(encoder, seeds, arms=ARMS):
     rows, rivals = tune.supervision(encoder.tokenizer)
     if (len(rows), len(rivals), sum(len(v[1]) for v in rows.values()), tune.BATCH) != (320, 128, 9618, 8):
         raise ValueError("Changed number of examples, pairs, tokens or updates")
     states = tune.prefix(encoder, rows)
     for seed in seeds:
-        for arm in ARMS:
+        for arm in arms:
             folder = ROOT / f"{arm}-{seed}"
             if not (folder / "8.safetensors").exists() or not (folder / "training.json").exists() or len(
                     load(folder / "training.json")["epochs"]) != 8:
@@ -53,9 +53,9 @@ def train(encoder, seeds):
             print(arm, seed, "eight checked checkpoints", flush=True)
 
 
-def evaluate(base, seeds):
+def evaluate(base, seeds, arms=ARMS):
     for seed in seeds:
-        for arm in ARMS:
+        for arm in arms:
             records(ROOT, arm, seed)
             view, sha = attribution.checkpoint(base, arm, seed, 8, output=ROOT)
             reader = directness.DirectReader(view, sha)
@@ -94,7 +94,7 @@ def checked(folder, arm, seed, split):
                          unmatched=unmatched(result))
 
 
-def gaps(results):
+def gaps(results, arms=ARMS):
     groups = defaultdict(list)
     for key, (text, _, _) in cases(projection.DEV).items():
         groups[text].append(key)
@@ -106,7 +106,7 @@ def gaps(results):
         units = [keys for keys in groups.values() if len(keys) == size]
         delta = []
         for keys in units:
-            choices = [np.stack([hits[arm][k] for k in keys]) for arm in ARMS]
+            choices = [np.stack([hits[arm][k] for k in keys]) for arm in arms]
             old, new = [(a.sum(axis=0).mean(), a.prod(axis=0).mean() if size == 2 else 0) for a in choices]
             delta.append(np.subtract(new, old))
         indices = rng.integers(len(units), size=(len(samples), len(units)))

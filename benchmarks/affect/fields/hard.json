@@ -1,0 +1,1199 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "panels": {
+    "dev": {
+      "retain": [
+        {
+          "passages": 96,
+          "correct": 85,
+          "empty": 16,
+          "empty_correct": 15,
+          "multiple": 24,
+          "multiple_correct": 23,
+          "pairs": 20,
+          "both_correct": 17,
+          "items": {
+            "emotion": {
+              "matched": 46,
+              "predicted": 47,
+              "expected": 47
+            },
+            "want": {
+              "matched": 35,
+              "predicted": 38,
+              "expected": 38
+            },
+            "need": {
+              "matched": 22,
+              "predicted": 26,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 89,
+              "predicted": 91,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 14,
+              "predicted": 20,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail15",
+            "sky03",
+            "stage21"
+          ],
+          "misses": [
+            "rail11",
+            "rail15",
+            "sky03",
+            "sky08",
+            "sky12",
+            "sky15",
+            "sky16",
+            "stage13",
+            "stage14",
+            "stage15",
+            "stage21"
+          ],
+          "wrong_owner": 1,
+          "stated_needs": 19,
+          "unmatched": 8
+        },
+        {
+          "passages": 96,
+          "correct": 80,
+          "empty": 16,
+          "empty_correct": 16,
+          "multiple": 24,
+          "multiple_correct": 21,
+          "pairs": 20,
+          "both_correct": 15,
+          "items": {
+            "emotion": {
+              "matched": 42,
+              "predicted": 44,
+              "expected": 47
+            },
+            "want": {
+              "matched": 31,
+              "predicted": 32,
+              "expected": 38
+            },
+            "need": {
+              "matched": 19,
+              "predicted": 23,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 80,
+              "predicted": 82,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 12,
+              "predicted": 17,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "fair02",
+            "rail06",
+            "sky03"
+          ],
+          "misses": [
+            "fair02",
+            "rail06",
+            "rail11",
+            "rail14",
+            "sky03",
+            "sky08",
+            "sky16",
+            "sky17",
+            "sky22",
+            "sky23",
+            "stage14",
+            "stage15",
+            "stage19",
+            "stage20",
+            "stage21",
+            "stage24"
+          ],
+          "wrong_owner": 4,
+          "stated_needs": 17,
+          "unmatched": 7
+        },
+        {
+          "passages": 96,
+          "correct": 81,
+          "empty": 16,
+          "empty_correct": 13,
+          "multiple": 24,
+          "multiple_correct": 23,
+          "pairs": 20,
+          "both_correct": 14,
+          "items": {
+            "emotion": {
+              "matched": 43,
+              "predicted": 50,
+              "expected": 47
+            },
+            "want": {
+              "matched": 35,
+              "predicted": 37,
+              "expected": 38
+            },
+            "need": {
+              "matched": 24,
+              "predicted": 28,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 88,
+              "predicted": 96,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 14,
+              "predicted": 19,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail20"
+          ],
+          "misses": [
+            "rail11",
+            "rail14",
+            "rail20",
+            "rail22",
+            "sky08",
+            "sky15",
+            "sky16",
+            "stage01",
+            "stage05",
+            "stage12",
+            "stage14",
+            "stage15",
+            "stage21",
+            "stage22",
+            "stage24"
+          ],
+          "wrong_owner": 6,
+          "stated_needs": 20,
+          "unmatched": 13
+        }
+      ],
+      "together": [
+        {
+          "passages": 96,
+          "correct": 80,
+          "empty": 16,
+          "empty_correct": 16,
+          "multiple": 24,
+          "multiple_correct": 22,
+          "pairs": 20,
+          "both_correct": 17,
+          "items": {
+            "emotion": {
+              "matched": 41,
+              "predicted": 44,
+              "expected": 47
+            },
+            "want": {
+              "matched": 35,
+              "predicted": 36,
+              "expected": 38
+            },
+            "need": {
+              "matched": 21,
+              "predicted": 25,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 84,
+              "predicted": 85,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 13,
+              "predicted": 20,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail09",
+            "rail15",
+            "rail20",
+            "sky03"
+          ],
+          "misses": [
+            "rail09",
+            "rail11",
+            "rail14",
+            "rail15",
+            "rail20",
+            "rail22",
+            "sky03",
+            "sky08",
+            "sky12",
+            "sky16",
+            "sky19",
+            "sky23",
+            "stage14",
+            "stage15",
+            "stage16",
+            "stage24"
+          ],
+          "wrong_owner": 2,
+          "stated_needs": 18,
+          "unmatched": 8
+        },
+        {
+          "passages": 96,
+          "correct": 72,
+          "empty": 16,
+          "empty_correct": 16,
+          "multiple": 24,
+          "multiple_correct": 18,
+          "pairs": 20,
+          "both_correct": 16,
+          "items": {
+            "emotion": {
+              "matched": 36,
+              "predicted": 40,
+              "expected": 47
+            },
+            "want": {
+              "matched": 28,
+              "predicted": 30,
+              "expected": 38
+            },
+            "need": {
+              "matched": 18,
+              "predicted": 22,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 69,
+              "predicted": 73,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 13,
+              "predicted": 19,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail06",
+            "rail09",
+            "rail15",
+            "sky03",
+            "stage21"
+          ],
+          "misses": [
+            "fair15",
+            "fair21",
+            "rail01",
+            "rail05",
+            "rail06",
+            "rail09",
+            "rail11",
+            "rail14",
+            "rail15",
+            "rail22",
+            "rail24",
+            "sky03",
+            "sky08",
+            "sky12",
+            "sky16",
+            "sky22",
+            "sky23",
+            "stage01",
+            "stage10",
+            "stage14",
+            "stage15",
+            "stage19",
+            "stage21",
+            "stage24"
+          ],
+          "wrong_owner": 3,
+          "stated_needs": 15,
+          "unmatched": 10
+        },
+        {
+          "passages": 96,
+          "correct": 82,
+          "empty": 16,
+          "empty_correct": 16,
+          "multiple": 24,
+          "multiple_correct": 22,
+          "pairs": 20,
+          "both_correct": 17,
+          "items": {
+            "emotion": {
+              "matched": 42,
+              "predicted": 47,
+              "expected": 47
+            },
+            "want": {
+              "matched": 34,
+              "predicted": 37,
+              "expected": 38
+            },
+            "need": {
+              "matched": 22,
+              "predicted": 27,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 83,
+              "predicted": 90,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 15,
+              "predicted": 21,
+              "expected": 16
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "fair05",
+            "rail11",
+            "rail14",
+            "rail22",
+            "sky08",
+            "sky16",
+            "sky23",
+            "sky24",
+            "stage01",
+            "stage12",
+            "stage14",
+            "stage15",
+            "stage21",
+            "stage24"
+          ],
+          "wrong_owner": 8,
+          "stated_needs": 18,
+          "unmatched": 13
+        }
+      ],
+      "hard": [
+        {
+          "passages": 96,
+          "correct": 79,
+          "empty": 16,
+          "empty_correct": 12,
+          "multiple": 24,
+          "multiple_correct": 22,
+          "pairs": 20,
+          "both_correct": 12,
+          "items": {
+            "emotion": {
+              "matched": 44,
+              "predicted": 48,
+              "expected": 47
+            },
+            "want": {
+              "matched": 34,
+              "predicted": 37,
+              "expected": 38
+            },
+            "need": {
+              "matched": 20,
+              "predicted": 25,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 85,
+              "predicted": 91,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 13,
+              "predicted": 19,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail06",
+            "sky03",
+            "stage14",
+            "stage20"
+          ],
+          "misses": [
+            "fair24",
+            "rail06",
+            "rail11",
+            "rail14",
+            "rail21",
+            "rail22",
+            "sky03",
+            "sky08",
+            "sky12",
+            "sky15",
+            "sky16",
+            "sky23",
+            "stage05",
+            "stage14",
+            "stage15",
+            "stage20",
+            "stage21"
+          ],
+          "wrong_owner": 4,
+          "stated_needs": 18,
+          "unmatched": 12
+        },
+        {
+          "passages": 96,
+          "correct": 79,
+          "empty": 16,
+          "empty_correct": 16,
+          "multiple": 24,
+          "multiple_correct": 21,
+          "pairs": 20,
+          "both_correct": 17,
+          "items": {
+            "emotion": {
+              "matched": 42,
+              "predicted": 44,
+              "expected": 47
+            },
+            "want": {
+              "matched": 32,
+              "predicted": 34,
+              "expected": 38
+            },
+            "need": {
+              "matched": 20,
+              "predicted": 25,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 81,
+              "predicted": 84,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 13,
+              "predicted": 19,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail06",
+            "sky03"
+          ],
+          "misses": [
+            "rail05",
+            "rail06",
+            "rail11",
+            "rail14",
+            "rail22",
+            "sky03",
+            "sky08",
+            "sky12",
+            "sky16",
+            "sky22",
+            "sky23",
+            "stage11",
+            "stage14",
+            "stage15",
+            "stage16",
+            "stage21",
+            "stage24"
+          ],
+          "wrong_owner": 4,
+          "stated_needs": 17,
+          "unmatched": 9
+        },
+        {
+          "passages": 96,
+          "correct": 83,
+          "empty": 16,
+          "empty_correct": 15,
+          "multiple": 24,
+          "multiple_correct": 23,
+          "pairs": 20,
+          "both_correct": 15,
+          "items": {
+            "emotion": {
+              "matched": 43,
+              "predicted": 46,
+              "expected": 47
+            },
+            "want": {
+              "matched": 34,
+              "predicted": 35,
+              "expected": 38
+            },
+            "need": {
+              "matched": 22,
+              "predicted": 25,
+              "expected": 27
+            },
+            "stated": {
+              "matched": 85,
+              "predicted": 87,
+              "expected": 96
+            },
+            "implied": {
+              "matched": 14,
+              "predicted": 19,
+              "expected": 16
+            }
+          },
+          "abstained": [
+            "rail08",
+            "rail15",
+            "sky03",
+            "stage14",
+            "stage24"
+          ],
+          "misses": [
+            "rail08",
+            "rail11",
+            "rail14",
+            "rail15",
+            "rail22",
+            "sky03",
+            "sky08",
+            "sky16",
+            "stage05",
+            "stage12",
+            "stage13",
+            "stage14",
+            "stage24"
+          ],
+          "wrong_owner": 1,
+          "stated_needs": 19,
+          "unmatched": 7
+        }
+      ]
+    },
+    "control": {
+      "retain": [
+        {
+          "passages": 34,
+          "correct": 28,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 9,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 11,
+              "predicted": 13,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 17,
+              "expected": 17
+            },
+            "need": {
+              "matched": 10,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 31,
+              "predicted": 33,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 6,
+              "predicted": 9,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "dock06",
+            "lane02",
+            "lane04",
+            "lane06",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 5
+        },
+        {
+          "passages": 34,
+          "correct": 31,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 11,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 12,
+              "predicted": 13,
+              "expected": 13
+            },
+            "want": {
+              "matched": 17,
+              "predicted": 18,
+              "expected": 17
+            },
+            "need": {
+              "matched": 11,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 33,
+              "predicted": 34,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 9,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "lane06",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 3
+        },
+        {
+          "passages": 34,
+          "correct": 28,
+          "empty": 9,
+          "empty_correct": 7,
+          "multiple": 12,
+          "multiple_correct": 10,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 11,
+              "predicted": 15,
+              "expected": 13
+            },
+            "want": {
+              "matched": 17,
+              "predicted": 20,
+              "expected": 17
+            },
+            "need": {
+              "matched": 11,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 32,
+              "predicted": 38,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 9,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "dock08",
+            "dock09",
+            "lane04",
+            "lane06",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 8
+        }
+      ],
+      "together": [
+        {
+          "passages": 34,
+          "correct": 27,
+          "empty": 9,
+          "empty_correct": 8,
+          "multiple": 12,
+          "multiple_correct": 10,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 10,
+              "predicted": 11,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 17,
+              "expected": 17
+            },
+            "need": {
+              "matched": 10,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 33,
+              "predicted": 34,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 3,
+              "predicted": 6,
+              "expected": 9
+            }
+          },
+          "abstained": [
+            "note09",
+            "dock07",
+            "dock08"
+          ],
+          "misses": [
+            "dock06",
+            "dock07",
+            "dock08",
+            "lane06",
+            "lane08",
+            "note09",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 4
+        },
+        {
+          "passages": 34,
+          "correct": 29,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 10,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 13,
+              "predicted": 14,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 17,
+              "expected": 17
+            },
+            "need": {
+              "matched": 10,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 32,
+              "predicted": 33,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 10,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "dock01",
+            "dock07",
+            "lane07",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 8,
+          "unmatched": 4
+        },
+        {
+          "passages": 34,
+          "correct": 30,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 10,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 11,
+              "predicted": 13,
+              "expected": 13
+            },
+            "want": {
+              "matched": 17,
+              "predicted": 18,
+              "expected": 17
+            },
+            "need": {
+              "matched": 11,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 32,
+              "predicted": 34,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 9,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "lane04",
+            "lane06",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 4
+        }
+      ],
+      "hard": [
+        {
+          "passages": 34,
+          "correct": 30,
+          "empty": 9,
+          "empty_correct": 8,
+          "multiple": 12,
+          "multiple_correct": 11,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 13,
+              "predicted": 14,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 18,
+              "expected": 17
+            },
+            "need": {
+              "matched": 11,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 33,
+              "predicted": 36,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 8,
+              "expected": 9
+            }
+          },
+          "abstained": [
+            "lane07"
+          ],
+          "misses": [
+            "dock08",
+            "lane07",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 4
+        },
+        {
+          "passages": 34,
+          "correct": 30,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 11,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 12,
+              "predicted": 13,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 17,
+              "expected": 17
+            },
+            "need": {
+              "matched": 12,
+              "predicted": 13,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 33,
+              "predicted": 34,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 7,
+              "predicted": 9,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "lane06",
+            "lane07",
+            "lane08",
+            "note10"
+          ],
+          "wrong_owner": 0,
+          "stated_needs": 9,
+          "unmatched": 3
+        },
+        {
+          "passages": 34,
+          "correct": 29,
+          "empty": 9,
+          "empty_correct": 9,
+          "multiple": 12,
+          "multiple_correct": 10,
+          "pairs": 3,
+          "both_correct": 3,
+          "items": {
+            "emotion": {
+              "matched": 12,
+              "predicted": 13,
+              "expected": 13
+            },
+            "want": {
+              "matched": 16,
+              "predicted": 19,
+              "expected": 17
+            },
+            "need": {
+              "matched": 10,
+              "predicted": 12,
+              "expected": 12
+            },
+            "stated": {
+              "matched": 32,
+              "predicted": 34,
+              "expected": 33
+            },
+            "implied": {
+              "matched": 6,
+              "predicted": 10,
+              "expected": 9
+            }
+          },
+          "abstained": [],
+          "misses": [
+            "dock06",
+            "lane06",
+            "lane08",
+            "note05",
+            "note10"
+          ],
+          "wrong_owner": 1,
+          "stated_needs": 9,
+          "unmatched": 6
+        }
+      ]
+    }
+  },
+  "totals": {
+    "retain": {
+      "correct": 246,
+      "pairs": 46,
+      "implied": 40,
+      "stated_needs": 56,
+      "wrong_owner": 11,
+      "abstained": 7
+    },
+    "together": {
+      "correct": 234,
+      "pairs": 50,
+      "implied": 41,
+      "stated_needs": 51,
+      "wrong_owner": 13,
+      "abstained": 9
+    },
+    "hard": {
+      "correct": 241,
+      "pairs": 44,
+      "implied": 40,
+      "stated_needs": 54,
+      "wrong_owner": 9,
+      "abstained": 11
+    }
+  },
+  "intervals": {
+    "retain": {
+      "complete": [
+        -0.052083333333333336,
+        0.01736111111111111
+      ],
+      "pairs": [
+        -0.13333333333333336,
+        0.06666666666666668
+      ]
+    },
+    "together": {
+      "complete": [
+        -0.013888888888888873,
+        0.0625
+      ],
+      "pairs": [
+        -0.20000000000000004,
+        -5.551115123125783e-18
+      ]
+    }
+  },
+  "changes": {
+    "retain": [
+      {
+        "fixed": [
+          "rail15",
+          "stage13"
+        ],
+        "lost": [
+          "fair24",
+          "rail06",
+          "rail14",
+          "rail21",
+          "rail22",
+          "sky23",
+          "stage05",
+          "stage20"
+        ]
+      },
+      {
+        "fixed": [
+          "fair02",
+          "sky17",
+          "stage19",
+          "stage20"
+        ],
+        "lost": [
+          "rail05",
+          "rail22",
+          "sky12",
+          "stage11",
+          "stage16"
+        ]
+      },
+      {
+        "fixed": [
+          "rail20",
+          "sky15",
+          "stage01",
+          "stage15",
+          "stage21",
+          "stage22"
+        ],
+        "lost": [
+          "rail08",
+          "rail15",
+          "sky03",
+          "stage13"
+        ]
+      }
+    ],
+    "together": [
+      {
+        "fixed": [
+          "rail09",
+          "rail15",
+          "rail20",
+          "sky19",
+          "stage16",
+          "stage24"
+        ],
+        "lost": [
+          "fair24",
+          "rail06",
+          "rail21",
+          "sky15",
+          "stage05",
+          "stage20",
+          "stage21"
+        ]
+      },
+      {
+        "fixed": [
+          "fair15",
+          "fair21",
+          "rail01",
+          "rail09",
+          "rail15",
+          "rail24",
+          "stage01",
+          "stage10",
+          "stage19"
+        ],
+        "lost": [
+          "stage11",
+          "stage16"
+        ]
+      },
+      {
+        "fixed": [
+          "fair05",
+          "sky23",
+          "sky24",
+          "stage01",
+          "stage15",
+          "stage21"
+        ],
+        "lost": [
+          "rail08",
+          "rail15",
+          "sky03",
+          "stage05",
+          "stage13"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "improves": false,
+    "retains": true,
+    "primary": false,
+    "retain/pairs": false,
+    "retain/correct": false,
+    "retain/implied": true,
+    "retain/stated_needs": false,
+    "retain/wrong_owner": true,
+    "retain/abstained": false,
+    "together/pairs": false,
+    "together/correct": true,
+    "together/implied": false,
+    "together/stated_needs": true,
+    "together/wrong_owner": true,
+    "together/abstained": false
+  },
+  "qualified": false
+}

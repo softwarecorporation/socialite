@@ -46,8 +46,19 @@ def supervision(tokenizer, source=DATA / "train.tsv"):
         a, b = group
         left, right = rows[a][1], rows[b][1]
         pivot = next(i for i, (u, v) in enumerate(zip(left, right)) if u != v)
-        rivals[a], rivals[b] = (pivot, right[pivot]), (pivot, left[pivot])
+        rivals[a], rivals[b] = (pivot, right[pivot], b), (pivot, left[pivot], a)
     return rows, rivals
+
+
+def units(rows, rivals, rng, together):
+    if not together:
+        return [(key,) for key in rng.permutation(list(rows)).tolist()]
+    pairs = [(key, other) for key, (_, _, other) in rivals.items() if key < other]
+    rng.shuffle(pairs)
+    singles = rng.permutation([key for key in rows if key not in rivals]).tolist()
+    pairs.extend(zip(singles[::2], singles[1::2], strict=True))
+    rng.shuffle(pairs)
+    return pairs
 
 
 def prefix(encoder, rows):
@@ -105,22 +116,26 @@ def field_weights(tokenizer, answer):
     return np.array(weights, dtype=np.float32) * (len(weights) / sum(weights))
 
 
-def objective(view, state, target, rival, mean_length=None, anchor=None, weights=None):
+def objective(view, group, mean_length, hard):
     import mlx.core as mx
     from mlx import nn
 
-    logits = next_logits(view, state, len(target))
-    losses = nn.losses.cross_entropy(logits, mx.array(target), reduction="none")
-    weighted = losses if weights is None else losses * weights
-    if anchor is not None:
-        weighted = weighted + mx.maximum(0.0, losses - anchor)
-    # Gradients are averaged over passages below. Normalize only the token loss.
-    loss = weighted.mean() if mean_length is None else weighted.sum() / mean_length
-    if rival is not None:
-        pivot, other = rival
-        margin = logits[pivot, target[pivot]] - logits[pivot, other]
-        loss = loss + 0.08 * mx.logaddexp(0.0, 1.0 - margin)
-    return loss
+    costs, gaps = [], []
+    for state, target, rival, anchor, weights in group:
+        logits = next_logits(view, state, len(target))
+        losses = nn.losses.cross_entropy(logits, mx.array(target), reduction="none")
+        weighted = losses if weights is None else losses * weights
+        if anchor is not None:
+            weighted = weighted + mx.maximum(0.0, losses - anchor)
+        # Normalize the token loss only. Both terms are averaged over passages at the update.
+        costs.append(weighted.mean() if mean_length is None else weighted.sum() / mean_length)
+        if rival is not None:
+            pivot, other, _ = rival
+            gaps.append(1.0 - (logits[pivot, target[pivot]] - logits[pivot, other]))
+    if hard and gaps:
+        x, y = gaps
+        return sum(costs) + 0.16 * mx.logaddexp(0.0, mx.logaddexp(x, y) - math.log(2))
+    return sum(costs) + sum(0.08 * mx.logaddexp(0.0, x) for x in gaps)
 
 
 def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DATA / "train.tsv", output=OUTPUT):
@@ -140,7 +155,8 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DA
     print(recipe, seed, params_count, "trainable parameters", flush=True)
     optimizer = optim.AdamW(learning_rate=0.0008 if recipe != "wide" else 0.0004, weight_decay=0.01)
     gradient = nn.value_and_grad(adapter, objective)
-    frozen = anchors(encoder, rows, states, source) if recipe in ("retain", "fields") else {}
+    together = recipe in ("together", "hard")
+    frozen = anchors(encoder, rows, states, source) if together or recipe in ("retain", "fields") else {}
     weights = {}
     if recipe == "fields":
         with source.open(encoding="utf-8", newline="") as stream:
@@ -152,25 +168,29 @@ def fit(encoder, rows, rivals, states, recipe, seed, epochs=EPOCHS, *, source=DA
                    train_sha256=digest(source), epochs=[])
     directory = output / f"{recipe}-{seed}"
     directory.mkdir(parents=True, exist_ok=True)
+    size = BATCH // 2 if together else BATCH
     for epoch in range(1, epochs + 1):
-        order = rng.permutation(list(rows)).tolist()
+        order = units(rows, rivals, rng, together)
         losses, norms = [], []
-        for start in range(0, len(order), BATCH):
-            batch = order[start:start + BATCH]
-            mean_length = sum(len(rows[k][1]) for k in batch) / len(batch) if recipe in RETENTION or weights else None
+        for start in range(0, len(order), size):
+            batch = order[start:start + size]
+            n = sum(map(len, batch))
+            mean_length = None
+            if recipe in RETENTION or weights or together:
+                mean_length = sum(len(rows[k][1]) for group in batch for k in group) / n
             total = None
-            for key in batch:
-                target = rows[key][1]
-                rival = rivals.get(key) if recipe != "attention" else None
-                loss, grad = gradient(view, states[key], target, rival, mean_length, frozen.get(key), weights.get(key))
+            for keys in batch:
+                group = [(states[k], rows[k][1], rivals.get(k) if recipe != "attention" else None,
+                          frozen.get(k), weights.get(k)) for k in keys]
+                loss, grad = gradient(view, group, mean_length, recipe == "hard")
                 total = grad if total is None else tree_map(lambda a, b: a + b, total, grad)
                 mx.eval(loss, total)
-                losses.append(loss.item())
-            grad, norm = optim.clip_grad_norm(tree_map(lambda g: g / len(batch), total), 1.0)
+                losses.extend([loss.item() / len(keys)] * len(keys))
+            grad, norm = optim.clip_grad_norm(tree_map(lambda g: g / n, total), 1.0)
             optimizer.update(adapter, grad)
             mx.eval(adapter.trainable_parameters(), optimizer.state, norm)
             norms.append(norm.item())
-            if not math.isfinite(norms[-1]) or not np.isfinite(losses[-len(batch):]).all():
+            if not math.isfinite(norms[-1]) or not np.isfinite(losses[-n:]).all():
                 raise ValueError(f"Nonfinite update in epoch {epoch}, row {start}")
         if not any(norms):
             raise ValueError("The adapter did not receive gradients")

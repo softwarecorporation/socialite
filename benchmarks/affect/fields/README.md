@@ -21,6 +21,20 @@ The weighted reader lost 3.13 percentage points on complete passages. The 95% pa
 
 The weighted reader failed the [selection rules](../../../training/fields.md). We didn't test it on fresh exchanges or replace `signals`.
 
+## Training both versions together cost the reader some needs
+
+We put both versions of a reply in the same training batch. First we counted each error separately. Then we gave the harder version more weight. Both methods saw the same 320 training passages in the same order for each seed.
+
+| Training | Complete readings /288 | Both versions /60 | Stated needs matched | Wrong person | Abstentions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original shuffle | 246 | 46 | 56 | 11 | 7 |
+| Together, separate errors | 234 | 50 | 51 | 13 | 9 |
+| Together, more weight on the harder version | 241 | 44 | 54 | 9 | 11 |
+
+Each row counts three readings of the same 96 development passages, including 20 pairs. Putting the versions together improved the pair count by four but lost five stated needs. Giving the harder version more weight cut two wrong-person errors compared with the original shuffle. It also lost two pairs and two stated needs.
+
+For the harder-version reader against the original shuffle, the 95% paired interval runs from −13.33 to +6.67 percentage points on complete pairs and from −5.21 to +1.74 on passages. Neither result justifies replacing the reader. The [run record](hard.json) lists every passage gained and lost against each control. [Repeat the paired training](../../../training/README.md#train-the-two-versions-of-a-reply-together) or inspect the [selection rules](../../../training/hard_side.md).
+
 ## Even a perfect filter could fix few passages
 
 We tried [removing a claim](../../../training/withdraw.md) from the equal-weight reader only if two other checks both failed to support it. One looked for the same person and kind of claim in the original answer. The other checked whether anyone in that role expressed that kind of claim.
