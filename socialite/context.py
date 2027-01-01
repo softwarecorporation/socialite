@@ -278,8 +278,13 @@ class ContextReader:
         return {"emotions": [label for label, keep in zip(affect.LABELS, chosen, strict=True) if keep],
                 "scores": dict(zip(affect.LABELS, values.tolist(), strict=True))}
 
-    def writer(self, text):
-        """Force one of eight reactions for the writer. A choice is not evidence of a claim."""
+    def writer(self, text, *, multiple=False):
+        """Choose one reaction, or check five groups independently without forcing a choice."""
+        if multiple:
+            if str(self.weights["size"]) != "9B":
+                raise ValueError("The mixed-feeling check requires the 9B reader")
+            logits = [query.features(self.encoder, q, writer.BINARY)[1] for q in writer.questions(text)]
+            return {"writer_emotions": writer.multiple(logits)}
         if self.writer_head is None:
             self.writer_head = writer.load(writer.WEIGHTS, REVISIONS[str(self.weights["size"])])
         state, logits = query.features(self.encoder, writer.question(text), writer.ANSWERS)
@@ -315,7 +320,10 @@ def main():
     emotions = commands.add_parser("emotions", help="Label the feelings expressed in one comment")
     emotions.add_argument("text")
     emotions.add_argument("--broad", action="store_true", help="Also report five experimental groups with higher recall")
-    commands.add_parser("writer", help="Choose one of eight reactions for the writer").add_argument("text")
+    reaction = commands.add_parser("writer", help="Read the writer’s own feelings")
+    reaction.add_argument("text")
+    reaction.add_argument("--multiple", action="store_true",
+                          help="Check five groups independently instead of choosing one reaction (experimental)")
     commands.add_parser("preference", help="Check a preference from JSON on stdin (experimental)",
                         description="Read a JSON object with passage, person, goal and option from standard input.")
     for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
@@ -332,9 +340,11 @@ def main():
         model = ContextReader(args.directory)
         if args.command == "preference":
             result = model.preference(json.load(sys.stdin))
-        elif args.command in ("emotions", "writer"):
-            result = {"emotions": model.emotions, "writer": model.writer}[args.command](args.text)
-            if args.command == "emotions" and args.broad:
+        elif args.command == "writer":
+            result = model.writer(args.text, multiple=args.multiple)
+        elif args.command == "emotions":
+            result = model.emotions(args.text)
+            if args.broad:
                 result["broad_emotions"] = affect.broad_emotions(result["scores"])
         else:
             read = {"read": model.read, "call": model.call, "signals": model.signals}[args.command]

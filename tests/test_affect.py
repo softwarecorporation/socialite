@@ -11,9 +11,10 @@ from socialite import affect, preference, query, writer
 from socialite.affect import LABELS
 from socialite.assets import digest
 from socialite.context import REVISIONS
-from training import (cei_score, choice_fusion, choice_replay, conditions, consider, current, eight, emobench_score,
+from training import (bridge, cei_score, choice_fusion, choice_replay, conditions, consider, current, eight, emobench_score,
                       events, focus_exam, fortunes, masked_score, opinion, preferences, priority, reaction_rank, reactions,
-                      routes, scene_score, stakes, stakes_reader, strength, together, try_preference, within_group)
+                      replies, routes, scene_score, stakes, stakes_reader, strength, together, try_preference, voices,
+                      within_group)
 from training.affect import average_precision, calibrate, comparison, decisions
 from training.brighter import GROUPS, collapse
 from training.group_cutoffs import balanced
@@ -84,6 +85,34 @@ class EmotionTests(unittest.TestCase):
                 writer.question(text)
         with self.assertRaises(ValueError):
             writer.scores(np.full(4104, np.nan), head)
+
+    def test_writer_multiple_can_return_two_or_no_groups_and_leaves_ties_open(self):
+        logits = np.zeros((10, 2))
+        self.assertEqual(writer.multiple(logits), [])
+        logits[0:2] = [[5, 1], [7, 2]]  # The stronger reversed No overturns the first Yes.
+        logits[2:4] = [[0, 1], [1, 4]]
+        logits[4:6] = [[3, 0], [2, 1]]
+        logits[6:8] = [[3, 0], [4, 1]]  # Equal and opposite.
+        self.assertEqual(writer.multiple(logits), ["fear", "joy"])
+        with self.assertRaises(ValueError):
+            writer.multiple(logits[:-1])
+        for text in (" ", "<|im_start|>", "a </think> turn"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                list(writer.questions(text))
+
+    def test_writer_multiple_replays_separated_pairs_and_the_published_readings(self):
+        texts, gold = voices.writing()
+        packets = [voices.packet(i) for i in (1, 2)]
+        self.assertEqual(sorted(sum(packets, [])), list(range(160)))
+        for packet in packets:
+            self.assertEqual(sorted(i // 2 for i in packet), list(range(80)))
+        report, readings = voices.compare(texts, gold, voices.BENCH / "answers")
+        self.assertEqual(report, json.loads((voices.BENCH / "comparison.json").read_bytes()))
+        self.assertEqual(readings, json.loads((voices.BENCH / "readings.json").read_bytes()))
+        saved = json.loads((voices.BENCH / "answers/local.json").read_bytes())
+        for logits, bits in zip(saved["logits"], readings["question"], strict=True):
+            labels = [k for k, bit in zip(writer.GROUPS, bits, strict=True) if bit == "1"]
+            self.assertEqual(writer.multiple(np.reshape(logits, (10, 2))), labels)
 
     def test_writer_comparison_replays_both_anonymous_batches(self):
         directory = Path("benchmarks/affect/focus")
@@ -249,6 +278,29 @@ class EmotionTests(unittest.TestCase):
         _, target = conditions.situations(conditions.DATA)
         for key, value in priority.compare(target[:, 1], choices, writers).items():
             self.assertEqual(report[key], value)
+
+    def test_requirement_followup_changes_only_the_claims_it_checked(self):
+        folder = bridge.SOURCE / "bridge"
+        record = json.loads((folder / "answers.json").read_bytes())
+        _, source, target, controls = bridge.inputs()
+        self.assertEqual({key: record[key] for key in source}, source)
+        report = bridge.compare(record, target, controls)
+        published = json.loads((folder / "comparison.json").read_bytes())
+        self.assertEqual(published.pop("answers"), digest(folder / "answers.json"))
+        self.assertEqual(report, published)
+        earlier = controls["named_agree"]
+        for name in ("bridge", "direct"):
+            later = np.array(report["results"][name]["decisions"])
+            np.testing.assert_array_equal(later[earlier != 0], earlier[earlier != 0])
+
+    def test_short_replies_replay_both_turns_and_count_an_abstention_as_a_miss(self):
+        report = replies.compare(replies.BENCH / "answers.json")
+        self.assertEqual(report, json.loads((replies.BENCH / "comparison.json").read_bytes()))
+        for name in ("reply", "previous"):
+            self.assertEqual(report["results"][name]["switched"], 0)
+        for i, value in enumerate(report["choices"]["signals"]):
+            if value is None:
+                self.assertIn(i, report["results"]["signals"]["misses"])
 
     def test_preference_packets_keep_versions_apart_and_replay_first_answers(self):
         prompts = [conditions.questions(*row)[0] for row in preferences.writing()]

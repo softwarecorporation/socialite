@@ -71,6 +71,14 @@ Eight new GPT-6.3 Astra sessions each wrote 32 messages. The settings are potter
 
 The question, weights and rules were fixed before the sessions wrote these messages. An outside reader saw 128 messages at a time, with the two sides of each pair in different sessions. A local reader saw one at a time. This exercise measures whose reaction the reader picks when it has to choose one. It doesn't test whether the reader can recognize two simultaneous feelings.
 
+### What if the writer feels two things at once?
+
+The [mixed-feeling file](affect/voices.tsv) has 80 pairs. The `without` message expresses `fixed` alone, which can be `none`. The `with` message keeps that reaction and adds the feeling in `added`. Someone else may feel the same way in either message. In half the pairs, the writer goes from one group to two. The other half go from none to one. Each group appears in 32 of the 160 messages.
+
+We fixed the [comparison](../training/voices.md) before eight new sessions wrote the [assigned combinations](../training/voice_writers.md). We requested GPT-6.1 Sol for A, C, E and G and GPT-6.3 Astra for B, D, F and H. We clarified ambiguous wording before freezing the messages. No two messages matched each other or any of the earlier strings we checked after Unicode decomposition, case folding and removal of non-alphanumeric characters. This check doesn't rule out similar stories.
+
+We split each pair across two shuffled packets. An outside reader saw only the numbered messages and instructions. The [saved answers](../benchmarks/affect/voices/answers/) use five digits in the order anger, fear, joy, sadness and surprise. For example, `01100` means fear and joy. No message or answer from this exercise goes into training.
+
 ### What if only one person's circumstances change?
 
 The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.
