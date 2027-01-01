@@ -14,6 +14,7 @@ The emotion tests answer different questions. Use the same test for both models 
 | Can two people share a feeling? | [Four possible answers](sharing.md) and [the comparison with yes or no](#change-who-feels-it) |
 | Can someone else’s reaction change the answer about the writer? | [The four versions](holder.md) and [the fitted combination](#vary-the-two-reactions-independently) |
 | Is the writer reading a line or admitting a feeling? | [The same words in different contexts](quoted.md) and [the replay](#keep-the-quotation-fixed) |
+| Is a quoted line a feeling, wish or need? | [Changing the situation](meaning.md) and [a local comparison](#interpret-one-marked-line) |
 | What if the task stays the same but the writer changes their mind? | [Two questions about each feeling](roles.md), [internal states](direction.md) and [both replays](#keep-the-requirement-fixed) |
 | Can a reader recover a hidden feeling? | [Learn from writers' event ratings](masked.md) and [compare two specialists](#compare-twelve-feelings-on-masked-accounts) |
 | Does the situation change how a remark sounds? | [The speaker's emotion on CEI](cei.md) and [the steps to reproduce it](#check-the-speakers-emotion-in-context) |
@@ -378,6 +379,29 @@ cmp .cache/affect/stance/decisions.json benchmarks/affect/stance/decisions.json
 ```
 
 The [comparison](../benchmarks/affect/stance/) uses the same four message positions and four kinds of quotation as before. `candidate` is the paired fit using both internal states and both answer margins. `unpaired` drops the training pairs. `ordinary` drops quoted training examples. `states` and `margins` each omit one source of information. The coefficients and continuous scores in `verify.npz` stay local.
+
+#### Interpret one marked line
+
+The [quoted line test](meaning.md) supplies one span in curly quotes. Each reader has to decide if it expresses the writer’s current position and, if so, whether it conveys a feeling, wish or need. On CPU, replay the [saved readings](../benchmarks/affect/meaning/answers/) and the comparisons across writing sessions:
+
+```sh
+python -m training.meaning compare
+for file in comparison readings; do
+    cmp ".cache/affect/meaning/$file.json" "benchmarks/affect/meaning/$file.json"
+done
+python -m unittest discover -s tests -k test_meaning -v
+```
+
+`readings.json` follows the [note pairs](../data/affect/meaning.tsv) in file order, first then second. Codes 0 through 3 mean no current view, feeling, wish and need. A missing or invalid answer is −1. Run `python -m training.meaning questions --packet 1 | shasum -a 256` and repeat with `2` to check `source.packets`. No outside answers enter training.
+
+To recreate the 592 readings and the transfer fit, use the [MLX setup](../README.md#read-an-exchange-locally). The fit uses 80 earlier clauses. The CPU replay checks its decisions but cannot recover the hidden states from them.
+
+```sh
+python -m training.meaning read
+cmp .cache/affect/meaning/local.json benchmarks/affect/meaning/answers/local.json
+```
+
+To compare the direct and split questions on your own note, pipe it to `python -m training.meaning try`. Mark one nonempty line with “curly quotes”. The command uses six readings, saves nothing and returns the marked words with two forced choices. It doesn't run the trained comparison. `none` means the reader didn't attribute this line to the writer now. It says nothing about the rest of the note.
 
 #### Keep the requirement fixed
 

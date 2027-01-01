@@ -99,6 +99,12 @@ We requested GPT-6.1 Sol for A, C, F and H and GPT-6.3 Astra for B, D, E and G. 
 
 For the [written statements](affect/stance.tsv), eight GPT-6.1 Sol sessions used the [same four versions](../training/stance_writers.md) in 40 new situations. Every opening adds an independent wish or practical need. We edited the framing before prediction. The [five new fits](../training/stance.md) learned from the two preceding sets of stories, which now count as development material. No outside answers went into training.
 
+### Does the line convey a feeling, a wish or a need?
+
+Twelve new GPT-6.1 Sol sessions each wrote [three pairs](affect/meaning.tsv). We asked every session to revise its drafts to avoid giving away the answer with “I prefer” or “I need”. We edited the situations before prediction. The [brief and schedule](../training/meaning_writers.md) give the intended meaning, independently of any reader’s answers.
+
+Each note marks exactly one line in curly quotes. In the first two pairs per session, only the second note gives the writer’s present view. In the third pair both do, but the line means something different. No full note matched the 67,641 prior strings we checked after normalization. Two short quotations repeated earlier wording. The [trained comparison](../training/meaning.md) used only the 80 writer clauses from the written statements above. None matched a new note after masking the quotation.
+
 ### What if a practical requirement stays the same?
 
 Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.

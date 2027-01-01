@@ -25,6 +25,19 @@ Socialite reads English conversations and notes on your machine. One Qwen3.5 mod
 
 [Reproduce the experiments](training/README.md) · [References and licenses](references.MD)
 
+## What does “The kettle” mean?
+
+On a ferry with a broken stove, the kettle is the only way to make tea. When both work, the writer picks the kettle because they can bring it to the table. [Keep the words and change the situation](https://socialite.tsc.hk/#quotation).
+
+On [36 pairs of notes](benchmarks/affect/meaning/), the direct question got both readings right in 14 pairs. Splitting the question into “Whose view is it?” and “What does it mean?” got only 10. Training the first decision on [80 earlier statements](benchmarks/affect/stance/) raised the count to **26 pairs**. All ten outside readers solved 36. The trained reader made six false attributions and missed four current views. It got the kind right whenever it recognized a current view.
+
+After [setup](#read-an-exchange-locally), try the two untrained questions on one marked line. They return forced choices, not evidence for taking action.
+
+```sh
+printf '%s\n' 'Stove or kettle for tea in the ferry canteen? “The kettle.” Both are working. I like being able to carry the kettle over to our table.' | python -m training.meaning try
+# {"quote": "The kettle.", "direct": "wish", "split": "wish", "forced_choice": true}
+```
+
 ## Would Celia still need the machine if the courier came later?
 
 Celia wants to use a folding machine. Folding by hand takes thirty minutes. If the courier arrives in twelve minutes, the machine is essential. If he arrives in forty, she can choose. Her wish stays the same.

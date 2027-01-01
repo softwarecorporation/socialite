@@ -1,0 +1,1312 @@
+{
+  "source": {
+    "model": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+    "writing": "387e731a34d2b94d9c441b1f1f98eba66f66153fcb784e8dd5165111602b1c79",
+    "training": "f43643471948f964c75ae36fdef15335eecd697d136aa8adbc78b6f0b8e9240c",
+    "plan": "edde13b946c32c8fd485b2ff09b9d1ddaf3c4b9ca639f1b0f1918109e567d408",
+    "authors": "4e22619c416107f463b3c4a8d77aac2bc7216c3335f4a170ac03283e34683d1f",
+    "questions": "9304306894b25bdb0ddacbdb75a387ebad50573c5c813c4c4d19a60b3b89dce5",
+    "packets": [
+      "f9fc98fcf5b5c04fb2cd1398573f0e3ad781b0c31fe83df129aa7550d2bee228",
+      "d7668f5b94d3bfea615936a9fcc886003a53b42669795cdcea78ac46c9755783"
+    ]
+  },
+  "local": "7525b20a6ed3e6feed216b4b4aa79cc4fec9e8ab99ca21a9f2a32f043b707a20",
+  "outside": {
+    "gpt-6.2-astra": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "gpt-6-luna": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "opus-5.5": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "haiku-5.5": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "glm-5.3": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "kimi-k3.1-pro": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "grok-4.7": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "muse-wonder-1.0": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "deepseek-v4.1-flash": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ],
+    "mimo-v2.6-pro": [
+      "394f64ea46afadd02da2297565d39db3734c3efa60562ada67e9534b9c18e11e",
+      "ea68473239da3d339b2e5c064739703f9548accd43a94e70e6f395743b5869a0"
+    ]
+  },
+  "missing": {
+    "gemini-4-hydrogen": [
+      "1.txt",
+      "2.txt"
+    ],
+    "gemini-4-neon": [
+      "1.txt",
+      "2.txt"
+    ]
+  },
+  "labels": [
+    "none",
+    "feeling",
+    "wish",
+    "need"
+  ],
+  "results": {
+    "direct": {
+      "correct": 50,
+      "pairs": 14,
+      "by_session": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "ownership": 2,
+      "meaning": 12,
+      "confusion": [
+        [
+          2,
+          8,
+          11,
+          3,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 22,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "split": {
+      "correct": 41,
+      "pairs": 10,
+      "by_session": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ownership": 8,
+      "meaning": 2,
+      "confusion": [
+        [
+          23,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "false_claims": 1,
+      "misses": 30,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "visible": {
+      "correct": 50,
+      "pairs": 14,
+      "by_session": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "ownership": 2,
+      "meaning": 12,
+      "confusion": [
+        [
+          2,
+          8,
+          6,
+          8,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 22,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "forward": {
+      "correct": 28,
+      "pairs": 0,
+      "by_session": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ownership": 0,
+      "meaning": 0,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 44,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "reverse": {
+      "correct": 51,
+      "pairs": 18,
+      "by_session": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        3,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "ownership": 12,
+      "meaning": 6,
+      "confusion": [
+        [
+          16,
+          1,
+          4,
+          3,
+          0
+        ],
+        [
+          3,
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          9,
+          0
+        ]
+      ],
+      "false_claims": 8,
+      "misses": 13,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "kind": {
+      "correct": 48,
+      "pairs": 12,
+      "by_session": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ownership": 0,
+      "meaning": 12,
+      "confusion": [
+        [
+          0,
+          8,
+          8,
+          8,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 24,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "transfer": {
+      "correct": 62,
+      "pairs": 26,
+      "by_session": [
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "ownership": 16,
+      "meaning": 10,
+      "confusion": [
+        [
+          18,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          13,
+          0
+        ]
+      ],
+      "false_claims": 6,
+      "misses": 4,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "gpt-6.2-astra": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "gpt-6-luna": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "opus-5.5": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "haiku-5.5": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "glm-5.3": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "kimi-k3.1-pro": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "grok-4.7": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "muse-wonder-1.0": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "deepseek-v4.1-flash": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    },
+    "mimo-v2.6-pro": {
+      "correct": 72,
+      "pairs": 36,
+      "by_session": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ownership": 24,
+      "meaning": 12,
+      "confusion": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ]
+      ],
+      "false_claims": 0,
+      "misses": 0,
+      "wrong_kind": 0,
+      "invalid": 0
+    }
+  },
+  "gaps": {
+    "direct": {
+      "delta": -4,
+      "interval": [
+        -11,
+        2
+      ],
+      "adjusted": [
+        -13,
+        4
+      ],
+      "omitted": [
+        -4,
+        -5,
+        -4,
+        -5,
+        -4,
+        -3,
+        -2,
+        -3,
+        -4,
+        -4,
+        -2,
+        -4
+      ],
+      "extreme": 1664,
+      "ahead": false,
+      "behind": false
+    },
+    "visible": {
+      "delta": -4,
+      "interval": [
+        -11,
+        2
+      ],
+      "adjusted": [
+        -13,
+        4
+      ],
+      "omitted": [
+        -4,
+        -5,
+        -4,
+        -5,
+        -4,
+        -3,
+        -2,
+        -3,
+        -4,
+        -4,
+        -2,
+        -4
+      ],
+      "extreme": 1664,
+      "ahead": false,
+      "behind": false
+    },
+    "forward": {
+      "delta": 10,
+      "interval": [
+        5,
+        15
+      ],
+      "adjusted": [
+        4,
+        16
+      ],
+      "omitted": [
+        9,
+        8,
+        9,
+        8,
+        9,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10,
+        9
+      ],
+      "extreme": 32,
+      "ahead": true,
+      "behind": false
+    },
+    "reverse": {
+      "delta": -8,
+      "interval": [
+        -15,
+        -1
+      ],
+      "adjusted": [
+        -18,
+        1
+      ],
+      "omitted": [
+        -8,
+        -9,
+        -7,
+        -8,
+        -7,
+        -7,
+        -5,
+        -7,
+        -9,
+        -7,
+        -7,
+        -7
+      ],
+      "extreme": 368,
+      "ahead": false,
+      "behind": false
+    },
+    "kind": {
+      "delta": -2,
+      "interval": [
+        -7,
+        3
+      ],
+      "adjusted": [
+        -8,
+        4
+      ],
+      "omitted": [
+        -2,
+        -3,
+        -2,
+        -3,
+        -2,
+        -1,
+        -1,
+        -1,
+        -2,
+        -2,
+        -1,
+        -2
+      ],
+      "extreme": 2816,
+      "ahead": false,
+      "behind": false
+    },
+    "transfer": {
+      "delta": -16,
+      "interval": [
+        -23,
+        -9
+      ],
+      "adjusted": [
+        -25,
+        -7
+      ],
+      "omitted": [
+        -15,
+        -16,
+        -14,
+        -16,
+        -16,
+        -13,
+        -13,
+        -14,
+        -15,
+        -14,
+        -15,
+        -15
+      ],
+      "extreme": 16,
+      "ahead": false,
+      "behind": true
+    },
+    "gpt-6.2-astra": {
+      "delta": -26,
+      "interval": [
+        -31,
+        -21
+      ],
+      "adjusted": [
+        -31,
+        -20
+      ],
+      "omitted": [
+        -24,
+        -25,
+        -24,
+        -25,
+        -24,
+        -23,
+        -23,
+        -23,
+        -24,
+        -24,
+        -23,
+        -24
+      ],
+      "extreme": 2,
+      "ahead": false,
+      "behind": true
+    },
+    "opus-5.5": {
+      "delta": -26,
+      "interval": [
+        -31,
+        -21
+      ],
+      "adjusted": [
+        -31,
+        -20
+      ],
+      "omitted": [
+        -24,
+        -25,
+        -24,
+        -25,
+        -24,
+        -23,
+        -23,
+        -23,
+        -24,
+        -24,
+        -23,
+        -24
+      ],
+      "extreme": 2,
+      "ahead": false,
+      "behind": true
+    },
+    "glm-5.3": {
+      "delta": -26,
+      "interval": [
+        -31,
+        -21
+      ],
+      "adjusted": [
+        -31,
+        -20
+      ],
+      "omitted": [
+        -24,
+        -25,
+        -24,
+        -25,
+        -24,
+        -23,
+        -23,
+        -23,
+        -24,
+        -24,
+        -23,
+        -24
+      ],
+      "extreme": 2,
+      "ahead": false,
+      "behind": true
+    }
+  },
+  "transfer_gaps": {
+    "direct": {
+      "delta": 12,
+      "interval": [
+        6,
+        17
+      ],
+      "adjusted": [
+        5,
+        18
+      ],
+      "omitted": [
+        11,
+        11,
+        10,
+        11,
+        12,
+        10,
+        11,
+        11,
+        11,
+        10,
+        13,
+        11
+      ],
+      "extreme": 36,
+      "ahead": true,
+      "behind": false
+    },
+    "visible": {
+      "delta": 12,
+      "interval": [
+        6,
+        17
+      ],
+      "adjusted": [
+        5,
+        18
+      ],
+      "omitted": [
+        11,
+        11,
+        10,
+        11,
+        12,
+        10,
+        11,
+        11,
+        11,
+        10,
+        13,
+        11
+      ],
+      "extreme": 36,
+      "ahead": true,
+      "behind": false
+    }
+  },
+  "training_helped": true,
+  "checks": {
+    "lead": false,
+    "pairs": false,
+    "errors": false
+  },
+  "qualified": false
+}
