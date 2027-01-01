@@ -12,11 +12,13 @@ import { chart, detail, example, initial, rate, results } from "./readings";
 import { requirementView } from "./requirements";
 import { passages, passageView } from "./signals";
 import { stakesView } from "./stakes";
+import { voiceReport } from "./voice-report";
+import { voiceView } from "./voices";
 
 const crepus = process.env.CREPUS ?? "crepus";
 const version = (await $`${crepus} --version`.text()).trim();
 assert.equal(version, "crepus 0.16.5", "Set CREPUS to the 0.16.5 binary");
-for (const view of ["chart", "examples", "call", "passages", "emotions", "focus", "stakes", "requirements", "choices"]) {
+for (const view of ["chart", "examples", "call", "passages", "emotions", "focus", "stakes", "requirements", "choices", "voices"]) {
   for (const target of ["moonshine-ssr", "moonshine-dom"]) {
     await $`${crepus} web build --site site --entry ${view}.crepus --emit ${target} --out-dir .cache/${view}`;
   }
@@ -30,6 +32,7 @@ const { default: Call } = await import("../.cache/call/CrepusEmit.moonshine-ssr"
 const { default: Passages } = await import("../.cache/passages/CrepusEmit.moonshine-ssr");
 const { default: Requirements } = await import("../.cache/requirements/CrepusEmit.moonshine-ssr");
 const { default: Stakes } = await import("../.cache/stakes/CrepusEmit.moonshine-ssr");
+const { default: Voices } = await import("../.cache/voices/CrepusEmit.moonshine-ssr");
 
 const out = "dist";
 const folder = "benchmarks/contrast";
@@ -332,10 +335,10 @@ const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("
 const previous = await scoreboard("contrast");
 const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
 const storyReaders = [...outsideReaders, ...additionalReaders];
-const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios] = await Promise.all([
+const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios, voices] = await Promise.all([
   emotionReport(outsideReaders), exchangeReport(outsideReaders), focusReport(outsideReaders), sceneReport(outsideReaders),
   speakerReport(), stakesReport(storyReaders), causeReport(), preferenceReport(storyReaders, "preferences"),
-  preferenceReport(storyReaders, "current"), requirementReport(),
+  preferenceReport(storyReaders, "current"), requirementReport(), voiceReport(storyReaders),
 ]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
@@ -445,6 +448,8 @@ const fields = new Map<string, string>([
   ...preferences.fields,
   ...choices.fields,
   ...scenarios.fields,
+  ...voices.fields,
+  ["voiceBrowser", renderToString(() => Voices({ scope: voiceView(voices.examples) }))],
   ["choiceBrowser", renderToString(() => Choices({ scope: choiceView(parseChoices(choices.data)) }))],
   ["requirementBrowser", renderToString(() => Requirements({ scope: requirementView(scenarios.examples) }))],
   ["stakesBrowser", renderToString(() => Stakes({ scope: stakesView(stories.examples) }))],
@@ -545,6 +550,7 @@ await Bun.write(`${out}/focus.json`, JSON.stringify(focus.data));
 await Bun.write(`${out}/stakes.json`, JSON.stringify(stories.data));
 await Bun.write(`${out}/requirements.json`, JSON.stringify(scenarios.data));
 await Bun.write(`${out}/choices.json`, JSON.stringify(choices.data));
+await Bun.write(`${out}/voices.json`, JSON.stringify(voices.data));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
 await cp("benchmarks/later/scores.json", `${out}/later.json`);
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);

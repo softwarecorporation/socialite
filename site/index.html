@@ -205,7 +205,7 @@
           <a href="choices.json" download="socialite-choices.json">Passages and answers ↓</a>
         </div>
         <p>We fixed the questions before eight AI writing sessions supplied <strong>48 more situations</strong>. The evidence check got all three versions right in {{currentComplete}}. The direct question got {{currentBefore}}. The adjusted 95% interval for the difference was {{currentRange}} percentage points across seven local comparisons.</p>
-        <p id="choice-rule">“Right” counts answers out of 144. “Guesses” counts preferences assigned in the 48 cases where the writer left the choice open. A guess can sound plausible and still lack support.</p>
+        <p id="choice-rule">“All three right” counts complete situations out of 48. “Right” counts individual answers out of 144. “Guesses” counts preferences assigned in the 48 cases where the writer left the choice open.</p>
         <table aria-label="Evidence of a choice in 48 more situations" aria-describedby="choice-rule">
           <thead><tr><th scope="col">Reader</th><th scope="col">All three<br>right</th><th scope="col">Right</th><th scope="col">Guesses</th></tr></thead>
           <tbody>{{currentRows}}</tbody>
@@ -237,8 +237,8 @@
 
     <section class="story" id="emotions" aria-labelledby="emotions-title">
       <h2 id="emotions-title">Can a comment sound happy and nervous?</h2>
-      <p>“I'm <em>delighted we sold out</em> and <em>nervous about tomorrow's orders</em>.” Socialite quoted both phrases when we asked how the baker felt. When we asked the same model to pick from 28 labels, it returned <strong>none</strong>.</p>
-      <p>All seven specialists scored higher on 5,427 human-rated comments. With the same cutoffs on BRIGHTER, Socialite came second. We also tested <a href="#writer">whose feeling it picked</a>, <a href="#hidden-feelings">what it recognized with emotion words hidden</a> and <a href="#stakes">what caused the feeling</a>.</p>
+      <p>“I'm <em>delighted we sold out</em> and <em>nervous about tomorrow's orders</em>.” Socialite quoted both phrases. Asked to pick from 28 labels, it returned <strong>none</strong>. Asked about the baker’s own feelings in five groups, it chose <strong>fear and joy</strong>.</p>
+      <p>All seven specialists scored higher on 5,427 human-rated comments. With the same cutoffs on BRIGHTER, Socialite came second. We also tested <a href="#voices">mixed feelings</a>, <a href="#writer">whose feeling it picked</a>, <a href="#hidden-feelings">what it recognized with emotion words hidden</a> and <a href="#stakes">what caused the feeling</a>.</p>
       <div class="leaderboard">
         <table aria-label="Macro F1 out of 100 on human-rated emotion tests" aria-describedby="emotion-scoring">
           <thead><tr><th scope="col">Model</th><th scope="col">GoEmotions<br>28 labels</th><th scope="col">BRIGHTER<br>Original</th><th scope="col">BRIGHTER<br>Balanced</th></tr></thead>
@@ -313,6 +313,45 @@
         <a href="emotions.json" download="socialite-emotions.json">Fiction and answers ↓</a>
         <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/emotions.md">Human ratings ↗</a>
         <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/training/eight.md">Eight choices ↗</a>
+      </div>
+    </section>
+
+    <section class="story" id="voices" aria-labelledby="voice-title">
+      <h2 id="voice-title">Who’s nervous about going on air?</h2>
+      <p>The writer is proud of a radio play. First the director is nervous. Change a few words and it’s the writer who’s nervous too. In this test, pride counts as joy and nerves count as fear.</p>
+      <p>We asked the same 9B model about each of five feelings twice, switching the order of yes and no. <em>Both orders</em> combines those answers. It takes ten readings per message.</p>
+      <div id="voice-browser">{{voiceBrowser}}</div>
+      <p id="voice-unavailable" role="alert" hidden>The other messages couldn’t load. <button type="button">Try again</button></p>
+      <p>Both orders got <strong>{{voiceBoth}} of 80 pairs</strong> right. Taking the highest score in each group got {{voiceMaximum}}. Combining related scores got {{voiceCombined}}. A pair counts only when every label matches on both messages.</p>
+      <p>On these fictional messages, asking about the writer raised macro F1 from <strong>{{voiceBefore}} to {{voiceScore}}</strong>. All eleven outside readers solved more pairs. Six got all 80 right.</p>
+      <p>On 256 human-rated comments the gain disappeared. The writer question added fewer feelings the raters hadn’t marked, but missed more of the ones they had.</p>
+      <details id="voice-scores">
+        <summary>Compare all the readers on 160 fictional messages</summary>
+        <p id="voice-scoring">F1 gives anger, fear, joy, sadness and surprise equal weight, out of 100. “Exact” counts messages with every label right. “Pairs” requires two exact answers. An extra label means the reader added a feeling. A miss means it left one out.</p>
+        <div class="leaderboard">
+          <table aria-label="The writer’s current feelings on new fiction" aria-describedby="voice-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">F1</th><th scope="col">Exact</th><th scope="col">Pairs</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+            <tbody>{{voiceRows}}</tbody>
+          </table>
+        </div>
+        <p>Eight AI writing sessions supplied ten pairs each. In 40 pairs the writer gains a second feeling. In the rest the writer goes from none of the five to one. The answers are the writers’ intentions. These messages don’t tell us how often people express mixed feelings in daily life.</p>
+        <p>The local reader saw one message at a time. Other readers saw 80 at once, with the two versions in separate sessions. We gave everyone the same five groups. The prompts and computing budgets differed. Gemini 4 Neon returned no answers, so it has no score.</p>
+      </details>
+      <details id="voice-comments">
+        <summary>What happened on 256 human-rated comments?</summary>
+        <p>On a random sample from the 5,528 English BRIGHTER comments, the writer question scored <strong>{{sampleWriter}}</strong> and Socialite’s original maximum scored <strong>{{sampleBefore}}</strong>. The gap was inconclusive. The clearest loss was in fear: the writer question found 26 of 141 cases, down from 74.</p>
+        <p id="sample-scoring">Macro F1 gives all five feelings equal weight. “Exact” means every label matched the raters. For each classifier we kept either the highest score in a group or a combination of its scores. We used the same cutoffs as before.</p>
+        <div class="leaderboard">
+          <table aria-label="Five feelings on a sample of human-rated comments" aria-describedby="sample-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">F1</th><th scope="col">Exact</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+            <tbody>{{sampleRows}}</tbody>
+          </table>
+        </div>
+        <p>The raters marked emotions they perceived. The writer question asks who feels them now. Those judgments can differ. We kept the comments and individual answers off the site.</p>
+      </details>
+      <div class="links">
+        <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/voices">Scores and uncertainty ↗</a>
+        <a href="voices.json" download="socialite-voices.json">Messages and answers ↓</a>
       </div>
     </section>
 

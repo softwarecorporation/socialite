@@ -239,30 +239,32 @@ button.category::before { content: ""; position: absolute; inset: -20px 0 -42px;
 .votes { margin-top: 8px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
 .votes strong { display: block; }
 #calls .call-note { font-size: 13px; }
-:is(#emotions, #writer, #stakes) .leaderboard { margin-block: 24px; }
+:is(#emotions, #writer, #voices, #stakes) .leaderboard { margin-block: 24px; }
 #emotions .note { color: var(--muted); font-size: 14px; text-wrap: pretty; }
-#emotions .differences th, :is(#writer, #stakes) tbody th { overflow-wrap: anywhere; }
+#emotions .differences th, :is(#writer, #voices, #stakes) tbody th { overflow-wrap: anywhere; }
 #scene-scores :is(th, td) { padding-inline: clamp(3px, .8vw, 8px); }
 #scene-scores td:nth-child(2) { width: 30%; }
-:is(#stakes-scores, #stakes-settings) td:nth-child(2) { width: auto; }
+:is(#stakes-scores, #stakes-settings, #voices) td:nth-child(2) { width: auto; }
 :is(#by-feeling, #by-signal, #two-readings, #preferences, #choice) :is(th, td) { padding: 8px 4px; font-size: clamp(12px, 2.8vw, 15px); }
 :is(#by-feeling, #by-signal, #two-readings, #preferences, #choice) thead th { font-size: clamp(11px, 2.6vw, 13px); }
+#voices :is(th, td) { padding: 8px 4px; font-size: clamp(12px, 3.5vw, 15px); }
+#voices thead th { font-size: clamp(11.5px, 3.2vw, 13px); }
 :is(#two-readings, #preferences, #choice) tbody th { overflow-wrap: anywhere; }
-#preference-example blockquote, #choice-result .passage { margin: 0 0 8px; max-width: 615px; font: 400 clamp(18px, 2vw, 21px)/1.35 var(--serif); text-wrap: pretty; }
+#preference-example blockquote, :is(#choice-result, #voice-result) .passage { margin: 0 0 8px; max-width: 615px; font: 400 clamp(18px, 2vw, 21px)/1.35 var(--serif); text-wrap: pretty; }
 #preference-example p { font-size: 14px; }
 :is(#preferences, #choice) .local :is(th, td) { color: var(--dark-red); font-weight: 600; }
 :is(#preferences, #choice) table { margin-bottom: 18px; }
 #by-signal td { white-space: nowrap; }
 #by-feeling td:nth-child(3) { color: var(--dark-red); font-weight: 600; }
-#focus-browser, #emotion-browser, #signal-browser, #stakes-browser, #requirement-browser, #choice-browser { max-width: 724px; margin: 32px auto; }
-:is(#focus-unavailable, #emotion-unavailable, #signal-unavailable, #stakes-unavailable, #requirement-unavailable, #choice-unavailable) button { min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+#focus-browser, #emotion-browser, #signal-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser { max-width: 724px; margin: 32px auto; }
+:is(#focus-unavailable, #emotion-unavailable, #signal-unavailable, #stakes-unavailable, #requirement-unavailable, #choice-unavailable, #voice-unavailable) button { min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 #signal-position { width: 74px; font-size: 14px; font-variant-numeric: tabular-nums; }
-#focus-position, #emotion-position, #stakes-position, #requirement-position, #choice-position { width: 95px; font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; }
-#focus-result, #emotion-result, #signal-result, #stakes-result, #requirement-result, #choice-result { margin-top: 26px; overflow-wrap: anywhere; }
-:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .filters { row-gap: 14px; }
-:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .by-writing { display: grid; text-align: left; gap: 5px; min-width: 0; }
-:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .by-writing select { width: 100%; max-width: 275px; min-width: 0; }
-:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .pager { flex-basis: 100%; }
+#focus-position, #emotion-position, #stakes-position, #requirement-position, #choice-position, #voice-position { width: 95px; font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; }
+#focus-result, #emotion-result, #signal-result, #stakes-result, #requirement-result, #choice-result, #voice-result { margin-top: 26px; overflow-wrap: anywhere; }
+:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .filters { row-gap: 14px; }
+:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .by-writing { display: grid; text-align: left; gap: 5px; min-width: 0; }
+:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .by-writing select { width: 100%; max-width: 275px; min-width: 0; }
+:is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .pager { flex-basis: 100%; }
 :is(#focus-result, #stakes-result) .signal-reading { text-align: left; }
 #focus-result .emotion-text { margin-inline: 0; font-size: clamp(22px, 2.5vw, 27px); text-wrap: pretty; }
 #stakes-result .emotion-text { margin: 0 0 12px; font-size: clamp(20px, 2.1vw, 23px); text-wrap: pretty; }
@@ -270,16 +272,16 @@ button.category::before { content: ""; position: absolute; inset: -20px 0 -42px;
 #stakes-result .verdict { margin: 0; align-content: start; gap: 10px; }
 #stakes-result .verdict > div { border-top: 1px solid var(--rule); padding-top: 9px; }
 #stakes-result strong { display: block; font-weight: 600; }
-:is(#stakes-result, #requirement-result, #choice-result) .story-id { color: var(--muted); font-size: 13px; margin-top: 20px; }
+:is(#stakes-result, #requirement-result, #choice-result, #voice-result) .story-id { color: var(--muted); font-size: 13px; margin-top: 20px; }
 #requirement-browser, #choice-browser { margin-top: 6px; }
 #choice-question { color: var(--ink); font-weight: 600; }
 #choice-result .common { margin-top: 6px; max-width: 615px; font-size: 16px; text-wrap: pretty; }
-#choice-result .version { margin-top: 17px; border-top: 1px solid var(--rule); padding-top: 14px; }
-#choice-result .answers { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; font-size: 14px; }
+:is(#choice-result, #voice-result) .version { margin-top: 17px; border-top: 1px solid var(--rule); padding-top: 14px; }
+:is(#choice-result, #voice-result) .answers { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; font-size: 14px; }
 #requirement-result .situation { max-width: 620px; display: grid; gap: 8px; font: 400 clamp(18px, 2vw, 21px)/1.35 var(--serif); text-wrap: pretty; }
 #requirement-result .option-question { margin-top: 18px; font-size: 16px; font-weight: 550; }
 #requirement-result .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 186px), 1fr)); gap: 12px; padding-top: 12px; font-size: 14px; }
-:is(#requirement-result, #choice-result) .answers strong { display: block; margin-bottom: 2px; }
+:is(#requirement-result, #choice-result, #voice-result) .answers strong { display: block; margin-bottom: 2px; }
 #requirement-result .answers span { white-space: nowrap; }
 #writer-scores td { white-space: nowrap; }
 #emotion-result .votes { display: grid; grid-template-columns: minmax(108px, 20%) 1fr; gap: 14px; text-align: left; }
@@ -400,11 +402,11 @@ footer a { font-family: Inter, sans-serif; letter-spacing: 0; }
   nav a[href="#results"] { display: none; }
   .finding { grid-template-columns: 70px 1fr; gap: 10px; font-size: 14px; }
   .evidence { font-size: 17px; }
-  #focus-result, #emotion-result, #signal-result, #stakes-result, #requirement-result, #choice-result { margin-top: 16px; }
-  :is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .by-writing { width: min(100%, 320px); }
-  :is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser) .by-writing select { max-width: none; }
-  #choice-result .answers { grid-template-columns: 1fr; gap: 4px; font-size: 13px; }
-  #choice-result .answers > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  #focus-result, #emotion-result, #signal-result, #stakes-result, #requirement-result, #choice-result, #voice-result { margin-top: 16px; }
+  :is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .by-writing { width: min(100%, 320px); }
+  :is(#focus-browser, #stakes-browser, #requirement-browser, #choice-browser, #voice-browser) .by-writing select { max-width: none; }
+  :is(#choice-result, #voice-result) .answers { grid-template-columns: 1fr; gap: 4px; font-size: 13px; }
+  :is(#choice-result, #voice-result) .answers > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   #requirement-result .answers { grid-template-columns: 1fr; }
   #emotion-result .votes { display: block; text-align: center; }
   #emotions .leaderboard tbody th { overflow-wrap: anywhere; }

@@ -9,6 +9,7 @@ import Focus from "../.cache/focus/CrepusEmit.moonshine-dom";
 import Passages from "../.cache/passages/CrepusEmit.moonshine-dom";
 import Requirements from "../.cache/requirements/CrepusEmit.moonshine-dom";
 import Stakes from "../.cache/stakes/CrepusEmit.moonshine-dom";
+import Voices from "../.cache/voices/CrepusEmit.moonshine-dom";
 import { calls, conversation, firstCall } from "./calls";
 import { choices, choiceView } from "./choices";
 import { emotions, emotionView, reactions, reactionView } from "./emotions";
@@ -16,6 +17,7 @@ import { type Baseline, chart, detail, example, initial, results } from "./readi
 import { requirements, requirementView } from "./requirements";
 import { exchanges, passages, signalView } from "./signals";
 import { stakes, stakesView } from "./stakes";
+import { voices, voiceView } from "./voices";
 
 async function load(name: string): Promise<unknown> {
   const response = await fetch(`${name}.json`);
@@ -90,7 +92,7 @@ function ranking(singles: Calls, pairs: Calls, browse: (paired: boolean, opponen
   }
 }
 
-function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement" | "choice", rows: T | null, component: typeof Passages,
+function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement" | "choice" | "voice", rows: T | null, component: typeof Passages,
                    view: (rows: T, group?: string, index?: number, expanded?: boolean, against?: string) => object) {
   const browser = document.getElementById(`${id}-browser`);
   if (!browser || !rows) {
@@ -106,7 +108,7 @@ function browse<T>(id: "signal" | "emotion" | "focus" | "stakes" | "requirement"
     const select = event.currentTarget;
     // Changing the circumstances keeps the same story. Filters change the list itself.
     if (select instanceof HTMLSelectElement) {
-      const sameList = id === "requirement" || (id === "choice" && field === "against");
+      const sameList = id === "requirement" || ((id === "choice" || id === "voice") && field === "against");
       change(p => ({ ...p, [field]: select.value, index: sameList ? p.index : 0 }));
     }
   }
@@ -144,7 +146,7 @@ async function start() {
       return calls(report);
     }
   };
-  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus, stories, scenarios, preferences] = await Promise.all([
+  const [report, singles, pairs, firstSingles, firstPairs, crossed, notes, messages, focus, stories, scenarios, preferences, writers] = await Promise.all([
     load("readings").then(results), singlesFor("calls", "replication"), load("history").then(calls),
     singlesFor("first-calls", "contrast"), load("first-history").then(calls), load("crossed").then(calls),
     Promise.all([load("signals").then(passages), load("exchanges").then(exchanges)])
@@ -154,6 +156,7 @@ async function start() {
     load("stakes").then(stakes).catch(() => null),
     load("requirements").then(requirements).catch(() => null),
     load("choices").then(choices).catch(() => null),
+    load("voices").then(voices).catch(() => null),
   ]);
   const explorer = document.getElementById("explorer");
   const figure = document.getElementById("report");
@@ -293,7 +296,9 @@ async function start() {
   browse("stakes", stories, Stakes, stakesView);
   browse("requirement", scenarios, Requirements, requirementView);
   browse("choice", preferences, Choices, choiceView);
+  browse("voice", writers, Voices, voiceView);
   for (const [id, options, initial] of [["focus", focus?.readers, "Socialite"],
+    ["voice", writers?.readers, writers?.readers[0]],
     ["choice", preferences?.readers, preferences?.readers[0]],
     ["stakes", stories?.readers, stories?.readers[0]]] as const) {
     const comparison = document.querySelector<HTMLSelectElement>(`#${id}-against`);

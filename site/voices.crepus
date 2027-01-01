@@ -1,0 +1,36 @@
+div filters
+  label by-writing
+    "Show"
+    picker #voice-set aria-label="Show pairs of messages" bind=group @change=choose
+      option value="all" "All pairs"
+      option value="mixed" "A second feeling appears"
+      option value="none" "The first feeling appears"
+      option value="wrong" "Both orders missed a message"
+  label by-writing
+    "Compare both orders with"
+    picker #voice-against aria-label="Compare both orders with" bind=against @change=compare
+      option value="Local 9B, maximum" "Local 9B, maximum"
+  if multiple
+    div pager
+      button #voice-prev aria-label="Previous message pair" @click=prev "←"
+      span #voice-position "{position}"
+      button #voice-next aria-label="Next message pair" @click=next "→"
+div #voice-result
+  if available
+    for reading in readings
+      div version
+        div passage "{reading.text}"
+        div answers
+          div intended
+            strong "Writer"
+            span "{reading.intended}"
+          for pick in reading.picks
+            div decision
+              strong "{pick.name}"
+              if pick.correct
+                span correct "{pick.answer} ✓"
+              else
+                span missed "{pick.answer} ✕"
+    div story-id "Pair {id}"
+  else
+    div empty "No messages match. Show all pairs to read the messages."

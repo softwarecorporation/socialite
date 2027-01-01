@@ -812,6 +812,29 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
       return row(name, grouped[key].noisy_or.macro, "", others, key === "socialite");
     });
   const total = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
+  const sample = await Bun.file("benchmarks/affect/voices/comments.json").json();
+  assert.equal(sample.source.panel, groups.previous);
+  assert.equal(sample.source.cutoffs, combined.fit);
+  assert.equal(sample.source.plan, sha(await Bun.file("training/comments.md").bytes()));
+  assert.equal(sample.source.writer, sha(await Bun.file("benchmarks/affect/voices/comparison.json").bytes()));
+  const methods = new Map([["question", "Writer, both orders"], ["first", "Writer, yes first"], ["reverse", "Writer, no first"]]);
+  for (const key of specialists) {
+    methods.set(`${key}/maximum`, `${models.get(key)}, maximum`);
+    methods.set(`${key}/noisy_or`, `${models.get(key)}, combined`);
+  }
+  const sampleScores = sample.results;
+  assert.deepEqual(Object.keys(sampleScores).sort(), [...methods.keys()].sort());
+  const sampleRows = [...methods].sort(([a], [b]) => sampleScores[b].macro - sampleScores[a].macro)
+    .map(([key, label]) => {
+      const score = sampleScores[key];
+      assert.equal(score.rows, 256);
+      assert.deepEqual(score.expected, sampleScores.question.expected);
+      assert.equal(score.extra, total(score.predicted) - total(score.matched));
+      assert.equal(score.missed, total(score.expected) - total(score.matched));
+      const f1 = score.matched.map((n: number, i: number) => 2 * n / Math.max(1, score.expected[i] + score.predicted[i]));
+      assert(f1.length === 5 && Math.abs(total(f1) / 5 - score.macro) < 1e-12);
+      return row(label, score.macro, "", [score.exact, score.extra, score.missed].map(String), key === "question");
+    });
   const before = transfer.readers.socialite, after = balanced.socialite;
   const recovered = total(after.matched) - total(before.matched);
   const extras = total(after.predicted) - total(before.predicted) - recovered;
@@ -836,6 +859,8 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     ["groupRival", (balanced.vvg.macro * 100).toFixed(2)], ["groupRecovered", recovered.toLocaleString("en-US")],
     ["groupExtras", extras.toLocaleString("en-US")],
     ["groupRows", groupRows.join("")], ["groupCombined", (grouped.socialite.noisy_or.macro * 100).toFixed(2)],
+    ["sampleRows", sampleRows.join("")], ["sampleWriter", (sampleScores.question.macro * 100).toFixed(2)],
+    ["sampleBefore", (sampleScores["socialite/maximum"].macro * 100).toFixed(2)],
     ["transferCount", transfer.readers.socialite.rows.toLocaleString("en-US")],
     ["transferLabels", transfer.labels.join(", ")], ["subsetCount", subset.rows.toLocaleString("en-US")],
     ["choiceCorrect", String(examples.filter(r => r.matched).length)],
