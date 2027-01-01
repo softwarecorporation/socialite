@@ -1,0 +1,322 @@
+{
+  "rows": 5414,
+  "mixed": 878,
+  "runs": [
+    {
+      "seed": 42,
+      "base": "7d4e9612d14c19c52fd511602466aeced00e115ed8528b962201adbaf2907d9d",
+      "fits": {
+        "text": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "text",
+          "features": 25336,
+          "sha256": "a42e5e73d2fdc7be5ef965aa2a8aefeb3bd01c4e87b83b74b1c252c822e34de5",
+          "loss": 76011.72444459549,
+          "gradient": 0.00023285472834921886
+        },
+        "shuffle": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "shuffle",
+          "features": 25336,
+          "sha256": "3cf739c8f1dbe3d450b0d93dc19dc6068dc10aca6f4db1d15da7fc642d77fddb",
+          "loss": 75324.79968884628,
+          "gradient": 0.0007316121526544789
+        },
+        "words": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "words",
+          "features": 11369,
+          "sha256": "0710b7b3cfa3addfad01280341cf8f5dfd8629f720c8b621f1339d3ba01bfb3a",
+          "loss": 76835.76056533841,
+          "gradient": 0.00042598322562259483
+        },
+        "joint": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "joint",
+          "features": 25336,
+          "sha256": "977e25bce6dfe56097e30621dec9d92dc41b780c093bcf4a25bd50e64190fe61",
+          "loss": 70248.8525022023,
+          "gradient": 6.982408756606162e-05
+        }
+      },
+      "results": {
+        "original": {
+          "macro": 0.5224102009280561,
+          "micro": 0.5855986119144014,
+          "exact": 2038,
+          "mean_ap": 0.5149131275626992,
+          "mixed_exact": 143
+        },
+        "text": {
+          "macro": 0.48007364745299974,
+          "micro": 0.5448229792919171,
+          "exact": 1722,
+          "mean_ap": 0.4410089927495557,
+          "mixed_exact": 148
+        },
+        "shuffle": {
+          "macro": 0.4514201761896942,
+          "micro": 0.5250630075609073,
+          "exact": 1679,
+          "mean_ap": 0.4478501954813514,
+          "mixed_exact": 105
+        },
+        "words": {
+          "macro": 0.5273582448369306,
+          "micro": 0.5786046511627907,
+          "exact": 1976,
+          "mean_ap": 0.5114476399042605,
+          "mixed_exact": 141
+        },
+        "joint": {
+          "macro": 0.5241416110027994,
+          "micro": 0.5702036441586281,
+          "exact": 1927,
+          "mean_ap": 0.5078677795388747,
+          "mixed_exact": 145
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "base": "42af49930ca468da307ff97cba255d8b39d4520c3951739ca3ffae05ac82b5a2",
+      "fits": {
+        "text": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "text",
+          "features": 25336,
+          "sha256": "a42e5e73d2fdc7be5ef965aa2a8aefeb3bd01c4e87b83b74b1c252c822e34de5",
+          "loss": 76011.72444459549,
+          "gradient": 0.00023285472834921886
+        },
+        "shuffle": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 43,
+          "arm": "shuffle",
+          "features": 25336,
+          "sha256": "4573926a1a84af1a44c8c91e91e585f6111040fac647dfbbb6bddc217fdead6c",
+          "loss": 75370.8339020976,
+          "gradient": 0.0004376659575501888
+        },
+        "words": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 43,
+          "arm": "words",
+          "features": 11369,
+          "sha256": "0382b7c4055e222f40fc0888b6f7049f0754bdb4bd2f359b3e38fa19857a288d",
+          "loss": 76981.72073017804,
+          "gradient": 0.00015775729120126591
+        },
+        "joint": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 43,
+          "arm": "joint",
+          "features": 25336,
+          "sha256": "258c7a9c93caa6d9a3d9b81e9174bfc163290badb6cb17b9b1d80c1ea2a61d90",
+          "loss": 70378.3937547253,
+          "gradient": 0.0004426663139653897
+        }
+      },
+      "results": {
+        "original": {
+          "macro": 0.522133049605575,
+          "micro": 0.5784070796460177,
+          "exact": 1908,
+          "mean_ap": 0.5128383410056485,
+          "mixed_exact": 136
+        },
+        "text": {
+          "macro": 0.48007364745299974,
+          "micro": 0.5448229792919171,
+          "exact": 1722,
+          "mean_ap": 0.4410089927495557,
+          "mixed_exact": 148
+        },
+        "shuffle": {
+          "macro": 0.47468910484245713,
+          "micro": 0.5425767210395356,
+          "exact": 1738,
+          "mean_ap": 0.44704550310536234,
+          "mixed_exact": 119
+        },
+        "words": {
+          "macro": 0.527641571516909,
+          "micro": 0.5794937428896473,
+          "exact": 1972,
+          "mean_ap": 0.5136434856171588,
+          "mixed_exact": 146
+        },
+        "joint": {
+          "macro": 0.5271620482866648,
+          "micro": 0.5707282913165266,
+          "exact": 1866,
+          "mean_ap": 0.5082501803723803,
+          "mixed_exact": 153
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "base": "d41d2b3815f12ed4289bee5ab998977f0d78f17bf63f61ee987084236b88c5e7",
+      "fits": {
+        "text": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 42,
+          "arm": "text",
+          "features": 25336,
+          "sha256": "a42e5e73d2fdc7be5ef965aa2a8aefeb3bd01c4e87b83b74b1c252c822e34de5",
+          "loss": 76011.72444459549,
+          "gradient": 0.00023285472834921886
+        },
+        "shuffle": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 44,
+          "arm": "shuffle",
+          "features": 25336,
+          "sha256": "95609e8eaaf39388d2cb6afd6ea43dfd71020b684570a5e9ebcca20ad28b2469",
+          "loss": 75366.87722327534,
+          "gradient": 0.00011464913010343983
+        },
+        "words": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 44,
+          "arm": "words",
+          "features": 11369,
+          "sha256": "f2893139ad7ddad0957aef60694dd5b1f50c3df12a0a67a86194e98f9b188a86",
+          "loss": 77010.26330060187,
+          "gradient": 0.0002596805196430907
+        },
+        "joint": {
+          "inputs": {
+            "protocol": "4853704f2e9cb6517430250808b706bf5f4341767f7b00e21deb602ed9675023",
+            "continuation": "0d3ec8e97754d9d69e688d1eb20dca7e7f033d88385792910d97228d9898776a",
+            "vocabulary": "d0649ea188903d5f33e676ffbcc87de834e4532ac50fa3d4280fbbd91ac72e20"
+          },
+          "seed": 44,
+          "arm": "joint",
+          "features": 25336,
+          "sha256": "71c92f51803530d13af60747e2f2fdf8cc2bbf48c7730dcb91aee0cbf344391e",
+          "loss": 70395.18101297712,
+          "gradient": 0.00035972391777416846
+        }
+      },
+      "results": {
+        "original": {
+          "macro": 0.5212017546218973,
+          "micro": 0.5820194800644664,
+          "exact": 1940,
+          "mean_ap": 0.5105005711776661,
+          "mixed_exact": 153
+        },
+        "text": {
+          "macro": 0.48007364745299974,
+          "micro": 0.5448229792919171,
+          "exact": 1722,
+          "mean_ap": 0.4410089927495557,
+          "mixed_exact": 148
+        },
+        "shuffle": {
+          "macro": 0.4677414989565754,
+          "micro": 0.5237158173305286,
+          "exact": 1577,
+          "mean_ap": 0.44131696951226196,
+          "mixed_exact": 116
+        },
+        "words": {
+          "macro": 0.5156147021796608,
+          "micro": 0.5766571209052176,
+          "exact": 1938,
+          "mean_ap": 0.509696849256162,
+          "mixed_exact": 152
+        },
+        "joint": {
+          "macro": 0.510240878845137,
+          "micro": 0.572058300746534,
+          "exact": 1933,
+          "mean_ap": 0.504578479780576,
+          "mixed_exact": 149
+        }
+      }
+    }
+  ],
+  "changes": {
+    "original": {
+      "macro": -0.0014001556736424152,
+      "micro": -0.011011645134398932,
+      "exact": -53.333333333333336,
+      "mean_ap": -0.005851866684727591,
+      "mixed_exact": 5.0
+    },
+    "text": {
+      "macro": 0.040441198591867344,
+      "micro": 0.026173766115312413,
+      "exact": 186.66666666666666,
+      "mean_ap": 0.06588982048105468,
+      "mixed_exact": 1.0
+    },
+    "shuffle": {
+      "macro": 0.05589791938195817,
+      "micro": 0.04054489676357239,
+      "exact": 244.0,
+      "mean_ap": 0.0614945905309518,
+      "mixed_exact": 35.666666666666664
+    },
+    "words": {
+      "macro": -0.003023326799633056,
+      "micro": -0.0072550929119889656,
+      "exact": -53.333333333333336,
+      "mean_ap": -0.004697178361916706,
+      "mixed_exact": 2.6666666666666665
+    }
+  },
+  "qualified": false
+}
