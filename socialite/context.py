@@ -5,11 +5,12 @@ import itertools
 import json
 import os
 from pathlib import Path
+import sys
 
 import numpy as np
 from tokenizers import Tokenizer
 
-from . import INTENTS, affect, query, signals, writer
+from . import INTENTS, affect, preference, query, signals, writer
 from .assets import CACHE, download, verify
 
 WEIGHTS = Path(__file__).with_name("context.npz")
@@ -286,6 +287,14 @@ class ContextReader:
         return {"choice": writer.CHOICES[index], "question_choice": writer.CHOICES[logits.argmax()],
                 "forced_choice": True}
 
+    def preference(self, item):
+        """Check one option without inferring necessity or recording a preference."""
+        if str(self.weights["size"]) != "9B":
+            raise ValueError("The preference experiment requires the 9B reader")
+        prompts = preference.questions(preference.fields(item))
+        scores = [query.features(self.encoder, prompt, preference.LETTERS)[1] for prompt in prompts]
+        return {"preference": preference.choice(scores)}
+
     def signals(self, text, previous=""):
         """Return tentative readings with exact evidence from this turn, never a stored profile."""
         tokenizer = self.encoder.tokenizer
@@ -307,6 +316,8 @@ def main():
     emotions.add_argument("text")
     emotions.add_argument("--broad", action="store_true", help="Also report five experimental groups with higher recall")
     commands.add_parser("writer", help="Choose one of eight reactions for the writer").add_argument("text")
+    commands.add_parser("preference", help="Check a preference from JSON on stdin (experimental)",
+                        description="Read a JSON object with passage, person, goal and option from standard input.")
     for name, help_text in (("read", "Infer the speaker's intent"), ("call", "Choose between playful and serious"),
                             ("signals", "Find feelings, wants and needs with quotes from the text")):
         command = commands.add_parser(name, help=help_text)
@@ -319,7 +330,9 @@ def main():
                 fetch(args.directory, str(data["size"]))
             return
         model = ContextReader(args.directory)
-        if args.command in ("emotions", "writer"):
+        if args.command == "preference":
+            result = model.preference(json.load(sys.stdin))
+        elif args.command in ("emotions", "writer"):
             result = {"emotions": model.emotions, "writer": model.writer}[args.command](args.text)
             if args.command == "emotions" and args.broad:
                 result["broad_emotions"] = affect.broad_emotions(result["scores"])

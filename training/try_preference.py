@@ -1,7 +1,6 @@
-"""Check for a current preference in one JSON object from stdin. Nothing is saved."""
+"""Compare the earlier preference classifiers on one JSON object from stdin."""
 
 import argparse
-from itertools import islice
 import json
 from pathlib import Path
 import sys
@@ -11,30 +10,12 @@ import numpy as np
 from socialite import query
 from socialite.assets import CACHE, verify
 from socialite.context import Encoder
-from training import basis, conditions, preferences
-
-CHOICES = ("prefer", "avoid", "unclear")
-
-
-def question(item, *, evidence=False):
-    fields = ("passage", "person", "goal", "option")
-    if (not isinstance(item, dict) or set(item) != set(fields)
-            or any(not isinstance(v, str) or not v.strip() for v in item.values())
-            or any(item[k].splitlines() != [item[k]] for k in fields[1:])):
-        raise ValueError("Supply passage, person, goal and option as strings. Only the passage can span lines.")
-    row = tuple(item[k] for k in fields)
-    return list(islice(basis.questions(row), 6)) if evidence else conditions.questions(*row)[0]
+from socialite.preference import CHOICES, fields
+from training import conditions, preferences
 
 
-def evidence_choice(scores):
-    values = np.asarray(scores, dtype=np.float64)
-    if values.shape != (6, 4) or not np.isfinite(values).all():
-        raise ValueError("Expected six complete evidence and direction readings")
-    source = basis.pooled(values[None, :4])[0]
-    direction = basis.pooled(values[None, 4:])[0]
-    if max(source[:2]) <= max(source[2:]) or direction[0] == direction[1]:
-        return "unclear"
-    return CHOICES[direction.argmax()]
+def question(item):
+    return conditions.questions(*fields(item))[0]
 
 
 def choices(state, logits, weights):
@@ -52,23 +33,16 @@ def choices(state, logits, weights):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=CACHE / "context")
-    parser.add_argument("--fit", help="Instead compare the earlier readers using the digest from training.preferences fit")
+    parser.add_argument("--fit", required=True, help="Digest from training.preferences fit")
     args = parser.parse_args()
     try:
-        item = json.load(sys.stdin)
-        if args.fit is None:
-            prompts = question(item, evidence=True)
-            encoder = Encoder(args.directory, "9B")
-            scores = [query.features(encoder, prompt, basis.LETTERS)[1] for prompt in prompts]
-            result = {"preference": evidence_choice(scores)}
-        else:
-            prompt = question(item)
-            fit = json.loads(verify(preferences.FIT, args.fit).read_bytes())
-            if any(fit[k] != v for k, v in preferences.source().items()):
-                raise ValueError("Different training data, plan, decoder or question")
-            with np.load(verify(preferences.WEIGHTS, fit["weights"]), allow_pickle=False) as weights:
-                state, logits = query.features(Encoder(args.directory, "9B"), prompt, conditions.LETTERS)
-                result = choices(state, logits, weights)
+        prompt = question(json.load(sys.stdin))
+        fit = json.loads(verify(preferences.FIT, args.fit).read_bytes())
+        if any(fit[k] != v for k, v in preferences.source().items()):
+            raise ValueError("Different training data, plan, decoder or question")
+        with np.load(verify(preferences.WEIGHTS, fit["weights"]), allow_pickle=False) as weights:
+            state, logits = query.features(Encoder(args.directory, "9B"), prompt, conditions.LETTERS)
+            result = choices(state, logits, weights)
         print(json.dumps(result))
     except (OSError, ValueError) as error:
         parser.error(str(error))
