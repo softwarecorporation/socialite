@@ -1,21 +1,34 @@
 div filters
   label by-writing
     "Show"
-    picker #voice-set aria-label="Show pairs of messages" bind=group @change=choose
-      option value="all" "All pairs"
-      option value="mixed" "A second feeling appears"
-      option value="none" "The first feeling appears"
-      option value="wrong" "Both orders missed a message"
+    if sharing
+      picker #sharing-set aria-label="Show changes in who feels it" bind=group @change=choose
+        option value="all" "All pairs"
+        option value="S" "They share a feeling"
+        option value="M" "The feeling changes hands"
+        option value="T" "Only the writer feels it now"
+        option value="wrong" "Four choices missed a message"
+    else
+      picker #voice-set aria-label="Show pairs of messages" bind=group @change=choose
+        option value="all" "All pairs"
+        option value="mixed" "A second feeling appears"
+        option value="none" "The first feeling appears"
+        option value="wrong" "Both orders missed a message"
   label by-writing
-    "Compare both orders with"
-    picker #voice-against aria-label="Compare both orders with" bind=against @change=compare
-      option value="Local 9B, maximum" "Local 9B, maximum"
+    if sharing
+      "Compare four choices with"
+      picker #sharing-against aria-label="Compare four choices with" bind=against @change=compare
+        option value="Local 9B, both orders" "Local 9B, both orders"
+    else
+      "Compare both orders with"
+      picker #voice-against aria-label="Compare both orders with" bind=against @change=compare
+        option value="Local 9B, maximum" "Local 9B, maximum"
   if multiple
     div pager
-      button #voice-prev aria-label="Previous message pair" @click=prev "←"
-      span #voice-position "{position}"
-      button #voice-next aria-label="Next message pair" @click=next "→"
-div #voice-result
+      button aria-label="Previous message pair" @click=prev "←"
+      span voice-position "{position}"
+      button aria-label="Next message pair" @click=next "→"
+div voice-result aria-live="polite"
   if available
     for reading in readings
       div version

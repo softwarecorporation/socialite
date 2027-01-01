@@ -320,11 +320,11 @@
       <h2 id="voice-title">Who’s nervous about going on air?</h2>
       <p>The writer is proud of a radio play. First the director is nervous. Change a few words and it’s the writer who’s nervous too. In this test, pride counts as joy and nerves count as fear.</p>
       <p>We asked the same 9B model about each of five feelings twice, switching the order of yes and no. <em>Both orders</em> combines those answers. It takes ten readings per message.</p>
-      <div id="voice-browser">{{voiceBrowser}}</div>
+      <div id="voice-browser" class="voice-browser">{{voiceBrowser}}</div>
       <p id="voice-unavailable" role="alert" hidden>The other messages couldn’t load. <button type="button">Try again</button></p>
       <p>Both orders got <strong>{{voiceBoth}} of 80 pairs</strong> right. Taking the highest score in each group got {{voiceMaximum}}. Combining related scores got {{voiceCombined}}. A pair counts only when every label matches on both messages.</p>
       <p>On these fictional messages, asking about the writer raised macro F1 from <strong>{{voiceBefore}} to {{voiceScore}}</strong>. All eleven outside readers solved more pairs. Six got all 80 right.</p>
-      <p>On 256 human-rated comments the gain disappeared. The writer question added fewer feelings the raters hadn’t marked, but missed more of the ones they had.</p>
+      <p>On 256 human-rated comments the gain disappeared. The writer question added fewer feelings the raters hadn’t marked, but missed more of the ones they had. What if we asked <a href="#sharing">whether two people share a feeling</a>?</p>
       <details id="voice-scores">
         <summary>Compare all the readers on 160 fictional messages</summary>
         <p id="voice-scoring">F1 gives anger, fear, joy, sadness and surprise equal weight, out of 100. “Exact” counts messages with every label right. “Pairs” requires two exact answers. An extra label means the reader added a feeling. A miss means it left one out.</p>
@@ -347,11 +347,101 @@
             <tbody>{{sampleRows}}</tbody>
           </table>
         </div>
-        <p>The raters marked emotions they perceived. The writer question asks who feels them now. Those judgments can differ. We kept the comments and individual answers off the site.</p>
+        <p>BRIGHTER asks what the speaker might have felt. A rater can infer fear from the event itself. The writer question asks for evidence that the writer feels it now. We kept the comments and individual answers off the site.</p>
+      </details>
+      <details id="speaker-comments">
+        <summary>Can the story itself tell us how someone felt?</summary>
+        <p>“The lift dropped two floors before it stopped.” You might think the speaker felt afraid, even if they never say so. We asked what the speaker might have felt at the time. On the same 256 comments this question scored <strong>{{speakerReplay}}</strong>, compared with {{sampleWriter}} for the writer’s current feelings.</p>
+        <p id="speaker-scoring">On <strong>384 different comments</strong>, the new question scored <strong>{{speakerScore}}</strong>. We asked about each feeling twice, switching which letter meant “present.” F1 gives all five feelings equal weight. “Exact” counts comments with every label right. “Extra” and “Missed” count individual labels.</p>
+        <div class="leaderboard">
+          <table aria-label="Speaker questions on 384 human-rated comments" aria-describedby="speaker-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">F1</th><th scope="col">Exact</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+            <tbody>{{perceivedRows}}</tbody>
+          </table>
+        </div>
+        <p id="speaker-rules">These eight classifiers each read the same 384 comments once. The question above took ten readings. We tried <a href="#related-feelings">four ways to group the scores</a> from each classifier, with cutoffs set on separate data. Each cell shows macro F1 out of 100.</p>
+        <div class="leaderboard">
+          <table aria-label="Emotion classifiers on 384 human-rated comments" aria-describedby="speaker-rules">
+            <thead><tr><th scope="col">Reader</th><th scope="col">Combined</th><th scope="col">Max</th><th scope="col">Direct</th><th scope="col">Mean</th></tr></thead>
+            <tbody>{{speakerMatrix}}</tbody>
+          </table>
+        </div>
+        <p>The question got 21 more comments exactly right than Socialite’s maximum but missed 22 more individual labels. It didn’t establish a lead over all four settings of any classifier. We chose both orders before the test. Asking with “present” first alone added 67 more unsupported labels.</p>
+        <p>On 170 of the 384 comments, switching the order changed at least one answer. We tried <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/affect/voices/settle.json">letting the classifier break those ties</a>. It fixed 54 individual decisions and spoiled 47. Both methods got 119 comments exactly right. Macro F1 barely moved, from 61.08 to 61.09.</p>
+        <p>We used BRIGHTER for evaluation only. The classifiers had already read these comments in the full test. <a href="https://github.com/softwarecorporation/socialite/blob/{{revision}}/benchmarks/affect/voices/perceived.json">Both samples and all intervals ↗</a></p>
       </details>
       <div class="links">
         <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/voices">Scores and uncertainty ↗</a>
         <a href="voices.json" download="socialite-voices.json">Messages and answers ↓</a>
+      </div>
+
+      <h3 id="sharing">Who can’t stop smiling?</h3>
+      <p>A bookbinder’s sister can’t stop smiling at the fox on her book. Three more words tell us how the bookbinder feels: <em>Neither can I.</em></p>
+      <p>This time the local model has four choices. Does the writer feel it, does someone else, do both, or does neither? We used 60 separate messages to decide how much evidence to require for each feeling.</p>
+      <div id="sharing-browser" class="voice-browser">{{sharingBrowser}}</div>
+      <p id="sharing-unavailable" role="alert" hidden>The other messages couldn’t load. <button type="button">Try again</button></p>
+      <p>On 80 new pairs, four choices got <strong>{{sharingFour}} pairs</strong> exactly right. Yes or no got {{sharingBoth}}. Their macro F1 scores were {{sharingScore}} and {{sharingBefore}}.</p>
+      <p>In 40 pairs, the writer comes to share someone else’s feeling. Four choices caught that change {{sharedFour}} times, compared with {{sharedBoth}} for yes or no. This counts just the feeling that changed.</p>
+      <p>Seven outside readers got all 80 pairs right. Four choices missed 15 fewer feelings than yes or no, but added one more unsupported label. The adjusted interval for the difference in F1 ran from −0.24 to +12.78 points. We kept the local command as it was.</p>
+      <details id="sharing-scores">
+        <summary>Compare the readers on all 160 new messages</summary>
+        <p id="sharing-scoring">We scored only the writer’s feelings. Macro F1 weights the five groups equally. “Exact” counts messages with every group right. A pair needs two exact messages. Extra and missed count individual feelings.</p>
+        <div class="leaderboard">
+          <table aria-label="The writer’s feelings when people share a reaction or trade places" aria-describedby="sharing-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">F1</th><th scope="col">Exact</th><th scope="col">Pairs</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+            <tbody>{{sharingRows}}</tbody>
+          </table>
+        </div>
+        <p>“Both orders” asks yes or no twice. “Four choices” offers four answers in both orders. Each takes ten readings per message. The rows marked “with cutoffs” use the 60 separate examples. “Writer first” and “neither first” each use just one order.</p>
+        <p>Eight AI writing sessions supplied the pairs and the intended answers. Each outside reader saw one version per pair in each of two sessions. Socialite saw one message at a time. Gemini 4 Neon was unavailable. This test doesn’t measure agreement with human readers.</p>
+      </details>
+      <details id="holder">
+        <summary>What if only the other person’s reaction changes?</summary>
+        <p>“We go live from the county fair in a minute. I plug in the spare mic. Omar swallows hard and asks what to do if his mind goes blank.” Omar sounds nervous. Does the writer?</p>
+        <p>We gave each reader one feeling to check. In 40 stories we changed the writer’s reaction and the other person’s reaction independently. The four-choice rule with cutoffs got <strong>38 of 40 stories</strong> right in every version. Three outside readers got all 40. Training the model to combine both questions brought the local score down to 32.</p>
+        <p id="holder-scoring">“All 4” counts stories with all four answers right. “Right” counts answers out of 160. “Extra” counts cases where the reader gave the writer a feeling only the other person showed. “Missed” counts misses when both showed it. “Flips” counts changes of answer when only the other person’s reaction changed, out of 80.</p>
+        <div class="leaderboard">
+          <table aria-label="Whose feeling changed across four versions of each story?" aria-describedby="holder-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">All 4</th><th scope="col">Right</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Flips</th></tr></thead>
+            <tbody>{{holderRows}}</tbody>
+          </table>
+        </div>
+        <p>Only the fitted combination was the new proposal. The best local row was an existing comparison. Both learned from the same 60 separate messages. We tested one named feeling at a time in AI-written stories. Finding every feeling in a real note is harder.</p>
+        <p><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/holder">The two misses, raw answers and uncertainty ↗</a></p>
+      </details>
+      <details id="quoted">
+        <summary>Is the waiter nervous or just reading a line?</summary>
+        <p>“I’m nervous about taking my first order.” A waiter reads the line off a cue card. Between takes, the waiter says the same thing to the director. Only the second tells us how the waiter feels.</p>
+        <p>The four-choice rule with cutoffs said the waiter felt nervous both times, whether or not a colleague seemed nervous too. We picked that rule because it solved 38 of the previous 40 stories. Here it solved <strong>22 of 40</strong>. Three outside readers solved all 40.</p>
+        <p id="quoted-scoring">Each reader checked a named feeling. “All 4” counts stories with all four versions right. “Right” counts answers out of 160. “Extra” counts false claims when the colleague alone reacts. “Missed” counts misses when both react. “Flips” counts answers that changed when only the colleague’s reaction changed.</p>
+        <div class="leaderboard">
+          <table aria-label="The same quotation in four different situations" aria-describedby="quoted-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">All 4</th><th scope="col">Right</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Flips</th></tr></thead>
+            <tbody>{{quotedRows}}</tbody>
+          </table>
+        </div>
+        <p>The rule we picked recognized 76 of 80 genuine reactions. It also took 21 of the other 80 quotations at face value. Acting and imagining a future reaction caused the most trouble in these AI-written stories.</p>
+        <p><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/quoted">Compare performances, memories, possibilities and other people’s words ↗</a></p>
+      </details>
+      <details id="practical-notes">
+        <summary>The organ needs a night to warm up. Who wants to play it now?</summary>
+        <p>“Our tuner’s already grinning about tomorrow’s first notes. The pipes need a night to warm up or the pitch will be off. I’ve put her in the diary for ten.”</p>
+        <p>Change the last line to “I wish I could play that first chord right now.” We count desire in the joy group. Only the second version expresses the writer’s desire. Our new rule got both answers backwards.</p>
+        <p>We taught the model to distinguish “only someone else” from “both” using 220 earlier messages. On 80 new pairs, it got <strong>62 pairs exactly right</strong>. The yes-or-no question got 58 with half the readings. Three outside readers got 79 or 80.</p>
+        <p id="practical-scoring">F1 weights five feelings equally. “Exact” counts fully correct messages out of 160. “Pairs” needs both right. Extra and missed count individual feelings. We kept the practical requirement fixed and scored only the writer’s reactions.</p>
+        <div class="leaderboard">
+          <table aria-label="The writer’s feelings with a fixed practical constraint" aria-describedby="practical-scoring">
+            <thead><tr><th scope="col">Reader</th><th scope="col">F1</th><th scope="col">Exact</th><th scope="col">Pairs</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+            <tbody>{{practicalRows}}</tbody>
+          </table>
+        </div>
+        <p>The highlighted rule missed one more shared reaction than yes or no. Its F1 lead was inconclusive.</p>
+        <p>In a second experiment on the same AI-written notes, we used the model’s internal response before it chose an answer. Three of the four ridge rules solved <strong>67 pairs</strong>. Taking the difference between two readings didn’t beat averaging them. Even the new rule still got the organ story backwards.</p>
+        <p><a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/roles">Both comparisons, first answers and uncertainty ↗</a></p>
+      </details>
+      <div class="links">
+        <a href="https://github.com/softwarecorporation/socialite/tree/{{revision}}/benchmarks/affect/sharing">Shared feelings and uncertainty ↗</a>
+        <a href="sharing.json" download="socialite-sharing.json">New pairs and answers ↓</a>
       </div>
     </section>
 

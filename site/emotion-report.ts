@@ -804,19 +804,23 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
       const broad = [transfer.readers[key], balanced[key]].map(r => (r.macro * 100).toFixed(2));
       return row(name, comments.readers[key].macro, "", broad, key === "socialite");
     });
-  const groupRows = specialists.toSorted((a, b) => grouped[b].noisy_or.macro - grouped[a].noisy_or.macro)
-    .map(key => {
+  const groupRows = (macro: (key: string, rule: string) => number) => specialists
+    .toSorted((a, b) => macro(b, "noisy_or") - macro(a, "noisy_or")).map(key => {
       const name = models.get(key);
       assert(name);
-      const others = rules.slice(1).map(rule => (grouped[key][rule].macro * 100).toFixed(2));
-      return row(name, grouped[key].noisy_or.macro, "", others, key === "socialite");
-    });
+      const others = rules.slice(1).map(rule => (macro(key, rule) * 100).toFixed(2));
+      return row(name, macro(key, "noisy_or"), "", others, key === "socialite");
+    }).join("");
   const total = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
   const sample = await Bun.file("benchmarks/affect/voices/comments.json").json();
   assert.equal(sample.source.panel, groups.previous);
   assert.equal(sample.source.cutoffs, combined.fit);
   assert.equal(sample.source.plan, sha(await Bun.file("training/comments.md").bytes()));
   assert.equal(sample.source.writer, sha(await Bun.file("benchmarks/affect/voices/comparison.json").bytes()));
+  const perceived = await Bun.file("benchmarks/affect/voices/perceived.json").json();
+  assert.equal(perceived.source.earlier, sha(await Bun.file("benchmarks/affect/voices/comments.json").bytes()));
+  assert.equal(perceived.source.plan, sha(await Bun.file("training/perceived.md").bytes()));
+  for (const key of ["panel", "cutoffs", "decoder"]) assert.equal(perceived.source[key], sample.source[key]);
   const methods = new Map([["question", "Writer, both orders"], ["first", "Writer, yes first"], ["reverse", "Writer, no first"]]);
   for (const key of specialists) {
     methods.set(`${key}/maximum`, `${models.get(key)}, maximum`);
@@ -824,17 +828,32 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
   }
   const sampleScores = sample.results;
   assert.deepEqual(Object.keys(sampleScores).sort(), [...methods.keys()].sort());
-  const sampleRows = [...methods].sort(([a], [b]) => sampleScores[b].macro - sampleScores[a].macro)
-    .map(([key, label]) => {
-      const score = sampleScores[key];
-      assert.equal(score.rows, 256);
-      assert.deepEqual(score.expected, sampleScores.question.expected);
+  const main = perceived.main.results, replay = perceived.replay.results;
+  const variants = new Map([["question", "Speaker, both orders"], ["first", "Speaker, present first"],
+    ["reverse", "Speaker, absent first"]]);
+  const matrix = specialists.flatMap(key => rules.map(rule => `${key}/${rule}`));
+  assert.deepEqual(Object.keys(main).sort(), [...variants.keys(), ...matrix].sort());
+  assert.deepEqual(Object.keys(replay).sort(), [...Object.keys(main), "writer"].sort());
+  assert.deepEqual(replay.writer, sampleScores.question);
+  for (const key of matrix) if (key in sampleScores) assert.deepEqual(replay[key], sampleScores[key]);
+  for (const [scores, count] of [[sampleScores, 256], [main, 384], [replay, 256]] as const) {
+    for (const key of Object.keys(scores)) {
+      const score = scores[key];
+      assert.equal(score.rows, count);
+      assert.deepEqual(score.expected, scores.question.expected);
       assert.equal(score.extra, total(score.predicted) - total(score.matched));
       assert.equal(score.missed, total(score.expected) - total(score.matched));
       const f1 = score.matched.map((n: number, i: number) => 2 * n / Math.max(1, score.expected[i] + score.predicted[i]));
       assert(f1.length === 5 && Math.abs(total(f1) / 5 - score.macro) < 1e-12);
+    }
+  }
+  const sampleRows = (names: Map<string, string>, scores: typeof sampleScores) => [...names]
+    .sort(([a], [b]) => scores[b].macro - scores[a].macro).map(([key, label]) => {
+      const score = scores[key];
       return row(label, score.macro, "", [score.exact, score.extra, score.missed].map(String), key === "question");
-    });
+    }).join("");
+  const speakerMethods = new Map<string, string>([...variants, ["socialite/maximum", "Socialite, maximum"],
+    ["socialite/noisy_or", "Socialite, combined"]]);
   const before = transfer.readers.socialite, after = balanced.socialite;
   const recovered = total(after.matched) - total(before.matched);
   const extras = total(after.predicted) - total(before.predicted) - recovered;
@@ -858,9 +877,13 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     ["groupBefore", (before.macro * 100).toFixed(2)], ["groupAfter", (after.macro * 100).toFixed(2)],
     ["groupRival", (balanced.vvg.macro * 100).toFixed(2)], ["groupRecovered", recovered.toLocaleString("en-US")],
     ["groupExtras", extras.toLocaleString("en-US")],
-    ["groupRows", groupRows.join("")], ["groupCombined", (grouped.socialite.noisy_or.macro * 100).toFixed(2)],
-    ["sampleRows", sampleRows.join("")], ["sampleWriter", (sampleScores.question.macro * 100).toFixed(2)],
+    ["groupRows", groupRows((key, rule) => grouped[key][rule].macro)],
+    ["groupCombined", (grouped.socialite.noisy_or.macro * 100).toFixed(2)],
+    ["sampleRows", sampleRows(methods, sampleScores)], ["sampleWriter", (sampleScores.question.macro * 100).toFixed(2)],
     ["sampleBefore", (sampleScores["socialite/maximum"].macro * 100).toFixed(2)],
+    ["perceivedRows", sampleRows(speakerMethods, main)],
+    ["speakerMatrix", groupRows((key, rule) => main[`${key}/${rule}`].macro)],
+    ["speakerReplay", (replay.question.macro * 100).toFixed(2)], ["speakerScore", (main.question.macro * 100).toFixed(2)],
     ["transferCount", transfer.readers.socialite.rows.toLocaleString("en-US")],
     ["transferLabels", transfer.labels.join(", ")], ["subsetCount", subset.rows.toLocaleString("en-US")],
     ["choiceCorrect", String(examples.filter(r => r.matched).length)],

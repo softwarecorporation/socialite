@@ -206,7 +206,12 @@ const studyRows = [
   return `<tr><th scope="row">${name}</th>${cells.join("")}</tr>`;
 });
 
-function fill(template: string, fields: Map<string, string>) {
+function fill(template: string, entries: [string, string][]) {
+  const fields = new Map<string, string>();
+  for (const [name, value] of entries) {
+    assert(!fields.has(name), `Duplicate benchmark value: ${name}`);
+    fields.set(name, value);
+  }
   return template.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     const value = fields.get(name);
     assert(value && value !== "undefined", `Missing benchmark value: ${name}`);
@@ -314,7 +319,7 @@ async function scoreboard(round: "replication" | "contrast") {
     if (singles.primary.answers[i] === target) outsideWrong++;
     else outsideRight++;
   }
-  const html = fill(template, new Map([
+  const html = fill(template, [
     ["revision", revision], ["round", round], ["title", singles.fresh ? "New calls" : "First calls"],
     ["low", callScore(Math.min(...omissions))], ["high", callScore(Math.max(...omissions))],
     ["outside", String(outside.length)], ["minLead", Math.min(...leads).toFixed(2)],
@@ -328,17 +333,18 @@ async function scoreboard(round: "replication" | "contrast") {
     ["rankings", rows.join("")], ["gaps", gaps(singles.primary.key, "reader_minus_model")],
     ["noteGaps", gaps(singles.note.key, "grounded_minus_model")], ["caught", String(singles.primary.caught)],
     ["direct", String(singles.primary.direct)], ["average", callScore(singles.primary.average)],
-  ]));
+  ]);
   return { binary, history, singles, pairs, html };
 }
 const { binary, history, singles, pairs, html: freshBoard } = await scoreboard("replication");
 const previous = await scoreboard("contrast");
 const outsideReaders = previous.singles.ranks.filter(r => !r.key.includes("/"));
 const storyReaders = [...outsideReaders, ...additionalReaders];
-const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios, voices] = await Promise.all([
+const [feelings, exchanges, focus, scenes, speakers, stories, causes, preferences, choices, scenarios, voices, sharing] = await Promise.all([
   emotionReport(outsideReaders), exchangeReport(outsideReaders), focusReport(outsideReaders), sceneReport(outsideReaders),
   speakerReport(), stakesReport(storyReaders), causeReport(), preferenceReport(storyReaders, "preferences"),
-  preferenceReport(storyReaders, "current"), requirementReport(), voiceReport(storyReaders),
+  preferenceReport(storyReaders, "current"), requirementReport(),
+  voiceReport(storyReaders, "voices"), voiceReport(storyReaders, "sharing"),
 ]);
 const shifts = ["socialite/full", "grounded/full", "first-9b/full"].map(key => {
   const row = pairs.ranks.find(r => r.key === key);
@@ -437,7 +443,7 @@ const scores = [
   ["Socialite", report.full], ["Reply alone", report.alone], ["Socialite v1", report.prior], ["Simpler model", report.control],
 ] as const;
 const { gained, lost, paired_95_pp } = reader.context_effect;
-const fields = new Map<string, string>([
+const fields: [string, string][] = [
   ...feelings.fields,
   ...exchanges.fields,
   ...focus.fields,
@@ -449,7 +455,9 @@ const fields = new Map<string, string>([
   ...choices.fields,
   ...scenarios.fields,
   ...voices.fields,
+  ...sharing.fields,
   ["voiceBrowser", renderToString(() => Voices({ scope: voiceView(voices.examples) }))],
+  ["sharingBrowser", renderToString(() => Voices({ scope: voiceView(sharing.examples) }))],
   ["choiceBrowser", renderToString(() => Choices({ scope: choiceView(parseChoices(choices.data)) }))],
   ["requirementBrowser", renderToString(() => Requirements({ scope: requirementView(scenarios.examples) }))],
   ["stakesBrowser", renderToString(() => Stakes({ scope: stakesView(stories.examples) }))],
@@ -530,7 +538,7 @@ const fields = new Map<string, string>([
   ["examples", renderToString(() => Examples({ scope: example(report.pairs, initial) }))],
   ["scores", scores.map(([name, row]) => `<tr><th scope="row">${name}</th><td>${row.correct}</td>`
     + `<td>${row.solved}</td><td>${row.undecided}</td><td>${row.falseLiteral}</td></tr>`).join("")],
-]);
+];
 const page = fill(await Bun.file("site/index.html").text(), fields);
 // Put measured lengths in the stylesheet so the page needs no inline styles or scripts.
 const sizes = graph.bars.map((b, i) =>
@@ -551,6 +559,7 @@ await Bun.write(`${out}/stakes.json`, JSON.stringify(stories.data));
 await Bun.write(`${out}/requirements.json`, JSON.stringify(scenarios.data));
 await Bun.write(`${out}/choices.json`, JSON.stringify(choices.data));
 await Bun.write(`${out}/voices.json`, JSON.stringify(voices.data));
+await Bun.write(`${out}/sharing.json`, JSON.stringify(sharing.data));
 await Bun.write(`${out}/scores.csv`, csv.join("\r\n") + "\r\n");
 await cp("benchmarks/later/scores.json", `${out}/later.json`);
 await cp(`${followup}/crossed.json`, `${out}/crossed.json`);
