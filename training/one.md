@@ -59,3 +59,5 @@ Thirty-nine candidates were ranked by the mean of macro F1 and mean average prec
 |  | Cirimus UltraBERT | 54.08 | 56.70 |  |  |
 
 The lead is 1.98 points of macro F1 and 0.99 points of mean average precision. The second is under one point, so the locked rule does not treat this as settled and the public test stays closed. The leader adds a second feeling on 734 of 4,702 other comments, below one in six, but still gets only 156 of 712 mixed sets exactly.
+
+Repeating the agreement recipe with seeds 43 and 44, and averaging each the same way, scored 54.95 / 57.96 and 56.00 / 57.28. Both rank below the seed-42 average. The result depends on the seed, so seed 42 is not evidence that the recipe itself leads.
