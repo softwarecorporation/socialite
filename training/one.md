@@ -68,9 +68,15 @@ Written before scoring it. The three agreement runs share one recipe, one initia
 
 It scored 55.85 macro F1 and 57.95 mean average precision, a combined 56.90 against 57.29 for seed 42 alone. The product check was within 1.7e-8. It gets 162 of 712 mixed sets exactly and adds a second feeling 812 times. It does not beat the single-seed candidates, so nothing is promoted and the public test stays closed.
 
+## Public panels, seed 42 only
+
+Cutoffs come from one-comment readings of the 5,414 development comments. Those readings differ from the ranked batch file by at most 0.038, and only three comments differ by more than 0.01. The median difference is 0.0000015. The same cutoffs score both panels. Seeds 43 and 44 were not run, and both lost on development, so neither number is a result for the recipe.
+
+On all 5,427 GoEmotions test comments, one comment at a time, macro F1 is 56.43 and mean average precision is 58.00. The published table is led by Cirimus UltraBERT at 55.75. Exact comment matches are 2,297. Of 667 comments with two or more non-neutral labels, 151 are exact, 19 add an extra label, 362 are partial, and 135 miss the mixture. The reader also adds a second feeling on 779 of the other comments and returns nothing on 225.
+
 ## English BRIGHTER, seed 42 only
 
-The public GoEmotions test stays closed until its one-comment replay is stored and checked the same way. This section scores only the 5,528 English BRIGHTER rows, after the model and cutoffs were frozen. Cutoffs come from one-comment readings of the 5,414 development comments. Those readings differ from the ranked batch file by at most 0.038, and only three comments differ by more than 0.01. The median difference is 0.0000015.
+This section scores the 5,528 English BRIGHTER rows with those same frozen cutoffs.
 
 The original rule applies each of the 28 cutoffs, then takes the group if any member label fires. The balanced rule takes the highest score inside each of the five groups and uses a cutoff fitted on development so a miss and a false alarm count the same. Neither cutoff used a BRIGHTER label. Seeds 43 and 44 were not run.
 
