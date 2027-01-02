@@ -76,7 +76,9 @@ On all 5,427 GoEmotions test comments, one comment at a time, macro F1 is 56.43 
 
 The same average of epochs 1, 2 and 3, with cutoffs fit on each seed's own one-comment development readings, scores 54.61 for seed 43 and 55.90 for seed 44. Seed 43 is below UltraBERT. Seed 44 is 0.15 above it and 0.53 below seed 42. Exact mixed sets are 142 and 155. The lead does not repeat, so seed 42 stays an outlier.
 
-On the 712 development mixtures, the missed label is usually a near neighbor of one that fired, such as anger with annoyance or admiration with approval. Its score sits a median of 0.17 below its cutoff. Lowering every cutoff by 0.05 raises exact mixtures from 172 to 176 and false mixtures from 734 to 1,173, and macro F1 falls from 59.11 to 56.84. Dropping a second label that is far below the top score cuts false mixtures and also cuts exact ones. Neither change is kept. A new fit needs about 25 GiB free, and 19.7 GiB was free when this was written.
+On the 712 development mixtures, the missed label is usually a near neighbor of one that fired, such as anger with annoyance or admiration with approval. Its score sits a median of 0.17 below its cutoff. Lowering every cutoff by 0.05 raises exact mixtures from 172 to 176 and false mixtures from 734 to 1,173, and macro F1 falls from 59.11 to 56.84. Dropping a second label that is far below the top score cuts false mixtures and also cuts exact ones. Neither change is kept.
+
+On the five most common neighbor pairs, 72 development comments have exactly one of the two labels. The missed label is the lower of the two scores in 71 of them. The agreement head multiplies two sigmoids, and those scores still move together. Separating them needs another fit. That fit needs about 25 GiB free. After clearing the Rust download cache, 19.7 GiB was free, and Xcode was using the simulator and device caches.
 
 ## English BRIGHTER, seed 42 only
 
