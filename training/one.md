@@ -67,3 +67,16 @@ Repeating the agreement recipe with seeds 43 and 44, and averaging each the same
 Written before scoring it. The three agreement runs share one recipe, one initialization scale and the same 43,252 comments, and differ only in the seed. Take the uniform mean of all nine checkpoints, seeds 42, 43 and 44 across epochs 1, 2 and 3, using the same product-mean rule as the within-run averages. Score it once on the 5,414 development comments. Keep it only if it beats every single-seed candidate on the mean of macro F1 and mean average precision. Otherwise the disagreement stands and no seed is promoted. No test labels, no new text, one pass at inference.
 
 It scored 55.85 macro F1 and 57.95 mean average precision, a combined 56.90 against 57.29 for seed 42 alone. The product check was within 1.7e-8. It gets 162 of 712 mixed sets exactly and adds a second feeling 812 times. It does not beat the single-seed candidates, so nothing is promoted and the public test stays closed.
+
+## English BRIGHTER, seed 42 only
+
+The public GoEmotions test stays closed until its one-comment replay is stored and checked the same way. This section scores only the 5,528 English BRIGHTER rows, after the model and cutoffs were frozen. Cutoffs come from one-comment readings of the 5,414 development comments. Those readings differ from the ranked batch file by at most 0.038, and only three comments differ by more than 0.01. The median difference is 0.0000015.
+
+The original rule applies each of the 28 cutoffs, then takes the group if any member label fires. The balanced rule takes the highest score inside each of the five groups and uses a cutoff fitted on development so a miss and a false alarm count the same. Neither cutoff used a BRIGHTER label. Seeds 43 and 44 were not run.
+
+| Mapping | Macro F1 | Best published reader |
+| --- | ---: | --- |
+| Original | 37.04 | Fyaronskiy ModernBERT large, 39.11 |
+| Balanced | 56.56 | The earlier Socialite reader, 56.21 |
+
+The original mapping is fourth, behind Fyaronskiy (39.11), the earlier Socialite reader (38.47) and Cirimus UltraBERT (37.41). The balanced mapping is first by 0.35 points. That is one seed of a recipe whose other two seeds lost on development, so it is not a lead for the recipe. Mean average precision on the collapsed group scores is 62.93, below the earlier Socialite reader at 63.99.
