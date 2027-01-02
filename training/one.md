@@ -70,9 +70,11 @@ It scored 55.85 macro F1 and 57.95 mean average precision, a combined 56.90 agai
 
 ## Public panels, seed 42 only
 
-Cutoffs come from one-comment readings of the 5,414 development comments. Those readings differ from the ranked batch file by at most 0.038, and only three comments differ by more than 0.01. The median difference is 0.0000015. The same cutoffs score both panels. Seeds 43 and 44 were not run, and both lost on development, so neither number is a result for the recipe.
+Cutoffs for seed 42 come from one-comment readings of the 5,414 development comments. Those readings differ from the ranked batch file by at most 0.038, and only three comments differ by more than 0.01. The median difference is 0.0000015. The same cutoffs score both panels below. Seeds 43 and 44 already lost on development, and their test scores follow.
 
 On all 5,427 GoEmotions test comments, one comment at a time, macro F1 is 56.43 and mean average precision is 58.00. The published table is led by Cirimus UltraBERT at 55.75. Exact comment matches are 2,297. Of 667 comments with two or more non-neutral labels, 151 are exact, 19 add an extra label, 362 are partial, and 135 miss the mixture. The reader also adds a second feeling on 779 of the other comments and returns nothing on 225.
+
+The same average of epochs 1, 2 and 3, with cutoffs fit on each seed's own one-comment development readings, scores 54.61 for seed 43 and 55.90 for seed 44. Seed 43 is below UltraBERT. Seed 44 is 0.15 above it and 0.53 below seed 42. Exact mixed sets are 142 and 155. The lead does not repeat, so seed 42 stays an outlier.
 
 ## English BRIGHTER, seed 42 only
 
