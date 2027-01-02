@@ -45,3 +45,17 @@ All three seed-42 recipes finished three epochs. Ranking uses the mean of macro 
 | Cirimus UltraBERT | 54.08 | 56.70 |  |  |
 
 The averaged hard reader leads every specialist on both measures here. It still gets only 156 of 712 mixed sets exactly and adds a second feeling on 776 of 4,702 other comments, so the locked follow-up trains label attention before any test comparison. These numbers are not a public result.
+
+## After label attention and the four weighting changes
+
+Thirty-nine candidates were ranked by the mean of macro F1 and mean average precision, then by exact mixed sets. The leader is the mean of all three epochs of the agreement fit.
+
+| Rank | Candidate | Macro F1 | Mean AP | Exact mixed sets | False mixtures |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Agreement, epochs 1–3 mean | 56.90 | 57.69 | 156 / 712 | 734 |
+| 2 | Label attention, hard, epochs 1–3 mean | 56.44 | 57.33 | 164 / 712 | 766 |
+| 3 | Label attention, votes, epoch 2 | 55.98 | 57.48 | 172 / 712 | 914 |
+|  | Cirimus ModernBERT large | 54.91 | 56.48 |  |  |
+|  | Cirimus UltraBERT | 54.08 | 56.70 |  |  |
+
+The lead is 1.98 points of macro F1 and 0.99 points of mean average precision. The second is under one point, so the locked rule does not treat this as settled and the public test stays closed. The leader adds a second feeling on 734 of 4,702 other comments, below one in six, but still gets only 156 of 712 mixed sets exactly.
