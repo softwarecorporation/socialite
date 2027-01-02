@@ -78,7 +78,11 @@ The same average of epochs 1, 2 and 3, with cutoffs fit on each seed's own one-c
 
 On the 712 development mixtures, the missed label is usually a near neighbor of one that fired, such as anger with annoyance or admiration with approval. Its score sits a median of 0.17 below its cutoff. Lowering every cutoff by 0.05 raises exact mixtures from 172 to 176 and false mixtures from 734 to 1,173, and macro F1 falls from 59.11 to 56.84. Dropping a second label that is far below the top score cuts false mixtures and also cuts exact ones. Neither change is kept.
 
-On the five most common neighbor pairs, 72 development comments have exactly one of the two labels. The missed label is the lower of the two scores in 71 of them. The agreement head multiplies two sigmoids, and those scores still move together. Separating them needs another fit. That fit needs about 25 GiB free. After clearing the Rust download cache, 19.7 GiB was free, and Xcode was using the simulator and device caches.
+On the five most common neighbor pairs, 72 development comments have exactly one of the two labels. The missed label is the lower of the two scores in 71 of them. The agreement head multiplies two sigmoids, and those scores still move together. Separating them needs another fit. That fit needs about 25 GiB free. After clearing the Rust download cache, 19.7 GiB was free, and a device test was using Xcode.
+
+## Next fit, written before it runs
+
+Keep the agreement targets: the first head learns whether anyone voted for the label, and the second learns the two-vote label only when the first is on. Change only the second-head loss. When a training comment has exactly one label of a pair below, add the hinge `max(0, 0.15 - (logit of the present label - logit of its partner))` to the second head. Counted on the 43,252 training comments before this sentence: anger and annoyance co-occur 269 times, with 1,296 anger-only and 2,198 annoyance-only; admiration and approval co-occur 244 times, with 3,876 and 2,690 alone; annoyance and disapproval co-occur 178 times, with 2,289 and 1,844 alone; confusion and curiosity co-occur 211 times, with 1,152 and 1,975 alone; admiration and gratitude co-occur 279 times, with 3,841 and 2,331 alone. The hinge applies only to the alone counts. Use seed 42, the same three epochs, and the same development ranking. Do not read the test. Keep the result only if exact mixed sets rise above 172 and macro F1 does not fall below 56.90. One seed. If it fails either bar, record it and stop that recipe.
 
 ## English BRIGHTER, seed 42 only
 
