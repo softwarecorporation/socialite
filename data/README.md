@@ -71,6 +71,56 @@ Eight new GPT-6.3 Astra sessions each wrote 32 messages. The settings are potter
 
 The question, weights and rules were fixed before the sessions wrote these messages. An outside reader saw 128 messages at a time, with the two sides of each pair in different sessions. A local reader saw one at a time. This exercise measures whose reaction the reader picks when it has to choose one. It doesn't test whether the reader can recognize two simultaneous feelings.
 
+### What if the writer feels two things at once?
+
+The [mixed-feeling file](affect/voices.tsv) has 80 pairs. The `without` message expresses `fixed` alone, which can be `none`. The `with` message keeps that reaction and adds the feeling in `added`. Someone else may feel the same way in either message. In half the pairs, the writer goes from one group to two. The other half go from none to one. Each group appears in 32 of the 160 messages.
+
+We fixed the [comparison](../training/voices.md) before eight new sessions wrote the [assigned combinations](../training/voice_writers.md). We requested GPT-6.1 Sol for A, C, E and G and GPT-6.3 Astra for B, D, F and H. We clarified ambiguous wording before freezing the messages. No two messages matched each other or any of the earlier strings we checked after Unicode decomposition, case folding and removal of non-alphanumeric characters. This check doesn't rule out similar stories.
+
+We split each pair across two shuffled packets. An outside reader saw only the numbered messages and instructions. The [saved answers](../benchmarks/affect/voices/answers/) use five digits in the order anger, fear, joy, sadness and surprise. For example, `01100` means fear and joy. No message or answer from this exercise goes into training.
+
+### Does the writer share someone else’s reaction?
+
+The [second set of 80 pairs](affect/sharing.tsv) uses the same five groups and answer format. The writer shares another person’s reaction in 40 pairs, takes their place in 20, and starts expressing a feeling in the remaining 20. The [writing schedule](../training/sharing_writers.md) gives the order in each setting. The [comparison](../training/sharing.md) counts a pair only if both messages have every label right.
+
+Four other sessions wrote [60 calibration messages](affect/sharing_calibration.tsv). Only these messages and their intended groups set the cutoffs. We kept the [outside answers](../benchmarks/affect/sharing/answers/) separate from that decision. The [results](../benchmarks/affect/sharing/) identify the writing sessions and the limits of model-written tests.
+
+### Can the other person change the answer about the writer?
+
+Each [situation](affect/holder.tsv) has a common opening. Append one sentence for the writer (`w0` or `w1`) and one for someone else (`o0` or `o1`) in the order given by `first`. A `1` supplies evidence of the named feeling. We keep the two sentences independent, so swapping just one changes only one person’s reaction. The [four versions](../training/holder.md) go to four different outside sessions per reader.
+
+We requested GPT-6.3 Astra for settings A, B, G and H and GPT-6.1 Sol for C through F. We reviewed the writing against the [brief](../training/holder_writers.md) and clarified ambiguous cues before prediction. None of the 160 messages matched the 66,399 earlier strings we checked after normalization. That check can’t rule out similar situations or writing styles. No test answers entered training.
+
+### Who meant the words in quotes?
+
+In the [quotation test](affect/quoted.tsv), `w0` and `w1` contain the same first-person line. Only `w1` uses it to express the writer’s current feeling. In `w0` someone else says it, the writer no longer feels that way, the line is a performance, or the writer is imagining a possibility. The [schedule](../training/quoted_writers.md) assigns ten stories to each change and sets the order of the companion’s cue. Each story has four versions just as above.
+
+We requested GPT-6.1 Sol for A, C, F and H and GPT-6.3 Astra for B, D, E and G. We reviewed and edited the fiction before any predictions. We checked all 40 quotations for duplicates and all 160 messages against 66,761 earlier strings. We found no normalized text matches. Related models can still share a style. The answers reflect the writing assignments, not human judgments.
+
+For the [written statements](affect/stance.tsv), eight GPT-6.1 Sol sessions used the [same four versions](../training/stance_writers.md) in 40 new situations. Every opening adds an independent wish or practical need. We edited the framing before prediction. The [five new fits](../training/stance.md) learned from the two preceding sets of stories, which now count as development material. No outside answers went into training.
+
+### Does the line convey a feeling, a wish or a need?
+
+Twelve new GPT-6.1 Sol sessions each wrote [three pairs](affect/meaning.tsv). We asked every session to revise its drafts to avoid giving away the answer with “I prefer” or “I need”. We edited the situations before prediction. The [brief and schedule](../training/meaning_writers.md) give the intended meaning, independently of any reader’s answers.
+
+Each note marks exactly one line in curly quotes. In the first two pairs per session, only the second note gives the writer’s present view. In the third pair both do, but the line means something different. No full note matched the 67,641 prior strings we checked after normalization. Two short quotations repeated earlier wording. The [trained comparison](../training/meaning.md) used only the 80 writer clauses from the written statements above. None matched a new note after masking the quotation.
+
+### What if the same phrase has four readings?
+
+Each row of [the first set](affect/frames.tsv) contains four notes. The marked phrase conveys no current view, a feeling, a wish and a need, in that order. For the first column the [writing schedule](../training/frames_writers.md) assigns someone else’s answer, a withdrawn view, a fictional line or an answer to an event that never took place. A second, unrelated clue appears in the second situation of each session.
+
+GPT-6.1 Sol wrote A, C, E, G, I and K. Grok 4.6 wrote B, D, F, H, J and L. Each letter used a separate session. We edited the notes before prediction. None of the 96 notes matched the 67,749 earlier strings we checked after normalization. The [filter](../training/frames.md) learned from the previous 72 notes. No outside answers entered training.
+
+For [the second set](affect/reprise.tsv), we kept the same mix of writing models but used twelve new sessions, [different settings](../training/reprise_writers.md) and a different shuffle. This time the first situation in each session carries the distraction. We edited the notes before prediction. None matched the 67,845 earlier strings we checked, and no marked phrase repeated from either previous test. After hiding the phrase, the 96 notes were still distinct from one another and from all 248 earlier training messages.
+
+The [four-way fit](../training/reprise.md) used the intended labels from the first set. That makes the first set training material for this comparison. The two sets share an editor, two writing models and a similar brief. Holding out phrases and settings doesn’t rule out shared writing habits.
+
+### What if a practical requirement stays the same?
+
+Eight GPT-6.1 Sol sessions followed a [new schedule](../training/roles_writers.md) to write [80 pairs](affect/roles.tsv). We edited the clues before prediction. None of the 160 messages matched the 67,121 previous strings we checked after normalization. Each group occurs in 32 messages. The required action stays the same in each pair. The answer records the writer’s feelings only.
+
+Both [fitting experiments](../benchmarks/affect/roles/) use the same notes. The 60 earlier calibration messages and 160 earlier shared-feeling messages became the training set for both. No new test message or outside answer entered the fit. The writers shared a model and an editor, so the eight sessions can make similar choices.
+
 ### What if only one person's circumstances change?
 
 The [40 pairs of scenes](affect/together.tsv) keep one person's situation fixed. The second person experiences two different outcomes. Each version supports one reaction per person. In one version both people have positive reactions or both have negative ones. In the other their reactions differ in sign. The order varies. Each of the ten labels occurs 16 times across 160 decisions.
@@ -86,6 +136,38 @@ The first 40 pairs exposed a tendency to predict opposite reactions. We changed 
 Each session wrote five pairs. We requested Grok 4.6 for the island flights and animal shelter, GLM 5.3 Flash for the print shop and laundromat, GPT-6.1 Sol for the tabletop games convention and hotel, and GPT-6.3 Astra for the mill and orchard. Four separate GPT-6.3 Astra sessions reviewed the intended reactions. Before scoring, we clarified conflicting timelines, who witnessed an incident and which outcomes stayed fixed. None of the 80 scenes matched the 92,171 earlier strings after normalization. Similar situations can recur.
 
 Each outside reader received two shuffled packets in separate sessions. Each packet included both people in one version of each story. No packet included the intended labels, writing sessions or the other version. These are fictional intentions. They do not tell us what a real person would feel in the same circumstances.
+
+### Why did the same news come as a relief?
+
+In [48 pairs of stories](affect/stakes.tsv), the person and the news stay the same. One opening gives Iris plans to cut dress patterns on a workbench. In the other she needs the space for a hospital bed. The tenant took the workbench away. Which feeling fits, and which of four events explains it?
+
+Read `opening_a` or `opening_b` followed by `ending`. The four columns `a` through `d` describe events in the ending. `cause_a` and `cause_b` refer to these columns, **not** to the shuffled letters a reader sees. The [question builder](../training/stakes.py) puts the choices in the same order for both versions. A reader's first answer supplies the feeling in the follow-up question.
+
+The [eight writers](../training/stakes_writers.md) each supplied six pairs. In two pairs only the feeling changes, in two only the cause changes, and in two both change. A reader must match both fields in both versions to [solve a pair](../training/stakes.md). These stories and all reader answers are for evaluation only.
+
+The [reaction ranker](../training/reaction_rank.md) uses [48 different pairs for training](affect/reaction_train.tsv), written in eight [separate sessions](../training/reaction_writers.md). The columns have the same meaning. An ID like `A01` identifies a pair only within its own file. Neither openings nor endings repeat between the two sets. We knew the earlier readers' scores when we designed this comparison, so the original pairs can show what changed but can't serve as a new blind test.
+
+### Does the rehearsal video show what Connor wanted?
+
+Both families walk down the aisle together. Connor rehearsed that entrance for weeks. Did he want them to arrive in one group or separately? Without that detail the video alone doesn't show whether his plan worked.
+
+Each [new situation](affect/fortunes.tsv) combines one of three openings with one of two endings. The first two openings change what matters to the person. The third leaves it open. The [writing guide](../training/fortune_writers.md) gives the intended reactions. The [comparison](../training/fortunes.md) uses all 288 combinations for development and holds out an entire writing session at a time. The earlier pairs stay out of these fits.
+
+### What if the only option is the one you dislike?
+
+Leah wants to swim a mile today. She takes 40 minutes and would rather skip the lunchtime session. If the evening session lasts 30 minutes, she needs to go at lunch. If it lasts 50 minutes, she has a choice. If the notice gives only the start time, we can't tell. Her preference stays the same.
+
+Each of the [48 situations](affect/conditions.tsv) has a person, goal, option and opening. Combine one of `wish`, `avoid` and `unsaid` with one of `required`, `optional` and `open`. The [reader](../training/conditions.md) answers two questions for each combination. Each fit holds out all 54 passages from one [writing session](../training/condition_writers.md). These 432 versions form a development set. The reader gets the goal and option explicitly, so this exercise can't test whether it finds them on its own.
+
+### Does a choice tell us what someone wants?
+
+The [preference test](affect/preferences.tsv) changes the evidence about one option. `prefer` supports a wish to use it. `avoid` supports the opposite. In `open`, neither preference follows. A rule might force the same choice in all three versions. A reader sees one version, the person's name, their goal and the option in question.
+
+Each [writing session](../training/preference_writers.md) covers a correction, a change of speaker, a rule, a change of circumstances, a voluntary choice and a quote, in that order. The [first comparison](../training/preferences.md) used classifiers trained only on the previous 432 passages. We later used those 144 test passages for development, including a [separate classifier](../training/evidence_fit.md) that held out one writing session at a time. No outside answer supplied a training label.
+
+For the [follow-up test](affect/current.tsv), we froze the evidence questions and original classifiers before eight new [writing sessions](../training/current_writers.md). We requested GPT-6.1 Sol for A, C, E and G and GPT-6.3 Astra for B, D, F and H. Four separate sessions reviewed all three versions. Before any reader saw them, we clarified who chose an action, separated a goal from a means of achieving it and gave each target a different name. This was new writing in a familiar format. None of the 144 passages entered training for that comparison.
+
+The later [transfer experiment](../training/strength.md) used the local scores and intended answers from each set to fit a classifier for the other set. Both sets now count as development data. The transfer results don't provide another independent test of the evidence check.
 
 ## Splits and sampling units
 

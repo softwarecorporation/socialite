@@ -1,0 +1,27 @@
+# Which piece of news mattered?
+
+A neighbourhood pool changes its hours and puts in a ramp. One swimmer can now get there after work. Another can get into the building for the first time. Both might feel relief, but for different reasons.
+
+## Change the person's circumstances, keep the news
+
+Use eight independent [writing sessions](stakes_writers.md), six pairs each. Each writer uses each of six feelings once per side. In two pairs only the reason changes, in two only the feeling changes, and in two both change. A pair shares the person, the ending, all six feelings, four possible causes and their displayed order. The opening changes. Keep the two versions in separate reader sessions. A reader that ignores the opening and repeats the same answer cannot solve a pair.
+
+Use only new fiction. Before asking any reader, review each batch separately for whether all four events happen in both versions, whether the assigned explanations follow, and whether a rival answer fits just as well. Resolve issues before fixing the text and keys. Check for exact matches with prior stories and training text. Publish the writing instructions, model families, assignments, final stories, key and prompt order. Writer judgments are intended readings, not observations of people. Readers from the same family may have an advantage. Do not train on these stories or use them to choose a prompt, checkpoint or decoder rule.
+
+## Compare the same first decisions
+
+Ask which feeling is most likely. Ask which event explains **the reader's own choice**, keeping that answer fixed. Readers receive no information about the intended answers. Use one first attempt on each question with the same scene, person, wording, choices and first display order. Use fresh sessions for each half, then fresh sessions for their follow-up questions. Never put the two versions of a story in the same session. Compare available routes from the earlier [call comparison](../benchmarks/contrast/answers/) without substituting other versions. Record missing or malformed answers as misses. Record unavailable routes separately. Do not score incomplete sessions as complete runs. Never select a rerun by score.
+
+Include all twelve requested routes in that availability check, even the three that didn't finish the earlier calls: `xai/grok-4.7`, `meta/muse-wonder-1.0` and `deepseek/deepseek-v4.1-flash`. A provider failure before an answer can resume when access returns. Include every complete run in the same comparison, even when two readers agree on every answer.
+
+The pinned four-bit Qwen3.5-9B answers each question separately with greedy decoding and the [same parser and limit](emobench.md) as the older comparison. Outside sessions can see other questions in the same packet. They have their own system prompts, budgets and response formats. Record decisions, not private reasoning. The comparison concerns those sessions, not identical inference settings. Keep any method that uses multiple orders or additional questions separate from this table.
+
+## Try reasoning from the person's goal first
+
+Use the same local model. Compare the [five letter rules](emobench.md#test-a-joint-decision-without-guessing-the-true-emotion) on four orders. Rotate all four event positions and use four distinct positions for each feeling. Also try the reverse direction: ask which event matters to the person, then how the person would feel given each possible event. Nobody receives a correct answer. Align both probability tables by option text. For each direction average the four tables, then take the largest cell. The proposed reader averages the two directions with equal weights before taking that cell. The reverse-only control distinguishes a benefit from changing the first question from a benefit from combining both.
+
+As a cost control, also try greedy cause first and then emotion in the first order, using two letter questions, like the forward greedy rule. Report all first-order and pooled answers separately. Test the proposed reader without the opening. The two versions must then produce identical answers. Break ties in displayed order for a single order and in the first display order for pooled answers. Neither the decoder nor the scoring code may look at another version to choose an answer.
+
+## Count both versions or neither
+
+The primary measure is the number of pairs where the reader got **all four answers right**. Report the number of correct individual stories, feelings and causes, changes on the wrong field and results for each type of change. Resample eight whole writing sessions together across readers with seed 1776 and 50,000 draws. Give ordinary and Bonferroni-adjusted 95% percentile intervals on paired differences. The first family compares local free answers with every complete outside run. The second compares the proposed rule with free answers, first-order greedy in both directions, first-order joint, pooled greedy, pair vote, both single-direction pooled tables and the proposed rule without the opening. Require a positive adjusted lower bound against every control in that family to call the combination an improvement. With only eight writing sessions, give the eight individual results and treat intervals as descriptive. Don't claim population superiority. No result on this forced choice task changes a person's record, supplies consent or qualifies a change to open-ended extraction.

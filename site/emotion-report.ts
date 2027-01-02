@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { emotions, reactions, writerModel } from "./emotions";
+import { requirements } from "./requirements";
 import { exchanges } from "./signals";
+import { firstReading, stakes } from "./stakes";
 
 const models = new Map([
   ["socialite", "Socialite"], ["tone", "Pipecat Tone"], ["qwen", "Qwen3.5-9B"],
@@ -137,8 +139,45 @@ export async function focusReport(outside: { key: string; name: string }[]) {
     assert(common <= correct && correct - common <= accounts.rows - accounts.common);
     return { correct, html: row(name, correct / accounts.rows, "%", [String(common), String(false_feelings)], key === "writer") };
   }).sort((a, b) => b.correct - a.correct);
+  const selection = await Bun.file("benchmarks/affect/masked/selection.json").bytes();
+  const fit = JSON.parse(new TextDecoder().decode(selection));
+  const { fit: frozen, twelve } = await Bun.file("benchmarks/affect/masked/comparison.json").json();
+  assert.equal(sha(selection), frozen);
+  assert.equal(fit.source.previous, accounts.source.panel);
+  assert.equal(fit.source.specialists, sha(await Bun.file("training/masked_models.json").bytes()));
+  assert.deepEqual(twelve.counts, fit.source.counts.test);
+  assert.deepEqual(twelve.labels, fit.source.labels);
+  assert.equal(twelve.selected, fit.selected);
+  assert(["joint", "together"].includes(twelve.selected));
+  const counts: number[] = twelve.counts;
+  assert.equal(counts.length, 12);
+  assert(counts.every(n => Number.isInteger(n) && n >= 40));
+  assert.equal(counts.reduce((a, b) => a + b), twelve.rows);
+  const none = twelve.labels.indexOf("none");
+  assert(none >= 0);
+  const events = [[twelve.selected, "Socialite, selected"], ["state", "9B, state only"], ["question", "9B question alone"],
+    ["deberta", "BamNLP DeBERTa-v3"], ["xlmr", "BamNLP XLM-R"]].map(([key, name]) => {
+    const { confusion, correct, macro, false_feelings } = twelve.results[key];
+    const matrix: number[][] = confusion;
+    assert.equal(matrix.length, counts.length);
+    let hits = 0, score = 0;
+    for (const [i, line] of matrix.entries()) {
+      assert.equal(line.length, counts.length + 1);
+      assert(line.every(n => Number.isInteger(n) && n >= 0));
+      assert.equal(line.at(-1), 0);
+      assert.equal(line.reduce((a, b) => a + b), counts[i]);
+      hits += line[i];
+      score += 2 * line[i] / (counts[i] + matrix.reduce((sum, r) => sum + r[i], 0));
+    }
+    assert(Math.abs(score / counts.length - macro) < 1e-12);
+    assert.equal(hits, correct);
+    assert.equal(counts[none] - matrix[none][none], false_feelings);
+    return { name, macro, html: row(name, macro, "", [String(hits), String(false_feelings)], key === twelve.selected) };
+  }).sort((a, b) => b.macro - a.macro || a.name.localeCompare(b.name, "en"));
   return { data, examples, fields: new Map([
     ["focusRows", scores.join("")], ["focusGaps", gaps.join("")], ["focusSettings", String(readers.length)],
+    ["eventReaders", events.map(r => r.html).join("")], ["eventAccounts", String(twelve.rows)],
+    ["eventNeutral", String(counts[none])], ["eventCorrect", String(twelve.results[twelve.selected].correct)],
     ["maskedRows", masked.map(r => r.html).join("")], ["maskedWriter", String(accounts.readers.writer.correct)],
     ["maskedQuestion", String(accounts.readers.question.correct)], ["maskedAverage", String(accounts.readers.average.correct)],
     ["writerComments", human.map(r => r.html).join("")], ["writerNeutral", support[0].toLocaleString("en-US")],
@@ -151,6 +190,246 @@ export async function focusReport(outside: { key: string; name: string }[]) {
     ["focusBest", best.name], ["focusBestCorrect", String(best.correct)], ["focusBestPairs", String(best.both)],
     ["focusOutput", String(report.readers.output.correct)], ["focusDirect", String(report.readers["balanced-qwen"].correct)],
   ]) };
+}
+
+export async function requirementReport() {
+  const report = await Bun.file("benchmarks/affect/conditions/comparison.json").json();
+  const writing = await Bun.file("data/affect/conditions.tsv").text();
+  assert.equal(sha(writing), report.writing);
+  assert.equal(sha(await Bun.file("training/conditions.md").bytes()), report.plan);
+  const situations = writing.trimEnd().split("\n").slice(1).map(line => line.split("\t"));
+  const { raw, both } = report.results;
+  const data = { situations, direct: raw.decisions, trained: both.decisions };
+  const examples = requirements(data);
+  const fields = new Map<string, string>();
+  for (const [i, { cells }] of examples.readers.entries()) {
+    const complete = cells.filter(([wish, need], j) => wish === Math.floor(j / 3) % 3 && need === j % 3).length;
+    const unsupported = cells.filter(([, need], j) => need === 0 && j % 3 !== 0).length;
+    const saved = i ? both : raw;
+    assert.equal(complete, saved.complete);
+    assert.equal(unsupported, saved.requirement.unsupported);
+    fields.set(i ? "jointTrained" : "jointDirect", String(complete));
+    fields.set(i ? "extraTrained" : "extraDirect", String(unsupported));
+  }
+  return { fields, data, examples };
+}
+
+export async function preferenceReport(outside: { key: string; name: string }[], study: "preferences" | "current") {
+  const root = `benchmarks/affect/${study}`;
+  const report = await Bun.file(`${root}/comparison.json`).json();
+  const writing = await Bun.file(`data/affect/${study}.tsv`).text();
+  const fresh = study === "current";
+  const source = fresh ? report.source : report;
+  const candidate = fresh ? "source" : "combined";
+  const prefix = fresh ? "current" : "preference";
+  assert.equal(sha(writing), source.writing);
+  assert.equal(sha(await Bun.file(`${root}/answers/local.json`).bytes()), report.local);
+  assert.equal(sha(await Bun.file("benchmarks/affect/preferences/answers/fit.json").bytes()), source.fit);
+  const situations = writing.trimEnd().split("\n").slice(1).map(line => line.split("\t"));
+  assert.equal(situations.length, 48);
+  const names = new Map([
+    ["combined", "Local 9B, trained"], ["question", "Local 9B, question only"],
+    ["state", "Internal state only"], ["scores", "Answer scores only"], ["words", "Words only"],
+  ]);
+  if (fresh) {
+    names.set("source", "Local 9B, evidence check");
+    names.set("hint_letters_first", "Reminder, first letter");
+    names.set("hint_words_mean", "Reminder, mean word scores");
+    names.set("first", "One evidence order");
+    names.set("binary", "Two evidence categories");
+    names.set("old_direction", "Original direction");
+    names.set("old_presence", "Original evidence decision");
+  }
+  assert(Object.keys(report.outside).length > 0);
+  for (const key of Object.keys(report.outside)) {
+    const reader = outside.find(r => `outside/${r.key}` === key);
+    assert(reader, `Unknown preference reader: ${key}`);
+    names.set(key, reader.name);
+    const receipts = await Promise.all([1, 2, 3].map(async n =>
+      sha(await Bun.file(`${root}/answers/${reader.key}/${n}.txt`).bytes())));
+    assert.deepEqual(receipts, report.outside[key]);
+  }
+  const { results } = report;
+  assert.deepEqual(Object.keys(results).sort(), [...names.keys()].sort());
+  const rows = [...names].map(([key, name]) => {
+    const { decisions, correct, complete, invented } = results[key];
+    assert(Array.isArray(decisions) && decisions.length === 144 && decisions.every(v => [-1, 0, 1, 2].includes(v)));
+    const matched = decisions.map((v, i) => v === i % 3);
+    const solved = situations.filter((_, i) => matched.slice(3 * i, 3 * i + 3).every(Boolean)).length;
+    assert.equal(solved, complete);
+    assert.equal(matched.filter(Boolean).length, correct);
+    assert.equal(decisions.filter((v, i) => i % 3 === 2 && (v === 0 || v === 1)).length, invented);
+    const html = `<tr${key === candidate ? ' class="local"' : ""}><th scope="row">${name}</th>`
+      + `<td>${solved}</td><td>${correct}</td><td>${invented}</td></tr>`;
+    return { solved, name, html };
+  }).sort((a, b) => b.solved - a.solved || a.name.localeCompare(b.name, "en"));
+  const estimate = report.gaps.question;
+  assert.equal(estimate.gap, (results[candidate].complete - results.question.complete) / 48);
+  const fields = new Map([
+    [`${prefix}Rows`, rows.map(r => r.html).join("")],
+    [`${prefix}Complete`, String(results[candidate].complete)], [`${prefix}Before`, String(results.question.complete)],
+    [`${prefix}Range`, estimate.simultaneous.map((v: number) => (v * 100).toFixed(1).replace(/^-/, "−")).join(" to ")],
+  ]);
+  if (fresh) {
+    const readers = [...names].map(([key, name]) => ({ name, decisions: results[key].decisions }));
+    return { fields, data: { situations, readers } };
+  }
+  const index = situations.findIndex(row => row[0] === "C03");
+  assert(index >= 0 && situations[index].length === 7);
+  const [, person, goal, option, ...versions] = situations[index];
+  const labels = ["Wants to", "Would rather not", "Unclear"];
+  const examples = versions.map((text, i) => {
+    const pick = results[candidate].decisions[3 * index + i];
+    return `<div><blockquote>${Bun.escapeHTML(text)}</blockquote>`
+      + `<p>Writer: ${labels[i]}. Trained reader: <strong class="${pick === i ? "correct" : "missed"}">`
+      + `${labels[pick] ?? "No answer"} ${pick === i ? "✓" : "✕"}</strong></p></div>`;
+  });
+  fields.set("preferenceExamples", examples.join(""));
+  fields.set("preferenceQuestion", Bun.escapeHTML(`${person} has a goal: to ${goal}. Does ${person} want to ${option}?`));
+  return { fields, data: null };
+}
+
+export async function stakesReport(storyReaders: { key: string; name: string }[]) {
+  const root = "benchmarks/affect/stakes";
+  const report = await Bun.file(`${root}/comparison.json`).json();
+  const writing = await Bun.file("data/affect/stakes.tsv").text();
+  assert.equal(sha(writing), report.writing);
+  assert.equal(sha(await Bun.file(`${root}/answers/local.jsonl`).bytes()), report.local);
+  const stories = writing.trimEnd().split("\n").slice(1).map(line => {
+    const [id, name, left, right, ending, a, b, c, d, first, second, x, y] = line.split("\t");
+    return { id, name, ending, events: [a, b, c, d],
+      versions: [{ opening: left, key: [first, x] }, { opening: right, key: [second, y] }] };
+  });
+  const results = { ...report.results };
+  const rank = await Bun.file(`${root}/rank/comparison.json`).json();
+  const answers = await Bun.file(`${root}/rank/answers.json`).bytes();
+  assert.equal(rank.answers, sha(answers));
+  const { writing: source, earlier } = JSON.parse(new TextDecoder().decode(answers));
+  assert.equal(source, report.writing);
+  const reactionBytes = await Bun.file(`${root}/reactions/comparison.json`).bytes();
+  assert.equal(earlier, sha(reactionBytes));
+  const reaction = JSON.parse(new TextDecoder().decode(reactionBytes));
+  assert.equal(reaction.answers, sha(await Bun.file(`${root}/reactions/answers.json`).bytes()));
+  assert.deepEqual(reaction.results.both, rank.results.both);
+  // The later runs store positions in each story’s shuffled list. Replay the earlier choices as a check.
+  const feelings = new Set(stories.flatMap(s => s.versions.map(v => v.key[0])));
+  assert.equal(feelings.size, 6);
+  const orders = stories.map(({ id }) => {
+    const byKey = (a: string, b: string) => sha(`stakes:${id}:${a}`).localeCompare(sha(`stakes:${id}:${b}`));
+    return [[...feelings].sort(byKey), [..."abcd"].sort(byKey)];
+  });
+  for (const key of ["free", "reverse_greedy", "combined", "names", "descriptions", "both", "rank"]) {
+    const run = key === "rank" ? rank.results.rank : reaction.results[key];
+    const decisions = run.decisions.map(([feeling, cause]: [number, number], i: number) => {
+      const [names, events] = orders[Math.floor(i / 2)];
+      return [feeling === -1 ? null : names[feeling], cause === -1 ? null : events[cause]];
+    });
+    if (key in results) assert.deepEqual(decisions, results[key].decisions);
+    else results[key] = { ...run, decisions };
+  }
+  const names = new Map([["free", firstReading]]);
+  const opponents = Object.keys(report.answers).sort();
+  assert(opponents.length > 0);
+  for (const key of opponents) {
+    const reader = storyReaders.find(r => `outside/${r.key}` === key);
+    assert(reader, `Unknown story reader: ${key}`);
+    names.set(key, reader.name);
+    for (const part of ["emotion-1", "emotion-2", "cause-1", "cause-2"]) {
+      assert.equal(sha(await Bun.file(`${root}/answers/${reader.key}/${part}.txt`).bytes()), report.answers[key][part]);
+    }
+  }
+  const controls = new Map([
+    ["combined", "Both directions"], ["greedy", "Feeling first"], ["reverse_greedy", "Event first"],
+    ["joint", "Best pair"], ["pooled_greedy", "Feeling first, four orders"], ["pair_vote", "Pair vote"],
+    ["pooled_joint", "Best pair, four orders"], ["reverse", "Event first, four orders"], ["ending", "Ending alone"],
+    ["names", "Names, six orders"], ["descriptions", "Descriptions alone"],
+    ["both", "Names and descriptions"], ["rank", "Trained ranker"],
+  ]);
+  for (const [key, name] of controls) names.set(key, name);
+  assert.deepEqual(Object.keys(results).sort(), [...names.keys()].sort());
+  const readers = [...names].map(([key, name]) => ({ name, decisions: results[key].decisions }));
+  const data = { stories, readers };
+  const examples = stakes(data);
+  const lines = [...names].map(([key, name], i) => {
+    const run = results[key];
+    const picks = examples.pairs.map(pair => pair.versions.map(v => v.picks[i]));
+    const solved = picks.filter(pair => pair.every(p => p.correct)).length;
+    const answers = picks.flat();
+    assert.equal(solved, run.pairs);
+    assert.equal(answers.filter(p => p.correct).length, run.stories);
+    assert.equal(answers.filter(p => p.feelingRight).length, run.emotion);
+    assert.equal(answers.filter(p => p.causeRight).length, run.cause);
+    const marked = key === "free" || key === "combined";
+    const html = `<tr${marked ? ' class="local"' : ""}><th scope="row">${name}</th>`
+      + `<td>${solved}</td><td>${run.stories}</td><td>${run.emotion}</td><td>${run.cause}</td></tr>`;
+    return { key, name, solved, html };
+  }).sort((a, b) => b.solved - a.solved || a.name.localeCompare(b.name, "en"));
+  const gaps = lines.filter(r => r.key.startsWith("outside/")).map(({ key, name, solved }) => {
+    const estimate = report.free_gaps[key];
+    const bounds = gap({ ...estimate, delta: estimate.gap }, (results.free.pairs - solved) / stories.length);
+    return `<tr><th scope="row">${name}</th><td>${estimate.better}</td><td>${estimate.worse}</td>${bounds}</tr>`;
+  });
+  assert.equal(results.ending.pairs, 0);
+  return { data, examples, fields: new Map([
+    ["stakesRows", lines.filter(r => !controls.has(r.key)).map(r => r.html).join("")],
+    ["stakesControls", lines.filter(r => controls.has(r.key)).map(r => r.html).join("")],
+    ["stakesGaps", gaps.join("")], ["stakesPairs", String(results.free.pairs)],
+    ["stakesStories", String(results.free.stories)], ["stakesCombined", String(results.combined.pairs)],
+    ["stakesFeeling", String(results.greedy.pairs)], ["stakesEvent", String(results.reverse_greedy.pairs)],
+    ["stakesNames", String(results.names.pairs)], ["stakesDescriptions", String(results.descriptions.pairs)],
+    ["stakesBoth", String(results.both.pairs)], ["stakesRank", String(results.rank.pairs)],
+    ["stakesCeiling", String(rank.ceiling)],
+  ]) };
+}
+
+export async function causeReport() {
+  const report = await Bun.file("benchmarks/affect/emobench/comparison.json").json();
+  assert.equal(report.protocol, sha(await Bun.file("training/emobench.md").bytes()));
+  assert.equal(report.pins, sha(await Bun.file("training/emobench.json").bytes()));
+  const { targets, by_reader: runs } = report.matched;
+  assert.equal(targets, 193);
+  assert.equal(report.reconstruction.targets, 200);
+  const names = new Map([
+    ["free", firstReading], ["gpt-4", "GPT-4"], ["gpt-3.5-turbo", "GPT-3.5 Turbo"],
+    ["Baichuan2-53B", "Baichuan2 53B"], ["Baichuan2-13B-Chat", "Baichuan2 13B Chat"],
+    ["Baichuan2-7B-Chat", "Baichuan2 7B Chat"], ["Llama-2-13b-chat-hf", "Llama 2 13B Chat"],
+    ["Llama-2-7b-chat-hf", "Llama 2 7B Chat"], ["Qwen-14B-Chat", "Qwen 14B Chat"],
+    ["Qwen-7B-Chat", "Qwen 7B Chat"], ["Yi-6B-Chat", "Yi 6B Chat"],
+    ["chatglm3-66b", "ChatGLM3 66B"], ["chatglm3-6b", "ChatGLM3 6B"], ["random", "Random"],
+  ]);
+  assert.deepEqual(Object.keys(report.matched.archive).sort(), [...names.keys()].slice(1).sort());
+  const percent = (value: number) => `${(100 * value).toFixed(2)}%`;
+  const score = (key: string) => {
+    const run = runs[key];
+    assert.equal(run.attempts, targets * 4);
+    assert.equal(run.by_order.reduce((n: number, count: number) => n + count, 0), run.correct);
+    assert.equal(run.correct / run.attempts, run.accuracy);
+    return run.accuracy;
+  };
+  const rows = [...names].map(([key, name]) => {
+    const local = key === "free";
+    const method = local ? key : `first/${key}`;
+    const first = score(method);
+    const vote = local ? "Not run" : percent(score(`vote/${key}`));
+    return { first, html: row(name, first, "%", [String(runs[method].all_orders), vote], local) };
+  }).sort((a, b) => b.first - a.first);
+  assert.equal(runs.pooled_joint.attempts, targets);
+  const audit = await Bun.file("benchmarks/affect/emobench/groups.json").json();
+  const { emotion_missing: emotion, cause_missing: cause, both_valid: valid } = audit.response_audit;
+  const recovered = emotion.fixed + cause.fixed;
+  assert.equal(emotion.attempts, runs.free.invalid_emotion);
+  assert.equal(emotion.attempts + cause.attempts, runs.free.invalid_cause);
+  assert.equal(valid.attempts + runs.free.invalid_cause, runs.free.attempts);
+  assert.equal(valid.free, runs.free.correct);
+  assert.equal(valid.free + valid.fixed - valid.lost + recovered, runs.greedy.correct);
+  return new Map([
+    ["causeRows", rows.map(r => r.html).join("")], ["causeFirst", percent(score("free"))],
+    ["causeBlank", percent(score("blank/free"))], ["causePooled", String(runs.pooled_joint.correct)],
+    ["causeStable", String(runs.free.all_orders)], ["causeChanged", String(runs.free.changes)],
+    ["causeRestricted", percent(score("greedy"))], ["causeRecovered", String(recovered)],
+    ["causeInvalid", String(runs.free.invalid_cause)], ["causeValid", String(valid.attempts)],
+    ["causeFixed", String(valid.fixed)], ["causeLost", String(valid.lost)],
+  ]);
 }
 
 export async function speakerReport() {
@@ -462,7 +741,25 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     assert.equal(balanced.rows, original.rows);
     return [key, balanced];
   }));
-  for (const report of [comments, transfer, { readers: balanced, labels: groups.labels }]) {
+  const combined = await Bun.file("benchmarks/affect/within_group/comparison.json").json();
+  const cutoffs = Bun.file("benchmarks/affect/within_group/cutoffs.json");
+  assert.equal(combined.fit, sha(await cutoffs.bytes()));
+  assert.equal((await cutoffs.json()).plan, sha(await Bun.file("training/within_group.md").bytes()));
+  assert.equal(combined.previous, sha(await Bun.file("benchmarks/affect/group_cutoffs.json").bytes()));
+  assert.equal(combined.brighter.source, groups.previous);
+  const rules = ["noisy_or", "maximum", "direct", "mean"];
+  const grouped = combined.brighter.readers;
+  assert.deepEqual(Object.keys(grouped).sort(), specialists.toSorted());
+  for (const key of specialists) {
+    for (const [field, value] of Object.entries(balanced[key])) assert.deepEqual(grouped[key].maximum[field], value);
+    for (const rule of rules) {
+      assert.deepEqual(grouped[key][rule].expected, balanced[key].expected);
+      assert.equal(grouped[key][rule].rows, balanced[key].rows);
+    }
+  }
+  const ruleReports = rules.map(rule => ({ labels: groups.labels,
+    readers: Object.fromEntries(specialists.map(key => [key, grouped[key][rule]])) }));
+  for (const report of [comments, transfer, ...ruleReports]) {
     assert.deepEqual(Object.keys(report.readers).sort(), specialists.toSorted());
     for (const key of specialists) {
       const run = report.readers[key];
@@ -507,7 +804,56 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
       const broad = [transfer.readers[key], balanced[key]].map(r => (r.macro * 100).toFixed(2));
       return row(name, comments.readers[key].macro, "", broad, key === "socialite");
     });
+  const groupRows = (macro: (key: string, rule: string) => number) => specialists
+    .toSorted((a, b) => macro(b, "noisy_or") - macro(a, "noisy_or")).map(key => {
+      const name = models.get(key);
+      assert(name);
+      const others = rules.slice(1).map(rule => (macro(key, rule) * 100).toFixed(2));
+      return row(name, macro(key, "noisy_or"), "", others, key === "socialite");
+    }).join("");
   const total = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
+  const sample = await Bun.file("benchmarks/affect/voices/comments.json").json();
+  assert.equal(sample.source.panel, groups.previous);
+  assert.equal(sample.source.cutoffs, combined.fit);
+  assert.equal(sample.source.plan, sha(await Bun.file("training/comments.md").bytes()));
+  assert.equal(sample.source.writer, sha(await Bun.file("benchmarks/affect/voices/comparison.json").bytes()));
+  const perceived = await Bun.file("benchmarks/affect/voices/perceived.json").json();
+  assert.equal(perceived.source.earlier, sha(await Bun.file("benchmarks/affect/voices/comments.json").bytes()));
+  assert.equal(perceived.source.plan, sha(await Bun.file("training/perceived.md").bytes()));
+  for (const key of ["panel", "cutoffs", "decoder"]) assert.equal(perceived.source[key], sample.source[key]);
+  const methods = new Map([["question", "Writer, both orders"], ["first", "Writer, yes first"], ["reverse", "Writer, no first"]]);
+  for (const key of specialists) {
+    methods.set(`${key}/maximum`, `${models.get(key)}, maximum`);
+    methods.set(`${key}/noisy_or`, `${models.get(key)}, combined`);
+  }
+  const sampleScores = sample.results;
+  assert.deepEqual(Object.keys(sampleScores).sort(), [...methods.keys()].sort());
+  const main = perceived.main.results, replay = perceived.replay.results;
+  const variants = new Map([["question", "Speaker, both orders"], ["first", "Speaker, present first"],
+    ["reverse", "Speaker, absent first"]]);
+  const matrix = specialists.flatMap(key => rules.map(rule => `${key}/${rule}`));
+  assert.deepEqual(Object.keys(main).sort(), [...variants.keys(), ...matrix].sort());
+  assert.deepEqual(Object.keys(replay).sort(), [...Object.keys(main), "writer"].sort());
+  assert.deepEqual(replay.writer, sampleScores.question);
+  for (const key of matrix) if (key in sampleScores) assert.deepEqual(replay[key], sampleScores[key]);
+  for (const [scores, count] of [[sampleScores, 256], [main, 384], [replay, 256]] as const) {
+    for (const key of Object.keys(scores)) {
+      const score = scores[key];
+      assert.equal(score.rows, count);
+      assert.deepEqual(score.expected, scores.question.expected);
+      assert.equal(score.extra, total(score.predicted) - total(score.matched));
+      assert.equal(score.missed, total(score.expected) - total(score.matched));
+      const f1 = score.matched.map((n: number, i: number) => 2 * n / Math.max(1, score.expected[i] + score.predicted[i]));
+      assert(f1.length === 5 && Math.abs(total(f1) / 5 - score.macro) < 1e-12);
+    }
+  }
+  const sampleRows = (names: Map<string, string>, scores: typeof sampleScores) => [...names]
+    .sort(([a], [b]) => scores[b].macro - scores[a].macro).map(([key, label]) => {
+      const score = scores[key];
+      return row(label, score.macro, "", [score.exact, score.extra, score.missed].map(String), key === "question");
+    }).join("");
+  const speakerMethods = new Map<string, string>([...variants, ["socialite/maximum", "Socialite, maximum"],
+    ["socialite/noisy_or", "Socialite, combined"]]);
   const before = transfer.readers.socialite, after = balanced.socialite;
   const recovered = total(after.matched) - total(before.matched);
   const extras = total(after.predicted) - total(before.predicted) - recovered;
@@ -531,6 +877,13 @@ export async function emotionReport(outside: { key: string; name: string }[]) {
     ["groupBefore", (before.macro * 100).toFixed(2)], ["groupAfter", (after.macro * 100).toFixed(2)],
     ["groupRival", (balanced.vvg.macro * 100).toFixed(2)], ["groupRecovered", recovered.toLocaleString("en-US")],
     ["groupExtras", extras.toLocaleString("en-US")],
+    ["groupRows", groupRows((key, rule) => grouped[key][rule].macro)],
+    ["groupCombined", (grouped.socialite.noisy_or.macro * 100).toFixed(2)],
+    ["sampleRows", sampleRows(methods, sampleScores)], ["sampleWriter", (sampleScores.question.macro * 100).toFixed(2)],
+    ["sampleBefore", (sampleScores["socialite/maximum"].macro * 100).toFixed(2)],
+    ["perceivedRows", sampleRows(speakerMethods, main)],
+    ["speakerMatrix", groupRows((key, rule) => main[`${key}/${rule}`].macro)],
+    ["speakerReplay", (replay.question.macro * 100).toFixed(2)], ["speakerScore", (main.question.macro * 100).toFixed(2)],
     ["transferCount", transfer.readers.socialite.rows.toLocaleString("en-US")],
     ["transferLabels", transfer.labels.join(", ")], ["subsetCount", subset.rows.toLocaleString("en-US")],
     ["choiceCorrect", String(examples.filter(r => r.matched).length)],

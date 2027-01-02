@@ -1,0 +1,1684 @@
+{
+  "protocol": "d91157ba9078ded2b65c423129de82269dde4c6de6f60cf7940cd069a2babf09",
+  "pins": "20ba51b1ac8cc5c2ac60cc36fbfbd2478e72936b6cf1081b979ffdeaf12836d6",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "limit": 16,
+  "decisions": "db7752a1e9eab25f25670c25cddb09ce0cd0319eea7afad8572d7c049cf6b3ed",
+  "inputs": {
+    "count": 11200,
+    "longest": 478,
+    "prompts": "d8e8a0ff55812b3ca30f685c23c0934bb9b5425ef89259d5a10ecb4bab7a3125"
+  },
+  "matched": {
+    "targets": 193,
+    "scenarios": 135,
+    "by_reader": {
+      "free": {
+        "correct": 170,
+        "attempts": 772,
+        "accuracy": 0.22020725388601037,
+        "emotion": 283,
+        "cause": 322,
+        "invalid_emotion": 75,
+        "invalid_cause": 280,
+        "by_order": [
+          40,
+          39,
+          45,
+          46
+        ],
+        "all_orders": 14,
+        "changes": 151
+      },
+      "greedy": {
+        "correct": 266,
+        "attempts": 772,
+        "accuracy": 0.344559585492228,
+        "emotion": 298,
+        "cause": 501,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          63,
+          64,
+          70,
+          69
+        ],
+        "all_orders": 39,
+        "changes": 124
+      },
+      "joint": {
+        "correct": 275,
+        "attempts": 772,
+        "accuracy": 0.35621761658031087,
+        "emotion": 308,
+        "cause": 507,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          69,
+          64,
+          72,
+          70
+        ],
+        "all_orders": 40,
+        "changes": 124
+      },
+      "pooled_greedy": {
+        "correct": 73,
+        "attempts": 193,
+        "accuracy": 0.37823834196891193,
+        "emotion": 78,
+        "cause": 131,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "pair_vote": {
+        "correct": 75,
+        "attempts": 193,
+        "accuracy": 0.38860103626943004,
+        "emotion": 82,
+        "cause": 129,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "pooled_joint": {
+        "correct": 78,
+        "attempts": 193,
+        "accuracy": 0.40414507772020725,
+        "emotion": 83,
+        "cause": 134,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "blank/free": {
+        "correct": 106,
+        "attempts": 772,
+        "accuracy": 0.13730569948186527,
+        "emotion": 150,
+        "cause": 333,
+        "invalid_emotion": 11,
+        "invalid_cause": 36,
+        "by_order": [
+          22,
+          25,
+          30,
+          29
+        ],
+        "all_orders": 6,
+        "changes": 171
+      },
+      "blank/pooled_joint": {
+        "correct": 40,
+        "attempts": 193,
+        "accuracy": 0.20725388601036268,
+        "emotion": 46,
+        "cause": 96,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "first/Baichuan2-13B-Chat": {
+        "correct": 208,
+        "attempts": 772,
+        "accuracy": 0.2694300518134715,
+        "emotion": 255,
+        "cause": 474,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          51,
+          46,
+          58,
+          53
+        ],
+        "all_orders": 23,
+        "changes": 150
+      },
+      "vote/Baichuan2-13B-Chat": {
+        "correct": 205,
+        "attempts": 772,
+        "accuracy": 0.2655440414507772,
+        "emotion": 256,
+        "cause": 469,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          49,
+          49,
+          57,
+          50
+        ],
+        "all_orders": 23,
+        "changes": 146
+      },
+      "first/Baichuan2-53B": {
+        "correct": 270,
+        "attempts": 772,
+        "accuracy": 0.34974093264248707,
+        "emotion": 323,
+        "cause": 492,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          68,
+          63,
+          71,
+          68
+        ],
+        "all_orders": 35,
+        "changes": 131
+      },
+      "vote/Baichuan2-53B": {
+        "correct": 268,
+        "attempts": 772,
+        "accuracy": 0.3471502590673575,
+        "emotion": 322,
+        "cause": 491,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          68,
+          64,
+          69,
+          67
+        ],
+        "all_orders": 37,
+        "changes": 128
+      },
+      "first/Baichuan2-7B-Chat": {
+        "correct": 172,
+        "attempts": 772,
+        "accuracy": 0.22279792746113988,
+        "emotion": 231,
+        "cause": 438,
+        "invalid_emotion": 10,
+        "invalid_cause": 8,
+        "by_order": [
+          39,
+          48,
+          43,
+          42
+        ],
+        "all_orders": 19,
+        "changes": 154
+      },
+      "vote/Baichuan2-7B-Chat": {
+        "correct": 173,
+        "attempts": 772,
+        "accuracy": 0.22409326424870465,
+        "emotion": 235,
+        "cause": 445,
+        "invalid_emotion": 2,
+        "invalid_cause": 4,
+        "by_order": [
+          39,
+          46,
+          43,
+          45
+        ],
+        "all_orders": 20,
+        "changes": 152
+      },
+      "first/Llama-2-13b-chat-hf": {
+        "correct": 81,
+        "attempts": 772,
+        "accuracy": 0.10492227979274611,
+        "emotion": 116,
+        "cause": 370,
+        "invalid_emotion": 353,
+        "invalid_cause": 42,
+        "by_order": [
+          23,
+          22,
+          17,
+          19
+        ],
+        "all_orders": 2,
+        "changes": 186
+      },
+      "vote/Llama-2-13b-chat-hf": {
+        "correct": 136,
+        "attempts": 772,
+        "accuracy": 0.17616580310880828,
+        "emotion": 185,
+        "cause": 407,
+        "invalid_emotion": 89,
+        "invalid_cause": 1,
+        "by_order": [
+          37,
+          36,
+          29,
+          34
+        ],
+        "all_orders": 8,
+        "changes": 180
+      },
+      "first/Llama-2-7b-chat-hf": {
+        "correct": 93,
+        "attempts": 772,
+        "accuracy": 0.12046632124352331,
+        "emotion": 172,
+        "cause": 388,
+        "invalid_emotion": 1,
+        "invalid_cause": 2,
+        "by_order": [
+          22,
+          25,
+          23,
+          23
+        ],
+        "all_orders": 1,
+        "changes": 191
+      },
+      "vote/Llama-2-7b-chat-hf": {
+        "correct": 93,
+        "attempts": 772,
+        "accuracy": 0.12046632124352331,
+        "emotion": 173,
+        "cause": 388,
+        "invalid_emotion": 0,
+        "invalid_cause": 1,
+        "by_order": [
+          22,
+          25,
+          23,
+          23
+        ],
+        "all_orders": 1,
+        "changes": 191
+      },
+      "first/Qwen-14B-Chat": {
+        "correct": 271,
+        "attempts": 772,
+        "accuracy": 0.35103626943005184,
+        "emotion": 321,
+        "cause": 479,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          67,
+          70,
+          66,
+          68
+        ],
+        "all_orders": 44,
+        "changes": 108
+      },
+      "vote/Qwen-14B-Chat": {
+        "correct": 269,
+        "attempts": 772,
+        "accuracy": 0.3484455958549223,
+        "emotion": 320,
+        "cause": 478,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          68,
+          71,
+          63,
+          67
+        ],
+        "all_orders": 45,
+        "changes": 106
+      },
+      "first/Qwen-7B-Chat": {
+        "correct": 159,
+        "attempts": 772,
+        "accuracy": 0.20595854922279794,
+        "emotion": 216,
+        "cause": 417,
+        "invalid_emotion": 10,
+        "invalid_cause": 2,
+        "by_order": [
+          40,
+          46,
+          38,
+          35
+        ],
+        "all_orders": 14,
+        "changes": 158
+      },
+      "vote/Qwen-7B-Chat": {
+        "correct": 171,
+        "attempts": 772,
+        "accuracy": 0.22150259067357514,
+        "emotion": 222,
+        "cause": 433,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          44,
+          44,
+          41,
+          42
+        ],
+        "all_orders": 17,
+        "changes": 149
+      },
+      "first/Yi-6B-Chat": {
+        "correct": 91,
+        "attempts": 772,
+        "accuracy": 0.11787564766839378,
+        "emotion": 183,
+        "cause": 311,
+        "invalid_emotion": 23,
+        "invalid_cause": 17,
+        "by_order": [
+          15,
+          27,
+          24,
+          25
+        ],
+        "all_orders": 0,
+        "changes": 192
+      },
+      "vote/Yi-6B-Chat": {
+        "correct": 98,
+        "attempts": 772,
+        "accuracy": 0.12694300518134716,
+        "emotion": 189,
+        "cause": 329,
+        "invalid_emotion": 2,
+        "invalid_cause": 0,
+        "by_order": [
+          20,
+          29,
+          22,
+          27
+        ],
+        "all_orders": 1,
+        "changes": 189
+      },
+      "first/chatglm3-66b": {
+        "correct": 266,
+        "attempts": 772,
+        "accuracy": 0.344559585492228,
+        "emotion": 313,
+        "cause": 461,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          72,
+          63,
+          66,
+          65
+        ],
+        "all_orders": 35,
+        "changes": 140
+      },
+      "vote/chatglm3-66b": {
+        "correct": 273,
+        "attempts": 772,
+        "accuracy": 0.3536269430051813,
+        "emotion": 319,
+        "cause": 471,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          69,
+          70,
+          66,
+          68
+        ],
+        "all_orders": 38,
+        "changes": 134
+      },
+      "first/chatglm3-6b": {
+        "correct": 150,
+        "attempts": 772,
+        "accuracy": 0.19430051813471502,
+        "emotion": 201,
+        "cause": 396,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          32,
+          35,
+          43,
+          40
+        ],
+        "all_orders": 13,
+        "changes": 158
+      },
+      "vote/chatglm3-6b": {
+        "correct": 153,
+        "attempts": 772,
+        "accuracy": 0.19818652849740934,
+        "emotion": 206,
+        "cause": 402,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          33,
+          41,
+          39,
+          40
+        ],
+        "all_orders": 13,
+        "changes": 162
+      },
+      "first/gpt-3.5-turbo": {
+        "correct": 235,
+        "attempts": 772,
+        "accuracy": 0.30440414507772023,
+        "emotion": 288,
+        "cause": 455,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          60,
+          55,
+          59,
+          61
+        ],
+        "all_orders": 29,
+        "changes": 147
+      },
+      "vote/gpt-3.5-turbo": {
+        "correct": 254,
+        "attempts": 772,
+        "accuracy": 0.3290155440414508,
+        "emotion": 302,
+        "cause": 459,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          65,
+          59,
+          64,
+          66
+        ],
+        "all_orders": 39,
+        "changes": 127
+      },
+      "first/gpt-4": {
+        "correct": 463,
+        "attempts": 772,
+        "accuracy": 0.5997409326424871,
+        "emotion": 488,
+        "cause": 607,
+        "invalid_emotion": 0,
+        "invalid_cause": 4,
+        "by_order": [
+          117,
+          120,
+          114,
+          112
+        ],
+        "all_orders": 94,
+        "changes": 65
+      },
+      "vote/gpt-4": {
+        "correct": 464,
+        "attempts": 772,
+        "accuracy": 0.6010362694300518,
+        "emotion": 487,
+        "cause": 609,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          120,
+          117,
+          116,
+          111
+        ],
+        "all_orders": 94,
+        "changes": 67
+      },
+      "first/random": {
+        "correct": 21,
+        "attempts": 772,
+        "accuracy": 0.027202072538860103,
+        "emotion": 83,
+        "cause": 142,
+        "invalid_emotion": 252,
+        "invalid_cause": 245,
+        "by_order": [
+          4,
+          4,
+          6,
+          7
+        ],
+        "all_orders": 0,
+        "changes": 134
+      },
+      "vote/random": {
+        "correct": 20,
+        "attempts": 772,
+        "accuracy": 0.025906735751295335,
+        "emotion": 90,
+        "cause": 141,
+        "invalid_emotion": 252,
+        "invalid_cause": 236,
+        "by_order": [
+          5,
+          5,
+          6,
+          4
+        ],
+        "all_orders": 0,
+        "changes": 134
+      }
+    },
+    "archive": {
+      "Baichuan2-13B-Chat": {
+        "unpaired": 1,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 1
+      },
+      "Baichuan2-53B": {
+        "unpaired": 1,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "Baichuan2-7B-Chat": {
+        "unpaired": 2,
+        "orphan_causes": 46,
+        "outside_list": 0,
+        "parse_failures": 101
+      },
+      "Llama-2-13b-chat-hf": {
+        "unpaired": 76,
+        "orphan_causes": 1706,
+        "outside_list": 0,
+        "parse_failures": 1970
+      },
+      "Llama-2-7b-chat-hf": {
+        "unpaired": 0,
+        "orphan_causes": 4,
+        "outside_list": 0,
+        "parse_failures": 17
+      },
+      "Qwen-14B-Chat": {
+        "unpaired": 0,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "Qwen-7B-Chat": {
+        "unpaired": 10,
+        "orphan_causes": 52,
+        "outside_list": 1,
+        "parse_failures": 62
+      },
+      "Yi-6B-Chat": {
+        "unpaired": 22,
+        "orphan_causes": 129,
+        "outside_list": 7,
+        "parse_failures": 235
+      },
+      "chatglm3-66b": {
+        "unpaired": 5,
+        "orphan_causes": 1,
+        "outside_list": 0,
+        "parse_failures": 1
+      },
+      "chatglm3-6b": {
+        "unpaired": 3,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "gpt-3.5-turbo": {
+        "unpaired": 7,
+        "orphan_causes": 1,
+        "outside_list": 0,
+        "parse_failures": 2
+      },
+      "gpt-4": {
+        "unpaired": 0,
+        "orphan_causes": 5,
+        "outside_list": 1,
+        "parse_failures": 9
+      },
+      "random": {
+        "unpaired": 96,
+        "orphan_causes": 80,
+        "outside_list": 0,
+        "parse_failures": 2474
+      }
+    },
+    "free_gaps": {
+      "first/Baichuan2-13B-Chat": {
+        "gap": -0.04922279792746114,
+        "better": 38,
+        "worse": 58,
+        "interval": [
+          -0.10309278350515463,
+          0.005208333333333333
+        ],
+        "simultaneous": [
+          -0.13681616031517538,
+          0.0362904400250544
+        ]
+      },
+      "vote/Baichuan2-13B-Chat": {
+        "gap": -0.04533678756476684,
+        "better": 38,
+        "worse": 54,
+        "interval": [
+          -0.09974093264248704,
+          0.009358288770053475
+        ],
+        "simultaneous": [
+          -0.13205180652680654,
+          0.041666666666666664
+        ]
+      },
+      "first/Baichuan2-53B": {
+        "gap": -0.12953367875647667,
+        "better": 34,
+        "worse": 71,
+        "interval": [
+          -0.18814432989690721,
+          -0.07160804020100503
+        ],
+        "simultaneous": [
+          -0.22208751348435815,
+          -0.03886001357679231
+        ]
+      },
+      "vote/Baichuan2-53B": {
+        "gap": -0.12694300518134716,
+        "better": 35,
+        "worse": 69,
+        "interval": [
+          -0.18523316062176165,
+          -0.06896435228331774
+        ],
+        "simultaneous": [
+          -0.22179487179487178,
+          -0.034759173398567024
+        ]
+      },
+      "first/Baichuan2-7B-Chat": {
+        "gap": -0.0025906735751295338,
+        "better": 51,
+        "worse": 47,
+        "interval": [
+          -0.06315789473684211,
+          0.05851063829787234
+        ],
+        "simultaneous": [
+          -0.09868424426450742,
+          0.09407282962560813
+        ]
+      },
+      "vote/Baichuan2-7B-Chat": {
+        "gap": -0.0038860103626943004,
+        "better": 51,
+        "worse": 48,
+        "interval": [
+          -0.06417112299465241,
+          0.05676465744400535
+        ],
+        "simultaneous": [
+          -0.09974772727272728,
+          0.09210526315789473
+        ]
+      },
+      "first/Llama-2-13b-chat-hf": {
+        "gap": 0.11528497409326424,
+        "better": 59,
+        "worse": 28,
+        "interval": [
+          0.06345177664974619,
+          0.16844992443617768
+        ],
+        "simultaneous": [
+          0.035714104423495284,
+          0.1958762886597938
+        ]
+      },
+      "vote/Llama-2-13b-chat-hf": {
+        "gap": 0.04404145077720207,
+        "better": 52,
+        "worse": 46,
+        "interval": [
+          -0.012316455096627505,
+          0.1009858436582575
+        ],
+        "simultaneous": [
+          -0.04396992084776213,
+          0.1323529411764706
+        ]
+      },
+      "first/Llama-2-7b-chat-hf": {
+        "gap": 0.09974093264248704,
+        "better": 59,
+        "worse": 35,
+        "interval": [
+          0.04473684210526316,
+          0.1565934065934066
+        ],
+        "simultaneous": [
+          0.014423051751913009,
+          0.18679778301316893
+        ]
+      },
+      "vote/Llama-2-7b-chat-hf": {
+        "gap": 0.09974093264248704,
+        "better": 59,
+        "worse": 35,
+        "interval": [
+          0.04473684210526316,
+          0.1565934065934066
+        ],
+        "simultaneous": [
+          0.014423051751913009,
+          0.18679778301316893
+        ]
+      },
+      "first/Qwen-14B-Chat": {
+        "gap": -0.13082901554404144,
+        "better": 30,
+        "worse": 70,
+        "interval": [
+          -0.18947474533106962,
+          -0.07270408163265306
+        ],
+        "simultaneous": [
+          -0.22388094322203417,
+          -0.04076064923619347
+        ]
+      },
+      "vote/Qwen-14B-Chat": {
+        "gap": -0.12823834196891193,
+        "better": 30,
+        "worse": 68,
+        "interval": [
+          -0.18596059113300492,
+          -0.07103825136612021
+        ],
+        "simultaneous": [
+          -0.21969742198100406,
+          -0.03835958646616611
+        ]
+      },
+      "first/Qwen-7B-Chat": {
+        "gap": 0.014248704663212436,
+        "better": 53,
+        "worse": 44,
+        "interval": [
+          -0.0427807486631016,
+          0.07180851063829788
+        ],
+        "simultaneous": [
+          -0.07635467980295567,
+          0.10382515762925593
+        ]
+      },
+      "vote/Qwen-7B-Chat": {
+        "gap": -0.0012953367875647669,
+        "better": 52,
+        "worse": 50,
+        "interval": [
+          -0.060049190765691755,
+          0.057291666666666664
+        ],
+        "simultaneous": [
+          -0.09230774914740432,
+          0.08984396001344014
+        ]
+      },
+      "first/Yi-6B-Chat": {
+        "gap": 0.10233160621761658,
+        "better": 60,
+        "worse": 30,
+        "interval": [
+          0.053845693779904315,
+          0.15306122448979592
+        ],
+        "simultaneous": [
+          0.02763144736842105,
+          0.18264253686727763
+        ]
+      },
+      "vote/Yi-6B-Chat": {
+        "gap": 0.09326424870466321,
+        "better": 59,
+        "worse": 30,
+        "interval": [
+          0.04639175257731959,
+          0.14210526315789473
+        ],
+        "simultaneous": [
+          0.02103939768976898,
+          0.17195775729646667
+        ]
+      },
+      "first/chatglm3-66b": {
+        "gap": -0.12435233160621761,
+        "better": 33,
+        "worse": 72,
+        "interval": [
+          -0.1819397143292838,
+          -0.06684491978609626
+        ],
+        "simultaneous": [
+          -0.21727765734075044,
+          -0.033333163265306706
+        ]
+      },
+      "vote/chatglm3-66b": {
+        "gap": -0.133419689119171,
+        "better": 29,
+        "worse": 72,
+        "interval": [
+          -0.192624450219912,
+          -0.07460732984293193
+        ],
+        "simultaneous": [
+          -0.22671574654451945,
+          -0.03989355856909069
+        ]
+      },
+      "first/chatglm3-6b": {
+        "gap": 0.025906735751295335,
+        "better": 51,
+        "worse": 42,
+        "interval": [
+          -0.028186745852187025,
+          0.08104488416988423
+        ],
+        "simultaneous": [
+          -0.06157635467980296,
+          0.11229959963783448
+        ]
+      },
+      "vote/chatglm3-6b": {
+        "gap": 0.022020725388601035,
+        "better": 52,
+        "worse": 44,
+        "interval": [
+          -0.03308823529411765,
+          0.07894736842105263
+        ],
+        "simultaneous": [
+          -0.0678391959798995,
+          0.1100543971052037
+        ]
+      },
+      "first/gpt-3.5-turbo": {
+        "gap": -0.08419689119170984,
+        "better": 38,
+        "worse": 62,
+        "interval": [
+          -0.13959390862944163,
+          -0.02956989247311828
+        ],
+        "simultaneous": [
+          -0.17279430332739157,
+          0.0
+        ]
+      },
+      "vote/gpt-3.5-turbo": {
+        "gap": -0.10880829015544041,
+        "better": 34,
+        "worse": 63,
+        "interval": [
+          -0.1678748401534527,
+          -0.051630434782608696
+        ],
+        "simultaneous": [
+          -0.20442743011934675,
+          -0.02130676136363656
+        ]
+      },
+      "first/gpt-4": {
+        "gap": -0.3795336787564767,
+        "better": 11,
+        "worse": 116,
+        "interval": [
+          -0.4421203784628423,
+          -0.3177083333333333
+        ],
+        "simultaneous": [
+          -0.47763181195175436,
+          -0.2819443627450983
+        ]
+      },
+      "vote/gpt-4": {
+        "gap": -0.38082901554404147,
+        "better": 11,
+        "worse": 116,
+        "interval": [
+          -0.4440104166666667,
+          -0.31830601092896177
+        ],
+        "simultaneous": [
+          -0.4791666666666667,
+          -0.2822163639120132
+        ]
+      },
+      "blank/free": {
+        "gap": 0.08290155440414508,
+        "better": 56,
+        "worse": 33,
+        "interval": [
+          0.033602150537634407,
+          0.13375
+        ],
+        "simultaneous": [
+          0.0051545865768988005,
+          0.16153884017536738
+        ]
+      }
+    },
+    "pooled_gaps": {
+      "greedy": {
+        "gap": 0.05958549222797927,
+        "better": 39,
+        "worse": 21,
+        "interval": [
+          0.0274869109947644,
+          0.09311224489795919
+        ],
+        "simultaneous": [
+          0.017326732673267328,
+          0.10540540540540541
+        ]
+      },
+      "joint": {
+        "gap": 0.04792746113989637,
+        "better": 38,
+        "worse": 23,
+        "interval": [
+          0.014322916666666666,
+          0.08333333333333333
+        ],
+        "simultaneous": [
+          0.0026642559828573592,
+          0.09585492227979274
+        ]
+      },
+      "pooled_greedy": {
+        "gap": 0.025906735751295335,
+        "better": 5,
+        "worse": 0,
+        "interval": [
+          0.005235602094240838,
+          0.05025125628140704
+        ],
+        "simultaneous": [
+          0.0,
+          0.060109289617486336
+        ]
+      },
+      "pair_vote": {
+        "gap": 0.015544041450777202,
+        "better": 9,
+        "worse": 6,
+        "interval": [
+          -0.021505376344086023,
+          0.05583756345177665
+        ],
+        "simultaneous": [
+          -0.036458333333333336,
+          0.07027027027027027
+        ]
+      },
+      "free": {
+        "gap": 0.18393782383419688,
+        "better": 64,
+        "worse": 16,
+        "interval": [
+          0.13144329896907217,
+          0.23821989528795812
+        ],
+        "simultaneous": [
+          0.11352040816326531,
+          0.25679347826086957
+        ]
+      },
+      "blank/pooled_joint": {
+        "gap": 0.19689119170984457,
+        "better": 46,
+        "worse": 8,
+        "interval": [
+          0.12886597938144329,
+          0.26732673267326734
+        ],
+        "simultaneous": [
+          0.10606060606060606,
+          0.2923076923076923
+        ]
+      }
+    },
+    "improved": false
+  },
+  "reconstruction": {
+    "targets": 200,
+    "scenarios": 140,
+    "by_reader": {
+      "free": {
+        "correct": 175,
+        "attempts": 800,
+        "accuracy": 0.21875,
+        "emotion": 301,
+        "cause": 332,
+        "invalid_emotion": 75,
+        "invalid_cause": 294,
+        "by_order": [
+          41,
+          41,
+          46,
+          47
+        ],
+        "all_orders": 15,
+        "changes": 155
+      },
+      "greedy": {
+        "correct": 278,
+        "attempts": 800,
+        "accuracy": 0.3475,
+        "emotion": 313,
+        "cause": 520,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          66,
+          66,
+          73,
+          73
+        ],
+        "all_orders": 40,
+        "changes": 129
+      },
+      "joint": {
+        "correct": 288,
+        "attempts": 800,
+        "accuracy": 0.36,
+        "emotion": 324,
+        "cause": 527,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          72,
+          67,
+          75,
+          74
+        ],
+        "all_orders": 41,
+        "changes": 129
+      },
+      "pooled_greedy": {
+        "correct": 77,
+        "attempts": 200,
+        "accuracy": 0.385,
+        "emotion": 83,
+        "cause": 136,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "pair_vote": {
+        "correct": 79,
+        "attempts": 200,
+        "accuracy": 0.395,
+        "emotion": 87,
+        "cause": 134,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "pooled_joint": {
+        "correct": 82,
+        "attempts": 200,
+        "accuracy": 0.41,
+        "emotion": 88,
+        "cause": 139,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "blank/free": {
+        "correct": 110,
+        "attempts": 800,
+        "accuracy": 0.1375,
+        "emotion": 156,
+        "cause": 342,
+        "invalid_emotion": 11,
+        "invalid_cause": 37,
+        "by_order": [
+          23,
+          26,
+          31,
+          30
+        ],
+        "all_orders": 6,
+        "changes": 178
+      },
+      "blank/pooled_joint": {
+        "correct": 41,
+        "attempts": 200,
+        "accuracy": 0.205,
+        "emotion": 47,
+        "cause": 98,
+        "invalid_emotion": 0,
+        "invalid_cause": 0
+      },
+      "first/Baichuan2-13B-Chat": {
+        "correct": 213,
+        "attempts": 800,
+        "accuracy": 0.26625,
+        "emotion": 263,
+        "cause": 495,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          52,
+          48,
+          59,
+          54
+        ],
+        "all_orders": 24,
+        "changes": 154
+      },
+      "vote/Baichuan2-13B-Chat": {
+        "correct": 210,
+        "attempts": 800,
+        "accuracy": 0.2625,
+        "emotion": 264,
+        "cause": 490,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          50,
+          51,
+          58,
+          51
+        ],
+        "all_orders": 24,
+        "changes": 150
+      },
+      "first/Baichuan2-53B": {
+        "correct": 280,
+        "attempts": 800,
+        "accuracy": 0.35,
+        "emotion": 335,
+        "cause": 516,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          70,
+          66,
+          74,
+          70
+        ],
+        "all_orders": 37,
+        "changes": 135
+      },
+      "vote/Baichuan2-53B": {
+        "correct": 279,
+        "attempts": 800,
+        "accuracy": 0.34875,
+        "emotion": 335,
+        "cause": 514,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          71,
+          67,
+          72,
+          69
+        ],
+        "all_orders": 39,
+        "changes": 132
+      },
+      "first/Baichuan2-7B-Chat": {
+        "correct": 178,
+        "attempts": 800,
+        "accuracy": 0.2225,
+        "emotion": 241,
+        "cause": 455,
+        "invalid_emotion": 10,
+        "invalid_cause": 8,
+        "by_order": [
+          39,
+          50,
+          45,
+          44
+        ],
+        "all_orders": 19,
+        "changes": 160
+      },
+      "vote/Baichuan2-7B-Chat": {
+        "correct": 179,
+        "attempts": 800,
+        "accuracy": 0.22375,
+        "emotion": 246,
+        "cause": 460,
+        "invalid_emotion": 2,
+        "invalid_cause": 4,
+        "by_order": [
+          39,
+          48,
+          45,
+          47
+        ],
+        "all_orders": 20,
+        "changes": 157
+      },
+      "first/Llama-2-13b-chat-hf": {
+        "correct": 86,
+        "attempts": 800,
+        "accuracy": 0.1075,
+        "emotion": 121,
+        "cause": 390,
+        "invalid_emotion": 364,
+        "invalid_cause": 43,
+        "by_order": [
+          24,
+          24,
+          18,
+          20
+        ],
+        "all_orders": 2,
+        "changes": 193
+      },
+      "vote/Llama-2-13b-chat-hf": {
+        "correct": 145,
+        "attempts": 800,
+        "accuracy": 0.18125,
+        "emotion": 196,
+        "cause": 425,
+        "invalid_emotion": 89,
+        "invalid_cause": 1,
+        "by_order": [
+          41,
+          38,
+          31,
+          35
+        ],
+        "all_orders": 8,
+        "changes": 187
+      },
+      "first/Llama-2-7b-chat-hf": {
+        "correct": 94,
+        "attempts": 800,
+        "accuracy": 0.1175,
+        "emotion": 176,
+        "cause": 403,
+        "invalid_emotion": 1,
+        "invalid_cause": 2,
+        "by_order": [
+          23,
+          25,
+          23,
+          23
+        ],
+        "all_orders": 1,
+        "changes": 198
+      },
+      "vote/Llama-2-7b-chat-hf": {
+        "correct": 94,
+        "attempts": 800,
+        "accuracy": 0.1175,
+        "emotion": 177,
+        "cause": 403,
+        "invalid_emotion": 0,
+        "invalid_cause": 1,
+        "by_order": [
+          23,
+          25,
+          23,
+          23
+        ],
+        "all_orders": 1,
+        "changes": 198
+      },
+      "first/Qwen-14B-Chat": {
+        "correct": 285,
+        "attempts": 800,
+        "accuracy": 0.35625,
+        "emotion": 337,
+        "cause": 505,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          71,
+          72,
+          70,
+          72
+        ],
+        "all_orders": 45,
+        "changes": 113
+      },
+      "vote/Qwen-14B-Chat": {
+        "correct": 284,
+        "attempts": 800,
+        "accuracy": 0.355,
+        "emotion": 337,
+        "cause": 504,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          72,
+          73,
+          68,
+          71
+        ],
+        "all_orders": 46,
+        "changes": 111
+      },
+      "first/Qwen-7B-Chat": {
+        "correct": 168,
+        "attempts": 800,
+        "accuracy": 0.21,
+        "emotion": 229,
+        "cause": 441,
+        "invalid_emotion": 10,
+        "invalid_cause": 2,
+        "by_order": [
+          42,
+          48,
+          42,
+          36
+        ],
+        "all_orders": 14,
+        "changes": 163
+      },
+      "vote/Qwen-7B-Chat": {
+        "correct": 180,
+        "attempts": 800,
+        "accuracy": 0.225,
+        "emotion": 235,
+        "cause": 457,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          46,
+          46,
+          45,
+          43
+        ],
+        "all_orders": 17,
+        "changes": 154
+      },
+      "first/Yi-6B-Chat": {
+        "correct": 94,
+        "attempts": 800,
+        "accuracy": 0.1175,
+        "emotion": 189,
+        "cause": 320,
+        "invalid_emotion": 23,
+        "invalid_cause": 17,
+        "by_order": [
+          16,
+          28,
+          25,
+          25
+        ],
+        "all_orders": 0,
+        "changes": 199
+      },
+      "vote/Yi-6B-Chat": {
+        "correct": 102,
+        "attempts": 800,
+        "accuracy": 0.1275,
+        "emotion": 194,
+        "cause": 342,
+        "invalid_emotion": 2,
+        "invalid_cause": 0,
+        "by_order": [
+          21,
+          30,
+          24,
+          27
+        ],
+        "all_orders": 1,
+        "changes": 196
+      },
+      "first/chatglm3-66b": {
+        "correct": 282,
+        "attempts": 800,
+        "accuracy": 0.3525,
+        "emotion": 330,
+        "cause": 487,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          77,
+          67,
+          70,
+          68
+        ],
+        "all_orders": 37,
+        "changes": 144
+      },
+      "vote/chatglm3-66b": {
+        "correct": 289,
+        "attempts": 800,
+        "accuracy": 0.36125,
+        "emotion": 336,
+        "cause": 497,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          74,
+          74,
+          70,
+          71
+        ],
+        "all_orders": 40,
+        "changes": 138
+      },
+      "first/chatglm3-6b": {
+        "correct": 159,
+        "attempts": 800,
+        "accuracy": 0.19875,
+        "emotion": 210,
+        "cause": 419,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          34,
+          37,
+          46,
+          42
+        ],
+        "all_orders": 14,
+        "changes": 164
+      },
+      "vote/chatglm3-6b": {
+        "correct": 162,
+        "attempts": 800,
+        "accuracy": 0.2025,
+        "emotion": 215,
+        "cause": 425,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          36,
+          43,
+          41,
+          42
+        ],
+        "all_orders": 14,
+        "changes": 168
+      },
+      "first/gpt-3.5-turbo": {
+        "correct": 249,
+        "attempts": 800,
+        "accuracy": 0.31125,
+        "emotion": 304,
+        "cause": 480,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          65,
+          59,
+          61,
+          64
+        ],
+        "all_orders": 30,
+        "changes": 152
+      },
+      "vote/gpt-3.5-turbo": {
+        "correct": 265,
+        "attempts": 800,
+        "accuracy": 0.33125,
+        "emotion": 314,
+        "cause": 486,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          69,
+          62,
+          66,
+          68
+        ],
+        "all_orders": 40,
+        "changes": 131
+      },
+      "first/gpt-4": {
+        "correct": 479,
+        "attempts": 800,
+        "accuracy": 0.59875,
+        "emotion": 505,
+        "cause": 632,
+        "invalid_emotion": 0,
+        "invalid_cause": 4,
+        "by_order": [
+          121,
+          123,
+          119,
+          116
+        ],
+        "all_orders": 96,
+        "changes": 69
+      },
+      "vote/gpt-4": {
+        "correct": 478,
+        "attempts": 800,
+        "accuracy": 0.5975,
+        "emotion": 503,
+        "cause": 634,
+        "invalid_emotion": 0,
+        "invalid_cause": 0,
+        "by_order": [
+          124,
+          120,
+          120,
+          114
+        ],
+        "all_orders": 96,
+        "changes": 71
+      },
+      "first/random": {
+        "correct": 25,
+        "attempts": 800,
+        "accuracy": 0.03125,
+        "emotion": 90,
+        "cause": 153,
+        "invalid_emotion": 252,
+        "invalid_cause": 246,
+        "by_order": [
+          4,
+          7,
+          7,
+          7
+        ],
+        "all_orders": 0,
+        "changes": 141
+      },
+      "vote/random": {
+        "correct": 21,
+        "attempts": 800,
+        "accuracy": 0.02625,
+        "emotion": 93,
+        "cause": 152,
+        "invalid_emotion": 252,
+        "invalid_cause": 236,
+        "by_order": [
+          5,
+          6,
+          6,
+          4
+        ],
+        "all_orders": 0,
+        "changes": 141
+      }
+    },
+    "archive": {
+      "Baichuan2-13B-Chat": {
+        "unpaired": 1,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 1
+      },
+      "Baichuan2-53B": {
+        "unpaired": 1,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "Baichuan2-7B-Chat": {
+        "unpaired": 2,
+        "orphan_causes": 46,
+        "outside_list": 0,
+        "parse_failures": 101
+      },
+      "Llama-2-13b-chat-hf": {
+        "unpaired": 79,
+        "orphan_causes": 1753,
+        "outside_list": 0,
+        "parse_failures": 2035
+      },
+      "Llama-2-7b-chat-hf": {
+        "unpaired": 0,
+        "orphan_causes": 4,
+        "outside_list": 0,
+        "parse_failures": 17
+      },
+      "Qwen-14B-Chat": {
+        "unpaired": 0,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "Qwen-7B-Chat": {
+        "unpaired": 10,
+        "orphan_causes": 52,
+        "outside_list": 1,
+        "parse_failures": 62
+      },
+      "Yi-6B-Chat": {
+        "unpaired": 23,
+        "orphan_causes": 131,
+        "outside_list": 7,
+        "parse_failures": 239
+      },
+      "chatglm3-66b": {
+        "unpaired": 5,
+        "orphan_causes": 1,
+        "outside_list": 0,
+        "parse_failures": 1
+      },
+      "chatglm3-6b": {
+        "unpaired": 3,
+        "orphan_causes": 0,
+        "outside_list": 0,
+        "parse_failures": 0
+      },
+      "gpt-3.5-turbo": {
+        "unpaired": 7,
+        "orphan_causes": 1,
+        "outside_list": 0,
+        "parse_failures": 2
+      },
+      "gpt-4": {
+        "unpaired": 0,
+        "orphan_causes": 5,
+        "outside_list": 1,
+        "parse_failures": 9
+      },
+      "random": {
+        "unpaired": 97,
+        "orphan_causes": 80,
+        "outside_list": 0,
+        "parse_failures": 2480
+      }
+    }
+  }
+}

@@ -1,0 +1,1047 @@
+{
+  "fit": "a562784bdce68393dd6fae8cba7c8e9a9be02fcd1b1a432c777433c4c502d1d5",
+  "dev": {
+    "fair01": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair02": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "fair03": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair04": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "fair05": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      false
+    ],
+    "fair06": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair07": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "fair08": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair09": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "fair10": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "fair11": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair12": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair13": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair14": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair15": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "fair16": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "fair17": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "fair18": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair19": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair20": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "fair21": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair22": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fair23": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "fair24": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "rail01": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "rail02": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail03": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "rail04": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "rail05": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail06": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "rail07": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail08": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "rail09": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    "rail10": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail11": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "rail12": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail13": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "rail14": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail15": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail16": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "rail17": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "rail18": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail19": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail20": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail21": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail22": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail23": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "rail24": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "sky01": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "sky02": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky03": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "sky04": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky05": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky06": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      false
+    ],
+    "sky07": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky08": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "sky09": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky10": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "sky11": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky12": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky13": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "sky14": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    "sky15": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky16": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "sky17": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky18": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "sky19": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky20": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sky21": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "sky22": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "sky23": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "sky24": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage01": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage02": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage03": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "stage04": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "stage05": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage06": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "stage07": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage08": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage09": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage10": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "stage11": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "stage12": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage13": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "stage14": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage15": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "stage16": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage17": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage18": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      true
+    ],
+    "stage19": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      false
+    ],
+    "stage20": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "stage21": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "stage22": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stage23": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "stage24": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "control": {
+    "note01": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "note02": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "note03": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "note04": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "note05": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "note06": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "note07": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "note08": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "note09": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "note10": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane01": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane02": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "lane03": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "lane04": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "lane05": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "lane06": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane07": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane08": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "lane09": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane10": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "lane11": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "lane12": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "dock01": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+    ],
+    "dock02": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "dock03": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "dock04": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "dock05": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "dock06": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "dock07": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "dock08": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "dock09": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "dock10": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "dock11": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "dock12": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

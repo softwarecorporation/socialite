@@ -1,0 +1,413 @@
+{
+  "contrast": {
+    "original": "7338b8a6f673e2c73919c4118db4861b04008157f5fd2d2d4e7630d293ae11b8",
+    "packet": "bc52c35609a208e4e4dd484c09a59678828fae70d992005b1bcb2955d2f1162f",
+    "missing": [],
+    "models": {
+      "deepseek-v4.1-flash": {
+        "sha256": "7666d38e37b60ca5f053e895d5dca6d2656e0bfab564139f9d8c9b41953d69d9",
+        "decisions": "JJSJSJJJJSSJJSJJSJJJSSSJSJJSSJSSSSSJJSJJSJSSJJSSJJJJJSJSSJSJJJJSJSSJSJJJJJSSJJSSSSJSJSJJJJSSSJSJSJSJJJJJSSJJSJSJJJSJJSSSSJJJSJSJJSSSSSSJJSSSSSSSJSJJJSJJSJJSJJSSJSJSSSJJJJSJSJSSJSSSSJJSJSJJJSSJJJSJSSSJJSSSSSJSJJJJJJJSJJSJSJJJSSSJJSJSSJSSSJSSSJJJSJSJJSJSJJJSJSJSSJJJSJSSSSSSJS",
+        "jokes_caught": 140,
+        "serious_correct": 131,
+        "balanced": 0.9889351037167387,
+        "reader_minus_model": {
+          "jokes_caught": 113,
+          "serious_correct": 125,
+          "balanced": 0.8706340318882313,
+          "difference_pp": -11.83,
+          "paired_95_pp": [
+            -15.82,
+            -7.91
+          ],
+          "gained": 2,
+          "lost": 35
+        }
+      },
+      "grok-4.7": {
+        "sha256": "4a8bff0acdc67c5c0f7715266663ff96791eb8cb433b870d780550972a2c0501",
+        "decisions": "SJSJSJSJJSSJJSJJSJJJSSSJSJJSSJSSSSSJJSJJSJSSJJSSJJSJJSJSSJSSJJJSJSSJSJJJJJSSJJSSSSJSJJJJJJSSSJSJSJSJJJJJSSJJSJSJJJSJJSSSSJJJSJSJJSSSSSSJJSSSSSSSJSJJJSJJSJJSJJSSJSJSSJJJJJSJSJSSJSSSSJJSJSJJJSSJJJSJSSSJJSSSSSJSJJJJJJJSJJSJSJJJSSSJJSSSSJSSSJSSSJJJSSSJJSJSJJJSJSJSSJJJSJSSSSSSJS",
+        "jokes_caught": 136,
+        "serious_correct": 131,
+        "balanced": 0.9747507065536181,
+        "reader_minus_model": {
+          "jokes_caught": 113,
+          "serious_correct": 125,
+          "balanced": 0.8706340318882313,
+          "difference_pp": -10.41,
+          "paired_95_pp": [
+            -14.73,
+            -6.14
+          ],
+          "gained": 6,
+          "lost": 35
+        }
+      },
+      "muse-wonder-1.0": {
+        "sha256": "8a70ea9a81995dab753595caae9635c73c93f6fdc9e99c40dce00a11218bb1f6",
+        "decisions": "JJSJSJJJJSSJJSJJSJJJSSSJSJJSSJSSSSSJJSJJSJSSJJSSJJSJJSJSSJSJJJJSJSSJSJJJJJSSJJSSSSJSJSJJJJSSSJSJSJSJJJJJSSJJSJSJJJSJJSSSSJJJSJSJJSSSSSSJJSSSSSSSJSJJJSJJSJJSJJSSJSJSSSJJJJSJSJSSJSSSSJJSJSJJJSSJJJSJSSSJJSSSSSJSJJJJJJJSJJSJSJJJSSSJJSJSSJSSSJSSSJJJSJSJJSJSJJJSJSJSSJJJSSSSSSSSJS",
+        "jokes_caught": 139,
+        "serious_correct": 132,
+        "balanced": 0.9891484029221991,
+        "reader_minus_model": {
+          "jokes_caught": 113,
+          "serious_correct": 125,
+          "balanced": 0.8706340318882313,
+          "difference_pp": -11.85,
+          "paired_95_pp": [
+            -15.84,
+            -7.93
+          ],
+          "gained": 2,
+          "lost": 35
+        }
+      }
+    },
+    "simultaneous_95_pp": {
+      "gemini-4-hydrogen": [
+        -18.07,
+        -7.8
+      ],
+      "gemini-4-neon": [
+        -18.07,
+        -7.8
+      ],
+      "glm-5.3": [
+        -16.97,
+        -6.69
+      ],
+      "gpt-6-luna": [
+        -12.16,
+        -1.89
+      ],
+      "gpt-6.2-astra": [
+        -18.07,
+        -7.8
+      ],
+      "haiku-5.5": [
+        -12.16,
+        -1.89
+      ],
+      "kimi-k3.1-pro": [
+        -17.34,
+        -7.07
+      ],
+      "mimo-v2.6-pro": [
+        -16.99,
+        -6.72
+      ],
+      "opus-5.5": [
+        -17.32,
+        -7.05
+      ],
+      "deepseek-v4.1-flash": [
+        -16.97,
+        -6.69
+      ],
+      "grok-4.7": [
+        -15.55,
+        -5.28
+      ],
+      "muse-wonder-1.0": [
+        -16.99,
+        -6.72
+      ]
+    },
+    "without_writer_pp": {
+      "acall": {
+        "gemini-4-hydrogen": -12.48,
+        "gemini-4-neon": -12.48,
+        "glm-5.3": -11.15,
+        "gpt-6-luna": -6.25,
+        "gpt-6.2-astra": -12.48,
+        "haiku-5.5": -7.55,
+        "kimi-k3.1-pro": -12.02,
+        "mimo-v2.6-pro": -11.18,
+        "opus-5.5": -11.57,
+        "deepseek-v4.1-flash": -11.15,
+        "grok-4.7": -10.3,
+        "muse-wonder-1.0": -11.18
+      },
+      "ccall": {
+        "gemini-4-hydrogen": -12.08,
+        "gemini-4-neon": -12.08,
+        "glm-5.3": -11.2,
+        "gpt-6-luna": -6.29,
+        "gpt-6.2-astra": -12.08,
+        "haiku-5.5": -6.29,
+        "kimi-k3.1-pro": -11.2,
+        "mimo-v2.6-pro": -11.63,
+        "opus-5.5": -11.17,
+        "deepseek-v4.1-flash": -11.17,
+        "grok-4.7": -9.9,
+        "muse-wonder-1.0": -11.2
+      },
+      "fcall": {
+        "gemini-4-hydrogen": -14.29,
+        "gemini-4-neon": -14.29,
+        "glm-5.3": -12.96,
+        "gpt-6-luna": -7.2,
+        "gpt-6.2-astra": -14.29,
+        "haiku-5.5": -7.65,
+        "kimi-k3.1-pro": -13.41,
+        "mimo-v2.6-pro": -12.98,
+        "opus-5.5": -13.39,
+        "deepseek-v4.1-flash": -12.96,
+        "grok-4.7": -11.25,
+        "muse-wonder-1.0": -12.98
+      },
+      "gcall": {
+        "gemini-4-hydrogen": -12.51,
+        "gemini-4-neon": -12.51,
+        "glm-5.3": -11.18,
+        "gpt-6-luna": -8.55,
+        "gpt-6.2-astra": -12.51,
+        "haiku-5.5": -6.77,
+        "kimi-k3.1-pro": -11.63,
+        "mimo-v2.6-pro": -11.2,
+        "opus-5.5": -12.06,
+        "deepseek-v4.1-flash": -11.63,
+        "grok-4.7": -10.37,
+        "muse-wonder-1.0": -12.08
+      },
+      "hcall": {
+        "gemini-4-hydrogen": -12.87,
+        "gemini-4-neon": -12.87,
+        "glm-5.3": -12.42,
+        "gpt-6-luna": -6.7,
+        "gpt-6.2-astra": -12.87,
+        "haiku-5.5": -7.6,
+        "kimi-k3.1-pro": -12.45,
+        "mimo-v2.6-pro": -12.02,
+        "opus-5.5": -12.42,
+        "deepseek-v4.1-flash": -12.0,
+        "grok-4.7": -10.28,
+        "muse-wonder-1.0": -11.57
+      },
+      "tcall": {
+        "gemini-4-hydrogen": -13.41,
+        "gemini-4-neon": -13.41,
+        "glm-5.3": -12.08,
+        "gpt-6-luna": -7.2,
+        "gpt-6.2-astra": -13.41,
+        "haiku-5.5": -6.32,
+        "kimi-k3.1-pro": -12.53,
+        "mimo-v2.6-pro": -12.1,
+        "opus-5.5": -12.51,
+        "deepseek-v4.1-flash": -12.08,
+        "grok-4.7": -10.37,
+        "muse-wonder-1.0": -12.1
+      }
+    }
+  },
+  "replication": {
+    "original": "59396ab30fe49d451ab9f061462bc9a9d2c78489ff4197b8cc955cf43f27655d",
+    "packet": "60ec003f15064c59075b8c9458496d6d845d7f3a1afb3d8bb0a8f9df648cbab0",
+    "missing": [
+      "gemini-4-neon"
+    ],
+    "models": {
+      "deepseek-v4.1-flash": {
+        "sha256": "2598196ae59f1c52cc9836b9e2e42bf97f6fa11e59bb3d7ef2ff46afcd3f6faa",
+        "decisions": "SSSJSSJSSJSJSSJSJSJJSSSJSJSJSSSSSSJSJSJSSJSSJJSJJSJSSJJJSJJJSJJJJJSJSJSJSSSJJJSJJJJSSJSJSJJSSSJSSSSSSSJSSSJJJSSSJJJJJJJJJSJJJJJJSJJJSJSSJSSJSSJSSSJSSJSSJJJSJJJJSJJJSSJJJSJSJSSJSJJSSSJSSSSSSJSJSJJJSJSSSJSJSSSSJJSSJSSSJJSSSJSSJSSSSJSJSJSJJJJJSSJSJSSJJSJJSSSSJJSJJJJSSJSJJSSJJS",
+        "jokes_caught": 132,
+        "serious_correct": 132,
+        "balanced": 0.9643257078867381,
+        "reader_minus_model": {
+          "jokes_caught": 106,
+          "serious_correct": 119,
+          "balanced": 0.8232549458753267,
+          "difference_pp": -14.11,
+          "paired_95_pp": [
+            -19.11,
+            -9.41
+          ],
+          "gained": 7,
+          "lost": 46
+        }
+      },
+      "gemini-4-hydrogen": {
+        "sha256": "57b5f5d0ee7c5a34e46a5b4f6b2683f1e50e2214fc4835771ca3421f603c5e60",
+        "decisions": "SSSJSSJSSJSJSSSSJJJJSJSJSJSJSSSSSSJSJSJSSJSSJJSJJSJSSJJJSJJJSJJJJJSJSJSJSSSJJJSJJJJSSJSJSJJSSSJSSSSSSSJSSSJJJSSSJJJJJJJJJSJJJJJJSJJJSJSSJSSJSJJSSJJJSJSSJJJSJJJJSJJJJJJJJSJSJSSJSJJSSSJSSSSSSJSJSJJJSJSSSJSJSSSSJJSSJSSSJJSSSJSSJSSSSJSJSJSJJJJJSSJSJSSJJSJJSJSSJJSJJJJSJJSJJSSJJS",
+        "jokes_caught": 141,
+        "serious_correct": 133,
+        "balanced": 1.0,
+        "reader_minus_model": {
+          "jokes_caught": 106,
+          "serious_correct": 119,
+          "balanced": 0.8232549458753267,
+          "difference_pp": -17.67,
+          "paired_95_pp": [
+            -22.31,
+            -13.4
+          ],
+          "gained": 0,
+          "lost": 49
+        }
+      },
+      "grok-4.7": {
+        "sha256": "988b2e0bc1588bb76af5bb218683e1baedb18ed1a0bdd306296b7d78a760fd21",
+        "decisions": "SSSJSSJSSJSJSSSSJJJJSJSJSJSJSSSSSSJSJSJSSJSSJJSJJSJSSJJJSJJJSJJJJJSJSJSJSSSJJJSJJJJSSJSJSJJSSSJSSSSSSSJSSSJJJSSSJJJJJJJJJSJJJJJJSJJJSJSSJSSJSSJSSJJJSJSSJJJSJJJJSJJJJJJJJSJSJSSJSJJSSSJSSSSSSJSJSJJJSJSSSJSJSSSSJJSSJSSSJJSSSJSSJSSSSJSJSJSJJJJJSSJSJSSJJSJJSJSSJJSJJJJSJJSJJSSJJS",
+        "jokes_caught": 140,
+        "serious_correct": 133,
+        "balanced": 0.9964539007092199,
+        "reader_minus_model": {
+          "jokes_caught": 106,
+          "serious_correct": 119,
+          "balanced": 0.8232549458753267,
+          "difference_pp": -17.32,
+          "paired_95_pp": [
+            -21.99,
+            -13.0
+          ],
+          "gained": 1,
+          "lost": 49
+        }
+      },
+      "muse-wonder-1.0": {
+        "sha256": "87cd099251967645657b6948a568e5493bd6036bf90d07e752091ebdbdf8edc6",
+        "decisions": "SSSJSSJSSJSJSSJSJSJJSJSJSJSJSSSSSSJSJSJSSJSSJJSJJSJSSJJJSJJJSJJJJJSJSJSJSSSJJJSJJJJSSJSJSJJSSSJSSSSSSSJSSSJJJSSSJJJJJJJJJSJJJJJJSJJJSJSSJSSJSSJSSJJJSJSSJJJSJJJJSJJJJJJJJSJSJSSJSJJSSSJSSSSSSJSJSJJJSJSSSJSJSSSSJJSSJSSSJJSSSJSSJSSSSJSJSJSJJJJJSSJSJSSJJSJJSJSSJJSJJJJSJJSJJSSJJS",
+        "jokes_caught": 139,
+        "serious_correct": 132,
+        "balanced": 0.9891484029221991,
+        "reader_minus_model": {
+          "jokes_caught": 106,
+          "serious_correct": 119,
+          "balanced": 0.8232549458753267,
+          "difference_pp": -16.59,
+          "paired_95_pp": [
+            -21.26,
+            -12.25
+          ],
+          "gained": 2,
+          "lost": 48
+        }
+      }
+    },
+    "simultaneous_95_pp": {
+      "glm-5.3": [
+        -22.33,
+        -10.85
+      ],
+      "gpt-6-luna": [
+        -19.65,
+        -8.18
+      ],
+      "gpt-6.2-astra": [
+        -23.06,
+        -11.58
+      ],
+      "haiku-5.5": [
+        -16.82,
+        -5.34
+      ],
+      "kimi-k3.1-pro": [
+        -22.7,
+        -11.23
+      ],
+      "mimo-v2.6-pro": [
+        -20.2,
+        -8.72
+      ],
+      "opus-5.5": [
+        -21.99,
+        -10.52
+      ],
+      "deepseek-v4.1-flash": [
+        -19.84,
+        -8.37
+      ],
+      "gemini-4-hydrogen": [
+        -23.41,
+        -11.94
+      ],
+      "grok-4.7": [
+        -23.06,
+        -11.58
+      ],
+      "muse-wonder-1.0": [
+        -22.33,
+        -10.85
+      ]
+    },
+    "without_writer_pp": {
+      "club": {
+        "glm-5.3": -15.26,
+        "gpt-6-luna": -12.96,
+        "gpt-6.2-astra": -16.14,
+        "haiku-5.5": -10.37,
+        "kimi-k3.1-pro": -15.71,
+        "mimo-v2.6-pro": -12.69,
+        "opus-5.5": -14.85,
+        "deepseek-v4.1-flash": -13.12,
+        "gemini-4-hydrogen": -16.56,
+        "grok-4.7": -16.14,
+        "muse-wonder-1.0": -15.26
+      },
+      "jet": {
+        "glm-5.3": -19.06,
+        "gpt-6-luna": -16.31,
+        "gpt-6.2-astra": -19.48,
+        "haiku-5.5": -13.32,
+        "kimi-k3.1-pro": -19.06,
+        "mimo-v2.6-pro": -16.92,
+        "opus-5.5": -18.2,
+        "deepseek-v4.1-flash": -16.49,
+        "gemini-4-hydrogen": -19.91,
+        "grok-4.7": -19.48,
+        "muse-wonder-1.0": -19.06
+      },
+      "lathe": {
+        "glm-5.3": -15.62,
+        "gpt-6-luna": -13.32,
+        "gpt-6.2-astra": -16.49,
+        "haiku-5.5": -9.85,
+        "kimi-k3.1-pro": -16.07,
+        "mimo-v2.6-pro": -13.48,
+        "opus-5.5": -15.64,
+        "deepseek-v4.1-flash": -13.05,
+        "gemini-4-hydrogen": -16.92,
+        "grok-4.7": -16.49,
+        "muse-wonder-1.0": -15.62
+      },
+      "till": {
+        "glm-5.3": -18.14,
+        "gpt-6-luna": -14.92,
+        "gpt-6.2-astra": -18.59,
+        "haiku-5.5": -12.41,
+        "kimi-k3.1-pro": -18.59,
+        "mimo-v2.6-pro": -15.59,
+        "opus-5.5": -17.74,
+        "deepseek-v4.1-flash": -15.59,
+        "gemini-4-hydrogen": -19.01,
+        "grok-4.7": -18.59,
+        "muse-wonder-1.0": -18.14
+      },
+      "venue": {
+        "glm-5.3": -14.22,
+        "gpt-6-luna": -11.92,
+        "gpt-6.2-astra": -15.1,
+        "haiku-5.5": -9.4,
+        "kimi-k3.1-pro": -15.1,
+        "mimo-v2.6-pro": -12.1,
+        "opus-5.5": -14.25,
+        "deepseek-v4.1-flash": -11.68,
+        "gemini-4-hydrogen": -15.52,
+        "grok-4.7": -15.1,
+        "muse-wonder-1.0": -14.22
+      },
+      "vine": {
+        "glm-5.3": -17.24,
+        "gpt-6-luna": -14.06,
+        "gpt-6.2-astra": -18.12,
+        "haiku-5.5": -11.12,
+        "kimi-k3.1-pro": -17.27,
+        "mimo-v2.6-pro": -15.97,
+        "opus-5.5": -16.85,
+        "deepseek-v4.1-flash": -14.7,
+        "gemini-4-hydrogen": -18.12,
+        "grok-4.7": -18.12,
+        "muse-wonder-1.0": -17.24
+      }
+    }
+  }
+}

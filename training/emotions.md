@@ -125,6 +125,17 @@ Keep the eight sets of development and BRIGHTER scores from the comparison above
 shasum -a 256 .cache/goemotions/group_cutoffs.json
 ```
 
+For the [four rules for combining scores](within_group.md), also keep the original GoEmotions test scores. Fit the cutoffs before either replay. These commands run on CPU with no network access or decoder calls:
+
+```sh
+"$M" -m training.within_group fit
+"$M" -m training.within_group compare
+cmp .cache/goemotions/within_group/cutoffs.json benchmarks/affect/within_group/cutoffs.json
+cmp .cache/goemotions/within_group/comparison.json benchmarks/affect/within_group/comparison.json
+```
+
+Each `gaps` entry compares Socialite using noisy OR with the named reader and rule. An unqualified reader name also means noisy OR. In `changes`, `gained` and `lost` count true labels. `added` and `removed` count false calls. The reference is each reader's own maximum rule.
+
 ## Retrain the readout
 
 Use a separate checkout. The final command below writes `socialite/emotions.npz`. You can restart the encoder after an interruption. It checks each completed batch against the exact input, decoder revision and block numbers before reusing it.

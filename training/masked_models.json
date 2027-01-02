@@ -1,0 +1,54 @@
+{
+  "deberta": {
+    "repo": "bamnlp/emotionhub-deberta-v3-base-full-crowd-envent-writer",
+    "revision": "ad4bb42793a896de4b53f6b6f648c215b3a9eeb7",
+    "files": {
+      "model.safetensors": "e42605e4f2e2c0af2970d67249846c69ee10719922806b5a4e66b1ea27e20c4b",
+      "config.json": "0918ffae5526140902a4720f70a59916faa5fcf39faeb8e58478fa4488eb02f5",
+      "tokenizer.json": "c06eeb047f6d91e9ee3f68ec49ca69ec9043b8ca9ae4adbba9965f50b7ba0430",
+      "tokenizer_config.json": "56f16a46b18f056e6e6e5a9192b44caf890b1d5f10a726ec1107e8014770472d",
+      "card.json": "d22a762efed745598637b79acd8399018990f1fe1ef1b2216779d82d745dc434"
+    },
+    "parameters": 184431372,
+    "thresholds": [
+      0.45,
+      0.8,
+      0.4,
+      0.65,
+      0.9,
+      0.9,
+      0.6,
+      0.3,
+      0.65,
+      0.45,
+      0.65,
+      0.5
+    ]
+  },
+  "xlmr": {
+    "repo": "bamnlp/emotionhub-xlmr-base-full-crowd-envent-writer",
+    "revision": "c219bcdbdfca09bc7badd53b4344dbfcda4ef726",
+    "files": {
+      "model.safetensors": "a6b0cd6e35dcc1943351deada5b563375e97c0c03120da0866f83cb64db8f8ca",
+      "config.json": "b80fa0ce27a9865e41b5fd6281d1ff7faee0402c59e0eb7f3913d28653d5bb0c",
+      "tokenizer.json": "22c08e6281dd0e52dc068a084ac98ef2f8802277af65f5e469e22a35be598e6a",
+      "tokenizer_config.json": "04880b6cff2abdd24718e6425cf4c367e9b4ed341f7f9c5b40587cccd5893e69",
+      "card.json": "bcd997d1c0adc9a8697a81476ea70128f6e2341db1e454da2a4839ddbb025ab5"
+    },
+    "parameters": 278052876,
+    "thresholds": [
+      0.6,
+      0.85,
+      0.35,
+      0.35,
+      0.55,
+      0.65,
+      0.6,
+      0.4,
+      0.5,
+      0.5,
+      0.4,
+      0.6
+    ]
+  }
+}

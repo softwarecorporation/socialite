@@ -1,0 +1,57 @@
+{
+  "recipe": "hard",
+  "seed": 44,
+  "trainable": 139264,
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "train_sha256": "1d31108776444c4be316fee87c8dd0ef855f87c1847f77852ccbfe108a8a066c",
+  "epochs": [
+    {
+      "epoch": 1,
+      "sha256": "0f8428caff6dff654658a8a33152a0c4805e86566e371037aeac7437dc23b490",
+      "mean_loss": 0.599126598705368,
+      "max_norm": 6.9070634841918945
+    },
+    {
+      "epoch": 2,
+      "sha256": "87a1753eef83cd11133cffec2f25ae9332c90c1a70f216ffb1925ff8a18ac811",
+      "mean_loss": 0.4547419975220691,
+      "max_norm": 3.7805464267730713
+    },
+    {
+      "epoch": 3,
+      "sha256": "efaee262c695876e9b716c7db7cfc8145bc6c258ec2e7d98ff89b95208576de4",
+      "mean_loss": 0.3690799732554296,
+      "max_norm": 1.9519299268722534
+    },
+    {
+      "epoch": 4,
+      "sha256": "64b9b4ae4d21698d03706cc9352a6ac2780ededf37418017e9ac04b04df1df4c",
+      "mean_loss": 0.2953051906606561,
+      "max_norm": 2.104926824569702
+    },
+    {
+      "epoch": 5,
+      "sha256": "989e49ad8efaa2e9e891d0eca230d20f0e161d4131f9466393af548508bf9f85",
+      "mean_loss": 0.2172522372013191,
+      "max_norm": 2.324273109436035
+    },
+    {
+      "epoch": 6,
+      "sha256": "bbd20de89b3f5d35e788c33c76eef67e6876ccd51f499422fa5dc54c03227012",
+      "mean_loss": 0.16924495143821333,
+      "max_norm": 1.8677833080291748
+    },
+    {
+      "epoch": 7,
+      "sha256": "e95d2363c3cdf195e85ab9302b97e98872748701d0b6bd0421f1e57dcadc5ade",
+      "mean_loss": 0.12942273321614267,
+      "max_norm": 1.6434673070907593
+    },
+    {
+      "epoch": 8,
+      "sha256": "9b77cc6e26ed5b7d7fa457595742b2071c35ad9c0a68c1688f583a67fbbb9d2d",
+      "mean_loss": 0.09214332795982046,
+      "max_norm": 1.98716402053833
+    }
+  ]
+}

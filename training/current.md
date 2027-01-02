@@ -1,0 +1,21 @@
+# Does the evidence check work on new writing?
+
+An assignment can put a person on a shift they love, one they dread or one they never asked for. On [earlier passages](basis.md), checking the source of the preference separately from its direction solved 30 of 48 situations. We designed that question after seeing the earlier mistakes. The [trained alternative](evidence_fit.md) failed its checks. Here we test only the fixed six-question procedure against the earlier readers, with no new training.
+
+## Lock the questions before the stories exist
+
+Use the same four-bit Qwen3.5-9B, one passage per context. The [candidate](basis.py) scores four possible sources of evidence in all four cyclic orders. Average the scores by meaning, then compare the strongest sign of a current view or free choice with the strongest reason to withhold judgment. Ask about direction in both orders and average by meaning. Withhold on either tie. The two extra binary questions belong to a control only. No decoder gets another version, another reader's answer or the intended label. Keep the original 512-token limit.
+
+Keep the [direct question and four original fits](preferences.md), including scores alone and the combined classifier. Check the original fit digest before reading. Also keep the stronger [reminder controls](opinion.md): the first letter decision and the average of the word scores. Use the same prompts and scores as before. Separately compare one order of the evidence question, a binary evidence question, the direct question's original direction, and its original decision about whether the text gives a view. Don't substitute a control for the candidate.
+
+Ask eight new [writing sessions](current_writers.md) for six situations each. Keep the six kinds of change from the earlier exercise but vary the settings and how people learn the information. Have independent readers review the intended distinctions. Correct ambiguity, formatting or a wrong key before scoring, never in response to test results. Check for repeated passages and overlap with earlier writing. Freeze the final text and three new shuffled packets. Each packet contains one version per situation with no writing group, situation identifier or key. Use the same passage, person, goal, option and three-way direct question for outside readers. The local evidence check uses more calls and different instructions, so this compares complete procedures, not equal computation.
+
+Request the [same twelve outside routes](stakes.md) through existing connections. Each gets three fresh sessions. Keep first answers. Count invalid, repeated or missing choices as misses. Report any routes that fail before finishing separately. Do not use these outputs for training or choosing a reader. Fictional examples don't establish how any real person feels.
+
+## What would count as a gain?
+
+Count a situation only if the reader gets all three versions right. Reuse the [previous scoring](preferences.py), with the same 50,000 draws of eight entire sessions, seed 1776. Report ordinary and Bonferroni-adjusted 95% percentile intervals for the candidate's lead in complete situations. Adjust separately for seven earlier local readers, four procedural controls and all complete outside routes. Also remove each session in turn. Keep wrong directions, guesses on open passages, missed preferences, unsupported positive and negative answers and all invalid answers visible.
+
+To claim a gain over a reader, require a positive adjusted lower bound, a positive lead with each session omitted, more individual answers right, no more guesses and no more unsupported wishes or aversions. Apply that rule separately to every comparison. Credit the source check only against the control retaining the direct question's decision about presence. Credit four source types over two only against the binary control. Don't claim an advantage over a trained reader based only on a gain over asking directly.
+
+The evidence check merits a standalone experimental command only if it clears the direct question by this rule, solves more situations than words alone, finds at least 40 of 48 wishes and 40 of 48 aversions, reverses at most four preferences and guesses at most 16 times. Keep it separate from `signals`. It answers a question about a named person and one option. It cannot establish necessity or consent.

@@ -45,18 +45,18 @@ def validation():
     return [s for s, use in zip(texts, keep, strict=True) if use], labels
 
 
-def state_blocks(split, texts, encoder=None):
+def state_blocks(split, texts, encoder=None, *, render=question, answers=ANSWERS, max_tokens=512):
     """Only keep prompt digests and features locally. A partial shard is never a checkpoint."""
     directory = OUTPUT / split
     if encoder is not None:
         directory.mkdir(parents=True, exist_ok=True)
     for start in range(0, len(texts), 64):
-        prompts = [question(t) for t in texts[start:start + 64]]
-        source = json.dumps([REVISIONS["9B"], query.LAYER, ANSWERS, prompts])
+        prompts = [render(t) for t in texts[start:start + 64]]
+        source = json.dumps([REVISIONS["9B"], query.LAYER, answers, prompts])
         signature = sha256(source.encode()).hexdigest()
         path = directory / f"{start:04}.npz"
         if not path.exists() and encoder is not None:
-            values = [np.concatenate(query.features(encoder, prompt, ANSWERS, check=i == 0))
+            values = [np.concatenate(query.features(encoder, prompt, answers, check=i == 0, max_tokens=max_tokens))
                       for i, prompt in enumerate(prompts)]
             matrix = np.stack(values)
             with tempfile.TemporaryDirectory(dir=directory) as tmp:
@@ -66,7 +66,7 @@ def state_blocks(split, texts, encoder=None):
             print(split, start + len(values), "of", len(texts), flush=True)
         with np.load(path, allow_pickle=False) as data:
             x = data["x"]
-            if (str(data["signature"]) != signature or x.shape != (len(prompts), 4096 + N)
+            if (str(data["signature"]) != signature or x.shape != (len(prompts), 4096 + len(answers))
                     or x.dtype != np.float32 or not np.isfinite(x).all()
                     or str(data["checksum"]) != sha256(x.tobytes()).hexdigest()):
                 raise ValueError(f"Invalid question checkpoint: {path}")

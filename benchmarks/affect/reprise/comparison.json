@@ -1,0 +1,1287 @@
+{
+  "source": {
+    "model": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+    "training": "c25924e20d50609a9c62887c3e30e3c4b88fdf957828c957b761e3c64f0107aa",
+    "plan": "ed12167773b09c8ae9414cfe82295e3f5b4936c93f39fa23b302dacf4178dfd7",
+    "authors": "18d3dd85a436d626e7aba82f464037d8e7cf447f8e169085bf9dcdf24376b6e4",
+    "writing": "4bb84703646429c8fa37c658e17f308f4db81c1c3af7c7da613fba09dce55a0e",
+    "questions": "1fbd1bbe7e63144b1a3fd074b7472e9b8b9ef6337b27dc830ec4c5fc40e9b629",
+    "packets": [
+      "fcc2fd92602a265471ab2ea6a1ead661c1c97bffea4cecd360160f74d78502f6",
+      "dc40deb6b33f5c224faea7ea8cc9cf7206b1c106a5fbc26393c1ef2b663b3cae",
+      "8467a40986527778d988d56c69e3d1b85c1026befa4a294ecb6ce26d395004f4",
+      "52e26bf8b4f9c79de09829af01e7335513c6d3ff9eed9d8fd45bf8ee4300cc80"
+    ]
+  },
+  "local": "5b57dcd4063431e528422c1123af1ece67c13ad25df4c6a81c15d485cb2dbe69",
+  "fit": "09ff41eb735bf4a7d67cb489d42eb59fa9a3000ed076a2187d056ae4b54d18c1",
+  "outside": {
+    "gpt-6.2-astra": [
+      "9a6d390fc4799d6bd88b99ec8212a6943da795c55c62b9fc949807cd1025e9ff",
+      "86b23398c7bb1c8e010ccc8162529bb4a7534f6575b44c6dea58e6b0db781fbf",
+      "93b826da37f97f3bcd305847122e6bfbfae3dcacb4e67b1e1f9fbeb3a2e38a15",
+      "871dacebdb82a871fd5c57b907654121b7cfb75cb50a79df06b55d3c9b17b076"
+    ],
+    "opus-5.5": [
+      "9a6d390fc4799d6bd88b99ec8212a6943da795c55c62b9fc949807cd1025e9ff",
+      "86b23398c7bb1c8e010ccc8162529bb4a7534f6575b44c6dea58e6b0db781fbf",
+      "93b826da37f97f3bcd305847122e6bfbfae3dcacb4e67b1e1f9fbeb3a2e38a15",
+      "871dacebdb82a871fd5c57b907654121b7cfb75cb50a79df06b55d3c9b17b076"
+    ],
+    "glm-5.3": [
+      "9a6d390fc4799d6bd88b99ec8212a6943da795c55c62b9fc949807cd1025e9ff",
+      "86b23398c7bb1c8e010ccc8162529bb4a7534f6575b44c6dea58e6b0db781fbf",
+      "93b826da37f97f3bcd305847122e6bfbfae3dcacb4e67b1e1f9fbeb3a2e38a15",
+      "871dacebdb82a871fd5c57b907654121b7cfb75cb50a79df06b55d3c9b17b076"
+    ]
+  },
+  "missing": {},
+  "labels": [
+    "none",
+    "feeling",
+    "wish",
+    "need"
+  ],
+  "results": {
+    "direct": {
+      "complete": 12,
+      "by_session": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "correct": 84,
+      "by_label": [
+        15,
+        23,
+        23,
+        23
+      ],
+      "three": 21,
+      "false_claims": 9,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 3,
+      "by_frame": {
+        "S": 1,
+        "T": 5,
+        "F": 1,
+        "H": 2
+      }
+    },
+    "split": {
+      "complete": 0,
+      "by_session": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "correct": 25,
+      "by_label": [
+        24,
+        0,
+        1,
+        0
+      ],
+      "three": 0,
+      "false_claims": 0,
+      "misses": 71,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "visible": {
+      "complete": 13,
+      "by_session": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "correct": 85,
+      "by_label": [
+        15,
+        23,
+        23,
+        24
+      ],
+      "three": 22,
+      "false_claims": 9,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 2,
+      "by_frame": {
+        "S": 1,
+        "T": 5,
+        "F": 1,
+        "H": 2
+      }
+    },
+    "forward": {
+      "complete": 0,
+      "by_session": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "correct": 24,
+      "by_label": [
+        24,
+        0,
+        0,
+        0
+      ],
+      "three": 0,
+      "false_claims": 0,
+      "misses": 72,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "reverse": {
+      "complete": 3,
+      "by_session": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "correct": 60,
+      "by_label": [
+        22,
+        15,
+        16,
+        7
+      ],
+      "three": 3,
+      "false_claims": 2,
+      "misses": 34,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 1,
+        "H": 0
+      }
+    },
+    "kind": {
+      "complete": 0,
+      "by_session": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "correct": 70,
+      "by_label": [
+        0,
+        23,
+        23,
+        24
+      ],
+      "three": 22,
+      "false_claims": 24,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 2,
+      "by_frame": {
+        "S": 6,
+        "T": 6,
+        "F": 6,
+        "H": 6
+      }
+    },
+    "transfer": {
+      "complete": 12,
+      "by_session": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "correct": 81,
+      "by_label": [
+        23,
+        18,
+        20,
+        20
+      ],
+      "three": 12,
+      "false_claims": 1,
+      "misses": 12,
+      "invalid": 0,
+      "wrong_kind": 2,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "masked": {
+      "complete": 9,
+      "by_session": [
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "correct": 75,
+      "by_label": [
+        24,
+        14,
+        17,
+        20
+      ],
+      "three": 9,
+      "false_claims": 0,
+      "misses": 19,
+      "invalid": 0,
+      "wrong_kind": 2,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "full": {
+      "complete": 9,
+      "by_session": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2
+      ],
+      "correct": 72,
+      "by_label": [
+        23,
+        12,
+        21,
+        16
+      ],
+      "three": 9,
+      "false_claims": 1,
+      "misses": 22,
+      "invalid": 0,
+      "wrong_kind": 1,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "margins": {
+      "complete": 6,
+      "by_session": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "correct": 67,
+      "by_label": [
+        24,
+        13,
+        15,
+        15
+      ],
+      "three": 6,
+      "false_claims": 0,
+      "misses": 28,
+      "invalid": 0,
+      "wrong_kind": 1,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "unpaired": {
+      "complete": 11,
+      "by_session": [
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "correct": 74,
+      "by_label": [
+        24,
+        13,
+        18,
+        19
+      ],
+      "three": 11,
+      "false_claims": 0,
+      "misses": 21,
+      "invalid": 0,
+      "wrong_kind": 1,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "joined": {
+      "complete": 11,
+      "by_session": [
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "correct": 77,
+      "by_label": [
+        24,
+        13,
+        21,
+        19
+      ],
+      "three": 11,
+      "false_claims": 0,
+      "misses": 18,
+      "invalid": 0,
+      "wrong_kind": 1,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "joint": {
+      "complete": 21,
+      "by_session": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 93,
+      "by_label": [
+        23,
+        24,
+        23,
+        23
+      ],
+      "three": 22,
+      "false_claims": 1,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 2,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 1,
+        "H": 0
+      }
+    },
+    "ordinary": {
+      "complete": 19,
+      "by_session": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 91,
+      "by_label": [
+        22,
+        23,
+        23,
+        23
+      ],
+      "three": 21,
+      "false_claims": 2,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 3,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 1,
+        "H": 0
+      }
+    },
+    "context": {
+      "complete": 20,
+      "by_session": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 91,
+      "by_label": [
+        22,
+        23,
+        23,
+        23
+      ],
+      "three": 21,
+      "false_claims": 2,
+      "misses": 2,
+      "invalid": 0,
+      "wrong_kind": 1,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 1,
+        "H": 0
+      }
+    },
+    "intact": {
+      "complete": 18,
+      "by_session": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "correct": 90,
+      "by_label": [
+        21,
+        23,
+        23,
+        23
+      ],
+      "three": 21,
+      "false_claims": 3,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 3,
+      "by_frame": {
+        "S": 0,
+        "T": 1,
+        "F": 1,
+        "H": 1
+      }
+    },
+    "scores": {
+      "complete": 17,
+      "by_session": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 88,
+      "by_label": [
+        20,
+        23,
+        22,
+        23
+      ],
+      "three": 20,
+      "false_claims": 4,
+      "misses": 1,
+      "invalid": 0,
+      "wrong_kind": 3,
+      "by_frame": {
+        "S": 0,
+        "T": 3,
+        "F": 1,
+        "H": 0
+      }
+    },
+    "gpt-6.2-astra": {
+      "complete": 24,
+      "by_session": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 96,
+      "by_label": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "three": 24,
+      "false_claims": 0,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "opus-5.5": {
+      "complete": 24,
+      "by_session": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 96,
+      "by_label": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "three": 24,
+      "false_claims": 0,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    },
+    "glm-5.3": {
+      "complete": 24,
+      "by_session": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "correct": 96,
+      "by_label": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "three": 24,
+      "false_claims": 0,
+      "misses": 0,
+      "invalid": 0,
+      "wrong_kind": 0,
+      "by_frame": {
+        "S": 0,
+        "T": 0,
+        "F": 0,
+        "H": 0
+      }
+    }
+  },
+  "gaps": {
+    "direct": {
+      "delta": 9,
+      "interval": [
+        5,
+        13
+      ],
+      "adjusted": [
+        3,
+        15
+      ],
+      "omitted": [
+        7,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        8,
+        9,
+        8,
+        9
+      ],
+      "extreme": 32,
+      "ahead": false,
+      "behind": false
+    },
+    "split": {
+      "delta": 21,
+      "interval": [
+        18,
+        24
+      ],
+      "adjusted": [
+        16,
+        24
+      ],
+      "omitted": [
+        19,
+        19,
+        19,
+        19,
+        20,
+        19,
+        20,
+        20,
+        19,
+        19,
+        19,
+        19
+      ],
+      "extreme": 2,
+      "ahead": true,
+      "behind": false
+    },
+    "visible": {
+      "delta": 8,
+      "interval": [
+        3,
+        13
+      ],
+      "adjusted": [
+        0,
+        15
+      ],
+      "omitted": [
+        6,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        9,
+        7,
+        8,
+        7,
+        8
+      ],
+      "extreme": 144,
+      "ahead": false,
+      "behind": false
+    },
+    "forward": {
+      "delta": 21,
+      "interval": [
+        18,
+        24
+      ],
+      "adjusted": [
+        16,
+        24
+      ],
+      "omitted": [
+        19,
+        19,
+        19,
+        19,
+        20,
+        19,
+        20,
+        20,
+        19,
+        19,
+        19,
+        19
+      ],
+      "extreme": 2,
+      "ahead": true,
+      "behind": false
+    },
+    "reverse": {
+      "delta": 18,
+      "interval": [
+        15,
+        21
+      ],
+      "adjusted": [
+        13,
+        23
+      ],
+      "omitted": [
+        17,
+        16,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        16,
+        16,
+        17,
+        16
+      ],
+      "extreme": 2,
+      "ahead": true,
+      "behind": false
+    },
+    "kind": {
+      "delta": 21,
+      "interval": [
+        18,
+        24
+      ],
+      "adjusted": [
+        16,
+        24
+      ],
+      "omitted": [
+        19,
+        19,
+        19,
+        19,
+        20,
+        19,
+        20,
+        20,
+        19,
+        19,
+        19,
+        19
+      ],
+      "extreme": 2,
+      "ahead": true,
+      "behind": false
+    },
+    "transfer": {
+      "delta": 9,
+      "interval": [
+        6,
+        12
+      ],
+      "adjusted": [
+        4,
+        12
+      ],
+      "omitted": [
+        8,
+        8,
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        8,
+        9
+      ],
+      "extreme": 16,
+      "ahead": false,
+      "behind": false
+    },
+    "masked": {
+      "delta": 12,
+      "interval": [
+        8,
+        16
+      ],
+      "adjusted": [
+        6,
+        18
+      ],
+      "omitted": [
+        12,
+        11,
+        11,
+        12,
+        11,
+        11,
+        11,
+        11,
+        10,
+        11,
+        10,
+        11
+      ],
+      "extreme": 8,
+      "ahead": true,
+      "behind": false
+    },
+    "full": {
+      "delta": 12,
+      "interval": [
+        7,
+        17
+      ],
+      "adjusted": [
+        5,
+        19
+      ],
+      "omitted": [
+        12,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        10,
+        12,
+        10,
+        12
+      ],
+      "extreme": 16,
+      "ahead": false,
+      "behind": false
+    },
+    "margins": {
+      "delta": 15,
+      "interval": [
+        11,
+        19
+      ],
+      "adjusted": [
+        9,
+        21
+      ],
+      "omitted": [
+        14,
+        13,
+        14,
+        13,
+        14,
+        14,
+        14,
+        14,
+        13,
+        15,
+        13,
+        14
+      ],
+      "extreme": 4,
+      "ahead": true,
+      "behind": false
+    },
+    "unpaired": {
+      "delta": 10,
+      "interval": [
+        5,
+        15
+      ],
+      "adjusted": [
+        3,
+        17
+      ],
+      "omitted": [
+        10,
+        8,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        8,
+        10
+      ],
+      "extreme": 32,
+      "ahead": false,
+      "behind": false
+    },
+    "joined": {
+      "delta": 10,
+      "interval": [
+        5,
+        15
+      ],
+      "adjusted": [
+        3,
+        17
+      ],
+      "omitted": [
+        10,
+        8,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        8,
+        10
+      ],
+      "extreme": 32,
+      "ahead": false,
+      "behind": false
+    },
+    "ordinary": {
+      "delta": 2,
+      "interval": [
+        0,
+        5
+      ],
+      "adjusted": [
+        0,
+        6
+      ],
+      "omitted": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "extreme": 2048,
+      "ahead": false,
+      "behind": false
+    },
+    "context": {
+      "delta": 1,
+      "interval": [
+        -2,
+        4
+      ],
+      "adjusted": [
+        -4,
+        6
+      ],
+      "omitted": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extreme": 4096,
+      "ahead": false,
+      "behind": false
+    },
+    "intact": {
+      "delta": 3,
+      "interval": [
+        0,
+        6
+      ],
+      "adjusted": [
+        0,
+        8
+      ],
+      "omitted": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3
+      ],
+      "extreme": 1024,
+      "ahead": false,
+      "behind": false
+    },
+    "scores": {
+      "delta": 4,
+      "interval": [
+        1,
+        7
+      ],
+      "adjusted": [
+        0,
+        9
+      ],
+      "omitted": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "extreme": 512,
+      "ahead": false,
+      "behind": false
+    },
+    "gpt-6.2-astra": {
+      "delta": -3,
+      "interval": [
+        -6,
+        0
+      ],
+      "adjusted": [
+        -7,
+        0
+      ],
+      "omitted": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -2,
+        -3,
+        -2,
+        -2,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "extreme": 1024,
+      "ahead": false,
+      "behind": false
+    },
+    "opus-5.5": {
+      "delta": -3,
+      "interval": [
+        -6,
+        0
+      ],
+      "adjusted": [
+        -7,
+        0
+      ],
+      "omitted": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -2,
+        -3,
+        -2,
+        -2,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "extreme": 1024,
+      "ahead": false,
+      "behind": false
+    },
+    "glm-5.3": {
+      "delta": -3,
+      "interval": [
+        -6,
+        0
+      ],
+      "adjusted": [
+        -7,
+        0
+      ],
+      "omitted": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -2,
+        -3,
+        -2,
+        -2,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "extreme": 1024,
+      "ahead": false,
+      "behind": false
+    }
+  },
+  "checks": {
+    "lead": false,
+    "errors": false,
+    "categories": true
+  },
+  "qualified": false
+}

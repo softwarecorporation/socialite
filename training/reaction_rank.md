@@ -1,0 +1,25 @@
+# Which explanation fits this person?
+
+The swimming pool closes for repairs. The lifeguard who reported a loose drain cover has a reason to feel relief. A swimmer who travelled across town for a trial has a reason to feel disappointed. Can a reader learn to compare those explanations without learning a different rule for every feeling?
+
+Keep the 48 [evaluation pairs](stakes.md) out of training, including their answer scores. We already know how the first readers did on them. This comparison can measure progress on specific errors, but the stories aren't new. Use 48 [separate training pairs](reaction_writers.md) from eight other writing sessions. Check that neither an opening nor an ending repeats across sets. Count a pair as correct only if the reader matches both feelings and both causes. Fit one candidate. Fix all methods before reading any training story with the model. Run all controls whatever the results of the earlier comparisons. Never choose a different method on the evaluation pairs.
+
+## Compare each explanation with the alternatives
+
+Use the four-bit Qwen3.5-9B one story at a time. First ask which of four events mattered, just as in the event-first comparison. Keep the model's choice even when it's wrong. All the methods below use that event. Ask about the feeling with [names and descriptions](reactions.md) in six orders. Restore scores to their meanings, average over orders and subtract the mean across the six feelings. Then ask separately for each feeling whether the event gives this person a specific reason to feel that way. Take the unit vector at block 26 and the score for Yes minus the score for No. The candidate uses these two features and the list score. It takes thirteen questions per story.
+
+For each training story, subtract each rival option's features from the intended option's. Include all five differences as positive examples and their negatives as negative examples. There are 960 comparisons but only 96 distinct training stories. Use the [same regularized classifier](scene.py) throughout, with training-only standardization, equal weight for each feature group and penalty one for both weights and intercepts. Require a maximum absolute derivative of 0.0001 in standardized coordinates. Score each option with the difference between the two coefficient columns. The common intercept cancels. Break ties in the original displayed order. Keep the weights local.
+
+## What does the reader need to know?
+
+* Fit the same ranker with the individual state alone, both scores alone, or the two individual features alone. Also classify each option independently as correct or incorrect instead of training on differences. This changes the objective and the number of examples.
+* Keep the list score and shuffle both individual features together by training story, preserving the six meanings. Use NumPy's default generator with seed 1776. Test on unshuffled stories.
+* Ask the individual questions with just the name and chosen event. Fit a ranker using these readings in place of the two individual features. The event and original list still carry information from the opening. This differs from the [blind ending control](reactions.md).
+* Without training, compare individual Yes minus No scores, the same scores minus the answers with no facts, and the event-only scores. Also compare twice the mean full list score minus the mean when we remove the opening but keep the same selected event.
+* Fit a six-class classifier on the full list's scores and mean state. Fit a second one with two more groups: the changes in scores and in state after adding the opening. Use these as controls, not alternative candidates.
+
+## Compare the same pairs
+
+Always report complete pairs and stories, feelings and causes, unnecessary changes to each field and the ceiling on complete pairs with these event choices. Use the [original scoring and resampling](stakes.py), including all ten complete outside readers. Compare the candidate separately with four previous local rules (first answers, event first, both directions and six orders with descriptions), all twelve controls above, and the outside readers. Use 50,000 common draws of eight entire writing sessions, seed 1776. Give ordinary and Bonferroni-adjusted 95% intervals within each family. Repeat the differences after omitting each session once.
+
+For this to warrant a fresh test, require 36 complete pairs and 82 complete stories, no more unnecessary changes to either field than event first, and a lead in pairs that survives omitting any one session with no loss of complete stories against event first, six orders with descriptions, the full list fit and shuffled training. Do not advance if another control matches or beats the candidate on both counts with no more unnecessary changes of either field. Attribute an improvement to ranking over individual classification or states over scores only if the corresponding adjusted lower bound exceeds zero. These comparisons don't establish superiority on new writing, change `signals` or grant permission to act.

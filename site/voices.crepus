@@ -1,0 +1,64 @@
+div filters
+  label by-writing
+    "Show"
+    if lines
+      picker #line-set aria-label="Show changes in a quotation" bind=group @change=choose
+        option value="all" "All pairs"
+        option value="owner" "Who means it changes"
+        option value="kind" "What it means changes"
+        option value="wrong" "Split question missed a note"
+    else
+      if sharing
+        picker #sharing-set aria-label="Show changes in who feels it" bind=group @change=choose
+          option value="all" "All pairs"
+          option value="S" "They share a feeling"
+          option value="M" "The feeling changes hands"
+          option value="T" "Only the writer feels it now"
+          option value="wrong" "Four choices missed a message"
+      else
+        picker #voice-set aria-label="Show pairs of messages" bind=group @change=choose
+          option value="all" "All pairs"
+          option value="mixed" "A second feeling appears"
+          option value="none" "The first feeling appears"
+          option value="wrong" "Both orders missed a message"
+  label by-writing
+    if lines
+      "Compare the split question with"
+      picker #line-against aria-label="Compare the split question with" bind=against @change=compare
+        option value="Local 9B, direct question" "Local 9B, direct question"
+    else
+      if sharing
+        "Compare four choices with"
+        picker #sharing-against aria-label="Compare four choices with" bind=against @change=compare
+          option value="Local 9B, both orders" "Local 9B, both orders"
+      else
+        "Compare both orders with"
+        picker #voice-against aria-label="Compare both orders with" bind=against @change=compare
+          option value="Local 9B, maximum" "Local 9B, maximum"
+  if multiple
+    div pager
+      button aria-label="Previous message pair" @click=prev "←"
+      span voice-position "{position}"
+      button aria-label="Next message pair" @click=next "→"
+div voice-result aria-live="polite"
+  if available
+    for reading in readings
+      div version
+        div passage "{reading.text}"
+        div answers
+          div intended
+            if lines
+              strong "Intended"
+            else
+              strong "Writer"
+            span "{reading.intended}"
+          for pick in reading.picks
+            div decision
+              strong "{pick.name}"
+              if pick.correct
+                span correct "{pick.answer} ✓"
+              else
+                span missed "{pick.answer} ✕"
+    div story-id "Pair {id}"
+  else
+    div empty "No messages match. Show all pairs to read the messages."

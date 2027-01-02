@@ -108,6 +108,29 @@ Across 8,423 positive labels, misses fell from 6,424 to 3,853. False calls rose 
 
 The [replay command](../../training/emotions.md#replay-the-five-broad-decisions) writes the [fitted cutoffs, counts and intervals](group_cutoffs.json). Our `group_cutoffs.json` SHA-256 was `4db3dc339cbc672d31dca382286d43975dfe4b674e0958277114c5f4b7dfbd46`. PyArrow and a local Snappy decoder produced identical reports from the pinned Parquet file. Every reader reproduced its original counts and average precision. A separate calculation reproduced all 80 new cutoffs, 120 binary confusion matrices and all nine intervals.
 
+## Should nervousness count toward fear?
+
+Suppose the reader gives fear 0.3 and nervousness 0.2. Taking the maximum discards the second clue. The mean gives 0.25. A rule called noisy OR gives 0.44 by subtracting 0.7 × 0.8 from one. Both scores may reflect the same words, so 0.44 doesn't mean a 44% chance that the writer feels afraid.
+
+We [picked noisy OR in advance](../../training/within_group.md) and compared it with the maximum, the mean and the direct score for each group. Each reader used its own scores. We fitted all [160 cutoffs](within_group/cutoffs.json) on the same 5,414 GoEmotions validation comments. Here is macro F1 on the **same 5,528 BRIGHTER rows**. The last column compares Socialite with each reader using noisy OR for both.
+
+| Reader | Direct | Maximum | Mean | Noisy OR | Adjusted 95% interval for Socialite minus reader, points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| VvG-1 | 58.55 | 55.44 | 57.73 | 57.83 | −2.36 to +1.83 |
+| Socialite | 54.33 | 56.21 | 57.91 | 57.58 | Reference |
+| EmoAxis | 52.10 | 48.91 | 55.71 | 55.19 | +0.22 to +4.61 |
+| SamLowe RoBERTa | 52.36 | 50.54 | 52.83 | 53.73 | +1.64 to +6.12 |
+| Cirimus ModernBERT base | 51.77 | 51.62 | 53.57 | 52.92 | +2.48 to +6.90 |
+| Fyaronskiy ModernBERT large | 52.69 | 51.65 | 52.53 | 52.71 | +2.62 to +6.99 |
+| Cirimus UltraBERT | 52.86 | 50.12 | 52.53 | 52.57 | +2.91 to +7.15 |
+| Cirimus ModernBERT large | 53.75 | 47.90 | 51.43 | 50.98 | +4.45 to +8.84 |
+
+Compared with the packaged maximum, Socialite gained **1.37 points** (+0.22 to +2.51). Micro F1 rose from 58.98 to 60.66. Whole sets rose from 1,536 to 1,657. Socialite found 238 labels it had missed and lost 218 it had found. It added 158 false calls and removed 543. For fear alone, it found 152 more real labels at the cost of 76 more false calls.
+
+On the 5,427 GoEmotions test comments, grouped macro F1 rose from 49.76 to 50.52. The model made 306 fewer false calls but missed 45 more labels. We had already used both tests. The [full comparison](within_group/comparison.json) keeps repeated texts together across 25,000 paired draws and adjusts for 31 comparisons per test. A separate calculation verified all 62 gaps and 124 intervals.
+
+This result justifies a fresh test. **The difference from VvG-1 is inconclusive.** The mean scored higher for Socialite, but it was a control. We kept `emotions --broad` unchanged. [Replay all four rules](../../training/emotions.md#replay-the-five-broad-decisions) from the same eight sets of scores.
+
 ## One feeling from eight choices
 
 Each reader chose between neutral, joy, amusement, anger, sadness, fear, surprise and disgust. The classifiers used their highest score among those eight without a cutoff. For the text models we [asked about the writer](answers/). Six outside readers completed the task. They saw only [new fiction](../../data/affect/eight.tsv), in batches. Local readers saw one message at a time. The [writing sessions](../../data/README.md#one-feeling-per-message) supplied the intended meanings. Some readers and writers share a model family.

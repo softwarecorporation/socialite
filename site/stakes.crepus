@@ -1,0 +1,47 @@
+div filters
+  label by-writing
+    "Show"
+    picker #stakes-set aria-label="Story pairs" bind=group @change=choose
+      option value="all" "All story pairs"
+      option value="emotion" "Only the feeling changes"
+      option value="cause" "Only the reason changes"
+      option value="both" "Both change"
+      option value="missed" "Local 9B missed at least one"
+      option value="split" "Only one reader solved both"
+  label by-writing
+    "Compare local 9B with"
+    picker #stakes-against aria-label="Compare local 9B with" bind=against @change=compare
+      option value="DeepSeek V4.1 Flash" "DeepSeek V4.1 Flash"
+  if multiple
+    div pager
+      button #stakes-prev aria-label="Previous story pair" @click=prev "←"
+      span #stakes-position "{position}"
+      button #stakes-next aria-label="Next story pair" @click=next "→"
+if available
+  div readers-toggle
+    checkbox #stakes-all bind=expanded @change=expand
+      "Show every reader and local setting"
+div #stakes-result
+  if available
+    div signal-readings
+      for reading in readings
+        div signal-reading
+          div emotion-text "{reading.opening}"
+          div same-news "{reading.ending}"
+          div verdict
+            div intended
+              strong "Writer: {reading.feeling}"
+              span "{reading.event}"
+            for pick in reading.picks
+              div decision
+                if pick.feelingRight
+                  strong correct "{pick.name}: {pick.feeling} ✓"
+                else
+                  strong missed "{pick.name}: {pick.feeling} ✕"
+                if pick.causeRight
+                  span "{pick.event} ✓"
+                else
+                  span missed "{pick.event} ✕"
+    div story-id "Story {id}"
+  else
+    div empty "No pairs match. Change the reader or show all story pairs."

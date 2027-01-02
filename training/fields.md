@@ -1,0 +1,19 @@
+# Does a mistake about the person count enough during training?
+
+“Mara told me the usher needs a stool.” Guessing Mara instead of the usher costs a few tokens. Copying the right words and producing a fluent explanation can cost many more. Test whether the same model makes better decisions when it pays more attention to the kind of claim, whose it is and whether the person said it directly.
+
+## Change the weight of three fields
+
+Use all 320 [training passages](../data/affect/train.tsv). Match the eight-pass [repetition control](additional.md) exactly, including the decoder, adapter, seed, order, batches, training steps, optimizer, stop tokens, and penalties for lost predictions and context changes. Each arm makes 320 updates. Use seeds 42, 43 and 44 for both. Compare the eighth checkpoint only. Reproduce the original four checkpoints for each unweighted run and the earlier eight-pass result for seed 42. Never substitute an unweighted fit or choose a better seed after evaluation.
+
+Double the cross-entropy weight of each token overlapping the content of a kind, person or stated/implied value. Keep the quote, paraphrase, punctuation and stop at weight one before normalization. Normalize within each answer to preserve its total token weight. An empty answer still counts. Apply the original retention penalty to the unweighted loss, and leave the separate first-difference term unchanged. Check all character boundaries against the tokenizer and the loss gradient against an independent calculation.
+
+The [TAB-PO ablation](https://arxiv.org/html/2603.00025v3#S12.SS4) emphasized labels, evidence and links in a preference loss. It did not establish that weighting these three fields in supervised training works. We also considered pairing examples in a batch. [PairCFR](https://aclanthology.org/2024.acl-long.646/) reported different effects across encoders. [PACT, Table VI](https://arxiv.org/html/2609.35865v1#S6.SS4) shows how a higher pair count can coincide with lower individual accuracy. Keep the original shuffling and evaluate both.
+
+## Judge the answers people would get
+
+Use the same [reply-only directness check](directness.md), punctuation restoration and current-claim check for both trained readers. Leave the original `signals` reader unchanged. Run all 96 development passages and 34 earlier controls with single-message greedy decoding. Count incorrect owners when the quote covers a cue for that kind but the named person matches none of the owners for those cues. Count all unmatched items and abstentions. Report every seed, each pair, and complete readings with several claims. Extra predictions and missing evidence fail the whole passage. A score cannot establish that a paraphrase is safe.
+
+To qualify, the weighted reader must pass the [original checks](attribution.md#how-a-candidate-qualifies) for all three seeds. For seed 42 require at least 80 complete passages, 17 complete pairs, 17 stated needs and at most ten unmatched claims. Across the three runs together require strictly more complete readings than the eight-pass control, no fewer complete pairs or implied matches, and no more wrong owners or abstentions. A result on this reused panel describes development only. Show the complete-passage and pair differences after resampling whole groups, keeping the three readings for a passage together. Do not count training seeds as extra passages.
+
+Only a qualifying candidate can proceed to [160 new exchanges](exam.md) and a [blind review of the interpretations](interpretations.md). Lock seed 42 and the complete inference path before asking for any test writing. A new unsupported interpretation still rules out promotion. Keep the two earlier tests, the prior control, and all outside answers out of model selection. Use no private text or profile. No reading changes permissions or writes to memory.

@@ -1,0 +1,39 @@
+div filters
+  label by-writing
+    "Show"
+    picker #choice-set aria-label="Show preference situations" bind=group @change=choose
+      option value="all" "All situations"
+      option value="wrong" "Any evidence check mistake"
+      option value="guess" "Guessed a preference"
+      option value="miss" "Missed a preference"
+  label by-writing
+    "Compare the evidence check with"
+    picker #choice-against aria-label="Compare the evidence check with" bind=against @change=compare
+      option value="Local 9B, trained" "Local 9B, trained"
+  if multiple
+    div pager
+      button #choice-prev aria-label="Previous preference situation" @click=prev "←"
+      span #choice-position "{position}"
+      button #choice-next aria-label="Next preference situation" @click=next "→"
+div #choice-result
+  if available
+    div #choice-question "Does {person} want to {option}?"
+    if opening
+      div common "{opening}"
+    for reading in readings
+      div version
+        div passage "{reading.text}"
+        div answers
+          div intended
+            strong "Writer"
+            span "{reading.intended}"
+          for pick in reading.picks
+            div decision
+              strong "{pick.name}"
+              if pick.correct
+                span correct "{pick.answer} ✓"
+              else
+                span missed "{pick.answer} ✕"
+    div story-id "Situation {id}. Goal: {goal}."
+  else
+    div empty "No situations match. Show all situations to read the passages."
