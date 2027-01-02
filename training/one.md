@@ -61,3 +61,9 @@ Thirty-nine candidates were ranked by the mean of macro F1 and mean average prec
 The lead is 1.98 points of macro F1 and 0.99 points of mean average precision. The second is under one point, so the locked rule does not treat this as settled and the public test stays closed. The leader adds a second feeling on 734 of 4,702 other comments, below one in six, but still gets only 156 of 712 mixed sets exactly.
 
 Repeating the agreement recipe with seeds 43 and 44, and averaging each the same way, scored 54.95 / 57.96 and 56.00 / 57.28. Both rank below the seed-42 average. The result depends on the seed, so seed 42 is not evidence that the recipe itself leads.
+
+## Does averaging the three seeds hold up?
+
+Written before scoring it. The three agreement runs share one recipe, one initialization scale and the same 43,252 comments, and differ only in the seed. Take the uniform mean of all nine checkpoints, seeds 42, 43 and 44 across epochs 1, 2 and 3, using the same product-mean rule as the within-run averages. Score it once on the 5,414 development comments. Keep it only if it beats every single-seed candidate on the mean of macro F1 and mean average precision. Otherwise the disagreement stands and no seed is promoted. No test labels, no new text, one pass at inference.
+
+It scored 55.85 macro F1 and 57.95 mean average precision, a combined 56.90 against 57.29 for seed 42 alone. The product check was within 1.7e-8. It gets 162 of 712 mixed sets exactly and adds a second feeling 812 times. It does not beat the single-seed candidates, so nothing is promoted and the public test stays closed.
